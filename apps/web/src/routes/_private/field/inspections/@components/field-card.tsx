@@ -51,14 +51,14 @@ export function FieldCard({ item, withDate, onStatus }: FieldCardProps) {
           </ItemTitle>
           {parties && <ItemDescription className="line-clamp-none text-base">{parties}</ItemDescription>}
           {appointment.location && (
-            <ItemDescription className="line-clamp-none text-base">
-              <MapPin className="mr-1 inline size-4" aria-hidden />
+            <ItemDescription className="line-clamp-none text-xs tabular-nums">
+              <MapPin className="mr-1 inline size-3" aria-hidden />
               {appointment.location}
             </ItemDescription>
           )}
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <Badge variant={APPOINTMENT_TYPE_VARIANT[appointment.type]}>{t(appointment.type)}</Badge>
-            <Badge variant="secondary">{t(status)}</Badge>
+            <Badge variant={status === 'scheduled' ? 'warning' : 'secondary'}>{t(status)}</Badge>
             {recorded && <Badge variant="success">{t('record_started')}</Badge>}
           </div>
         </div>
