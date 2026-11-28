@@ -10,7 +10,7 @@ import { CSV_FIELD_LABEL } from '../@consts/field-labels.js';
 
 const FIELD_ITEMS = CSV_IMPORT_FIELDS.map((value) => ({ value, label: t(CSV_FIELD_LABEL[value]) }));
 
-// Each spreadsheet column with the field it goes to (RSV-04); the ones not recognized for sure show "!".
+// Each spreadsheet column with the field it goes to (RSV-04); the ones not recognized for sure carry the "Não reconhecida" status.
 export function CsvColumnsReview({
   columns,
   fields,

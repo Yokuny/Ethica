@@ -298,7 +298,7 @@ Raio base de 10px. Controles usam 8px, selos 6px, cartões de destino e de regis
 ### Signature compositions
 - **Hub de módulo** (`PageIntro` + `HubIllustration` + `LinkCardList`/`LinkCard`, AD-094/AD-299): introdução com ilustração e recursos, depois cartões de destino de 14px de raio com ladrilho de 64px, título, apoio "A / B" e seta que sobe na diagonal no hover.
 - **Página de configuração** (`StepList`/`StepItem`, AD-224/AD-299): título grande com asterisco na cor de ação à esquerda, fixo a partir de `lg`; etapas numeradas à direita entre fios, cada uma com o próprio formulário. Usada em Escritório, Minha conta e Relatórios.
-- **Cartões de registro** (`InfoCardList`/`InfoCard`, AD-225/AD-226): moldura cinza de 16px com cartões de 14px, um por linha, valor em destaque com cauda esmaecida, selo e ações no rodapé. Usada em metas do ano, responsáveis técnicos e aparelhos.
+- **Cartões de registro** (`InfoCardList`/`InfoCard`, AD-225/AD-226): moldura cinza de 16px com cartões de 14px, um por linha, valor em destaque com cauda esmaecida, selo e ações no rodapé. Exceção fechada da AD-299: só metas do ano, responsáveis técnicos e aparelhos; lista nova é tabela (AD-319).
 - **Contagem por grupo** (`HeatTiles`): blocos em tom pastel proporcional à quantidade, com a legenda Menos/Mais.
 
 ### Links
@@ -308,7 +308,7 @@ Raio base de 10px. Controles usam 8px, selos 6px, cartões de destino e de regis
 
 ### Do:
 - **Do** definir identidade em `apps/web/src/theme.css` e nos primitivos; a rota compõe dados e layout local.
-- **Do** usar o componente padrão quando ele existe para o caso (hub, página em etapas, cartões de registro, cabeçalho e faixa do registro, blocos recolhíveis); sem componente padrão, compor direto com `Item`/`ItemTitle`/`ItemDescription` na página em vez de criar um wrapper que fixe desenho.
+- **Do** usar o componente padrão quando ele existe para o caso (hub, página em etapas, cabeçalho e faixa do registro, blocos recolhíveis, tabela de itens); sem componente padrão, compor direto com `ItemTitle`/`ItemDescription` e os `Table*` na página em vez de criar um wrapper que fixe desenho.
 - **Do** colocar a faixa de números logo abaixo do cabeçalho, fora do `CardContent`, na largura toda.
 - **Do** separar dado e contexto: número em `ItemTitle`, rótulo em `ItemDescription`.
 - **Do** conferir 1440px e 390px na tela de verdade, com o Playwright logado (RUN_BOOK.md, "Conta de teste em tela"): sem rolagem lateral, sem célula sozinha numa faixa, sem texto colado em sublinhado, sem sombra em controle; e hover, foco, loading, erro e vazio.

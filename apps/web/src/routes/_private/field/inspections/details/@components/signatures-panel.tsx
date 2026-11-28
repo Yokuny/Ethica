@@ -5,7 +5,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { FileText } from 'lucide-react';
 import { useState } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
-import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
+import { DataTable, TableIdentity, TableStatus } from '@/components/data-table.js';
 import { PdfPreviewDialog } from '@/components/pdf-preview-dialog.js';
 import { useFileDownload } from '@/hooks/useFileDownload.js';
 import { t } from '@/lib/helpers/translate.helper.js';
@@ -51,7 +51,6 @@ export function SignaturesPanel({ form, appointmentId, onSignature }: Signatures
               <TableHeader>
                 <TableRow>
                   <TableHead>{t('name')}</TableHead>
-                  <TableHead>{t('attendee_role')}</TableHead>
                   <TableHead>{t('signature')}</TableHead>
                 </TableRow>
               </TableHeader>
@@ -59,10 +58,10 @@ export function SignaturesPanel({ form, appointmentId, onSignature }: Signatures
                 {attendees.map((attendee, index) => (
                   <TableRow key={attendee.id}>
                     <TableCell>
-                      <TableIdentity title={attendee.name || t('name')} />
-                    </TableCell>
-                    <TableCell>
-                      <TableStack width="fit">{t(CAPACITY_KEY[attendee.capacity])}</TableStack>
+                      <TableIdentity
+                        title={attendee.name || t('name')}
+                        description={t(CAPACITY_KEY[attendee.capacity])}
+                      />
                     </TableCell>
                     <TableCell>
                       {attendee.signatureId ? (

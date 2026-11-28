@@ -1005,7 +1005,7 @@ const translations: Record<string, string> = {
   csv_too_many_rows: 'A planilha passa do limite de linhas. Divida em arquivos menores.',
   check_columns: 'Confira as colunas',
   check_columns_description:
-    'Cada coluna da planilha vai para o campo escolhido. As marcadas com ! não foram reconhecidas com certeza: escolha o campo ou deixe em Observações.',
+    'Cada coluna da planilha vai para o campo escolhido. As não reconhecidas com certeza: escolha o campo ou deixe em Observações.',
   example: 'Exemplo',
   not_recognized: 'Não reconhecida',
   recognized: 'Reconhecida',
