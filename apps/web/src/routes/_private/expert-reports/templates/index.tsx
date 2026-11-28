@@ -1,4 +1,5 @@
 import { TEMPLATE_AREAS, type TemplateArea } from '@ethica/contracts';
+import { Badge } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
 import { ItemTitle } from '@ethica/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
@@ -104,6 +105,11 @@ export function TemplatesPage() {
           {TEMPLATE_LIBRARIES.map((value) => (
             <TabsTrigger key={value} value={value}>
               {t(value === 'standard' ? 'standard_library' : 'office_library')}
+              {query.data && (
+                <Badge variant="secondary">
+                  {query.data.filter((template) => template.isDefault === (value === 'standard')).length}
+                </Badge>
+              )}
             </TabsTrigger>
           ))}
         </TabsList>

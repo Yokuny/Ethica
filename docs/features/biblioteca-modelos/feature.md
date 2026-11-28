@@ -73,6 +73,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-11-28 — Abas Biblioteca padrão e Biblioteca do escritório com selo da quantidade de modelos, como as abas das Notificações (selo neutro: a aba não é um estado). A contagem sai da mesma lista de modelos, sem chamada nova. Pedido do usuário.
 - 2026-11-21 — Modelo aberto no mesmo padrão do laudo aberto: seções na lista numerada com expandir/recolher (os textos "sim" e "não" aparecem ao abrir a seção, no lugar do diálogo de leitura), setas e "…" (Editar seção, Remover seção) em cada linha; Layout e Remover foram para o "…" do topo. Sai `template-section-view.tsx`; o texto sem tags (`plainText`) passou para `apps/web/src/components/report-labels.ts`, usado pelas duas listas.
 - 2026-11-15 — Importar modelo: o seletor de arquivo ocupa a largura toda e mostra o nome cortado com "…"; o `FormDialog` fixa uma coluna `grid-cols-1`, então texto longo não alarga mais o diálogo para os lados.
 - 2026-11-09 — Sai da Biblioteca padrão o modelo de impugnação de laudo pericial trabalhista; "Visualizar PDF" no modelo aberto (AD-207, `GET /expert-reports/templates/:id/pdf`, `report.service.templatePdf`).
