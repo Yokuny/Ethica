@@ -73,7 +73,10 @@ export function SuggestionPreview({
   children?: ReactNode;
 }) {
   return (
-    <div data-suggestion className="suggestion-glow grid min-w-0 scroll-mt-24 gap-2 rounded-lg p-3">
+    <div
+      data-suggestion={suggestion.proposal?.target}
+      className="suggestion-glow grid min-w-0 scroll-mt-24 gap-2 rounded-lg p-3"
+    >
       {children ?? <ItemTitle className="line-clamp-none">{notificationText(suggestion).title}</ItemTitle>}
       {current && (
         <ItemDescription render={<del />} className="line-clamp-none">
@@ -92,9 +95,10 @@ export function SuggestionPreview({
   );
 }
 
-// Takes the person to the first suggestion shown in its field; no smooth scroll for whoever asks for less motion.
-export const scrollToSuggestion = () =>
-  document.querySelector('[data-suggestion]')?.scrollIntoView({
+// Takes the person to the first suggestion shown in its field (of `target`, from the button beside that data); no
+// smooth scroll for whoever asks for less motion.
+export const scrollToSuggestion = (target?: Target) =>
+  document.querySelector(target ? `[data-suggestion="${target}"]` : '[data-suggestion]')?.scrollIntoView({
     block: 'center',
     behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
   });

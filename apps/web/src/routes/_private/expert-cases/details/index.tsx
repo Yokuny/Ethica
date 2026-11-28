@@ -1,4 +1,4 @@
-import { isTrackedNumber } from '@ethica/contracts';
+import { type CaseProposal, isTrackedNumber } from '@ethica/contracts';
 import { Button } from '@ethica/ui/components/button';
 import { DropdownMenuItem } from '@ethica/ui/components/dropdown-menu';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
@@ -40,11 +40,12 @@ export function CaseDetailsPage() {
   const suggestions = useCaseSuggestions(legalCase?.id, legalCase);
   const { handleDelete, isDeleting, isConfirmingDelete, askDelete, cancelDelete } = useCaseActions(legalCase);
   const [isEditing, setIsEditing] = useState(false);
-  // AD-318: each click on a suggestion button shows every suggestion in its field and goes to the first.
-  const [reveal, setReveal] = useState(0);
-  const showSuggestions = () => setReveal((count) => count + 1);
+  // AD-318: each click on a suggestion button shows every suggestion in its field and goes to the first (of the
+  // data beside the button).
+  const [reveal, setReveal] = useState<{ count: number; target?: CaseProposal['target'] }>({ count: 0 });
+  const showSuggestions = (target?: CaseProposal['target']) => setReveal((prev) => ({ count: prev.count + 1, target }));
   useEffect(() => {
-    if (reveal) scrollToSuggestion();
+    if (reveal.count) scrollToSuggestion(reveal.target);
   }, [reveal]);
   const { download, pending } = useFileDownload();
   // DOC-02: sheet and checklist as PDF; the sheet only carries amounts for admin/manager (the API decides).
@@ -81,7 +82,7 @@ export function CaseDetailsPage() {
         <CardHeader title={t('details')}>
           {legalCase && (
             <CardAction>
-              <SuggestionButton suggestions={suggestions} count onClick={showSuggestions} />
+              <SuggestionButton suggestions={suggestions} count onClick={() => showSuggestions()} />
               {editAction}
               {documentsMenu}
             </CardAction>
@@ -105,14 +106,14 @@ export function CaseDetailsPage() {
             legalCase={legalCase}
             canSeeFinance={can(session, 'finance')}
             suggestions={suggestions}
-            reveal={reveal}
+            reveal={reveal.count}
             onReveal={showSuggestions}
           >
             {can(session, 'court_divisions') && <CaseCourtDivision legalCase={legalCase} />}
             <CaseNotifications
               caseId={legalCase.id}
               suggestions={suggestionsFor(suggestions, 'notifications_cancel')}
-              reveal={reveal}
+              reveal={reveal.count}
             />
             {/* Only courts the automation follows today (TRT and TRF, AD-277). */}
             {(legalCase.serviceType === 'expert_examination' || legalCase.serviceType === 'technical_assistance') &&
@@ -129,7 +130,7 @@ export function CaseDetailsPage() {
                 canCreate={can(session, 'finance', 'create')}
                 canUpdate={can(session, 'finance', 'update')}
                 suggestions={suggestionsFor(suggestions, 'transaction_installment')}
-                reveal={reveal}
+                reveal={reveal.count}
               />
             )}
             <CaseRelated caseId={legalCase.id} />

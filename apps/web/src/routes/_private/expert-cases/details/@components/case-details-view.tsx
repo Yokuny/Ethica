@@ -1,4 +1,4 @@
-import { caseFillOf, caseLabel, isCaseClosed, usesContractor } from '@ethica/contracts';
+import { type CaseProposal, caseFillOf, caseLabel, isCaseClosed, usesContractor } from '@ethica/contracts';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { ArrowUpRight, Building2, FileText, Scale, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
@@ -47,7 +47,7 @@ export function CaseDetailsView({
   canSeeFinance: boolean;
   suggestions?: NotificationRecord[];
   reveal?: number;
-  onReveal?: () => void;
+  onReveal?: (target: CaseProposal['target']) => void;
   children?: ReactNode;
 }) {
   const status = suggestionsFor(suggestions, 'case_status');
@@ -63,7 +63,7 @@ export function CaseDetailsView({
       return (
         <span className="flex flex-wrap items-center gap-2">
           {value}
-          <SuggestionButton suggestions={items} onClick={onReveal} />
+          <SuggestionButton suggestions={items} onClick={() => onReveal('case_fill')} />
         </span>
       );
     return (
@@ -95,7 +95,7 @@ export function CaseDetailsView({
     {
       label: t('service_phase'),
       value: casePhaseLabel(legalCase.phase),
-      action: <SuggestionButton suggestions={phase} onClick={onReveal} />,
+      action: <SuggestionButton suggestions={phase} onClick={() => onReveal('case_phase')} />,
       preview: reveal
         ? phase.map((item) => (
             <SuggestionPreview key={item.id} suggestion={item} current={casePhaseLabel(legalCase.phase)}>
@@ -242,7 +242,7 @@ export function CaseDetailsView({
                 label={caseStatusLabel(legalCase.status)}
                 pulse={legalCase.status === 'active' && !isCaseClosed(legalCase)}
               />
-              <SuggestionButton suggestions={status} onClick={onReveal} />
+              <SuggestionButton suggestions={status} onClick={() => onReveal('case_status')} />
             </>
           )}
         </div>

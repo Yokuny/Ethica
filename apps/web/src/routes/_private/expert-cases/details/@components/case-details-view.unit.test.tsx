@@ -103,7 +103,7 @@ describe('CaseDetailsView — sugestão no campo (AD-318)', () => {
     renderView(0, onReveal);
     expect(screen.getByText('Ativo')).toBeInTheDocument();
     await userEvent.setup().click(screen.getAllByRole('button', { name: /Sugestão/ })[0] as HTMLElement);
-    expect(onReveal).toHaveBeenCalledOnce();
+    expect(onReveal).toHaveBeenCalledWith('case_status');
   });
 
   it('after the click, the new value stands in the field, the block opens and the decision shows once each', () => {
