@@ -30,11 +30,11 @@ export function FieldInspectionsPage() {
         <DayStrip from={from} to={to} onChange={update} />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-6 lg:gap-16">
           <div className="flex h-fit flex-col gap-5 lg:sticky lg:top-6 lg:col-span-2">
-            <div className="flex flex-wrap items-start gap-x-2 gap-y-1">
+            <div className="flex flex-wrap flex-col items-start gap-x-2 gap-y-1">
               <ItemTitle
                 // biome-ignore lint/a11y/useHeadingContent: the title arrives as the ItemTitle children
                 render={<h2 />}
-                className="font-medium text-4xl tracking-tight lg:text-5xl"
+                className="font-medium text-3xl tracking-tight lg:text-4xl"
               >
                 {rangeLabel(from, to)}
               </ItemTitle>
