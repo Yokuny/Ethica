@@ -3,12 +3,13 @@ import '@testing-library/jest-dom/vitest';
 import { effectivePermissions } from '@ethica/contracts';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, render, renderHook, screen } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
 import type { ReactNode } from 'react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CaseRecord } from '../query/case.js';
 import { type NotificationRecord, notificationsQuery } from '../query/notification.js';
 import { sessionQuery } from '../query/session.js';
-import { SuggestionButton, suggestionsFor, useCaseSuggestions } from './suggestion-button.js';
+import { SuggestionButton, SuggestionPreview, suggestionsFor, useCaseSuggestions } from './suggestion-button.js';
 
 const suggestion = (id: string, proposal: NotificationRecord['proposal']): NotificationRecord => ({
   id,
@@ -47,20 +48,34 @@ const clientWith = (items: NotificationRecord[]) => {
 describe('botão de sugestão (SGD-01)', () => {
   afterEach(cleanup);
 
-  it('sem sugestão não aparece; no cabeçalho mostra quantas são', () => {
-    const queryClient = clientWith([]);
+  it('sem sugestão não aparece; no cabeçalho mostra quantas são e o clique vai para os campos (AD-318)', async () => {
+    const onClick = vi.fn();
+    const { container } = render(<SuggestionButton suggestions={[]} onClick={onClick} />);
+    expect(container).toBeEmptyDOMElement();
+    render(<SuggestionButton suggestions={[suspend, phase]} count onClick={onClick} />);
+    const button = screen.getByRole('button', { name: /2 Sugestões/ });
+    expect(button).toHaveClass('suggestion-glow');
+    await userEvent.setup().click(button);
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('no campo: o valor novo, o atual riscado, a origem e Rejeitar/Aprovar; o preenchimento decide uma vez', () => {
+    const queryClient = clientWith([suspend]);
     const { container } = render(
       <QueryClientProvider client={queryClient}>
-        <SuggestionButton suggestions={[]} />
+        <SuggestionPreview suggestion={suspend} current="Ativo">
+          Suspenso
+        </SuggestionPreview>
+        <SuggestionPreview suggestion={suspend} decide={false}>
+          Segunda parte
+        </SuggestionPreview>
       </QueryClientProvider>,
     );
-    expect(container).toBeEmptyDOMElement();
-    render(
-      <QueryClientProvider client={queryClient}>
-        <SuggestionButton suggestions={[suspend, phase]} count />
-      </QueryClientProvider>,
-    );
-    expect(screen.getByRole('button', { name: /2 Sugestões/ })).toHaveClass('suggestion-glow');
+    expect(container.querySelectorAll('[data-suggestion]')).toHaveLength(2);
+    expect(screen.getByText('Ativo').tagName).toBe('DEL');
+    expect(screen.getByText(/TRT16.*Suspensão/)).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Aprovar' })).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Rejeitar' })).toBeInTheDocument();
   });
 
   it('esconde a sugestão que já não cabe no serviço e separa por dado', () => {

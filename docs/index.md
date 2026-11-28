@@ -39,7 +39,7 @@ _Nenhum._
 | [Fases da Assistência técnica](features/fase-assistencia/feature.md) | Assistência técnica com lista própria de fases do serviço, da proposta de honorários ao acordo ou desistência | concluido | 2026-11-27 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/fase-assistencia) | — |
 | [Fase e status do serviço](features/fase-servico/feature.md) | Quatro tipos de serviço, esfera só na perícia, fase do serviço em grupos e status Ativo, Suspenso ou Cancelado | concluido | 2026-11-27 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/fase-servico) | — |
 | [Tipo e fase do serviço em enums](features/servico-enums/feature.md) | Tipo de serviço e fase só como enums em inglês, Finalizado igual em todos os tipos e filtro de tipo com um parâmetro só | concluido | 2026-11-27 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/servico-enums) | — |
-| [Sugestões do Datajud no serviço e no financeiro](features/sugestoes-datajud/feature.md) | Sugestão ao lado do dado, detalhe do lançamento, hora de cobrar e de encerrar e busca no tribunal pelo número | concluido | 2026-11-27 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/sugestoes-datajud) | 1 |
+| [Sugestões do Datajud no serviço e no financeiro](features/sugestoes-datajud/feature.md) | Sugestão ao lado do dado, detalhe do lançamento, hora de cobrar e de encerrar e busca no tribunal pelo número | concluido | 2026-11-27 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/sugestoes-datajud) | 2 |
 | [Tipo de serviço próprio](features/tipo-servico-proprio/feature.md) | Tipo de serviço criado pelo escritório com contratante, atuação e status digitados, data de entrega e pagamento no cadastro | concluido | 2026-11-27 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/tipo-servico-proprio) | — |
 | [Prazos e recebimentos](features/prazos-recebimentos/feature.md) | Vários prazos por perícia com protocolo, recebimento parcial de honorários, feed iCal e aviso de prazo por e-mail | concluido | 2026-11-26 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/prazos-recebimentos) | — |
 | [Processos acompanhados com a situação de cada um](features/processos-acompanhados/feature.md) | Página da Automação lista todo processo acompanhado, mesmo sem dado do tribunal, com a situação de cada um | concluido | 2026-11-24 | `apps/web` `apps/api` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/processos-acompanhados) | — |
@@ -101,6 +101,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-318** (2026-11-28, active) — A sugestão da automação é vista no próprio campo (supersede o popover do D7 da `sugestoes-datajud` e a forma da SGD-01.4). O botão de borda
 - **AD-317** (2026-11-28, active) — As células da faixa `RecordStats variant="band"` (Início, Serviços, Dashboard, Automação processual) dividem quatro linhas por `subgrid` (ró
 - **AD-316** (2026-11-28, active) — O módulo se chama Automação processual para o usuário, no lugar de "Acompanhamento processual" (AD-315): mesmas chaves (`automation_offer_ti
 - **AD-315** (2026-11-28, active; o nome "Acompanhamento processual" superseded by AD-316) — O usuário não lê "Datajud" em lugar nenhum: o módulo se chama Acompanhamento processual na tela, no menu, no tour, nos planos e no e-mail de
@@ -110,7 +111,6 @@ _Nenhum._
 - **AD-311** (2026-11-28, active) — Sai o "Marcar todos como lidos" das Notificações: botão, chave `mark_all_as_read`, rota `POST /notifications/read-all` e `markAllRead`; `mar
 - **AD-310** (2026-11-27, active) — Tipo e fase do serviço só como enums em inglês. `Case.serviceType` é obrigatório e é um de `SERVICE_TYPES` (`expert_examination`, `technical
 - **AD-309** (2026-11-27, active) — (1) O fim do processo no tribunal vira sugestão ou aviso pelo estado do processo, avaliado a cada consulta do worker depois da linha de base
-- **AD-308** (2026-11-27, active) — o Ethica é gestor de serviços: texto, filtros e filtros prontos falam de serviço e valem para todo tipo de escritório, sem recurso que só si
 
 ## Outros documentos
 

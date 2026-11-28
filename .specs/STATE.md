@@ -2055,6 +2055,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-11-28
 - **Status**: active
 
+### AD-318
+- **Decision**: A sugestão da automação é vista **no próprio campo** (supersede o popover do D7 da `sugestoes-datajud` e a forma da SGD-01.4). O botão de borda roxa e rosa do cabeçalho (`CardAction`) e os ao lado do dado deixam de abrir um popover: o clique mostra cada sugestão pendente no campo que ela muda (`SuggestionPreview` em `apps/web/src/components/suggestion-button.tsx`), com o valor novo no lugar do atual, o atual riscado, de onde veio e Rejeitar/Aprovar, abre o bloco que a contém (`Panel reveal`) e rola até a primeira (`scrollToSuggestion`, sem rolagem suave com "reduzir movimento"). Um clique mostra todas; ficam assim até a pessoa decidir ou sair da página. No detalhe do serviço: situação, fase, vara e data de autuação (o preenchimento mostra só os campos ainda vazios, `caseFillOf`, e decide uma vez), cancelar prazos no bloco Prazos e recebimento no Financeiro; no detalhe do lançamento, o recebimento abaixo da faixa. Aprovar e Rejeitar seguem pelo `SuggestionActions` (AD-268, AD-269).
+- **Reason**: pedido do usuário (2026-11-28): o botão deve levar a pessoa ao campo que será alterado ou preenchido, simulando o valor novo antes de gravar, com Aceitar e Rejeitar ali.
+- **Trade-off**: a simulação fica no modo de leitura, não no formulário de edição (um caminho só de gravação, pela aprovação). Recebimento e cancelar prazos não têm campo: mostram o que a sugestão diz no bloco deles (o valor do recebimento só existe no diálogo, AD-269).
+- **Scope**: `apps/web/src/components/{suggestion-button,panel}.tsx`, `apps/web/src/routes/_private/expert-cases/details/`, `apps/web/src/routes/_private/finance/details/index.tsx`.
+- **Date**: 2026-11-28
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

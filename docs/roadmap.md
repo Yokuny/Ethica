@@ -127,6 +127,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-11-28 — Botão de sugestão leva ao campo e mostra nele o valor novo com Rejeitar/Aprovar, no detalhe do serviço e do lançamento (AD-318) — `sugestoes-datajud`
 - [x] 2026-11-28 — Página Automação como painel do que a automação fez no período (faixa, atividade com a fileira de consultas, roscas) e lista paginada dos processos acompanhados pela última movimentação; worker grava o dia do acompanhamento (AD-314) — `painel-automacao`
 - [x] 2026-11-28 — Hierarquia tipográfica do Dashboard (títulos de seção, faixa de números, legendas e rosca) e skill `dashboard-design` (AD-313) — `dashboard`
 - [x] 2026-11-28 — Blocos recolhíveis numa moldura só com cabeçalho fino e acinzentado (serviço, parte, agenda, prazo) e lançamento editado na própria página, sem diálogo (AD-312) — `grupo-recolhivel`

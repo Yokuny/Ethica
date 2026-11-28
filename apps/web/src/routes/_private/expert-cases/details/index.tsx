@@ -3,13 +3,18 @@ import { Button } from '@ethica/ui/components/button';
 import { DropdownMenuItem } from '@ethica/ui/components/dropdown-menu';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from '@/components/page-card.js';
 import { PageMenu } from '@/components/page-menu.js';
-import { SuggestionButton, useCaseSuggestions } from '@/components/suggestion-button.js';
+import {
+  SuggestionButton,
+  scrollToSuggestion,
+  suggestionsFor,
+  useCaseSuggestions,
+} from '@/components/suggestion-button.js';
 import { useFileDownload } from '@/hooks/useFileDownload.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { caseQuery } from '@/query/case.js';
@@ -35,6 +40,12 @@ export function CaseDetailsPage() {
   const suggestions = useCaseSuggestions(legalCase?.id, legalCase);
   const { handleDelete, isDeleting, isConfirmingDelete, askDelete, cancelDelete } = useCaseActions(legalCase);
   const [isEditing, setIsEditing] = useState(false);
+  // AD-318: each click on a suggestion button shows every suggestion in its field and goes to the first.
+  const [reveal, setReveal] = useState(0);
+  const showSuggestions = () => setReveal((count) => count + 1);
+  useEffect(() => {
+    if (reveal) scrollToSuggestion();
+  }, [reveal]);
   const { download, pending } = useFileDownload();
   // DOC-02: sheet and checklist as PDF; the sheet only carries amounts for admin/manager (the API decides).
   const documentsMenu = legalCase && (
@@ -70,7 +81,7 @@ export function CaseDetailsPage() {
         <CardHeader title={t('details')}>
           {legalCase && (
             <CardAction>
-              <SuggestionButton suggestions={suggestions} count />
+              <SuggestionButton suggestions={suggestions} count onClick={showSuggestions} />
               {editAction}
               {documentsMenu}
             </CardAction>
@@ -90,9 +101,19 @@ export function CaseDetailsPage() {
         <CaseEditForm legalCase={legalCase} onSaved={() => setIsEditing(false)} onCancel={() => setIsEditing(false)} />
       ) : (
         <CardContent className="gap-6">
-          <CaseDetailsView legalCase={legalCase} canSeeFinance={can(session, 'finance')} suggestions={suggestions}>
+          <CaseDetailsView
+            legalCase={legalCase}
+            canSeeFinance={can(session, 'finance')}
+            suggestions={suggestions}
+            reveal={reveal}
+            onReveal={showSuggestions}
+          >
             {can(session, 'court_divisions') && <CaseCourtDivision legalCase={legalCase} />}
-            <CaseNotifications caseId={legalCase.id} />
+            <CaseNotifications
+              caseId={legalCase.id}
+              suggestions={suggestionsFor(suggestions, 'notifications_cancel')}
+              reveal={reveal}
+            />
             {/* Only courts the automation follows today (TRT and TRF, AD-277). */}
             {(legalCase.serviceType === 'expert_examination' || legalCase.serviceType === 'technical_assistance') &&
               legalCase.processNumber &&
@@ -107,6 +128,8 @@ export function CaseDetailsPage() {
                 legalCase={legalCase}
                 canCreate={can(session, 'finance', 'create')}
                 canUpdate={can(session, 'finance', 'update')}
+                suggestions={suggestionsFor(suggestions, 'transaction_installment')}
+                reveal={reveal}
               />
             )}
             <CaseRelated caseId={legalCase.id} />

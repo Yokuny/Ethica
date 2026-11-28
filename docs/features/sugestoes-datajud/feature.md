@@ -5,13 +5,13 @@ descricao: Sugestão ao lado do dado, detalhe do lançamento, hora de cobrar e d
 data: 2026-11-27
 status: concluido
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db]
-decisoes: [AD-304, AD-305, AD-306, AD-309]
+decisoes: [AD-304, AD-305, AD-306, AD-309, AD-318]
 spec: [.specs/features/sugestoes-datajud]
 ---
 
 # Sugestões do Datajud no serviço e no financeiro
 
-**Status**: concluído · **Atualizado**: 2026-11-27 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`
+**Status**: concluído · **Atualizado**: 2026-11-28 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`
 
 > Documento vivo. A intenção está em `.specs/features/sugestoes-datajud/` (spec, design e tasks).
 > Correlação com o git: `git log --oneline -i --grep='sugestoes-datajud'`.
@@ -30,14 +30,14 @@ ela muda, com caminho direto para o serviço ou o lançamento, e o cadastro pode
 - Regras: `packages/contracts/src/schemas/automation-rules.ts` (teste ao lado).
 - Preencher pelo tribunal: `caseFillOf` e `courtDivisionName` em `automation-rules.ts`; criada em `apps/worker/src/jobs/court-refresh.ts`, aplicada em `apps/api/src/modules/notifications/notification.service.ts`.
 - Busca pelo número: `apps/api/src/modules/automation/` (`lookupCourtProcess`, rota `/automation/court-lookup`).
-- Botão de sugestão: `apps/web/src/components/suggestion-button.tsx` (usado em `expert-cases/details` e `finance/details`).
+- Botão de sugestão e a sugestão simulada no campo (`SuggestionPreview`, AD-318): `apps/web/src/components/suggestion-button.tsx` (usado em `expert-cases/details` e `finance/details`); o bloco que tem a sugestão abre por `reveal` em `apps/web/src/components/panel.tsx`.
 - Detalhe do lançamento: `apps/web/src/routes/_private/finance/details/index.tsx`.
 - Busca no cadastro: `apps/web/src/routes/_private/expert-cases/@components/court-lookup-button.tsx`; lista do tribunal: `apps/web/src/routes/_private/expert-cases/details/@utils/court-movement-rows.ts`.
 - Client do Datajud: `packages/datajud/` (API e worker; fixtures reais em `packages/datajud/src/fixtures/`), com data de ajuizamento (`filedAt`) e assuntos (`subjects`) gravados no `CourtProcess`. O resto do mapa está em `.specs/features/sugestoes-datajud/design.md`.
 
 ## Como testar
 
-Testes listados em `.specs/features/sugestoes-datajud/validation.md`. Na tela: um serviço trabalhista acompanhado com sugestões pendentes mostra o botão roxo e rosa ao lado da situação, da fase e da vara e no cabeçalho; as notificações do tribunal têm o ícone "Abrir"; no cadastro, o ícone de busca ao lado do número preenche os campos vazios.
+Testes listados em `.specs/features/sugestoes-datajud/validation.md`. Na tela: um serviço trabalhista acompanhado com sugestões pendentes mostra o botão roxo e rosa ao lado da situação, da fase e da vara e no cabeçalho; o clique leva ao campo e mostra nele o valor novo, o atual riscado e Rejeitar/Aprovar; as notificações do tribunal têm o ícone "Abrir"; no cadastro, o ícone de busca ao lado do número preenche os campos vazios.
 
 ## Pendências
 
@@ -46,6 +46,7 @@ Testes listados em `.specs/features/sugestoes-datajud/validation.md`. Na tela: u
 
 ## Histórico
 
+- 2026-11-28 — Sugestão simulada no campo (AD-318, pedido do usuário; plano em `.specs/features/sugestoes-datajud/plans/2026-11-28-sugestao-no-campo.md`). Divergência do D7 e da SGD-01.4: o popover saiu; o botão do cabeçalho e os do lado do dado mostram cada sugestão no campo que ela muda (valor novo, atual riscado, origem, Rejeitar/Aprovar), abrem o bloco e rolam até a primeira; cancelar prazos aparece no bloco Prazos e o recebimento no Financeiro do serviço e abaixo da faixa do lançamento. Conferido na tela local com o Playwright (escritório de demonstração, quatro sugestões de teste depois apagadas): um clique mostrou as quatro; só com o preenchimento, o clique abriu o Juízo, rolou até a data de autuação e Aprovar gravou a data e tirou o botão.
 - 2026-11-28 — Produção: dados do Datajud apagados de novo a pedido do usuário, sem cópia (1 `CourtProcess`, 1 `CaseCourtSync`, 2 jobs `court_refresh*`; nenhum aviso ou sugestão), para a rodada das 05:00 já com o código novo partir do zero.
 - 2026-11-28 — Data de autuação no formulário do serviço e no grupo Juízo do detalhe, com a sugestão de preenchimento ao lado de cada campo vazio que ela preenche (antes a busca e a sugestão gravavam a data sem a pessoa ver). Conferidos na tela o recebimento aprovado pelo popover do lançamento e a busca real no Datajud (429 do CNJ → 503 `court_unavailable`).
 - 2026-11-28 — T8 e T11: ícone "Abrir lançamento"/"Abrir serviço" nas notificações do tribunal (entrou no commit da sessão `notificacoes-processo-unico`, 470c67f); conferência na tela local (`validation.md`), que corrigiu a página de notificações em branco (`nativeButton={false}` no link) e o botão de busca espremendo o número (virou ícone com dica).

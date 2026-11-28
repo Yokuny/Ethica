@@ -18,10 +18,11 @@ import { NotificationDialog } from '@/components/notification-dialog.js';
 import { NotificationForm } from '@/components/notification-form.js';
 import { ALERT_VARIANT, DEADLINE_STATUS_VARIANT, deadlineAlert } from '@/components/notification-labels.js';
 import { Panel } from '@/components/panel.js';
+import { SuggestionPreview } from '@/components/suggestion-button.js';
 import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
-import { caseNotificationsQuery, type DatedNotificationRecord } from '@/query/notification.js';
+import { caseNotificationsQuery, type DatedNotificationRecord, type NotificationRecord } from '@/query/notification.js';
 
 const day = (value: string) => formatDate(new Date(`${value}T12:00:00`));
 
@@ -33,7 +34,16 @@ type DeadlinePanel =
 
 // Every deadline and alert (AD-189) of the process (PRZ-01), by due date: pending ones with an overdue/due soon
 // alert, filed ones with the delivery date, missed ones in the history.
-export function CaseNotifications({ caseId }: { caseId: string }) {
+// A suggestion to cancel the pending ones (AD-279) is simulated at the top once the page reveals it (AD-318).
+export function CaseNotifications({
+  caseId,
+  suggestions = [],
+  reveal = 0,
+}: {
+  caseId: string;
+  suggestions?: NotificationRecord[];
+  reveal?: number;
+}) {
   const query = useQuery(caseNotificationsQuery(caseId));
   const [panel, setPanel] = useState<DeadlinePanel>(null);
   const today = formatDisplayDate(new Date());
@@ -43,12 +53,14 @@ export function CaseNotifications({ caseId }: { caseId: string }) {
       icon={<CalendarClock />}
       title={t('deadlines')}
       empty={query.isSuccess && !query.data.length}
+      reveal={suggestions.length ? reveal : 0}
       actions={
         <Button variant="outline" onClick={() => setPanel({ kind: 'create' })}>
           {t('add_deadline')}
         </Button>
       }
     >
+      {reveal > 0 && suggestions.map((suggestion) => <SuggestionPreview key={suggestion.id} suggestion={suggestion} />)}
       {query.isLoading ? (
         <DefaultLoading />
       ) : !query.data?.length ? (

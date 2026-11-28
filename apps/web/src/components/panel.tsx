@@ -60,16 +60,34 @@ type PanelProps = Omit<ComponentProps<'section'>, 'title'> & {
   // Nothing recorded yet (AD-238): dimmed title marked "Não preenchido", and it sinks below the filled blocks of
   // the group (`order-last`).
   empty?: boolean;
+  // Each new count opens the block: the page takes the person to a suggestion shown inside it (AD-318).
+  reveal?: number;
 };
 
 // Collapsible block of a record page (AD-172, AD-297, AD-312), always inside a `PanelGroup`: thin tinted header
 // with icon and title on the left, chevron and actions on the right; it starts collapsed. The divider is the
 // block's own top border pulled 1px up, so the first block, whatever the order, hides it under the frame. The
 // content stays mounted while closed, so its dialogs (rendered in a portal) still open from the header actions.
-export function Panel({ className, title, description, actions, icon, empty = false, children, ...props }: PanelProps) {
+export function Panel({
+  className,
+  title,
+  description,
+  actions,
+  icon,
+  empty = false,
+  reveal = 0,
+  children,
+  ...props
+}: PanelProps) {
   const headingId = useId();
   const expandAll = useContext(ExpandAllContext);
   const [open, setOpen] = useState(false);
+  // Opened in the same render, so the page finds the suggestion visible when it scrolls to it.
+  const [revealed, setRevealed] = useState(0);
+  if (reveal !== revealed) {
+    setRevealed(reveal);
+    if (reveal) setOpen(true);
+  }
   useEffect(() => {
     if (expandAll.count) setOpen(expandAll.open);
   }, [expandAll]);
