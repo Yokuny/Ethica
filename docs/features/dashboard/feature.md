@@ -5,7 +5,7 @@ descricao: Seção com os totais de serviços e honorários, serviços por tipo 
 data: 2026-11-06
 status: concluido
 areas: [apps/api, apps/web]
-decisoes: [AD-200, AD-228, AD-235, AD-236, AD-253, AD-254, AD-255, AD-256, AD-313]
+decisoes: [AD-200, AD-228, AD-235, AD-236, AD-253, AD-254, AD-255, AD-256, AD-313, AD-317]
 spec: [.specs/features/dashboard]
 branches: [main]
 ---
@@ -56,6 +56,7 @@ pnpm vitest run apps/api/src/modules/case/dashboard.router.e2e.test.ts
 
 ## Histórico
 
+- 2026-11-28 — Faixa de números alinhada em todas as telas (AD-317): as células dividem as linhas por `subgrid`, então valores e linhas de tendência ficam na mesma altura mesmo com rótulo longo ou selo embaixo; cabeçalho no topo e valor um tamanho menor na faixa estreita. No Início, o vencido do A receber vai para a descrição. Medido com Playwright numa prévia isolada do Início e de Serviços a 1280, 1024 e 390px.
 - 2026-11-28 — O período (6/12 meses, divisão e variação) foi para `apps/web/src/lib/helpers/period.helper.ts` e o "Ver mês a mês" para `apps/web/src/components/month-details.tsx`, compartilhados com a Automação (`painel-automacao`); sem mudança na tela. Na faixa de números, o selo de tendência desce para baixo do rótulo quando não cabe, em vez de quebrar a palavra.
 - 2026-11-28 — Hierarquia pelo tamanho e peso do texto, como no detalhe do serviço e em Relatórios (AD-313): títulos das seções em `text-xl` semibold, faixa de números com rótulo em caixa alta e valor em `text-2xl` semibold (vale também para Início e Serviços), totais das legendas e centro da rosca maiores em `text-impact`, e o ritmo da meta escrito em tom legível. Nova skill `dashboard-design`; os pontos em que ela contraria decisões ativas (barras, rosca até 3 partes, âmbar no a receber) ficaram de fora. Não conferido no navegador nesta sessão. Plano: `.specs/features/dashboard/plans/2026-11-28-hierarquia-tipografica.md`.
 - 2026-11-25 — Mix de serviços com escolha do mês (`?mix=AAAA-MM`): "Desde o início" (padrão) ou os serviços novos de um mês, com os dados de `byMonth` que a página já recebe.

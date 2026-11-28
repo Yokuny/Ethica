@@ -718,7 +718,8 @@
         "AD-254",
         "AD-255",
         "AD-256",
-        "AD-313"
+        "AD-313",
+        "AD-317"
       ],
       "spec": [
         ".specs/features/dashboard"
@@ -2848,6 +2849,12 @@
     {
       "id": "AD-316",
       "decisao": "O módulo se chama Automação processual para o usuário, no lugar de \"Acompanhamento processual\" (AD-315): mesmas chaves (`automation_offer_ti",
+      "data": "2026-11-28",
+      "status": "active"
+    },
+    {
+      "id": "AD-317",
+      "decisao": "As células da faixa `RecordStats variant=\"band\"` (Início, Serviços, Dashboard, Automação processual) dividem quatro linhas por `subgrid` (ró",
       "data": "2026-11-28",
       "status": "active"
     }

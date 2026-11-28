@@ -40,7 +40,12 @@ export function HomeOverview({ stats, summary }: { stats?: ListStats; summary?: 
           label={t('receivable')}
           value={formatMoney(summary.receivableCents)}
           dot={summary.lateCents ? { variant: 'error' } : undefined}
-          hint={summary.lateCents ? `${formatMoney(summary.lateCents)} ${t('overdue').toLowerCase()}` : undefined}
+          // Under the value, as in the Dashboard: on the value line it made the row taller than the others.
+          description={
+            summary.lateCents ? (
+              <span className="text-destructive">{`${formatMoney(summary.lateCents)} ${t('overdue').toLowerCase()}`}</span>
+            ) : undefined
+          }
           render={<Link to="/finance" search={{ state: 'expected' }} />}
         />
       )}

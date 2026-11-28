@@ -110,7 +110,8 @@ export function RecordStatus({ variant, label, pulse = true }: RecordStatusProps
 // bottom, uppercase label, value at 24px. Columns come from the number of cells so the rows always
 // balance (4 → 2+2, 5 → 3+2, 6 → 3+3) and only go to one line where it fits (AD-292).
 // `band`: listing indicator strip (gray surface, sparkline,
-// ruler and trend), without dividers; the same uppercase label and 24px value as the record strip.
+// ruler and trend), without dividers; the same uppercase label and 24px value as the record strip. Its cells share
+// four rows (label, value, ruler or line, description), so every value and line of a row of cells is at one height.
 type RecordStatsVariant = 'ruled' | 'band';
 
 const StatsVariantContext = createContext<RecordStatsVariant>('ruled');
@@ -295,8 +296,10 @@ export function RecordStat({
     props: mergeProps<'div'>(
       {
         className: cn(
-          'group/stat flex min-w-0 flex-col',
-          ruled ? 'gap-1.5' : 'gap-2',
+          'group/stat min-w-0',
+          // The band's cells share its rows (label, value, ruler or line, description) through a subgrid: the tallest
+          // label of a row sets the height for all, so the values and the lines always align.
+          ruled ? 'flex flex-col gap-1.5' : 'row-span-4 grid grid-rows-subgrid gap-y-2',
           isLink && 'rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/25',
           className,
         ),
@@ -304,7 +307,7 @@ export function RecordStat({
         // label, value and rule instead of gluing "Processos2".
         children: (
           <>
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-start justify-between gap-2 self-start">
               <div className="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5">
                 <ItemDescription className={captionClass}>{label}</ItemDescription>
                 {trend && <Trend direction={trend} label={trendLabel} hint={hint} tone={trendTone} />}
@@ -315,7 +318,10 @@ export function RecordStat({
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1.5">
               <ItemTitle
                 className={cn(
-                  ruled ? 'text-2xl leading-tight wrap-anywhere' : 'text-2xl leading-none tracking-tight',
+                  ruled
+                    ? 'text-2xl leading-tight wrap-anywhere'
+                    : // One step smaller in a narrow strip (two cells per row on a phone), so an amount stays on one line.
+                      'text-xl leading-none tracking-tight @lg:text-2xl',
                   isLink ? 'link' : 'text-impact',
                 )}
               >

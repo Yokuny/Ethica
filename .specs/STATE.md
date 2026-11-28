@@ -2047,6 +2047,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-11-28
 - **Status**: active
 
+### AD-317
+- **Decision**: As células da faixa `RecordStats variant="band"` (Início, Serviços, Dashboard, Automação processual) dividem quatro linhas por `subgrid` (rótulo, valor, régua ou linha de tendência, descrição): o rótulo mais alto de uma fileira dá a altura para todas, e valores e linhas ficam sempre na mesma altura, qualquer que seja o tamanho do rótulo ou se o selo de tendência desce. O cabeçalho da célula fica no topo; na faixa estreita (duas células por fileira no celular) o valor usa `text-xl`, para um valor em reais não quebrar. No Início, o vencido do A receber vai para a descrição, como no Dashboard. Supersede, para a faixa, os rótulos curtos da AD-315 como única forma de alinhar.
+- **Reason**: pedido do usuário (2026-11-28) de alinhar a faixa do Início e de Serviços como a da Automação; medido com Playwright, nenhuma das duas alinhava (a 1280px, Serviços tinha valores 18px abaixo nas células com o selo embaixo do rótulo).
+- **Trade-off**: uma fileira em que nenhuma célula tem descrição ganha um espaço de 8px a mais embaixo (a linha vazia ainda tem o espaçamento).
+- **Scope**: `apps/web/src/components/record.tsx`, `apps/web/src/routes/_private/@components/home-overview.tsx`.
+- **Date**: 2026-11-28
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.
