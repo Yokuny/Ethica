@@ -76,7 +76,7 @@ _Nenhum._
 | [Contatos das varas](features/contatos-varas/feature.md) | Agenda de contatos das varas do trabalho e cíveis do escritório, filtrável por estado e cidade, com importação por planilha | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/contatos-varas) | — |
 | [Base de documentos](features/documentos-pdf/feature.md) | Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` `packages/db` `infra` | [spec](../.specs/features/documentos-pdf) | — |
 | [Nomes de código em inglês](features/english-naming/feature.md) | Todo nome definido no código (campo, model, collection, módulo, arquivo, parâmetro, evento, comentário) em inglês, com um termo por conceito | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` `packages/db` `tests` `docs` | [spec](../.specs/features/english-naming) | — |
-| [Gestão do escritório](features/gestao-escritorio/feature.md) | Matriz de permissões por membro, diário de bordo, fase e situação da perícia, honorário do assistente técnico e início configurável | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` `packages/db` `harness` | [spec](../.specs/features/gestao-escritorio) | 1 |
+| [Gestão do escritório](features/gestao-escritorio/feature.md) | Matriz de permissões por membro, diário de bordo, fase e situação da perícia, honorário do assistente técnico e início configurável | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` `packages/db` `harness` | [spec](../.specs/features/gestao-escritorio) | 2 |
 | [Gestão de membros pelo admin](features/gestao-membros/feature.md) | Admin edita nome e perfil, desativa e reativa membros e gerencia convites pendentes, sem mexer no banco | planejado | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` | [spec](../.specs/features/gestao-membros) | — |
 | [Importação de processos](features/importacao-processos/feature.md) | Cadastro de perícia a partir do PDF da ata, importação em lote por CSV, partes e advogados reutilizáveis e dados trabalhistas | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/importacao-processos) | — |
 | [Montagem do laudo](features/laudo-montagem/feature.md) | Seções e modelo editáveis no rascunho, modelo trabalhista completo, pré-preenchimento pelo processo, pré-visualização e fotos 2x3 nos anexos | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` | [spec](../.specs/features/laudo-montagem) | — |
@@ -101,6 +101,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-319** (2026-11-28, active) — Toda lista de itens do `apps/web` é tabela: `DataTable` + `Table*` (`apps/web/src/components/data-table.tsx`, `@ethica/ui/components/table`)
 - **AD-318** (2026-11-28, active) — A sugestão da automação é vista no próprio campo (supersede o popover do D7 da `sugestoes-datajud` e a forma da SGD-01.4). O botão de borda
 - **AD-317** (2026-11-28, active) — As células da faixa `RecordStats variant="band"` (Início, Serviços, Dashboard, Automação processual) dividem quatro linhas por `subgrid` (ró
 - **AD-316** (2026-11-28, active) — O módulo se chama Automação processual para o usuário, no lugar de "Acompanhamento processual" (AD-315): mesmas chaves (`automation_offer_ti
@@ -110,7 +111,6 @@ _Nenhum._
 - **AD-312** (2026-11-28, active) — (1) Os blocos recolhíveis de uma página ficam numa moldura só: `PanelGroup` (`apps/web/src/components/panel.tsx`) com `rounded-lg border` e
 - **AD-311** (2026-11-28, active) — Sai o "Marcar todos como lidos" das Notificações: botão, chave `mark_all_as_read`, rota `POST /notifications/read-all` e `markAllRead`; `mar
 - **AD-310** (2026-11-27, active) — Tipo e fase do serviço só como enums em inglês. `Case.serviceType` é obrigatório e é um de `SERVICE_TYPES` (`expert_examination`, `technical
-- **AD-309** (2026-11-27, active) — (1) O fim do processo no tribunal vira sugestão ou aviso pelo estado do processo, avaliado a cada consulta do worker depois da linha de base
 
 ## Outros documentos
 

@@ -70,16 +70,16 @@ describe('PericiaPrazos (PRZ-01)', () => {
       },
     ]);
 
-    const report = screen.getByText('Entrega do laudo').closest('li') as HTMLElement;
+    const report = screen.getByText('Entrega do laudo').closest('tr') as HTMLElement;
     expect(within(report).getByText('Pendente')).toBeInTheDocument();
     expect(within(report).getByText('Atrasado')).toBeInTheDocument();
 
-    const clarifications = screen.getByText('Esclarecimentos').closest('li') as HTMLElement;
+    const clarifications = screen.getByText('Esclarecimentos').closest('tr') as HTMLElement;
     expect(within(clarifications).getByText('Protocolado')).toBeInTheDocument();
     expect(within(clarifications).getByText(/Protocolado em 4 jan 2000/)).toBeInTheDocument();
     expect(within(clarifications).queryByText('Atrasado')).not.toBeInTheDocument();
 
-    const objection = screen.getByText('Impugnação').closest('li') as HTMLElement;
+    const objection = screen.getByText('Impugnação').closest('tr') as HTMLElement;
     expect(within(objection).getByText('Perdido')).toBeInTheDocument();
     expect(within(objection).queryByText('Vence em breve')).not.toBeInTheDocument();
   });

@@ -1,10 +1,10 @@
 import { caseLabel } from '@ethica/contracts';
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { useQuery } from '@tanstack/react-query';
-import { BriefcaseBusiness } from 'lucide-react';
 import { useState } from 'react';
 import { serviceTypeLabel } from '@/components/case-labels.js';
-import { DataTable } from '@/components/data-table.js';
+import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { useDebouncedSearch } from '@/hooks/useDebouncedSearch.js';
@@ -33,27 +33,33 @@ export function CasePicker({ onPick }: { onPick: (caseId: string) => void }) {
         ) : !items.length ? (
           <DefaultEmptyData />
         ) : (
-          <ItemGroup>
-            {items.map((legalCase) => (
-              <li key={legalCase.id}>
-                <Item render={<button type="button" onClick={() => onPick(legalCase.id)} />}>
-                  <ItemMedia variant="icon">
-                    <BriefcaseBusiness />
-                  </ItemMedia>
-                  <ItemContent>
-                    <ItemTitle>{[legalCase.serviceOrder, caseLabel(legalCase)].filter(Boolean).join(' · ')}</ItemTitle>
-                    <ItemDescription>
-                      {[
-                        serviceTypeLabel(legalCase.serviceType),
-                        legalCase.division ?? legalCase.court,
-                        legalCase.subject,
-                      ].join(' · ')}
-                    </ItemDescription>
-                  </ItemContent>
-                </Item>
-              </li>
-            ))}
-          </ItemGroup>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('expert_case')}</TableHead>
+                <TableHead>{t('service_type')}</TableHead>
+                <TableHead>{t('court_division')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {items.map((legalCase) => (
+                <TableRow key={legalCase.id} className="cursor-pointer" onClick={() => onPick(legalCase.id)}>
+                  <TableCell>
+                    <TableIdentity
+                      title={[legalCase.serviceOrder, caseLabel(legalCase)].filter(Boolean).join(' · ')}
+                      description={legalCase.subject}
+                    />
+                  </TableCell>
+                  <TableCell>
+                    <TableStack width="fit">{serviceTypeLabel(legalCase.serviceType)}</TableStack>
+                  </TableCell>
+                  <TableCell>
+                    <TableStack width="text">{legalCase.division ?? legalCase.court}</TableStack>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         )}
       </DataTable>
     </section>

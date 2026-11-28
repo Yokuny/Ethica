@@ -1821,7 +1821,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: some o fundo que subia no hover e a seta `ArrowUpRight`; a linha clicável se reconhece pelo hover `bg-accent` do `Item`. O `<li>` em volta do `Item` clicável é um nível a mais de marcação para manter a lista válida.
 - **Scope**: `packages/ui/src/components/item.tsx`, os 15 usos antigos do `LinkList` em `apps/web/src` e `apps/web/src/routes/_private/automation/index.unit.test.tsx`.
 - **Date**: 2026-11-24
-- **Status**: active; supersede a AD-252 e a parte de `LinkList` da AD-075 (a forma do `ItemGroup` superseded by AD-289; ícones e seta superseded by AD-290)
+- **Status**: superseded by AD-319 (lista; o `LinkList` segue excluído)
 
 ### AD-289
 - **Decision**: `ItemGroup` (`packages/ui/src/components/item.tsx`) perde as variantes `grid` e `list` e passa a ser só `<ul>` com `flex flex-col gap-2`, como o `item.tsx` já consolidado em outro projeto do usuário: cada `Item` é o próprio cartão com borda, empilhado na largura toda com espaço entre eles, e não há mais cartão único com as linhas separadas por fio. O `Item` perde o `shadow-xs`. Mapa e Rota do campo seguem o formato das outras listas: horário, título e descrição à esquerda, selos à direita em `ItemActions`, junto com os botões. Supersede a parte do `ItemGroup variant="list"` da AD-288; o resto da AD-288 segue.
@@ -1829,7 +1829,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: listas longas ocupam um pouco mais de altura (gap de 8px por linha); sem `grid`, não há mais lista de cartões em colunas (não tinha uso).
 - **Scope**: `packages/ui/src/components/item.tsx`, os 18 usos de `ItemGroup` em `apps/web/src`, `apps/web/src/routes/_private/field/map/index.tsx`, `apps/web/src/routes/_private/field/route/@components/field-route.tsx`.
 - **Date**: 2026-11-24
-- **Status**: active
+- **Status**: superseded by AD-319
 
 ### AD-290
 - **Decision**: As linhas de lista voltam a ter o ícone à esquerda (`ItemMedia variant="icon"`, o mesmo ícone que cada lista usava antes da AD-288) e a linha que leva a outra tela (`Item render={<Link/>}`) termina com `ArrowUpRight` em `text-muted-foreground`. Exceções: Recebimentos (`apps/web/src/components/case-receipts.tsx`) fica sem ícone; linha que abre diálogo ou escolhe algo na própria tela (`<button>`: escolha do serviço, prazo, movimentação) e linha estática não levam seta. Supersede a parte da AD-288 que tirava os ícones e a seta.
@@ -1837,7 +1837,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: a seta é escrita em cada uso (uma linha, sem componente novo); a diferença entre link e botão fica só na seta.
 - **Scope**: os 15 usos migrados na AD-288 em `apps/web/src`.
 - **Date**: 2026-11-24
-- **Status**: active
+- **Status**: superseded by AD-319
 
 ### AD-291
 - **Decision**: A meta de receita aparece na página Serviços para quem vê o Financeiro sempre que o ano corrente tem meta cadastrada, sem escolha por pessoa: sai o item "Acompanhar a meta aqui / Ocultar a meta daqui" do menu e a preferência `revenueGoalOnCases` some de ponta a ponta (`packages/db` `User.preferences`, schema e repository de `apps/api/src/modules/identity/preferences.*`, tipo do web e testes e2e). O gatilho fica só "? Dados da meta", sem sublinhado tracejado; os números seguem no tooltip. Supersede a preferência da spec `meta-receita` (MRA-04) e do `tasks.md` dela.
@@ -1861,7 +1861,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: o título da identidade fica mais pesado em toda tabela; o valor da célula deixa de herdar o `line-clamp-none` do `ItemDescription` (o `ItemTitle` não corta).
 - **Scope**: `apps/web/src/components/data-table.tsx`, `apps/web/src/components/upcoming-appointments.tsx`, `apps/web/src/routes/_private/expert-reports/templates/index.tsx`.
 - **Date**: 2026-11-24
-- **Status**: active
+- **Status**: active nas células de tabela; a parte das listas em `Item` superseded by AD-319
 
 ### AD-294
 - **Decision**: Controles e superfícies sem sombra: saem `shadow-xs`/`shadow-sm` de `Button` (default e outline), `Input`, `InputGroup`, `Textarea`, `SelectTrigger`, `ToggleGroup` e a sidebar `inset` (`packages/ui/src/components/*`), e de `InfoCard`, `PeriodNav`, `UserChip`, editor de texto e grade da agenda (`apps/web/src`). Ficam só as sombras com função: barra lateral flutuante, botões sobre o mapa e popovers/diálogos. Junto, três ajustes achados na varredura com o Playwright (31 rotas, 1440 e 390 px): a linha de apoio de um título-link de tabela (`TableIdentity`) ganha `mt-1` para não encostar no sublinhado; as ações do `Panel` recolhível descem para uma linha própria no celular em vez de passar da tela; título do `RecordHeading` e valor do `RecordStat` (`ruled`) quebram texto longo sem espaço (`wrap-anywhere`).
@@ -1885,7 +1885,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: a conferência de colunas deixa de alinhar coluna e exemplo em colunas de tabela; cada linha lê nome, exemplo e campo.
 - **Scope**: `apps/web/src/components/{record,record.unit.test,csv-import-report}.tsx`, `apps/web/src/routes/_private/expert-cases/import/@components/csv-columns-review.tsx`, `.agents/skills/ethica-web-standards/`, `apps/web/DESIGN.md`.
 - **Date**: 2026-11-24
-- **Status**: active
+- **Status**: active na saída do `RecordTable`; a lista em `Item` superseded by AD-319
 
 ### AD-297
 - **Decision**: Grupo C do plano de simplificação: o bloco simples do `Panel` (título, descrição e ações por props, tamanhos `lg`/`default`/`sm`/`xs`) sai e cada um dos 29 usos vira `section` direto na página, com o título em `ItemTitle role="heading" aria-level={2}` (`text-base font-medium text-impact` nos painéis do Início e do Dashboard, `text-xs uppercase` nos demais) e a descrição em `ItemDescription`; ações com mais de um botão num `div` próprio. `Panel` (`apps/web/src/components/panel.tsx`) fica só como o bloco recolhível da página de registro (9 usos no detalhe do serviço), sem as props `collapsible`, `size` e `render`. Saem também os `max-w-4xl` que restavam no app logado (Novo laudo e registro da vistoria). Ficam, por guardarem lógica: `NumberedList` (árvore de seções), `ProductSpecs` (grupos recolhíveis com expandir/recolher tudo e faixa entre registros) e `DefaultFormLayout` (grade dos formulários). Supersede o uso do `Panel` simples da AD-172/AD-238 e das skills.
@@ -2060,6 +2060,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Reason**: pedido do usuário (2026-11-28): o botão deve levar a pessoa ao campo que será alterado ou preenchido, simulando o valor novo antes de gravar, com Aceitar e Rejeitar ali.
 - **Trade-off**: a simulação fica no modo de leitura, não no formulário de edição (um caminho só de gravação, pela aprovação). Recebimento e cancelar prazos não têm campo: mostram o que a sugestão diz no bloco deles (o valor do recebimento só existe no diálogo, AD-269).
 - **Scope**: `apps/web/src/components/{suggestion-button,panel}.tsx`, `apps/web/src/routes/_private/expert-cases/details/`, `apps/web/src/routes/_private/finance/details/index.tsx`.
+- **Date**: 2026-11-28
+- **Status**: active
+
+### AD-319
+- **Decision**: Toda lista de itens do `apps/web` é tabela: `DataTable` + `Table*` (`apps/web/src/components/data-table.tsx`, `@ethica/ui/components/table`), no formato do Mapa e do Planejamento de rota do campo, em qualquer lugar (listagem, bloco do registro, Início, diálogo, componente). Cabeçalho com um `TableHead` por coluna; células só com `TableIdentity`/`TableStack`/`TableIconText`/`TableStatus`/`TableRowActions`; selo de estado ou tipo em `TableStatus` (também no Mapa e na Rota, que usavam `Badge`); botão ou campo da linha na última célula, à direita; linha que leva a outra tela ou abre diálogo usa `TableRow onClick` + `cursor-pointer`, sem a seta `ArrowUpRight`; ícone de situação (`role="img"`) vira selo escrito. As 19 listas em `ItemGroup`/`Item` passam a tabela, montadas direto em cada arquivo, sem componente de lista novo. `ItemGroup`, `ItemMedia`, `ItemSeparator`, `ItemHeader` e `ItemFooter` saem de `packages/ui/src/components/item.tsx`; `Item` fica só para bloco único com borda (oferta da Automação, vitrine do login) e passa a renderizar `div`. A skill `ethica-web-standards`, o `apps/web/DESIGN.md` e o `apps/web/.impeccable/design.json` descrevem só esse formato. Supersede as partes de lista da AD-288, AD-289, AD-290 e AD-296 e a parte de lista da AD-293.
+- **Reason**: pedido do usuário (2026-11-28): as linhas-cartão do `Item` passaram por várias tentativas (AD-288, AD-289, AD-290) sem chegar a um resultado bom; a tabela do Mapa ficou melhor. Um formato só, sem ambiguidade entre padrões.
+- **Trade-off**: no celular a tabela rola na horizontal dentro do bloco em vez de empilhar; a linha clicável deixa de ser link de verdade (sem abrir em nova aba), como já era nas listagens; o recebimento do evento da agenda mostra as parcelas como linhas de apoio da coluna Recebido. Ficam como estão os cartões restaurados pela AD-299 (`InfoCard`, `LinkCard`, `StepList`).
+- **Scope**: `packages/ui/src/components/item.tsx`; `apps/web/src/components/{case-picker,case-receipts,csv-import-report,upcoming-appointments,record}.tsx`; `apps/web/src/routes/_private/@components/stalled-cases.tsx`, `automation/rules/index.tsx`, `expert-cases/details/@components/case-{court,finance,inspections,movements,notifications,reports}.tsx`, `expert-cases/import/@components/csv-columns-review.tsx`, `expert-reports/templates/index.tsx`, `field/{map/index.tsx,inspections/details/@components/signatures-panel.tsx,route/@components/{field-route,route-places,travel-cost}.tsx}`, `finance/@components/installments-list.tsx`, `parties/details/@components/party-cases.tsx`, `agenda/@components/calendar-grid.tsx`; testes de `case-receipts` e `case-notifications`; `.agents/skills/ethica-web-standards/`, `apps/web/DESIGN.md`, `apps/web/.impeccable/design.json`.
 - **Date**: 2026-11-28
 - **Status**: active
 

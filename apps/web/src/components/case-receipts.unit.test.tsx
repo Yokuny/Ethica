@@ -2,7 +2,7 @@
 import '@testing-library/jest-dom/vitest';
 import { effectivePermissions, type Role } from '@ethica/contracts';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { sessionQuery } from '@/query/session.js';
@@ -53,10 +53,13 @@ describe('PericiaRecebimentos (recebimentos no detalhe do evento da agenda)', ()
   it('admin e manager veem o honorário com status, recebido, saldo e cada parcela', () => {
     renderReceipts(['manager']);
     expect(screen.getByText('Parcial')).toBeInTheDocument();
-    expect(screen.getByText('Recebido').nextElementSibling).toHaveTextContent(/R\$\s?1\.500,00/);
-    expect(screen.getByText('Saldo a receber').nextElementSibling).toHaveTextContent(/R\$\s?3\.300,00/);
-    const installment = screen.getByText('13 out 2026 · Banco do Brasil').closest('li');
-    expect(installment).toHaveTextContent(/R\$\s?1\.500,00/);
+    const row = screen.getByText('Parcial').closest('tr') as HTMLElement;
+    const cells = within(row).getAllByRole('cell');
+    expect(cells[1]).toHaveTextContent(/R\$\s?1\.500,00/);
+    expect(cells[2]).toHaveTextContent(/R\$\s?3\.300,00/);
+    expect(within(cells[1] as HTMLElement).getByText(/13 out 2026 · Banco do Brasil/)).toHaveTextContent(
+      /R\$\s?1\.500,00/,
+    );
   });
 
   it('operador não vê o financeiro (AD-107): nada é renderizado', () => {

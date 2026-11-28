@@ -1,20 +1,12 @@
 import { PDF_IMPORT_MAX_BYTES, reportTypeOf } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { ArrowUpRight, FilePlus, FileSignature, Paperclip } from 'lucide-react';
+import { FilePlus, FileSignature, Paperclip } from 'lucide-react';
 import { type ChangeEvent, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Panel } from '@/components/panel.js';
@@ -106,23 +98,38 @@ export function CaseReports({ legalCase }: { legalCase: CaseRecord }) {
       ) : !query.data?.items.length ? (
         <DefaultEmptyData title={t('no_reports_yet')} />
       ) : (
-        <ItemGroup>
-          {query.data.items.map((report) => (
-            <li key={report.id}>
-              <Item render={<Link to="/expert-reports/details" search={{ id: report.id }} />}>
-                <ItemMedia variant="icon">{report.file ? <Paperclip /> : <FileSignature />}</ItemMedia>
-                <ItemContent>
-                  <ItemTitle>{report.templateName}</ItemTitle>
-                  <ItemDescription>{`${t('updated_on')} ${formatDate(report.updatedAt)}`}</ItemDescription>
-                </ItemContent>
-                <ItemActions>
-                  <Badge variant={REPORT_STATUS_VARIANT[report.status]}>{reportStatusLabel(report.status)}</Badge>
-                </ItemActions>
-                <ArrowUpRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-              </Item>
-            </li>
-          ))}
-        </ItemGroup>
+        <DataTable>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('title')}</TableHead>
+                <TableHead>{t('updated_on')}</TableHead>
+                <TableHead>{t('situation')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {query.data.items.map((report) => (
+                <TableRow
+                  key={report.id}
+                  className="cursor-pointer"
+                  onClick={() => navigate({ to: '/expert-reports/details', search: { id: report.id } })}
+                >
+                  <TableCell>
+                    <TableIdentity icon={report.file ? Paperclip : FileSignature} title={report.templateName} />
+                  </TableCell>
+                  <TableCell>
+                    <TableStack width="fit">{formatDate(report.updatedAt)}</TableStack>
+                  </TableCell>
+                  <TableCell>
+                    <TableStatus variant={REPORT_STATUS_VARIANT[report.status]}>
+                      {reportStatusLabel(report.status)}
+                    </TableStatus>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </DataTable>
       )}
       {file && (
         <AttachReportDialog

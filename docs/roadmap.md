@@ -83,7 +83,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Dashboard: passar o mouse (e focar pelo teclado) no ícone de ajuda de cada categoria em "De onde vem o dinheiro" e conferir o texto do tooltip — `dashboard`
 - [ ] Confirmar as perguntas em aberto das specs: `central-notificacoes`, `automacao-datajud`, `gestao-membros`, `laudo-vistoria`, `rotas-vistoria`, `producao-api`
 - [ ] Ativar e entrar com digital/PIN de verdade num computador e num celular — `acesso-aparelho`
-- [ ] Conferir as telas no navegador: `agenda-eventos`, `anexar-laudo`, `fase-assistencia`, `novo-laudo`, `partes-servico`, `preencher-pdfs`, `rotina-servico`, `servicos`, listas no `Item` com borda e na largura toda (Início, serviço aberto, parte, novo laudo, modelos, Automação e regras, mapa e rota do campo — AD-288, AD-289); UAT geral com o seed — `fundacao-ethica`
+- [ ] Conferir as telas no navegador: `agenda-eventos`, `anexar-laudo`, `fase-assistencia`, `novo-laudo`, `partes-servico`, `preencher-pdfs`, `rotina-servico`, `servicos`, listas em tabela no celular (Início, serviço aberto, parte, modelos, Automação e regras, apoio no trajeto e despesa de deslocamento repetida — AD-319); UAT geral com o seed — `fundacao-ethica`
 - [ ] Conferir no celular: gráfico de serviços (`dashboard`), telas e exportação das listas (`filtros-lista`)
 - [ ] Conferir o menu "…" com Importar planilha em Serviços e Varas — `dashboard`
 - [ ] PDF com a fonte Source Sans em produção — `biblioteca-modelos`
@@ -127,6 +127,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-11-28 — Toda lista de itens em tabela (`DataTable`), como o Mapa do campo; `ItemGroup` e as linhas-cartão saem do código e dos padrões (AD-319) — `gestao-escritorio`
 - [x] 2026-11-28 — Botão de sugestão leva ao campo e mostra nele o valor novo com Rejeitar/Aprovar, no detalhe do serviço e do lançamento (AD-318) — `sugestoes-datajud`
 - [x] 2026-11-28 — Página Automação como painel do que a automação fez no período (faixa, atividade com a fileira de consultas, roscas) e lista paginada dos processos acompanhados pela última movimentação; worker grava o dia do acompanhamento (AD-314) — `painel-automacao`
 - [x] 2026-11-28 — Hierarquia tipográfica do Dashboard (títulos de seção, faixa de números, legendas e rosca) e skill `dashboard-design` (AD-313) — `dashboard`

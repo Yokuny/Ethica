@@ -1,12 +1,11 @@
 import { caseLabel } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
 import { ItemTitle } from '@ethica/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { createFileRoute } from '@tanstack/react-router';
 import { Crosshair } from 'lucide-react';
 import { APPOINTMENT_TYPE_VARIANT } from '@/components/appointment-labels.js';
-import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';
+import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { formatDisplayTime } from '@/lib/helpers/displayTime.helper.js';
@@ -105,9 +104,15 @@ export function FieldMapPage() {
                         </TableCell>
                         <TableCell>
                           <div className="flex flex-wrap gap-2">
-                            <Badge variant={APPOINTMENT_TYPE_VARIANT[appointment.type]}>{t(appointment.type)}</Badge>
-                            <Badge variant={status === 'scheduled' ? 'warning' : 'secondary'}>{t(status)}</Badge>
-                            {!appointment.coordinates && <Badge variant="warning">{t('address_not_located')}</Badge>}
+                            <TableStatus variant={APPOINTMENT_TYPE_VARIANT[appointment.type]}>
+                              {t(appointment.type)}
+                            </TableStatus>
+                            <TableStatus variant={status === 'scheduled' ? 'warning' : 'secondary'}>
+                              {t(status)}
+                            </TableStatus>
+                            {!appointment.coordinates && (
+                              <TableStatus variant="warning">{t('address_not_located')}</TableStatus>
+                            )}
                           </div>
                         </TableCell>
                         <TableCell>

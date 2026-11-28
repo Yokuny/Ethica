@@ -1,16 +1,8 @@
-import { Badge } from '@ethica/ui/components/badge';
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { useQuery } from '@tanstack/react-query';
 import { Gavel } from 'lucide-react';
 import { AutomationOffer } from '@/components/automation-offer.js';
+import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Panel } from '@/components/panel.js';
@@ -64,26 +56,41 @@ export function CaseCourt({ caseId, processNumber }: { caseId: string; processNu
       ) : !courtProcess ? (
         <DefaultEmptyData title={trackedCaseLabel(situation.status)} description={trackedCaseDescription(situation)} />
       ) : (
-        <ItemGroup>
-          {courtMovementRows(courtProcess.movements)
-            .slice(0, SHOWN)
-            .map((row) => (
-              <Item key={row.key} render={<li />}>
-                <ItemMedia variant="icon">
-                  <Gavel />
-                </ItemMedia>
-                <ItemContent>
-                  <ItemTitle>{row.count > 1 ? `${row.name} ×${row.count}` : row.name}</ItemTitle>
-                  <ItemDescription>{[formatDate(new Date(row.at)), ...row.complements].join(' · ')}</ItemDescription>
-                </ItemContent>
-                {row.rule && (
-                  <ItemActions>
-                    <Badge variant="info">{t('court_rule_movement')}</Badge>
-                  </ItemActions>
-                )}
-              </Item>
-            ))}
-        </ItemGroup>
+        <DataTable>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('case_movement')}</TableHead>
+                <TableHead>{t('date')}</TableHead>
+                <TableHead />
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {courtMovementRows(courtProcess.movements)
+                .slice(0, SHOWN)
+                .map((row) => (
+                  <TableRow key={row.key}>
+                    <TableCell>
+                      <TableIdentity
+                        title={row.count > 1 ? `${row.name} ×${row.count}` : row.name}
+                        description={row.complements.join(' · ')}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <TableStack width="fit">{formatDate(new Date(row.at))}</TableStack>
+                    </TableCell>
+                    <TableCell>
+                      {row.rule && (
+                        <div className="flex justify-end">
+                          <TableStatus variant="info">{t('court_rule_movement')}</TableStatus>
+                        </div>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+            </TableBody>
+          </Table>
+        </DataTable>
       )}
     </Panel>
   );

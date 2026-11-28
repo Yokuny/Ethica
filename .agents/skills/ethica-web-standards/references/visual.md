@@ -4,7 +4,7 @@
 
 O sistema em vigor é o **workspace visual minimalista** (AD-082), descrito em `apps/web/DESIGN.md`, com três temas (Claro padrão, Escuro e Azul, AD-237) definidos por classe em `apps/web/src/theme.css`: cor sempre por token; cor da paleta do Tailwind só com a contraparte `dark:`; detalhe de destaque usa a cor de ação `--primary`. Os valores abaixo são os do Claro. A sidebar `#f1f1f3` é o fundo; o painel de trabalho recuado usa `#f7f7f7`, borda fina e sombra leve. A ação principal é grafite `#1d1c20`; seleção e hover da sidebar usam `#e8e7ec`. A identidade é aplicada em `apps/web/src/theme.css`, nos primitivos de `packages/ui/src/components/` e no shell de `apps/web/src/routes/_private/`. Rota compõe dados, não recria o tema.
 
-Lista: `ItemGroup` (só `flex flex-col gap-2`, sem variante) com cada `Item` como o próprio cartão com borda e sem sombra; a linha que leva a outra tela é `<li><Item render={<Link/>}>` (AD-289), sempre na largura toda. Filtro de visão usa `Tabs variant="line"` de `@ethica/ui`. `Button` e `Badge` vêm só de `@ethica/ui/components/*`: a ação principal fica no cabeçalho com `Button` padrão, as secundárias vão no `PageMenu` ("…") ou usam `outline`; remover usa `destructive`.
+Lista de itens: sempre tabela (`DataTable` + `Table*`, AD-319), na largura toda; regra completa na linha "Lista de itens" do `SKILL.md`. Filtro de visão usa `Tabs variant="line"` de `@ethica/ui`. `Button` e `Badge` vêm só de `@ethica/ui/components/*`: a ação principal fica no cabeçalho com `Button` padrão, as secundárias vão no `PageMenu` ("…") ou usam `outline`; remover usa `destructive`.
 
 Em rota, `className` de identidade deve ser evitado. Classes de layout local (`grid-cols-*`, `gap-*`, `flex-1`, `col-span-*`, largura máxima) são normais. Se a mesma borda, sombra, raio ou fonte aparece em várias rotas, mova o estilo para o primitivo responsável.
 
@@ -17,7 +17,7 @@ Detalhe e integração seguem um modelo só, o das telas do `iotlog-frontend-v2`
 1. **Cabeçalho** — `RecordHeader` com `RecordHeading` (rótulo em caixa alta + título a 24px, ícone, `badge` em seguida do rótulo e linha secundária `description` opcionais). Vários pares à esquerda vão num `RecordHeadingGroup`; à direita, `RecordStatus` (bolinha + estado a 24px) ou um `RecordHeading align="end"`.
 2. **Faixa** — `RecordStats` + `RecordStat`: fio em cima e embaixo, células lado a lado sem divisória, todas numa linha quando cabem e quebrando por igual quando não (AD-292), rótulo em caixa alta e valor a 24px; `render={<Link/>}` faz da célula um link, `dot` põe a bolinha de status, `description` explica o valor. Abaixo de `sm` empilha.
 3. **Seções** — um `PanelGroup` por tela (`@/components/panel.js`, AD-312): os blocos recolhíveis empilhados numa moldura só, cada `Panel` com cabeçalho fino em `bg-muted` (ícone, título, ações, `empty` que desce para o fim), todos começando recolhidos e com "Expandir tudo · Recolher tudo" acima quando há mais de um. Linhas rótulo/valor dentro do `Panel` com `<ProductSpecs specs>` (`@/components/product-specs.js`: `label`, `value`, `description`, `muted`).
-4. **Lista de itens do registro** — direto na página com `ItemGroup` + `Item render={<li />}`: situação em `ItemMedia variant="icon"` com `role="img"` e `aria-label`, dado em `ItemTitle`, apoio em `ItemDescription`, controle em `ItemActions` (AD-296).
+4. **Lista de itens do registro** — tabela dentro do `Panel` do bloco (`DataTable` + `Table*`, AD-319): dado em `TableIdentity`, valores em `TableStack`, situação em `TableStatus` (nunca só ícone), botão ou campo na última célula.
 
 A faixa das listagens é outro visual: `RecordStats variant="band"` (superfície cinza, sem divisórias, com sparkline/régua/tendência de `ListTrendStat`).
 
@@ -43,7 +43,7 @@ Corpo, títulos, navegação e controles usam Geist Variable. Rótulos descritiv
 ## Links e navegação
 
 - Link de texto para outra tela usa `AppLink` (`@/components/app-link.js`, AD-089): azul escuro dessaturado (`--link`), sublinhado tracejado sempre visível e `ArrowUpRight` ao final, sobre `ItemTitle` ou `ItemDescription` (`as="description"`). Na célula de `RecordStat` o estilo vem da classe `link`. Link só com ícone precisa de nome acessível.
-- Tabela: a linha inteira abre o detalhe do registro; link dentro da linha só quando o destino é outro registro (`TableIdentity link={{ to, search }}`, que não propaga o clique para a linha).
+- Tabela: a linha inteira leva ao destino do item (detalhe, agenda no dia, diálogo); link dentro da linha só quando o destino é outro registro (`TableIdentity link={{ to, search }}`, que não propaga o clique para a linha).
 - Desktop navega pela sidebar do shell (`apps/web/src/routes/_private/@components/workspace-navigation.tsx`) e pelo breadcrumb da faixa de `Card asPage`. Mobile usa o drawer da sidebar e `apps/web/src/components/mobile-dock.tsx`.
-- Tabela densa usa `DataTable` e os primitivos `Table*`: toolbar compacta, cabeçalho mono, hover em superfície secundária, seleção em `--selection`, scroll horizontal interno e estados de loading/erro/vazio claros.
+- Toda lista usa `DataTable` e os primitivos `Table*`: toolbar compacta, cabeçalho mono, hover em superfície secundária, seleção em `--selection`, scroll horizontal interno e estados de loading/erro/vazio claros.
 - Preserve consultas, URL, permissões, status semânticos e ações reais ao mudar o visual. Não invente colunas ou métricas a partir da referência.

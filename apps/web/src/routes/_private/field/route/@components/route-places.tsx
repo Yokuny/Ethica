@@ -1,9 +1,11 @@
 import { Button } from '@ethica/ui/components/button';
 import { Card, CardContent } from '@ethica/ui/components/card';
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { BedDouble, Fuel, Hotel, LifeBuoy, type LucideIcon, Search, Signpost, Utensils, Wrench } from 'lucide-react';
 import { useState } from 'react';
+import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { cn } from '@/lib/utils.js';
@@ -114,57 +116,73 @@ export function RoutePlaces({ path, onSearch, places, searched, isLoading, isErr
           ) : !places?.length ? (
             <ItemDescription>{t('no_places_found')}</ItemDescription>
           ) : (
-            <ItemGroup className="max-h-96 overflow-y-auto">
-              {places.map((place) => {
-                const Icon = KIND_ICON[place.kind];
-                const point = `${place.point.lat},${place.point.lng}`;
-                return (
-                  <Item key={place.id} render={<li />} className="flex-wrap">
-                    <ItemContent>
-                      <ItemTitle className="gap-2">
-                        <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
-                        {place.name}
-                      </ItemTitle>
-                      <ItemDescription className="line-clamp-none">
-                        {[t(place.kind), place.address].filter(Boolean).join(' · ')}
-                      </ItemDescription>
-                    </ItemContent>
-                    <ItemActions>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        nativeButton={false}
-                        render={
-                          <a
-                            href={`https://www.google.com/maps/dir/?api=1&destination=${point}`}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={`Google Maps — ${place.name}`}
-                          >
-                            <GoogleMapsIcon />
-                          </a>
-                        }
-                      />
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        nativeButton={false}
-                        render={
-                          <a
-                            href={`https://waze.com/ul?ll=${point}&navigate=yes`}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={`Waze — ${place.name}`}
-                          >
-                            <WazeIcon />
-                          </a>
-                        }
-                      />
-                    </ItemActions>
-                  </Item>
-                );
-              })}
-            </ItemGroup>
+            // The places are also marked on the map; a long list scrolls inside the card.
+            <div className="max-h-96 overflow-y-auto">
+              <DataTable>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>{t('name')}</TableHead>
+                      <TableHead>{t('type')}</TableHead>
+                      <TableHead />
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {places.map((place) => {
+                      const point = `${place.point.lat},${place.point.lng}`;
+                      return (
+                        <TableRow key={place.id}>
+                          <TableCell>
+                            <TableIdentity
+                              icon={KIND_ICON[place.kind]}
+                              title={place.name}
+                              description={place.address}
+                            />
+                          </TableCell>
+                          <TableCell>
+                            <TableStack width="fit">{t(place.kind)}</TableStack>
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex justify-end gap-2">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                nativeButton={false}
+                                render={
+                                  <a
+                                    href={`https://www.google.com/maps/dir/?api=1&destination=${point}`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    aria-label={`Google Maps — ${place.name}`}
+                                  >
+                                    <GoogleMapsIcon />
+                                  </a>
+                                }
+                              />
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                nativeButton={false}
+                                render={
+                                  <a
+                                    href={`https://waze.com/ul?ll=${point}&navigate=yes`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    aria-label={`Waze — ${place.name}`}
+                                  >
+                                    <WazeIcon />
+                                  </a>
+                                }
+                              />
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </DataTable>
+            </div>
           ))}
         {halfway && destination && (
           <div className="grid gap-2 border-t pt-5">

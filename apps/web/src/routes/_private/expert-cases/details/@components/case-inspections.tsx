@@ -1,16 +1,9 @@
-import { Badge } from '@ethica/ui/components/badge';
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from '@ethica/ui/components/item';
+import { ItemDescription } from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { useQuery } from '@tanstack/react-query';
-import { Link } from '@tanstack/react-router';
-import { ArrowUpRight, ClipboardList } from 'lucide-react';
+import { useNavigate } from '@tanstack/react-router';
+import { ClipboardList } from 'lucide-react';
+import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Panel } from '@/components/panel.js';
@@ -21,6 +14,7 @@ import { caseInspectionsQuery } from '@/query/inspection.js';
 
 // Inspection records of the case (CAM-02.3) and the photo gallery (CAM-03.3).
 export function CaseInspections({ caseId }: { caseId: string }) {
+  const navigate = useNavigate();
   const query = useQuery(caseInspectionsQuery(caseId));
   const records = query.data ?? [];
   const photos = records.flatMap(({ appointment, inspection }) =>
@@ -42,31 +36,46 @@ export function CaseInspections({ caseId }: { caseId: string }) {
         <DefaultEmptyData title={t('no_inspection_records_yet')} />
       ) : (
         <>
-          <ItemGroup>
-            {records.map(({ appointment, inspection }) => (
-              <li key={appointment.id}>
-                <Item render={<Link to="/field/inspections/details" search={{ id: appointment.id }} />}>
-                  <ItemMedia variant="icon">
-                    <ClipboardList />
-                  </ItemMedia>
-                  <ItemContent>
-                    <ItemTitle>{appointment.title}</ItemTitle>
-                    <ItemDescription>
-                      {[
-                        formatDateTime(appointment.start),
-                        `${inspection.data.attendees.length} ${t('attendees').toLowerCase()}`,
-                        `${inspection.media.filter((media) => media.type === 'photo').length} ${t('photos').toLowerCase()}`,
-                      ].join(' · ')}
-                    </ItemDescription>
-                  </ItemContent>
-                  <ItemActions>
-                    <Badge variant="secondary">{t(appointment.status)}</Badge>
-                  </ItemActions>
-                  <ArrowUpRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-                </Item>
-              </li>
-            ))}
-          </ItemGroup>
+          <DataTable>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('inspection')}</TableHead>
+                  <TableHead>{t('when')}</TableHead>
+                  <TableHead>{t('attendees')}</TableHead>
+                  <TableHead>{t('photos')}</TableHead>
+                  <TableHead>{t('situation')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {records.map(({ appointment, inspection }) => (
+                  <TableRow
+                    key={appointment.id}
+                    className="cursor-pointer"
+                    onClick={() => navigate({ to: '/field/inspections/details', search: { id: appointment.id } })}
+                  >
+                    <TableCell>
+                      <TableIdentity title={appointment.title} />
+                    </TableCell>
+                    <TableCell>
+                      <TableStack width="fit">{formatDateTime(appointment.start)}</TableStack>
+                    </TableCell>
+                    <TableCell>
+                      <TableStack width="fit">{inspection.data.attendees.length}</TableStack>
+                    </TableCell>
+                    <TableCell>
+                      <TableStack width="fit">
+                        {inspection.media.filter((media) => media.type === 'photo').length}
+                      </TableStack>
+                    </TableCell>
+                    <TableCell>
+                      <TableStatus variant="secondary">{t(appointment.status)}</TableStatus>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </DataTable>
           {photos.length > 0 && (
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label={t('photos')}>
               {photos.map(({ appointmentId, media }) => (

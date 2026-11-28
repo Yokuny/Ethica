@@ -1,14 +1,16 @@
 import { Button } from '@ethica/ui/components/button';
 import { Card, CardContent } from '@ethica/ui/components/card';
 import { Form } from '@ethica/ui/components/form';
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { RadioGroup, RadioGroupItem } from '@ethica/ui/components/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Calculator, Fuel } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Checkbox } from '@/components/checkbox.js';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
+import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';
 import { MoneyField, NumberField } from '@/components/form-fields.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
@@ -227,23 +229,37 @@ export function TravelCost({ routeKm, cases, days }: { routeKm?: number; cases: 
           onConfirm={() => void travel.replace()}
           onClose={travel.dismiss}
         >
-          <ItemGroup>
-            {travel.launched.map((item) => (
-              <Item key={item.id} render={<li />}>
-                <ItemContent>
-                  <ItemTitle>{item.description}</ItemTitle>
-                  <ItemDescription>
-                    {[cases.find((one) => one.id === item.caseId)?.label ?? item.caseNumber, formatDate(item.dueDate)]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </ItemDescription>
-                </ItemContent>
-                <ItemActions>
-                  <ItemTitle className="tabular-nums">{formatMoney(item.amountCents)}</ItemTitle>
-                </ItemActions>
-              </Item>
-            ))}
-          </ItemGroup>
+          <DataTable>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('entry')}</TableHead>
+                  <TableHead>{t('due_date')}</TableHead>
+                  <TableHead>{t('amount')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {travel.launched.map((item) => (
+                  <TableRow key={item.id}>
+                    <TableCell>
+                      <TableIdentity
+                        title={item.description}
+                        description={cases.find((one) => one.id === item.caseId)?.label ?? item.caseNumber}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <TableStack width="fit">{formatDate(item.dueDate)}</TableStack>
+                    </TableCell>
+                    <TableCell>
+                      <TableStack width="fit" className="tabular-nums">
+                        {formatMoney(item.amountCents)}
+                      </TableStack>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </DataTable>
         </ConfirmDialog>
       )}
     </Card>

@@ -1,5 +1,4 @@
 import { caseLabel } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
@@ -9,7 +8,7 @@ import { ArrowDown, ArrowUp, ArrowUpRight, LocateFixed, Mail } from 'lucide-reac
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Checkbox } from '@/components/checkbox.js';
-import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';
+import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { formatDisplayDate, formatDisplayTime } from '@/lib/helpers/displayTime.helper.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
@@ -203,10 +202,12 @@ export function FieldRoute({ data, withDate }: { data: DayInspection[]; withDate
                     </TableCell>
                     <TableCell>
                       <div className="flex flex-wrap gap-2">
-                        {conflicts.has(index) && <Badge variant="error">{t('time_conflict')}</Badge>}
-                        {!appointment.coordinates && <Badge variant="warning">{t('address_not_located')}</Badge>}
+                        {conflicts.has(index) && <TableStatus variant="error">{t('time_conflict')}</TableStatus>}
+                        {!appointment.coordinates && (
+                          <TableStatus variant="warning">{t('address_not_located')}</TableStatus>
+                        )}
                         {(appointment.notices?.length ?? 0) > 0 && (
-                          <Badge variant="success">{t('parties_notified')}</Badge>
+                          <TableStatus variant="success">{t('parties_notified')}</TableStatus>
                         )}
                       </div>
                     </TableCell>

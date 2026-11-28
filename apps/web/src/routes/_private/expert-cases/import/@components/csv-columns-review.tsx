@@ -1,16 +1,9 @@
 import { CSV_IMPORT_FIELDS, type CsvImportField } from '@ethica/contracts';
 import { Button } from '@ethica/ui/components/button';
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
-import { Check, CircleAlert } from 'lucide-react';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { DataTable, TableIdentity, TableStatus } from '@/components/data-table.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { CsvColumn } from '../../@query/import.js';
 import { CSV_FIELD_LABEL } from '../@consts/field-labels.js';
@@ -38,46 +31,50 @@ export function CsvColumnsReview({
         </ItemTitle>
         <Button onClick={onSubmit}>{t('import')}</Button>
       </div>
-      <ItemGroup>
-        {columns.map((column, index) => (
-          <Item
-            // biome-ignore lint/suspicious/noArrayIndexKey: the columns are the fixed order of the spreadsheet, and a header may repeat.
-            key={index}
-            render={<li />}
-          >
-            <ItemMedia
-              variant="icon"
-              role="img"
-              aria-label={column.certain ? t('recognized') : t('not_recognized')}
-              className={column.certain ? 'text-status-success-foreground' : 'text-status-warning-foreground'}
-            >
-              {column.certain ? <Check /> : <CircleAlert />}
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>{column.certain ? column.header : `! ${column.header}`}</ItemTitle>
-              <ItemDescription>{`${t('example')}: ${column.sample ?? '-'}`}</ItemDescription>
-            </ItemContent>
-            <ItemActions className="w-full sm:w-auto">
-              <Select
-                items={FIELD_ITEMS}
-                value={fields[index]}
-                onValueChange={(next) => next && onFieldChange(index, next as CsvImportField)}
-              >
-                <SelectTrigger className="w-full sm:w-64" aria-label={`${t('field')}: ${column.header}`}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {FIELD_ITEMS.map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
-                      {item.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </ItemActions>
-          </Item>
-        ))}
-      </ItemGroup>
+      <DataTable>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{t('column')}</TableHead>
+              <TableHead>{t('situation')}</TableHead>
+              <TableHead>{t('field')}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {columns.map((column, index) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: the columns are the fixed order of the spreadsheet, and a header may repeat.
+              <TableRow key={index}>
+                <TableCell>
+                  <TableIdentity title={column.header} description={`${t('example')}: ${column.sample ?? '-'}`} />
+                </TableCell>
+                <TableCell>
+                  <TableStatus variant={column.certain ? 'success' : 'warning'}>
+                    {column.certain ? t('recognized') : t('not_recognized')}
+                  </TableStatus>
+                </TableCell>
+                <TableCell>
+                  <Select
+                    items={FIELD_ITEMS}
+                    value={fields[index]}
+                    onValueChange={(next) => next && onFieldChange(index, next as CsvImportField)}
+                  >
+                    <SelectTrigger className="w-64" aria-label={`${t('field')}: ${column.header}`}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {FIELD_ITEMS.map((item) => (
+                        <SelectItem key={item.value} value={item.value}>
+                          {item.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </DataTable>
     </div>
   );
 }

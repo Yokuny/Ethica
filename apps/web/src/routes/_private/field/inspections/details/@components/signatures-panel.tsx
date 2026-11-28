@@ -1,10 +1,11 @@
 import type { InspectionData } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { FileText } from 'lucide-react';
 import { useState } from 'react';
 import type { UseFormReturn } from 'react-hook-form';
+import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { PdfPreviewDialog } from '@/components/pdf-preview-dialog.js';
 import { useFileDownload } from '@/hooks/useFileDownload.js';
 import { t } from '@/lib/helpers/translate.helper.js';
@@ -45,25 +46,43 @@ export function SignaturesPanel({ form, appointmentId, onSignature }: Signatures
         {!attendees.length ? (
           <ItemTitle className="font-normal text-muted-foreground">{t('no_attendees_yet')}</ItemTitle>
         ) : (
-          <ItemGroup>
-            {attendees.map((attendee, index) => (
-              <Item key={attendee.id} render={<li />}>
-                <ItemContent>
-                  <ItemTitle>{attendee.name || t('name')}</ItemTitle>
-                  <ItemDescription>{t(CAPACITY_KEY[attendee.capacity])}</ItemDescription>
-                </ItemContent>
-                <ItemActions>
-                  {attendee.signatureId ? (
-                    <Badge variant="success">{t('signed')}</Badge>
-                  ) : (
-                    <Button type="button" variant="outline" disabled={!attendee.name} onClick={() => setSigning(index)}>
-                      {t('collect_signature')}
-                    </Button>
-                  )}
-                </ItemActions>
-              </Item>
-            ))}
-          </ItemGroup>
+          <DataTable>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('name')}</TableHead>
+                  <TableHead>{t('attendee_role')}</TableHead>
+                  <TableHead>{t('signature')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {attendees.map((attendee, index) => (
+                  <TableRow key={attendee.id}>
+                    <TableCell>
+                      <TableIdentity title={attendee.name || t('name')} />
+                    </TableCell>
+                    <TableCell>
+                      <TableStack width="fit">{t(CAPACITY_KEY[attendee.capacity])}</TableStack>
+                    </TableCell>
+                    <TableCell>
+                      {attendee.signatureId ? (
+                        <TableStatus variant="success">{t('signed')}</TableStatus>
+                      ) : (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          disabled={!attendee.name}
+                          onClick={() => setSigning(index)}
+                        >
+                          {t('collect_signature')}
+                        </Button>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </DataTable>
         )}
       </section>
       <section className="flex w-full min-w-0 flex-col gap-4">

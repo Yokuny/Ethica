@@ -1,19 +1,11 @@
-import { Badge } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { useQuery } from '@tanstack/react-query';
-import { Link } from '@tanstack/react-router';
-import { ArrowUpRight, Wallet } from 'lucide-react';
+import { useNavigate } from '@tanstack/react-router';
+import { Wallet } from 'lucide-react';
 import { useState } from 'react';
 import { AppLink } from '@/components/app-link.js';
+import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Panel } from '@/components/panel.js';
@@ -50,6 +42,7 @@ export function CaseFinance({
   suggestions?: NotificationRecord[];
   reveal?: number;
 }) {
+  const navigate = useNavigate();
   const transactions = useQuery(transactionsQuery({ caseId: legalCase.id, limit: ENTRIES_LIMIT }));
   const [adding, setAdding] = useState<'expense' | 'receipt' | null>(null);
   const today = formatDisplayDate(new Date());
@@ -99,34 +92,47 @@ export function CaseFinance({
           {!items.length ? (
             <DefaultEmptyData title={t('no_entries_yet')} />
           ) : (
-            <ItemGroup>
-              {items.map((item) => {
-                const state = transactionState(item, today);
-                return (
-                  <li key={item.id}>
-                    <Item render={<Link to="/finance" search={{ caseId: legalCase.id }} />}>
-                      <ItemMedia variant="icon">
-                        <Wallet />
-                      </ItemMedia>
-                      <ItemContent>
-                        <ItemTitle className="tabular-nums">
-                          {item.status === 'canceled'
-                            ? formatMoney(0)
-                            : `${item.kind === 'expense' ? '−' : ''}${formatMoney(item.amountCents)}`}
-                        </ItemTitle>
-                        <ItemDescription>
-                          {`${categoryLabel(item)} · ${formatDate(new Date(`${item.dueDate}T12:00:00`))}`}
-                        </ItemDescription>
-                      </ItemContent>
-                      <ItemActions>
-                        <Badge variant={STATE_VARIANT[state]}>{stateLabel(state)}</Badge>
-                      </ItemActions>
-                      <ArrowUpRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-                    </Item>
-                  </li>
-                );
-              })}
-            </ItemGroup>
+            <DataTable>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t('entry')}</TableHead>
+                    <TableHead>{t('due_date')}</TableHead>
+                    <TableHead>{t('amount')}</TableHead>
+                    <TableHead>{t('situation')}</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {items.map((item) => {
+                    const state = transactionState(item, today);
+                    return (
+                      <TableRow
+                        key={item.id}
+                        className="cursor-pointer"
+                        onClick={() => navigate({ to: '/finance', search: { caseId: legalCase.id } })}
+                      >
+                        <TableCell>
+                          <TableIdentity title={categoryLabel(item)} description={item.description} />
+                        </TableCell>
+                        <TableCell>
+                          <TableStack width="fit">{formatDate(new Date(`${item.dueDate}T12:00:00`))}</TableStack>
+                        </TableCell>
+                        <TableCell>
+                          <TableStack width="fit" className="tabular-nums">
+                            {item.status === 'canceled'
+                              ? formatMoney(0)
+                              : `${item.kind === 'expense' ? '−' : ''}${formatMoney(item.amountCents)}`}
+                          </TableStack>
+                        </TableCell>
+                        <TableCell>
+                          <TableStatus variant={STATE_VARIANT[state]}>{stateLabel(state)}</TableStatus>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </DataTable>
           )}
         </div>
       )}

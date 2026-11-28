@@ -1,9 +1,11 @@
 import { Button } from '@ethica/ui/components/button';
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
+import { DataTable, TableStack } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
@@ -53,28 +55,49 @@ export function InstallmentsList({
       {!transaction.installments.length ? (
         <DefaultEmptyData title={t('no_receipts_yet')} />
       ) : (
-        <ItemGroup>
-          {transaction.installments.map((installment) => (
-            <Item key={installment.id} render={<li />}>
-              <ItemContent>
-                <ItemTitle className="text-base tabular-nums">{formatMoney(installment.amountCents)}</ItemTitle>
-                <ItemDescription>
-                  {[day(installment.date), installment.account].filter(Boolean).join(' · ')}
-                </ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={mutation.isPending}
-                  onClick={() => setReversing(installment)}
-                >
-                  {t('reverse_receipt')}
-                </Button>
-              </ItemActions>
-            </Item>
-          ))}
-        </ItemGroup>
+        <DataTable>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('amount')}</TableHead>
+                <TableHead>{t('date')}</TableHead>
+                <TableHead>{t('account')}</TableHead>
+                <TableHead />
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {transaction.installments.map((installment) => (
+                <TableRow key={installment.id}>
+                  <TableCell>
+                    <TableStack width="fit" className="tabular-nums">
+                      {formatMoney(installment.amountCents)}
+                    </TableStack>
+                  </TableCell>
+                  <TableCell>
+                    <TableStack width="fit">{day(installment.date)}</TableStack>
+                  </TableCell>
+                  <TableCell>
+                    <TableStack width="fit" tone={installment.account ? 'default' : 'muted'}>
+                      {installment.account || '—'}
+                    </TableStack>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex justify-end">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={mutation.isPending}
+                        onClick={() => setReversing(installment)}
+                      >
+                        {t('reverse_receipt')}
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </DataTable>
       )}
       {reversing && (
         <ConfirmDialog

@@ -338,7 +338,7 @@
       "name": "Selo de status",
       "kind": "chip",
       "refersTo": "badge-success",
-      "description": "Estado do registro, à direita da linha.",
+      "description": "Estado do registro, na coluna de situação da tabela.",
       "html": "<span class=\"ds-badge\"><span class=\"ds-badge-dot\"></span>Liquidado</span>",
       "css": ".ds-badge { font-family: \"Geist Variable\", ui-sans-serif, system-ui, sans-serif; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 6px; background: #ecfdf5; color: #064e3b; box-shadow: inset 0 0 0 1px rgb(5 150 105 / .3); font-size: 13px; font-weight: 500; } .ds-badge-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--status-success-indicator, #5aa872); }"
     },
@@ -351,12 +351,12 @@
       "css": ".ds-nav { font-family: \"Geist Variable\", ui-sans-serif, system-ui, sans-serif; display: flex; flex-direction: column; gap: 2px; width: 220px; padding: 8px; background: var(--sidebar, #f1f1f3); } .ds-nav-item { display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px; border-radius: 8px; color: var(--foreground, #4b4b54); font-size: 13px; font-weight: 500; text-decoration: none; } .ds-nav-item:hover { background: var(--sidebar-accent, #e8e7ec); } .ds-nav-active { background: var(--sidebar-accent, #e8e7ec); color: var(--impact, #1d1c1f); font-weight: 600; }"
     },
     {
-      "name": "Linha de lista",
-      "kind": "card",
-      "refersTo": "list-item",
-      "description": "Item com borda que leva a outra tela: ícone, dado, contexto, selo e seta.",
-      "html": "<a class=\"ds-item\" href=\"#\"><span class=\"ds-item-tile\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/></svg></span><span class=\"ds-item-body\"><span class=\"ds-item-title\">Vistoria 4</span><span class=\"ds-item-desc\"><b>25 nov 2026 · 11:30</b> Av. Paulista, 1000</span></span><span class=\"ds-badge\">Vistoria</span><span class=\"ds-item-arrow\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></span></a>",
-      "css": ".ds-item { font-family: \"Geist Variable\", ui-sans-serif, system-ui, sans-serif; display: flex; align-items: center; gap: 10px; width: 520px; padding: 10px 12px; border: 1px solid var(--border, #e5e4e8); border-radius: 10px; background: var(--card, #f7f7f7); color: var(--foreground, #4b4b54); text-decoration: none; transition: background .15s; } .ds-item:hover { background: rgb(232 231 236 / .7); } .ds-item:focus-visible { outline: none; border-color: var(--ring, #4b4b54); box-shadow: 0 0 0 3px rgb(75 75 84 / .25); } .ds-item-tile { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--border, #e5e4e8); border-radius: 6px; background: rgb(242 242 242 / .6); color: var(--text-secondary, #66656f); } .ds-item:hover .ds-item-tile { color: var(--primary, #1d1c20); } .ds-item-body { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; } .ds-item-title { font-size: 14px; font-weight: 600; line-height: 1.375; } .ds-item-desc { font-size: 14px; color: var(--text-secondary, #66656f); } .ds-item-desc b { font-weight: 400; color: var(--foreground, #4b4b54); font-variant-numeric: tabular-nums; } .ds-item .ds-badge { background: #f5f3ff; color: #4c1d95; box-shadow: inset 0 0 0 1px rgb(139 92 246 / .3); padding: 4px 8px; border-radius: 6px; font-size: 13px; font-weight: 500; } .ds-item-arrow { color: var(--text-secondary, #66656f); display: flex; }"
+      "name": "Tabela de itens",
+      "kind": "custom",
+      "refersTo": "table-row",
+      "description": "Toda lista de itens: cabeçalho em caption, linha de 48px com dado e apoio, valor e selo de situação (AD-319).",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Compromisso</th><th>Quando</th><th>Tipo</th></tr></thead><tbody><tr><td><span class=\"ds-cell-title\">Vistoria na linha de prensas</span><span class=\"ds-cell-desc\">0001234-56.2026.5.02.0001 · Av. Industrial, 1500</span></td><td>29 nov 2026 · 09:00</td><td><span class=\"ds-badge\">Vistoria</span></td></tr><tr><td><span class=\"ds-cell-title\">Audiência de esclarecimentos</span><span class=\"ds-cell-desc\">0005678-90.2025.5.15.0032 · Fórum de Campinas</span></td><td>2 dez 2026 · 14:00</td><td><span class=\"ds-badge\">Audiência</span></td></tr></tbody></table>",
+      "css": ".ds-table { font-family: \"Geist Variable\", ui-sans-serif, system-ui, sans-serif; width: 640px; border-collapse: separate; border-spacing: 0; font-size: 14px; color: var(--foreground, #4b4b54); } .ds-table th { height: 40px; padding: 0 8px; text-align: left; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--text-secondary, #66656f); border-bottom: 1px solid var(--border, #e5e4e8); } .ds-table td { height: 48px; padding: 12px 8px; border-bottom: 1px solid rgb(229 228 232 / .45); } .ds-table th:first-child, .ds-table td:first-child { padding-left: 16px; } .ds-table tbody tr:hover { background: rgb(242 242 242 / .8); cursor: pointer; } .ds-cell-title { display: block; font-weight: 500; color: var(--impact, #1d1c1f); } .ds-cell-desc { display: block; font-size: 12px; color: var(--text-secondary, #66656f); } .ds-table .ds-badge { background: #f5f3ff; color: #4c1d95; padding: 2px 8px; border-radius: 6px; font-size: 13px; font-weight: 500; }"
     },
     {
       "name": "Faixa de números",
@@ -427,7 +427,7 @@
       "**Do** preservar consultas, permissões, URLs e comportamento das ações ao redesenhar uma tela."
     ],
     "donts": [
-      "**Don't** pôr sombra em botão, campo, cartão, linha de lista ou no painel principal.",
+      "**Don't** pôr sombra em botão, campo, cartão, tabela ou no painel principal.",
       "**Don't** limitar com `max-w-*` lista, tabela ou bloco do app logado; só o hub de módulo tem coluna de leitura.",
       "**Don't** usar cor da paleta do Tailwind sem a contraparte `dark:` (vale nos temas Escuro e Azul); prefira os tokens.",
       "**Don't** dar a um detalhe de destaque uma cor própria: ele usa a cor de ação do tema (AD-237).",

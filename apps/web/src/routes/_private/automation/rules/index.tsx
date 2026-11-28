@@ -1,15 +1,6 @@
-import { Badge } from '@ethica/ui/components/badge';
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { createFileRoute } from '@tanstack/react-router';
-import { BellRing } from 'lucide-react';
+import { DataTable, TableIdentity, TableStatus } from '@/components/data-table.js';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { RULE_ITEMS } from './@utils/rule-items.js';
@@ -20,24 +11,30 @@ export function AutomationRulesPage() {
     <Card asPage>
       <CardHeader title={t('automation_rules')} description={t('automation_rules_description')} />
       <CardContent>
-        <ItemGroup>
-          {RULE_ITEMS.map((item) => (
-            <Item key={item.key} render={<li />}>
-              <ItemMedia variant="icon">
-                <BellRing />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>{item.title}</ItemTitle>
-                <ItemDescription className="line-clamp-none">{item.description}</ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <Badge variant={item.kind === 'suggestion' ? 'warning' : 'secondary'}>
-                  {t(item.kind === 'suggestion' ? 'suggestion' : 'notice')}
-                </Badge>
-              </ItemActions>
-            </Item>
-          ))}
-        </ItemGroup>
+        <DataTable>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('case_movement')}</TableHead>
+                <TableHead>{t('type')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {RULE_ITEMS.map((item) => (
+                <TableRow key={item.key}>
+                  <TableCell>
+                    <TableIdentity title={item.title} description={item.description} />
+                  </TableCell>
+                  <TableCell>
+                    <TableStatus variant={item.kind === 'suggestion' ? 'warning' : 'secondary'}>
+                      {t(item.kind === 'suggestion' ? 'suggestion' : 'notice')}
+                    </TableStatus>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </DataTable>
       </CardContent>
     </Card>
   );

@@ -4,20 +4,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type * as React from 'react';
 import { cn } from '../lib/utils.js';
 
-import { Separator } from './separator.js';
-
-// A list of Items: each Item is its own bordered card, stacked at the full width with a gap between them.
-// A row is `<Item render={<li />}>`, or `<li><Item render={<Link />} /></li>` when the whole row leads somewhere.
-function ItemGroup({ className, ...props }: React.ComponentProps<'ul'>) {
-  return (
-    <ul data-slot="item-group" className={cn('group/item-group flex w-full flex-col gap-2', className)} {...props} />
-  );
-}
-
-function ItemSeparator({ className, ...props }: React.ComponentProps<typeof Separator>) {
-  return <Separator data-slot="item-separator" orientation="horizontal" className={cn('my-2', className)} {...props} />;
-}
-
+// A single bordered block (empty state, offer). Lists of items are tables (`DataTable` in apps/web).
 const itemVariants = cva(
   'group/item flex flex-wrap items-center rounded-lg border bg-card text-xs transition-[background-color,border-color] duration-150 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/25 [a]:hover:bg-accent/70 [button]:w-full [button]:text-left [button]:hover:bg-accent/70',
   {
@@ -48,10 +35,10 @@ function Item({
   size = 'default',
   render,
   ...props
-}: useRender.ComponentProps<'li'> & VariantProps<typeof itemVariants>) {
+}: useRender.ComponentProps<'div'> & VariantProps<typeof itemVariants>) {
   return useRender({
-    defaultTagName: 'li',
-    props: mergeProps<'li'>(
+    defaultTagName: 'div',
+    props: mergeProps<'div'>(
       {
         className: cn(itemVariants({ variant, size, className })),
       },
@@ -64,40 +51,6 @@ function Item({
       size,
     },
   });
-}
-
-const itemMediaVariants = cva(
-  'flex shrink-0 items-center justify-center gap-2 group-has-data-[slot=item-description]/item:translate-y-0.5 group-has-data-[slot=item-description]/item:self-start [&_svg]:pointer-events-none',
-  {
-    variants: {
-      variant: {
-        default: 'bg-transparent',
-        // Neutral tile: the icon is a label, not an action, so it carries no color. When
-        // the Item is a link, hover lights the icon up in the action color.
-        icon: "size-8 rounded-md border bg-muted/60 text-muted-foreground transition-colors [a:hover_&]:text-primary [&_svg:not([class*='size-'])]:size-4",
-        image:
-          'size-10 overflow-hidden rounded-md group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover',
-      },
-    },
-    defaultVariants: {
-      variant: 'default',
-    },
-  },
-);
-
-function ItemMedia({
-  className,
-  variant = 'default',
-  ...props
-}: React.ComponentProps<'div'> & VariantProps<typeof itemMediaVariants>) {
-  return (
-    <div
-      data-slot="item-media"
-      data-variant={variant}
-      className={cn(itemMediaVariants({ variant, className }))}
-      {...props}
-    />
-  );
 }
 
 function ItemContent({ className, ...props }: React.ComponentProps<'div'>) {
@@ -154,35 +107,4 @@ function ItemActions({ className, ...props }: React.ComponentProps<'div'>) {
   return <div data-slot="item-actions" className={cn('flex items-center gap-2', className)} {...props} />;
 }
 
-function ItemHeader({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="item-header"
-      className={cn('flex basis-full items-center justify-between gap-2', className)}
-      {...props}
-    />
-  );
-}
-
-function ItemFooter({ className, ...props }: React.ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="item-footer"
-      className={cn('flex basis-full items-center justify-between gap-2', className)}
-      {...props}
-    />
-  );
-}
-
-export {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemFooter,
-  ItemGroup,
-  ItemHeader,
-  ItemMedia,
-  ItemSeparator,
-  ItemTitle,
-};
+export { Item, ItemActions, ItemContent, ItemDescription, ItemTitle };

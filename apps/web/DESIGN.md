@@ -134,14 +134,13 @@ components:
     backgroundColor: "{colors.canvas}"
     textColor: "{colors.body-ink}"
     rounded: "{rounded.inset}"
-  list-item:
-    backgroundColor: "{colors.canvas}"
+  table-row:
+    backgroundColor: "transparent"
     textColor: "{colors.body-ink}"
     typography: "{typography.title}"
-    rounded: "{rounded.lg}"
-    padding: "10px 12px"
-  list-item-hover:
-    backgroundColor: "{colors.sidebar-active}"
+    height: "48px"
+  table-row-hover:
+    backgroundColor: "{colors.highlight}"
   icon-tile:
     backgroundColor: "{colors.highlight}"
     textColor: "{colors.secondary-ink}"
@@ -193,8 +192,8 @@ Grafite quase preto sobre cinzas frios e claros, com pastéis dessaturados reser
 
 ### Neutral
 - **Fundo da Sidebar** (sidebar): a superfície externa do shell.
-- **Lilás de Seleção** (sidebar-active): hover e item ativo do menu, hover de linha de lista, seleção e desabilitado.
-- **Canvas** (canvas): o painel principal, o `Card` da página, a linha de lista e o campo de texto.
+- **Lilás de Seleção** (sidebar-active): hover e item ativo do menu, linha de tabela selecionada e desabilitado.
+- **Canvas** (canvas): o painel principal, o `Card` da página e o campo de texto.
 - **Cinza de Destaque** (highlight): faixa de números, ladrilho de ícone, superfície secundária.
 - **Branco Elevado** (raised): menus, popovers e controles que sobem sobre a página.
 - **Tinta de Impacto** (impact): títulos de registro, valores de maior peso, nome principal da linha da tabela, ícone do cabeçalho do registro.
@@ -240,16 +239,16 @@ No desktop, a sidebar ocupa 18rem e fica ao fundo; o `SidebarInset` recebe 8px d
 
 `Card asPage` compõe cada página. O `CardHeader` é uma linha: o breadcrumb com ícone do módulo é o título, a descrição em uma frase logo abaixo, e as ações à direita (ação primária, depois o menu "…" do `PageMenu`); não há botão voltar. Abaixo, nesta ordem: abas de recorte (`Tabs variant="line"`), a faixa de indicadores (`RecordStats variant="band"`) colada no cabeçalho e fora do `CardContent`, na largura toda do painel (Início, Serviços, Dashboard — AD-292), e o conteúdo. Não se repete uma segunda faixa no meio da página.
 
-O conteúdo ocupa a largura toda do painel: listas, tabelas e blocos não levam `max-w-*` (AD-288). A exceção é o hub de módulo, cuja introdução e cartões de destino formam uma coluna de leitura (`max-w-4xl`, AD-094). As páginas públicas (site, login, cobrança) centralizam o conteúdo em `max-w-6xl`.
+O conteúdo ocupa a largura toda do painel: tabelas e blocos não levam `max-w-*`. A exceção é o hub de módulo, cuja introdução e cartões de destino formam uma coluna de leitura (`max-w-4xl`, AD-094). As páginas públicas (site, login, cobrança) centralizam o conteúdo em `max-w-6xl`.
 
-Ritmo: 8px entre linhas de lista, 16px dentro de um bloco, 40px entre seções do Início e do Dashboard. Toda listagem tem toolbar de uma linha (Filtros em popover e busca sem moldura), rolagem horizontal interna quando as colunas não cabem, e busca, filtros, ordenação e paginação na URL.
+Ritmo: 16px dentro de um bloco, 40px entre seções do Início e do Dashboard. Toda lista de itens é tabela (AD-319); a listagem da página tem toolbar de uma linha (Filtros em popover e busca sem moldura), rolagem horizontal interna quando as colunas não cabem, e busca, filtros, ordenação e paginação na URL.
 
 ### Named Rules
 **The Balanced Strip Rule.** A faixa de números tem colunas pelo número de células e pela largura da própria faixa, não da janela (4 → 2 e 4 a partir de `@3xl`; 5 → 3 e 5 a partir de `@4xl`; 6 → 3 e 6 a partir de `@6xl`): as linhas ficam sempre equilibradas e nenhuma célula fica sozinha. Cada célula é um filho direto, sem fragmento. No celular a faixa cinza tem duas colunas e a última célula ímpar ocupa a linha. A variação ("+12%") fica dentro do selo da tendência, ao lado do rótulo (AD-298, AD-300).
 
 ## Elevation & Depth
 
-O sistema é plano. A profundidade vem do tom (sidebar atrás, canvas na frente, destaque cinza dentro) e da borda de 1px. Botão, campo, seletor, grupo de botões, linha de lista, cartão, grade da agenda e o próprio painel principal não têm sombra (AD-289, AD-294). Sombra existe só onde há sobreposição de verdade, com deslocamento curto e opacidade baixa.
+O sistema é plano. A profundidade vem do tom (sidebar atrás, canvas na frente, destaque cinza dentro) e da borda de 1px. Botão, campo, seletor, grupo de botões, tabela, cartão, grade da agenda e o próprio painel principal não têm sombra (AD-294). Sombra existe só onde há sobreposição de verdade, com deslocamento curto e opacidade baixa.
 
 ### Shadow Vocabulary
 - **Sobreposição curta** (`box-shadow: 0 4px 10px -3px rgb(29 28 32 / 0.08), 0 2px 4px -2px rgb(29 28 32 / 0.04)`): menus e popovers.
@@ -261,7 +260,7 @@ O sistema é plano. A profundidade vem do tom (sidebar atrás, canvas na frente,
 
 ## Shapes
 
-Raio base de 10px. Controles usam 8px, selos 6px, linhas de lista 10px, cartões de destino e de registro 14px, o grupo de cartões de registro 16px e o inset do shell 18px. Bordas de 1px discretas. Ladrilhos de ícone são quadrados arredondados em Cinza de Destaque: 32px na linha de lista, 48px (celular) a 64px no cabeçalho do registro e no cartão de destino. Fios separam toolbar, cabeçalho, linhas e rodapé sem aninhar cartão dentro de cartão.
+Raio base de 10px. Controles usam 8px, selos 6px, cartões de destino e de registro 14px, o grupo de cartões de registro 16px e o inset do shell 18px. Bordas de 1px discretas. Ladrilhos de ícone são quadrados arredondados em Cinza de Destaque: 32px na célula principal da tabela, 48px (celular) a 64px no cabeçalho do registro e no cartão de destino. Fios separam toolbar, cabeçalho, linhas e rodapé sem aninhar cartão dentro de cartão.
 
 ## Components
 
@@ -274,7 +273,7 @@ Raio base de 10px. Controles usam 8px, selos 6px, linhas de lista 10px, cartões
 
 ### Chips / Badges
 - **Style:** selo de 6px de raio, texto de controle em peso médio, fundo pastel com anel interno da mesma família; pode levar a bolinha de status (`BadgeIndicator`).
-- **Uso:** estado do registro, tipo do compromisso, alerta de prazo. Fica à direita da linha, em `ItemActions`.
+- **Uso:** estado do registro, tipo do compromisso, alerta de prazo. Na tabela, na coluna de situação (`TableStatus`).
 
 ### Inputs / Fields
 - **Style:** 44px, canvas, borda de campo de 1px, raio de 8px, texto de controle; placeholder em Tinta Secundária.
@@ -285,13 +284,13 @@ Raio base de 10px. Controles usam 8px, selos 6px, linhas de lista 10px, cartões
 - Sidebar com itens de 32px, ícone e texto de controle; hover e ativo em Lilás de Seleção, ativo com mais peso e Tinta de Impacto. Recolhida, alinha gatilho, busca, links e conta em caixas de 32px. No celular, o `MobileDock` leva Início, Serviços, Agenda, Logística e Menu.
 
 ### Lists
-- **Linha (`Item`):** cada linha é o próprio cartão com borda de 1px, raio de 10px, sem sombra; o grupo (`ItemGroup`) só empilha com 8px de espaço (AD-289). Ícone em ladrilho de 32px à esquerda (`ItemMedia variant="icon"`), dado em `ItemTitle`, contexto em `ItemDescription`, selos em `ItemActions` à direita e, quando a linha abre outra tela, a seta `ArrowUpRight` em Tinta Secundária no fim (AD-288, AD-290). Linha que leva a outra tela é `<li><Item render={<Link/>}>`; linha estática é `<Item render={<li />}>`. Hover em Lilás de Seleção a 70%.
+- **Toda lista de itens é tabela** (AD-319), em qualquer lugar: listagem, bloco do registro, Início, diálogo. Não existe lista de cartões de linha.
 
 ### Tables
-- `DataTable` integrado ao painel: cabeçalho em caption, linhas de 48px, hover em Cinza de Destaque, seleção em Lilás de Seleção. A célula principal (`TableIdentity`) tem avatar ou ladrilho de ícone e o nome em `ItemTitle` médio na Tinta de Impacto; as demais (`TableStack`) têm o valor em `ItemTitle` regular e o apoio em `ItemDescription` menor (AD-293). A linha inteira abre o detalhe; só leva link dentro quando o destino é outro registro.
+- `DataTable` + `Table*` integrado ao painel ou ao bloco: cabeçalho em caption, linhas de 48px, hover em Cinza de Destaque, seleção em Lilás de Seleção. A célula principal (`TableIdentity`) tem avatar ou ladrilho de ícone e o nome em `ItemTitle` médio na Tinta de Impacto; as demais (`TableStack`) têm o valor em `ItemTitle` regular e o apoio em `ItemDescription` menor (AD-293). Selos de estado e tipo em `TableStatus`; botão ou campo da linha na última célula, à direita. A linha inteira leva ao destino do item; só leva link dentro quando o destino é outro registro.
 
 ### Record page
-- `apps/web/src/components/record.tsx` (AD-090): `RecordHeader` com `RecordHeading` (ladrilho de ícone na cor do título, caption em caixa alta e título Display) e `RecordStatus` à direita; logo abaixo, a faixa de destaques entre fios (`RecordStats`) sem divisória vertical, com a Balanced Strip Rule. Depois as seções: `ProductSpecs` (grupos recolhíveis rótulo/valor com "Expandir tudo · Recolher tudo", AD-091) e os blocos recolhíveis `Panel` (borda, ícone, título, ações, "Não preenchido" esmaecido e no fim da página, AD-172, AD-238). Listas de itens do registro são `ItemGroup`/`Item` montados na página (AD-296).
+- `apps/web/src/components/record.tsx` (AD-090): `RecordHeader` com `RecordHeading` (ladrilho de ícone na cor do título, caption em caixa alta e título Display) e `RecordStatus` à direita; logo abaixo, a faixa de destaques entre fios (`RecordStats`) sem divisória vertical, com a Balanced Strip Rule. Depois as seções: `ProductSpecs` (grupos recolhíveis rótulo/valor com "Expandir tudo · Recolher tudo", AD-091) e os blocos recolhíveis `Panel` (borda, ícone, título, ações, "Não preenchido" esmaecido e no fim da página, AD-172, AD-238). Listas de itens do registro são tabelas dentro do bloco (AD-319).
 
 ### Stats band
 - `RecordStats variant="band"` em Cinza de Destaque, sem divisórias: caption de controle, valor a 22px em peso normal, dica pequena ao lado, sparkline, régua de traços da proporção e seta de tendência tingida (verde bom, vermelho ruim) quando há série real; `ListTrendStat` acrescenta o tooltip "?" com a comparação. Célula que navega leva o estilo de link no valor e a seta.
@@ -316,7 +315,8 @@ Raio base de 10px. Controles usam 8px, selos 6px, linhas de lista 10px, cartões
 - **Do** preservar consultas, permissões, URLs e comportamento das ações ao redesenhar uma tela.
 
 ### Don't:
-- **Don't** pôr sombra em botão, campo, cartão, linha de lista ou no painel principal.
+- **Don't** pôr sombra em botão, campo, cartão, tabela ou no painel principal.
+- **Don't** montar lista de itens como cartões empilhados: lista é tabela (AD-319).
 - **Don't** limitar com `max-w-*` lista, tabela ou bloco do app logado; só o hub de módulo tem coluna de leitura.
 - **Don't** usar cor da paleta do Tailwind sem a contraparte `dark:` (vale nos temas Escuro e Azul); prefira os tokens.
 - **Don't** dar a um detalhe de destaque uma cor própria: ele usa a cor de ação do tema (AD-237).

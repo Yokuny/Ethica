@@ -1,20 +1,12 @@
 import { TEMPLATE_AREAS, type TemplateArea } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from '@ethica/ui/components/item';
+import { ItemTitle } from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { Tabs, TabsList, TabsTrigger } from '@ethica/ui/components/tabs';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
-import { createFileRoute, Link, useNavigate, useSearch } from '@tanstack/react-router';
-import { ArrowUpRight, ListTree } from 'lucide-react';
+import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
 import { useState } from 'react';
+import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
@@ -33,32 +25,48 @@ const byArea = (templates: TemplateSummary[]): Array<[TemplateArea | undefined, 
     .sort((a, b) => areaRank(a) - areaRank(b))
     .map((area) => [area, templates.filter((template) => template.area === area)]);
 
-function TemplateList({ templates }: { templates: TemplateSummary[] }) {
+function TemplateList({
+  templates,
+  onOpen,
+}: {
+  templates: TemplateSummary[];
+  onOpen: (template: TemplateSummary) => void;
+}) {
   return (
-    <ItemGroup>
-      {templates.map((template) => (
-        <li key={template.id}>
-          <Item render={<Link to="/expert-reports/templates/details" search={{ id: template.id }} />}>
-            <ItemMedia variant="icon">
-              <ListTree />
-            </ItemMedia>
-            <ItemContent>
-              <ItemTitle>{template.name}</ItemTitle>
-              {template.details && <ItemDescription>{template.details}</ItemDescription>}
-              <ItemDescription className="text-xs">
-                {`${t(template.type)} · ${template.totalSections} ${t('sections').toLowerCase()}`}
-              </ItemDescription>
-            </ItemContent>
-            {template.isDefault && (
-              <ItemActions>
-                <Badge variant="info">{t('standard')}</Badge>
-              </ItemActions>
-            )}
-            <ArrowUpRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-          </Item>
-        </li>
-      ))}
-    </ItemGroup>
+    <DataTable>
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>{t('template')}</TableHead>
+            <TableHead>{t('type')}</TableHead>
+            <TableHead>{t('sections')}</TableHead>
+            <TableHead />
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {templates.map((template) => (
+            <TableRow key={template.id} className="cursor-pointer" onClick={() => onOpen(template)}>
+              <TableCell>
+                <TableIdentity title={template.name} description={template.details} />
+              </TableCell>
+              <TableCell>
+                <TableStack width="fit">{t(template.type)}</TableStack>
+              </TableCell>
+              <TableCell>
+                <TableStack width="fit">{template.totalSections}</TableStack>
+              </TableCell>
+              <TableCell>
+                {template.isDefault && (
+                  <div className="flex justify-end">
+                    <TableStatus variant="info">{t('standard')}</TableStatus>
+                  </div>
+                )}
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </DataTable>
   );
 }
 
@@ -109,14 +117,14 @@ export function TemplatesPage() {
             action={<Button onClick={() => void query.refetch()}>{t('try_again')}</Button>}
           />
         ) : library === 'standard' ? (
-          <TemplateList templates={templates} />
+          <TemplateList templates={templates} onOpen={open} />
         ) : !templates.length ? (
           <DefaultEmptyData title={t('no_office_templates_yet')} description={t('no_office_templates_hint')} />
         ) : (
           byArea(templates).map(([area, items]) => (
             <section key={area ?? ''} className="grid gap-3">
               <ItemTitle>{templateAreaLabel(area)}</ItemTitle>
-              <TemplateList templates={items} />
+              <TemplateList templates={items} onOpen={open} />
             </section>
           ))
         )}

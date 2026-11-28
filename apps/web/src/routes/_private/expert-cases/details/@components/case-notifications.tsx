@@ -1,17 +1,10 @@
-import { Badge, BadgeIndicator } from '@ethica/ui/components/badge';
+import { BadgeIndicator } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemGroup,
-  ItemMedia,
-  ItemTitle,
-} from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { useQuery } from '@tanstack/react-query';
 import { CalendarClock } from 'lucide-react';
 import { useState } from 'react';
+import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { NotificationDialog } from '@/components/notification-dialog.js';
@@ -66,41 +59,55 @@ export function CaseNotifications({
       ) : !query.data?.length ? (
         <DefaultEmptyData title={t('no_deadlines_yet')} />
       ) : (
-        <ItemGroup>
-          {query.data.map((deadline) => {
-            const alert = deadlineAlert(deadline, today);
-            return (
-              <li key={deadline.id}>
-                <Item render={<button type="button" onClick={() => setPanel({ kind: 'detail', deadline })} />}>
-                  <ItemMedia variant="icon">
-                    <CalendarClock />
-                  </ItemMedia>
-                  <ItemContent>
-                    <ItemTitle>{deadline.title}</ItemTitle>
-                    <ItemDescription>
-                      {[
-                        `${t('due_on')} ${day(deadline.dueDate)}`,
-                        deadline.filedDate && `${t('filed_on')} ${day(deadline.filedDate)}`,
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </ItemDescription>
-                  </ItemContent>
-                  <ItemActions className="flex-wrap">
-                    {deadline.kind === 'alert' && <Badge variant="secondary">{t('alert')}</Badge>}
-                    <Badge variant={DEADLINE_STATUS_VARIANT[deadline.status]}>{t(deadline.status)}</Badge>
-                    {alert && (
-                      <Badge variant={ALERT_VARIANT[alert]}>
-                        <BadgeIndicator variant={ALERT_VARIANT[alert]} />
-                        {t(alert)}
-                      </Badge>
-                    )}
-                  </ItemActions>
-                </Item>
-              </li>
-            );
-          })}
-        </ItemGroup>
+        <DataTable>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('deadline')}</TableHead>
+                <TableHead>{t('due_date')}</TableHead>
+                <TableHead>{t('situation')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {query.data.map((deadline) => {
+                const alert = deadlineAlert(deadline, today);
+                return (
+                  <TableRow
+                    key={deadline.id}
+                    className="cursor-pointer"
+                    onClick={() => setPanel({ kind: 'detail', deadline })}
+                  >
+                    <TableCell>
+                      <TableIdentity title={deadline.title} />
+                    </TableCell>
+                    <TableCell>
+                      <TableStack
+                        width="fit"
+                        description={deadline.filedDate && `${t('filed_on')} ${day(deadline.filedDate)}`}
+                      >
+                        {day(deadline.dueDate)}
+                      </TableStack>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex flex-wrap gap-2">
+                        {deadline.kind === 'alert' && <TableStatus variant="secondary">{t('alert')}</TableStatus>}
+                        <TableStatus variant={DEADLINE_STATUS_VARIANT[deadline.status]}>
+                          {t(deadline.status)}
+                        </TableStatus>
+                        {alert && (
+                          <TableStatus variant={ALERT_VARIANT[alert]}>
+                            <BadgeIndicator variant={ALERT_VARIANT[alert]} />
+                            {t(alert)}
+                          </TableStatus>
+                        )}
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </DataTable>
       )}
       {panel?.kind === 'create' && <NotificationForm caseId={caseId} onClose={() => setPanel(null)} />}
       {panel?.kind === 'edit' && (

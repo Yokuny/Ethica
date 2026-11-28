@@ -1,10 +1,11 @@
 import { Button } from '@ethica/ui/components/button';
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { History } from 'lucide-react';
 import { useState } from 'react';
 import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
+import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { Panel } from '@/components/panel.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
@@ -47,21 +48,28 @@ export function CaseMovements({ legalCase }: { legalCase: CaseRecord }) {
       {!legalCase.movements.length ? (
         <DefaultEmptyData title={t('no_movements_yet')} />
       ) : (
-        <ItemGroup>
-          {legalCase.movements.map((movement) => (
-            <li key={movement.id}>
-              <Item render={<button type="button" onClick={() => setRemoving(movement)} />}>
-                <ItemMedia variant="icon">
-                  <History />
-                </ItemMedia>
-                <ItemContent>
-                  <ItemTitle>{t(movement.type)}</ItemTitle>
-                  <ItemDescription>{[day(movement.data), movement.notes].filter(Boolean).join(' · ')}</ItemDescription>
-                </ItemContent>
-              </Item>
-            </li>
-          ))}
-        </ItemGroup>
+        <DataTable>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('case_movement')}</TableHead>
+                <TableHead>{t('date')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {legalCase.movements.map((movement) => (
+                <TableRow key={movement.id} className="cursor-pointer" onClick={() => setRemoving(movement)}>
+                  <TableCell>
+                    <TableIdentity title={t(movement.type)} description={movement.notes} />
+                  </TableCell>
+                  <TableCell>
+                    <TableStack width="fit">{day(movement.data)}</TableStack>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </DataTable>
       )}
       {isAdding && <MovementForm caseId={legalCase.id} onClose={() => setIsAdding(false)} />}
       {removing && (

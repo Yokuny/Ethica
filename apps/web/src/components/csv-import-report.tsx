@@ -1,5 +1,6 @@
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from '@ethica/ui/components/item';
-import { CircleAlert, CircleMinus } from 'lucide-react';
+import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { DataTable, TableStack, TableStatus } from '@/components/data-table.js';
 import { RecordStat, RecordStats } from '@/components/record.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 
@@ -37,24 +38,36 @@ export function CsvImportReport({ result, skippedReason }: { result: CsvImportRe
           {t('lines_not_imported')}
         </ItemTitle>
         {rows.length ? (
-          <ItemGroup>
-            {rows.map((row) => (
-              <Item key={row.line} render={<li />}>
-                <ItemMedia
-                  variant="icon"
-                  role="img"
-                  aria-label={row.declined ? t('rejected') : t('skipped')}
-                  className={row.declined ? 'text-destructive' : 'text-status-warning-foreground'}
-                >
-                  {row.declined ? <CircleAlert /> : <CircleMinus />}
-                </ItemMedia>
-                <ItemContent>
-                  <ItemTitle className="tabular-nums">{`${t('line')} ${row.line}`}</ItemTitle>
-                  <ItemDescription className="line-clamp-none">{row.reason}</ItemDescription>
-                </ItemContent>
-              </Item>
-            ))}
-          </ItemGroup>
+          <DataTable>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t('line')}</TableHead>
+                  <TableHead>{t('situation')}</TableHead>
+                  <TableHead>{t('reason')}</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {rows.map((row) => (
+                  <TableRow key={row.line}>
+                    <TableCell>
+                      <TableStack width="fit" className="tabular-nums">
+                        {row.line}
+                      </TableStack>
+                    </TableCell>
+                    <TableCell>
+                      <TableStatus variant={row.declined ? 'error' : 'warning'}>
+                        {row.declined ? t('rejected') : t('skipped')}
+                      </TableStatus>
+                    </TableCell>
+                    <TableCell>
+                      <TableStack>{row.reason}</TableStack>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </DataTable>
         ) : (
           <ItemDescription>{t('all_lines_imported')}</ItemDescription>
         )}

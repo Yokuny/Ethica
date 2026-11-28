@@ -1,13 +1,12 @@
 import { cn } from 'cn';
 import type * as React from 'react';
 
-// Agenda calendar grids (day/week and month views). Same
-// dashed language as item.tsx: the frame and ALL inner lines come
+// Agenda calendar grids (day/week and month views). The frame and ALL inner lines come
 // from here, the route only composes and passes layout (min width, columns, position).
 // Each inner line is drawn only once by whoever comes after it
 // (right / bottom cell) and the edge lines fall on the frame
 // itself — never a cell bordered on all four sides, which would double the
-// line between two neighbors. As in ItemGroup, the direct children whose
+// line between two neighbors. The direct children whose
 // lines come from the parent carry no border utility at all (not even `border-0`):
 // it would tie in specificity with the `[&>*]` selectors and the CSS order
 // would decide who paints.
