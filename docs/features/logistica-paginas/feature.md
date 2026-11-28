@@ -62,6 +62,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-11-28 — Planejamento de rota e Mapa: as paradas viram tabela (`DataTable` com `Table`): ordem, compromisso, quando, situação e ações; o local (coordenadas) sai da linha. Na rota a ordem vem em número grande ("1º", "2º"…) e muda com as setas, como as seções do modelo de laudo; no Mapa o número é o do marcador e a linha em foco fica marcada. Sai a frase "Rota calculada pelo OSRM; mapa © OpenStreetMap." (chave `route_by_osrm`): o crédito a terceiros vai para `docs/partners.md`, base da seção de parceiros do marketing; a atribuição exigida pela licença continua no canto do mapa. Pedido do usuário.
 - 2026-11-28 — Serviços agendados: o local (coordenadas ou endereço) vira detalhe em fonte pequena e o badge "Agendado" fica amarelo (`warning`); os demais estados seguem neutros. Pedido do usuário.
 - 2026-11-28 — Local digitado como coordenadas (`lat, long`, AD-160) já vem com o ponto na leitura do compromisso (`pointOf` em `apps/api/src/modules/agenda/appointment.repository.ts`), sem depender do "Localizar endereços"; vale para os compromissos já gravados. O `geocode` só consulta o provedor para endereço. Pedido do usuário: uma vistoria com coordenadas na rota aparecia como "Endereço não localizado".
 - 2026-11-25 — Registro da vistoria: as ações de cada bloco (ex.: "Partes do serviço" e "Adicionar presente") ficam juntas à direita do título; antes o fragmento espalhava os botões pela linha. `FieldList` troca `conteudo` por `content`.

@@ -1,13 +1,15 @@
 import { caseLabel } from '@ethica/contracts';
 import { Badge } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { ArrowDown, ArrowUp, ArrowUpRight, LocateFixed, Mail, Route as RouteIcon } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpRight, LocateFixed, Mail } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Checkbox } from '@/components/checkbox.js';
+import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { formatDisplayDate, formatDisplayTime } from '@/lib/helpers/displayTime.helper.js';
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
@@ -165,85 +167,109 @@ export function FieldRoute({ data, withDate }: { data: DayInspection[]; withDate
       </MapLeaflet>
       {itinerary.isError && <ItemDescription>{t('route_unavailable_straight_lines')}</ItemDescription>}
 
-      {!items.length && <DefaultEmptyData title={t('nothing_scheduled_in_period')} />}
-      <ItemGroup>
-        {sorted.map((item, index) => {
-          const { appointment } = item;
-          return (
-            <Item key={appointment.id} render={<li />}>
-              <ItemContent>
-                <ItemTitle className="tabular-nums">
-                  {index + 1}. {(withDate ? formatDateTime : formatDisplayTime)(appointment.start)}
-                </ItemTitle>
-                <ItemTitle>{appointment.title}</ItemTitle>
-                <ItemDescription className="line-clamp-none">
-                  {[item.legalCase && caseLabel(item.legalCase), appointment.location].filter(Boolean).join(' · ')}
-                </ItemDescription>
-              </ItemContent>
-              <ItemActions className="flex-wrap">
-                {conflicts.has(index) && <Badge variant="error">{t('time_conflict')}</Badge>}
-                {!appointment.coordinates && <Badge variant="warning">{t('address_not_located')}</Badge>}
-                {(appointment.notices?.length ?? 0) > 0 && <Badge variant="success">{t('parties_notified')}</Badge>}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={t('move_up')}
-                  disabled={index === 0}
-                  onClick={() => move(index, -1)}
-                >
-                  <ArrowUp />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label={t('move_down')}
-                  disabled={index === sorted.length - 1}
-                  onClick={() => move(index, 1)}
-                >
-                  <ArrowDown />
-                </Button>
-                {/* A wrong address or time is fixed in the appointment itself, opened in the agenda. */}
-                <Button
-                  variant="outline"
-                  nativeButton={false}
-                  render={
-                    <Link
-                      to="/agenda"
-                      search={{ date: formatDisplayDate(appointment.start), appointmentId: appointment.id }}
-                    >
-                      {t('edit')}
-                      <ArrowUpRight />
-                    </Link>
-                  }
-                />
-                {appointment.caseId && (
-                  <Button
-                    variant="outline"
-                    disabled={notice.isPending}
-                    onClick={() =>
-                      notice.mutate(
-                        { id: appointment.id },
-                        {
-                          onSuccess: () => toast.success(t('notice_sent')),
-                          onError: (error) => toast.error(error.message),
-                        },
-                      )
-                    }
-                  >
-                    <Mail />
-                    {t('notify_parties')}
-                  </Button>
-                )}
-              </ItemActions>
-            </Item>
-          );
-        })}
-      </ItemGroup>
-      {points.length > 1 && (
-        <ItemDescription>
-          <RouteIcon className="mr-1 inline size-3.5" aria-hidden />
-          {t('route_by_osrm')}
-        </ItemDescription>
+      {!items.length ? (
+        <DefaultEmptyData title={t('nothing_scheduled_in_period')} />
+      ) : (
+        // The order of the route in large type at the front, moved with the arrows like the report sections.
+        <DataTable>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>{t('order')}</TableHead>
+                <TableHead>{t('commitment')}</TableHead>
+                <TableHead>{t('when')}</TableHead>
+                <TableHead>{t('situation')}</TableHead>
+                <TableHead />
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {sorted.map((item, index) => {
+                const { appointment } = item;
+                return (
+                  <TableRow key={appointment.id}>
+                    <TableCell>
+                      <ItemTitle className="font-semibold text-4xl tabular-nums tracking-tight">{index + 1}º</ItemTitle>
+                    </TableCell>
+                    <TableCell>
+                      <TableIdentity
+                        title={appointment.title}
+                        description={item.legalCase && caseLabel(item.legalCase)}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <TableStack width="fit">
+                        {(withDate ? formatDateTime : formatDisplayTime)(appointment.start)}
+                      </TableStack>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex flex-wrap gap-2">
+                        {conflicts.has(index) && <Badge variant="error">{t('time_conflict')}</Badge>}
+                        {!appointment.coordinates && <Badge variant="warning">{t('address_not_located')}</Badge>}
+                        {(appointment.notices?.length ?? 0) > 0 && (
+                          <Badge variant="success">{t('parties_notified')}</Badge>
+                        )}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex items-center justify-end gap-2">
+                        <Button
+                          size="icon-sm"
+                          variant="ghost"
+                          aria-label={t('move_up')}
+                          disabled={index === 0}
+                          onClick={() => move(index, -1)}
+                        >
+                          <ArrowUp />
+                        </Button>
+                        <Button
+                          size="icon-sm"
+                          variant="ghost"
+                          aria-label={t('move_down')}
+                          disabled={index === sorted.length - 1}
+                          onClick={() => move(index, 1)}
+                        >
+                          <ArrowDown />
+                        </Button>
+                        {/* A wrong address or time is fixed in the appointment itself, opened in the agenda. */}
+                        <Button
+                          variant="outline"
+                          nativeButton={false}
+                          render={
+                            <Link
+                              to="/agenda"
+                              search={{ date: formatDisplayDate(appointment.start), appointmentId: appointment.id }}
+                            >
+                              {t('edit')}
+                              <ArrowUpRight />
+                            </Link>
+                          }
+                        />
+                        {appointment.caseId && (
+                          <Button
+                            variant="outline"
+                            disabled={notice.isPending}
+                            onClick={() =>
+                              notice.mutate(
+                                { id: appointment.id },
+                                {
+                                  onSuccess: () => toast.success(t('notice_sent')),
+                                  onError: (error) => toast.error(error.message),
+                                },
+                              )
+                            }
+                          >
+                            <Mail />
+                            {t('notify_parties')}
+                          </Button>
+                        )}
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </DataTable>
       )}
       {items.length > 0 && (
         // Travel cost on the left and support on the route on the right (AD-214); stacked on the phone.

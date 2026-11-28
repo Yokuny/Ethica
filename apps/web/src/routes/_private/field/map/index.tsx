@@ -1,10 +1,12 @@
 import { caseLabel } from '@ethica/contracts';
 import { Badge } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from '@ethica/ui/components/item';
+import { ItemTitle } from '@ethica/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { createFileRoute } from '@tanstack/react-router';
 import { Crosshair } from 'lucide-react';
 import { APPOINTMENT_TYPE_VARIANT } from '@/components/appointment-labels.js';
+import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { formatDisplayTime } from '@/lib/helpers/displayTime.helper.js';
@@ -23,7 +25,7 @@ import type { Point } from '../@utils/itinerary.js';
 // The map page draws no route: that is the route planning page (LOG-04).
 const NO_ROUTE: Point[] = [];
 
-// Map of the range (AD-239, LOG-03), with the days side by side above it (AD-242): the stops numbered in date and time order and, below, the list of what is on the
+// Map of the range (AD-239, LOG-03), with the days side by side above it (AD-242): the stops numbered in date and time order and, below, the table of what is on the
 // map. It opens on `focus` ("Ver no mapa"), otherwise on the next scheduled stop, otherwise on the first one.
 export function FieldMapPage() {
   const { from, to, focus, update, query, items: all } = useFieldRange();
@@ -69,40 +71,64 @@ export function FieldMapPage() {
           {!items.length ? (
             <DefaultEmptyData title={t('nothing_scheduled_in_period')} />
           ) : (
-            <ItemGroup>
-              {items.map((item, index) => {
-                const { appointment } = item;
-                return (
-                  <Item key={appointment.id} render={<li />}>
-                    <ItemContent>
-                      <ItemTitle className="tabular-nums">
-                        {index + 1}. {(withDate ? formatDateTime : formatDisplayTime)(appointment.start)}
-                      </ItemTitle>
-                      <ItemTitle>{appointment.title}</ItemTitle>
-                      <ItemDescription className="line-clamp-none">
-                        {[item.legalCase && caseLabel(item.legalCase), appointment.location]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </ItemDescription>
-                    </ItemContent>
-                    <ItemActions className="flex-wrap">
-                      <Badge variant={APPOINTMENT_TYPE_VARIANT[appointment.type]}>{t(appointment.type)}</Badge>
-                      <Badge variant="secondary">{t(appointment.reason ?? appointment.status)}</Badge>
-                      {!appointment.coordinates && <Badge variant="warning">{t('address_not_located')}</Badge>}
-                      {appointment.coordinates && (
-                        <Button
-                          variant={appointment.id === focus ? 'secondary' : 'ghost'}
-                          onClick={() => update({ focus: appointment.id })}
-                        >
-                          <Crosshair />
-                          {t('show_on_map')}
-                        </Button>
-                      )}
-                    </ItemActions>
-                  </Item>
-                );
-              })}
-            </ItemGroup>
+            // The number of each row is the number of its marker on the map.
+            <DataTable>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>{t('order')}</TableHead>
+                    <TableHead>{t('commitment')}</TableHead>
+                    <TableHead>{t('when')}</TableHead>
+                    <TableHead>{t('situation')}</TableHead>
+                    <TableHead />
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {items.map((item, index) => {
+                    const { appointment } = item;
+                    const status = appointment.reason ?? appointment.status;
+                    return (
+                      <TableRow key={appointment.id} data-state={appointment.id === focus ? 'selected' : undefined}>
+                        <TableCell>
+                          <ItemTitle className="font-semibold tabular-nums">{index + 1}</ItemTitle>
+                        </TableCell>
+                        <TableCell>
+                          <TableIdentity
+                            title={appointment.title}
+                            description={item.legalCase && caseLabel(item.legalCase)}
+                          />
+                        </TableCell>
+                        <TableCell>
+                          <TableStack width="fit">
+                            {(withDate ? formatDateTime : formatDisplayTime)(appointment.start)}
+                          </TableStack>
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex flex-wrap gap-2">
+                            <Badge variant={APPOINTMENT_TYPE_VARIANT[appointment.type]}>{t(appointment.type)}</Badge>
+                            <Badge variant={status === 'scheduled' ? 'warning' : 'secondary'}>{t(status)}</Badge>
+                            {!appointment.coordinates && <Badge variant="warning">{t('address_not_located')}</Badge>}
+                          </div>
+                        </TableCell>
+                        <TableCell>
+                          {appointment.coordinates && (
+                            <div className="flex justify-end">
+                              <Button
+                                variant={appointment.id === focus ? 'secondary' : 'ghost'}
+                                onClick={() => update({ focus: appointment.id })}
+                              >
+                                <Crosshair />
+                                {t('show_on_map')}
+                              </Button>
+                            </div>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </DataTable>
           )}
         </FieldState>
       </CardContent>
