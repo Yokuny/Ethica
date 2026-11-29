@@ -36,7 +36,8 @@ A definir.
 
 ## Pendências
 
-- [ ] Perita: confirmar a tabela "Assumptions & Open Questions" da spec (termos de cada pacote, prazos, papéis, plano anual, plano de R$ 80).
+- [ ] Perita: confirmar a tabela "Assumptions & Open Questions" da spec (prazos, plano anual, plano de R$ 80) e revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md`, escolhendo os pacotes do lançamento.
+- [ ] Design: o que fazer com os ~19% de nomeações sem especialidade no texto (guardar a especialidade de cada perito vista em outras publicações).
 - [ ] Escolher o servidor no Brasil para a leitura do DJEN (design).
 - [ ] Glossário: termo para oportunidade e publicação do DJEN antes do código.
 
@@ -45,6 +46,7 @@ A definir.
 - 2026-11-29 — Spec a partir da conversa com o usuário sobre o protótipo `monitor-djen-ethica.html` e a skill pública `skills-datajud-djen`. Decisões do usuário: módulo pago à parte, servidor no Brasil, vários pacotes de especialidade, TRTs e TJs, etapas nomeação, perícia marcada e laudo entregue, pacote completo de R$ 120/mês incluindo a Automação processual (AD-320; composição a confirmar). Consulta real ao DJEN do computador local (TRT12, "insalubridade", 26 e 27/11): 759 publicações, ~6% nomeações; uma busca por texto aceitou 100 itens por página (a skill diz que o máximo é 50; não testamos a busca por OAB); partes vêm com o lado e advogados sem.
 
 - 2026-11-29 — Composição do pacote confirmada pelo usuário: os R$ 120/mês já incluem o acesso ao Ethica, a Automação processual e a Prospecção (não somam aos R$ 60). A futura Automação DJEN também entra no pacote, sem custo a mais.
+- 2026-11-29 — Permissão própria para fechar e descartar oportunidade, no começo só do admin, liberada por ele pessoa a pessoa (decisão do usuário). Pesquisa de termos no DJEN: 16.770 publicações de 51 tribunais (16 a 27/11), 14.877 nomeações; a busca é por frase exata, ~3/4 do volume vem dos TJs, ~19% não dizem a especialidade e surgiram especialidades fora dos seis pacotes (odontologia, psicologia e serviço social, informática forense). Base em `.specs/features/prospeccao-djen/termos-especialidades.md`.
 
 ## Referências
 
