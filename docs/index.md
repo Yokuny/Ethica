@@ -26,7 +26,8 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Planos não arquivados (`.specs/plans/`)
 
-_Nenhum._
+- [Atuação da pessoa — Implementation Plan](../.specs/plans/2026-11-30-atuacao-pessoa.md)
+- [Varas e comarcas compartilhadas — Implementation Plan](../.specs/plans/2026-11-30-varas-compartilhadas.md)
 
 ## Features (52)
 

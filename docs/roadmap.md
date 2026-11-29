@@ -12,7 +12,7 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 | Rotas de vistoria com ponto de partida e serviço de rota próprio | `rotas-vistoria` | AD-150 |
 | CRUD de membros só do admin | `gestao-membros` | AD-148 |
 | Imagem de produção da API e arquivos por perícia no S3 | `producao-api` | AD-146 |
-| Prospecção pelo DJEN: oportunidades de assistência técnica, pacote completo de R$ 120 | `prospeccao-djen` | AD-320; design depois da confirmação da perita |
+| Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; design aprovado, planos das etapas 1 e 2 prontos (`.specs/features/prospeccao-djen/tasks.md`) |
 
 Em paralelo: validação do que já existe pela perita, com pequenas correções direto na `main` (AD-143).
 
@@ -59,8 +59,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Validar e confirmar — você (e a perita)
 
-- [ ] Perita: confirmar a tabela "Assumptions & Open Questions" de `.specs/features/prospeccao-djen/spec.md` (termos de cada pacote de especialidade, prazos, papéis, plano anual do pacote de R$ 120, se o plano de R$ 80 continua) antes do design — `prospeccao-djen`
-- [ ] Escolher o servidor no Brasil para a leitura do DJEN (a API recusa IP de fora com 403) — `prospeccao-djen`
+- [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 3) — `prospeccao-djen`
+- [ ] Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324), antes da leitura do DJEN ir para produção — `prospeccao-djen`
 
 - [ ] Conferir na tela o painel da Automação: faixa de cinco números numa linha, fileira de consultas alinhada aos meses em 6 e 12 meses, roscas filtrando a lista, "contados desde", temas e celular (não renderizado nesta entrega: o código de acesso sai no log da API) — `painel-automacao`
 - [ ] Conferir na tela a hierarquia nova do Dashboard (AD-313): títulos de seção, faixa de números com rótulo em caixa alta (também no Início e em Serviços: cinco números seguem numa linha), centro da rosca sem quebrar e o ritmo da meta legível, nos temas Claro, Escuro e Azul e no celular (não renderizado nesta entrega: o código de acesso sai no log da API) — `dashboard`

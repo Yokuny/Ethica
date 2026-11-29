@@ -36,9 +36,9 @@ A definir.
 
 ## Pendências
 
-- [ ] Perita: confirmar a tabela "Assumptions & Open Questions" da spec (prazos, plano anual, plano de R$ 80) e revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md`, escolhendo os pacotes do lançamento.
+- [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento.
 - [ ] Design: o que fazer com os ~19% de nomeações sem especialidade no texto (guardar a especialidade de cada perito vista em outras publicações).
-- [ ] Escolher o servidor no Brasil para a leitura do DJEN (design).
+- [ ] Usuário: migrar a hospedagem para a Hosteg (AD-324).
 - [ ] Glossário: termo para oportunidade e publicação do DJEN antes do código.
 
 ## Histórico
@@ -47,6 +47,7 @@ A definir.
 
 - 2026-11-29 — Composição do pacote confirmada pelo usuário: os R$ 120/mês já incluem o acesso ao Ethica, a Automação processual e a Prospecção (não somam aos R$ 60). A futura Automação DJEN também entra no pacote, sem custo a mais.
 - 2026-11-29 — Permissão própria para fechar e descartar oportunidade, no começo só do admin, liberada por ele pessoa a pessoa (decisão do usuário). Pesquisa de termos no DJEN: 16.770 publicações de 51 tribunais (16 a 27/11), 14.877 nomeações; a busca é por frase exata, ~3/4 do volume vem dos TJs, ~19% não dizem a especialidade e surgiram especialidades fora dos seis pacotes (odontologia, psicologia e serviço social, informática forense). Base em `.specs/features/prospeccao-djen/termos-especialidades.md`.
+- 2026-11-30 — Design aprovado depois de uma conversa de desenho (brainstorming) com a perita respondendo por escrito: duas listas por atuação (perito: o próprio nome antes da intimação, nomeação autorizada e lista de reserva; assistente técnico: perícia determinada com os advogados de cada lado), área por cidade base e raio, varas compartilhadas com votos (AD-321), atuação obrigatória da pessoa (AD-322), leitura única sem tenant com regras de texto (AD-323), tudo na Hosteg (AD-324), plano anual de R$ 1.224 e plano de R$ 80 mantido sem a Prospecção. Divergências da spec listadas no design. Planos das etapas 1 e 2 em `.specs/plans/`.
 
 ## Referências
 

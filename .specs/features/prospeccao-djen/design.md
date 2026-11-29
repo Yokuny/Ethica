@@ -105,14 +105,14 @@ da API e do web. O módulo de permissões `court_divisions` perde a ação `dele
   ("3ª Vara do Trabalho de Santo André", "… da Comarca de São Bernardo do Campo", "Catalão - 2ª Vara de Família")
   cruzada com o IBGE na UF do tribunal. Na amostra, ~73% dos 4.073 órgãos trazem a cidade no nome. O que não casa
   fica **"cidade a confirmar"** e não entra em nenhum raio até alguém confirmar.
-- **A base de TRTs da RSV-05** (`rotina-servico`) é carregada uma vez nesta base, em vez de copiada em cada
-  escritório; o `seedDefaults(tenantId)` planejado deixa de existir.
+- **A base de TRTs da RSV-05** (`rotina-servico`) não chega a ser montada: a carga inicial dos órgãos pelo DJEN
+  (abaixo) cria as varas dos TRTs e dos TJs, e o `seedDefaults(tenantId)` planejado deixa de existir.
 - **Os cadastros que os escritórios já têm** são fundidos (mesma UF, cidade e nome, sem acento e sem caixa) num
   script único rodado em produção (o usuário autorizou). Quando dois escritórios têm valores diferentes no mesmo
   campo, cada valor vira uma sugestão com o voto "correto" do escritório que o cadastrou. O serviço guarda a vara como
 texto (`division`), sem referência, então nenhum serviço precisa ser reescrito.
 
-**Primeira carga dos órgãos.** A base começa só com os TRTs da RSV-05 e os cadastros fundidos, e o IBGE dá
+**Primeira carga dos órgãos.** A base começa só com os cadastros fundidos dos escritórios, e o IBGE dá
 municípios, não varas. *Chamada minha*: antes de abrir a Prospecção, uma **carga inicial** lê os 15 dias anteriores
 de todos os TRTs e TJs (como a pesquisa da base de termos, que achou 4.073 órgãos) e cria as varas com a cidade. Sem
 isso, um TJ nunca entraria num raio.
@@ -133,14 +133,15 @@ dado do usuário.
 
 ### Etapa 2 — Atuação da pessoa (AD-322)
 
-Campo **obrigatório** `practice` no `User`: `expert` (perito), `technical_assistant` (assistente técnico), `both`
-(ambos) ou `none` (não atua como técnico: rotina, financeiro). Termos no glossário antes do código.
+Campo **obrigatório** `practice` no `User`: `court_expert` (perito), `technical_assistant` (assistente técnico),
+`both` (ambos) ou `none` (não atua como técnico: rotina, financeiro). Os dois primeiros valores são os mesmos da
+Atuação do serviço (`role` do `Case`, glossário), um termo por conceito (AD-140).
 - Escolhido no **cadastro do escritório** (quem cria a conta) e no **aceite do convite** (a própria pessoa).
 - Editável em **/account**; aparece como coluna em **/users**. Só a própria pessoa altera.
 - **Sem migração gradual**: o campo nasce obrigatório. Os usuários de produção são preenchidos e normalizados por um
   script único, com a lista do que muda mostrada ao usuário antes de rodar.
 - A Prospecção usa o **nome** e o **registro profissional** (`professionalRegistration`, que já existe) de quem é
-  `expert` ou `both` para a lista "Para perito". Não há outro cadastro de "dados de busca".
+  `court_expert` ou `both` para a lista "Para perito". Não há outro cadastro de "dados de busca".
 
 ### Etapa 3 — Leitura do DJEN (AD-323)
 
@@ -214,7 +215,7 @@ raio, com o selo, e um filtro o esconde; a pessoa corrige a especialidade e a et
 escritório, a base compartilhada não muda). Ao lado de cada advogado: **atalhos de busca** (nome + OAB) e o selo **"já
 trabalhamos juntos"** quando a OAB está ligada a um serviço do escritório.
 
-**Lista "Para perito"** (quem é `expert` ou `both`): publicações de `DjenPublication` em que aparece o nome de uma
+**Lista "Para perito"** (quem é `court_expert` ou `both`): publicações de `DjenPublication` em que aparece o nome de uma
 pessoa do escritório marcada como perito, classificadas em **nomeado(a)**, **na reserva** (com a posição, quando
 escrita) e **citado(a)**. O perito também cadastra área (a mesma tela); para esta lista ela só escolhe os
 **tribunais**, e o nome é procurado no tribunal inteiro, não só no raio, porque o perito é cadastrado no tribunal
