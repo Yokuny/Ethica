@@ -24,8 +24,8 @@ no navegador e não avisa ninguém.
 - [ ] A equipe trabalha as oportunidades num **funil** (situação, responsável, anotações, valor da proposta, lembrete
       de retorno) e, ao fechar, o **serviço de assistência técnica nasce preenchido**.
 - [ ] **Inteligência de mercado**: empresas recorrentes, advogados, varas que mais nomeiam e quem nomeiam.
-- [ ] Vendido no **pacote completo** de R$ 120/mês, que inclui também a Automação processual (AD-320; composição a
-      confirmar).
+- [ ] Vendido no **pacote completo** de R$ 120/mês, que inclui o acesso ao Ethica, a Automação processual e a
+      Prospecção (AD-320).
 
 ## Out of Scope
 
@@ -48,7 +48,7 @@ antes do design.
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
 | Preço do pacote completo | R$ 120/mês | Decisão do usuário | Yes (usuário) |
-| O que o pacote inclui | Acesso ao Ethica + Automação processual + Prospecção | Leitura da frase do usuário ("pacote completo ... incluindo também a Automação processual"); falta confirmar se o acesso de R$ 60 está dentro | No |
+| O que o pacote inclui | Acesso ao Ethica + Automação processual + Prospecção, tudo em R$ 120/mês (não soma aos R$ 60 do acesso) | Decisão do usuário em 2026-11-29 ("tudo incluso") | Yes (usuário) |
 | O que é a "Automação processual" | O módulo que existe hoje (o acompanhamento pelo Datajud), já com esse nome na tela (AD-316); a Automação DJEN é um módulo novo e se o pacote a inclui fica a confirmar | Nome em uso no produto | Yes (AD-316) |
 | Plano anual do pacote | R$ 1.224/ano (12 × R$ 120 com 15% de desconto, como os anuais de hoje) | Mesma regra de `BILLING_PLAN_CENTS` | No |
 | Plano de R$ 80 (acesso + Automação) | Continua à venda para quem não quer a Prospecção | Não tirar opção de quem já paga | No |
@@ -126,7 +126,7 @@ antes do design.
 ### P1: Pacote completo — PDJ-06
 
 1. WHEN o admin escolhe o pacote completo THEN the system SHALL cobrar R$ 120/mês (ou o anual) na mesma assinatura do
-   Asaas e liberar juntos tudo o que o pacote inclui (composição a confirmar na tabela acima).
+   Asaas e liberar juntos o acesso ao Ethica, a Automação processual e a Prospecção.
 2. WHEN o pacote vence THEN the system SHALL parar a leitura do DJEN do escritório e mostrar a oferta, guardando as
    oportunidades até a renovação.
 

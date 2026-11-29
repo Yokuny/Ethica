@@ -37,12 +37,15 @@ A definir.
 ## Pendências
 
 - [ ] Perita: confirmar a tabela "Assumptions & Open Questions" da spec (termos de cada pacote, prazos, papéis, plano anual, plano de R$ 80).
+- [ ] Usuário: dizer se a futura Automação DJEN entra no pacote de R$ 120.
 - [ ] Escolher o servidor no Brasil para a leitura do DJEN (design).
 - [ ] Glossário: termo para oportunidade e publicação do DJEN antes do código.
 
 ## Histórico
 
 - 2026-11-29 — Spec a partir da conversa com o usuário sobre o protótipo `monitor-djen-ethica.html` e a skill pública `skills-datajud-djen`. Decisões do usuário: módulo pago à parte, servidor no Brasil, vários pacotes de especialidade, TRTs e TJs, etapas nomeação, perícia marcada e laudo entregue, pacote completo de R$ 120/mês incluindo a Automação processual (AD-320; composição a confirmar). Consulta real ao DJEN do computador local (TRT12, "insalubridade", 26 e 27/11): 759 publicações, ~6% nomeações; uma busca por texto aceitou 100 itens por página (a skill diz que o máximo é 50; não testamos a busca por OAB); partes vêm com o lado e advogados sem.
+
+- 2026-11-29 — Composição do pacote confirmada pelo usuário: os R$ 120/mês já incluem o acesso ao Ethica, a Automação processual e a Prospecção (não somam aos R$ 60). Segue em aberto se a futura Automação DJEN entra no pacote.
 
 ## Referências
 
