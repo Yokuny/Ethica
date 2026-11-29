@@ -38,10 +38,11 @@ function TemplateList({
       <Table>
         <TableHeader>
           <TableRow>
+            {/* Fixed widths on the trailing columns line up the tables of every area; the template takes the rest. */}
             <TableHead>{t('template')}</TableHead>
-            <TableHead>{t('type')}</TableHead>
-            <TableHead>{t('sections')}</TableHead>
-            <TableHead />
+            <TableHead className="w-48 min-w-48">{t('type')}</TableHead>
+            <TableHead className="w-28 min-w-28">{t('sections')}</TableHead>
+            <TableHead className="w-28 min-w-28" />
           </TableRow>
         </TableHeader>
         <TableBody>
