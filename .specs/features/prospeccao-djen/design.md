@@ -199,6 +199,13 @@ pode ter mais de uma área. Os órgãos da área = varas da base compartilhada c
 em linha reta entre municípios). A tela mostra quantas varas e quais tribunais entram, e as varas "cidade a
 confirmar" do tribunal para a pessoa confirmar.
 
+**Quem vê o quê no escritório** (usuário, 2026-11-30):
+- A área é de cada pessoa; a lista de assistente técnico mostra por padrão as **minhas** áreas, e o filtro "todo o
+  escritório" junta as áreas dos colegas.
+- O funil (`Lead`) é do escritório: todos com `prospecting:view` veem quem já está tratando cada processo.
+- Quem é `none` (não atua como técnico) e tem `prospecting:view` vê as duas listas do escritório inteiro.
+- A lista "Para perito" mostra por padrão o **meu** nome; o filtro mostra os outros peritos do escritório.
+
 **Lista "Para assistente técnico"** (quem é `technical_assistant` ou `both`): processos de `ProspectProcess` nas
 áreas e especialidades da pessoa, com etapa aberta (janela não vencida), em tabela (AD-319): etapa e prazo restante,
 especialidade, vara e distância, partes por lado, advogados por lado com OAB, perito do juízo, situação no funil.
@@ -209,9 +216,10 @@ trabalhamos juntos"** quando a OAB está ligada a um serviço do escritório.
 
 **Lista "Para perito"** (quem é `expert` ou `both`): publicações de `DjenPublication` em que aparece o nome de uma
 pessoa do escritório marcada como perito, classificadas em **nomeado(a)**, **na reserva** (com a posição, quando
-escrita) e **citado(a)**. *Chamada minha* para o casamento do nome: sem acento e sem caixa, nome completo ou primeiro
-e último nome; quando o registro profissional não aparece no texto, "possível homônimo". Não depende de
-área (o nome basta) e não tem funil: tem "vi" e um atalho para cadastrar o serviço de perícia.
+escrita) e **citado(a)**. O perito também cadastra área (a mesma tela); para esta lista ela só escolhe os
+**tribunais**, e o nome é procurado no tribunal inteiro, não só no raio, porque o perito é cadastrado no tribunal
+todo (usuário, 2026-11-30). *Chamada minha* para o casamento do nome: sem acento e sem caixa, nome completo ou primeiro
+e último nome; quando o registro profissional não aparece no texto, "possível homônimo". Não tem funil: tem "vi" e um atalho para cadastrar o serviço de perícia.
 
 **Impedimento.**
 - Processo em que alguém do escritório aparece como perito (nomeado ou na reserva) **sai** da lista de assistente
