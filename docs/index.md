@@ -103,16 +103,16 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-324** (2026-11-30, active) — Toda a hospedagem (API, web, worker) migra para a Hosteg, no Brasil, em vez de um servidor à parte só para o DJEN.
+- **AD-323** (2026-11-30, active) — A leitura do DJEN é uma só para todos os escritórios: o worker lê às 04:00 o dia anterior dos tribunais que tocam a área de alguém, grava pu
+- **AD-322** (2026-11-30, active) — Toda pessoa tem uma atuação obrigatória: perito, assistente técnico, ambos ou não atua como técnico. É escolhida no cadastro do escritório e
+- **AD-321** (2026-11-30, active (supersedes AD-151)) — Varas e comarcas viram uma base única compartilhada, sem `Tenant`: cidade e coordenadas pelo IBGE, órgãos novos vindos da leitura do DJEN, a
 - **AD-320** (2026-11-29, active) — O DJEN entra em dois módulos pagos novos, à parte da Automação processual (Datajud, AD-316). (1) Prospecção (fonte: DJEN), construída primei
 - **AD-319** (2026-11-28, active) — Toda lista de itens do `apps/web` é tabela: `DataTable` + `Table*` (`apps/web/src/components/data-table.tsx`, `@ethica/ui/components/table`)
 - **AD-318** (2026-11-28, active) — A sugestão da automação é vista no próprio campo (supersede o popover do D7 da `sugestoes-datajud` e a forma da SGD-01.4). O botão de borda
 - **AD-317** (2026-11-28, active) — As células da faixa `RecordStats variant="band"` (Início, Serviços, Dashboard, Automação processual) dividem quatro linhas por `subgrid` (ró
 - **AD-316** (2026-11-28, active) — O módulo se chama Automação processual para o usuário, no lugar de "Acompanhamento processual" (AD-315): mesmas chaves (`automation_offer_ti
 - **AD-315** (2026-11-28, active; o nome "Acompanhamento processual" superseded by AD-316) — O usuário não lê "Datajud" em lugar nenhum: o módulo se chama Acompanhamento processual na tela, no menu, no tour, nos planos e no e-mail de
-- **AD-314** (2026-11-28, active) — Painel da Automação Datajud (`painel-automacao`). (1) A API fica no módulo `automation` (`GET /automation/dashboard`, `GET /automation/cases
-- **AD-313** (2026-11-28, active) — Hierarquia do Dashboard pelo tamanho e peso do texto, como no detalhe do serviço e em Relatórios, sem trocar gráfico nem cor. (1) Títulos da
-- **AD-312** (2026-11-28, active) — (1) Os blocos recolhíveis de uma página ficam numa moldura só: `PanelGroup` (`apps/web/src/components/panel.tsx`) com `rounded-lg border` e
-- **AD-311** (2026-11-28, active) — Sai o "Marcar todos como lidos" das Notificações: botão, chave `mark_all_as_read`, rota `POST /notifications/read-all` e `markAllRead`; `mar
 
 ## Outros documentos
 

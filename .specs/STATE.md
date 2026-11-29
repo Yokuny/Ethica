@@ -725,7 +725,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: a agenda é útil aos poucos; uma base inicial pode ser carregada por planilha quando houver.
 - **Scope**: `apps/api/src/modules/case/`, `apps/web`, `packages/contracts`, `packages/db`.
 - **Date**: 2026-11-01
-- **Status**: active
+- **Status**: superseded by AD-321
 
 ### AD-152
 - **Decision**: O pré-preenchimento do laudo pelo PDF do processo completo (quesitos, dados trabalhistas, pedidos da inicial) é feito por **regras sobre o texto**, como a ata (AD-114), sem IA; o que não for achado é listado e nada já escrito é apagado. Enviar modelo próprio em Word fica fora por ora. Detalhe em `.specs/features/laudo-montagem/spec.md`.
@@ -2077,6 +2077,38 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: um servidor a mais fora da Railway só para o DJEN; plano anual, a permanência do plano de R$ 80 e os termos de cada pacote ficam para confirmar na spec.
 - **Scope**: `.specs/features/prospeccao-djen/`; depois `apps/worker`, `apps/api`, `apps/web`, `packages/contracts` (planos), `packages/db`.
 - **Date**: 2026-11-29
+- **Status**: active
+
+### AD-321
+- **Decision**: Varas e comarcas viram uma **base única compartilhada**, sem `Tenant`: cidade e coordenadas pelo IBGE, órgãos novos vindos da leitura do DJEN, a base de TRTs carregada uma vez e os cadastros atuais fundidos. Qualquer escritório sugere correção, que vale na hora; os outros votam correto ou errado (um voto por escritório) e o valor mostrado é o de maior pontuação. **Ninguém exclui vara.** As observações ficam como nota do escritório. Detalhe em `.specs/features/prospeccao-djen/design.md` (etapa 1).
+- **Reason**: decisão do usuário em 2026-11-30: a Prospecção precisa localizar órgãos por raio, e essa inteligência vale para todos; supera a escolha da perita de 2026-11-01 e a cópia por escritório planejada na RSV-05.
+- **Trade-off**: um dado errado aparece para todos até ser votado; a exclusão deixa de existir.
+- **Scope**: `packages/db`, `packages/contracts`, `apps/api/src/modules/case/`, `apps/web/src/routes/_private/court-divisions/`, `apps/worker`.
+- **Date**: 2026-11-30
+- **Status**: active (supersedes AD-151)
+
+### AD-322
+- **Decision**: Toda pessoa tem uma **atuação** obrigatória: perito, assistente técnico, ambos ou não atua como técnico. É escolhida no cadastro do escritório e no aceite do convite, editada em /account e mostrada em /users. Sem migração gradual: os usuários de produção são normalizados por script.
+- **Reason**: decisão do usuário em 2026-11-30: a Prospecção mostra listas diferentes por atuação, e outras automações vão se personalizar por ela; o sistema está em MVP, então o campo nasce obrigatório.
+- **Trade-off**: um passo a mais no cadastro e no convite.
+- **Scope**: `packages/db` (User), `packages/contracts`, `apps/api/src/modules/identity/`, `apps/web` (cadastro, convite, /account, /users).
+- **Date**: 2026-11-30
+- **Status**: active
+
+### AD-323
+- **Decision**: A leitura do DJEN é **uma só para todos os escritórios**: o worker lê às 04:00 o dia anterior dos tribunais que tocam a área de alguém, grava publicações e processos **sem tenant**, classifica por **regras de texto** (base de termos revisada pela perita, termos novos sugeridos e aprovados pela equipe do Ethica) e o escritório guarda só o seu funil (`Lead`). A oportunidade não revive o `Opportunity` da AD-281.
+- **Reason**: o custo cresce por tribunal, não por cliente; uma área já lida aparece na hora para outro escritório; regras têm custo zero e são explicáveis, e a IA não resolveria a falta de especialidade no texto.
+- **Trade-off**: dados de pessoas numa base sem dono (retenção de 90 dias sem uso); regras erram em texto incomum, por isso o trecho original sempre aparece.
+- **Scope**: `packages/djen` (novo), `packages/db`, `apps/worker`, `apps/api/src/modules/prospecting/` (novo), `apps/web`.
+- **Date**: 2026-11-30
+- **Status**: active
+
+### AD-324
+- **Decision**: Toda a hospedagem (API, web, worker) migra para a **Hosteg**, no Brasil, em vez de um servidor à parte só para o DJEN.
+- **Reason**: decisão do usuário em 2026-11-30: a API do DJEN recusa IP de fora do Brasil; com tudo no Brasil o worker de sempre lê o DJEN, sem caso especial.
+- **Trade-off**: uma migração de infraestrutura antes da leitura do DJEN ir para produção.
+- **Scope**: infraestrutura (deploy), `RUN_BOOK.md`.
+- **Date**: 2026-11-30
 - **Status**: active
 
 ## Handoff
