@@ -24,8 +24,8 @@ no navegador e não avisa ninguém.
 - [ ] A equipe trabalha as oportunidades num **funil** (situação, responsável, anotações, valor da proposta, lembrete
       de retorno) e, ao fechar, o **serviço de assistência técnica nasce preenchido**.
 - [ ] **Inteligência de mercado**: empresas recorrentes, advogados, varas que mais nomeiam e quem nomeiam.
-- [ ] Vendido no **pacote completo** de R$ 120/mês, que inclui o acesso ao Ethica, a Automação processual e a
-      Prospecção (AD-320).
+- [ ] Vendido no **pacote completo** de R$ 120/mês, que inclui o acesso ao Ethica, a Automação processual, a
+      Prospecção e, quando existir, a Automação DJEN (AD-320).
 
 ## Out of Scope
 
@@ -48,8 +48,8 @@ antes do design.
 | Assumption / decision | Chosen default | Rationale | Confirmed? |
 | --- | --- | --- | --- |
 | Preço do pacote completo | R$ 120/mês | Decisão do usuário | Yes (usuário) |
-| O que o pacote inclui | Acesso ao Ethica + Automação processual + Prospecção, tudo em R$ 120/mês (não soma aos R$ 60 do acesso) | Decisão do usuário em 2026-11-29 ("tudo incluso") | Yes (usuário) |
-| O que é a "Automação processual" | O módulo que existe hoje (o acompanhamento pelo Datajud), já com esse nome na tela (AD-316); a Automação DJEN é um módulo novo e se o pacote a inclui fica a confirmar | Nome em uso no produto | Yes (AD-316) |
+| O que o pacote inclui | Acesso ao Ethica + Automação processual + Prospecção (e a Automação DJEN quando existir), tudo em R$ 120/mês (não soma aos R$ 60 do acesso) | Decisão do usuário em 2026-11-29 ("tudo incluso") | Yes (usuário) |
+| O que é a "Automação processual" | O módulo que existe hoje (o acompanhamento pelo Datajud), já com esse nome na tela (AD-316); a Automação DJEN é um módulo novo e também entra no pacote quando existir (usuário, 2026-11-29) | Nome em uso no produto | Yes (AD-316) |
 | Plano anual do pacote | R$ 1.224/ano (12 × R$ 120 com 15% de desconto, como os anuais de hoje) | Mesma regra de `BILLING_PLAN_CENTS` | No |
 | Plano de R$ 80 (acesso + Automação) | Continua à venda para quem não quer a Prospecção | Não tirar opção de quem já paga | No |
 | Prospecção sozinha, sem a Automação | Não existe: só no pacote completo | Decisão do usuário ("pacote completo") | No |
