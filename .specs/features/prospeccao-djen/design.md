@@ -249,11 +249,19 @@ tudo; `manager` e `operator` só `view` e `update`; o admin libera fechar e desc
 
 ### Etapa 5 — Pacote completo
 
-Planos novos `complete_monthly` (R$ 120) e `complete_yearly` (proposta R$ 1.224, a confirmar com a perita) em
+Planos novos `complete_monthly` (R$ 120) e `complete_yearly` (R$ 1.224, confirmado em 2026-11-30) em
 `packages/contracts/src/schemas/billing.schema.ts`, na mesma assinatura do Asaas. O pacote libera o acesso, a
 Automação processual e a Prospecção (e a Automação DJEN quando existir). *Chamada minha*: o pacote grava o
 `automationUntil` que já existe e um `prospectingUntil` novo, e a API ganha um `ensureProspecting` ao lado do
-`ensureAutomation`. Se o plano de R$ 80 continua à venda fica com a perita (spec). Sem o pacote, a página da Prospecção mostra
+`ensureAutomation`. O plano de R$ 80 (acesso + Automação processual) **continua à venda**, com menos recursos
+que o completo: sem a Prospecção (usuário, 2026-11-30).
+
+**Tela de planos** (`apps/web/src/routes/_public/billing/`, que já lista recursos por plano em
+`@consts/plans.ts`): ganha o cartão do pacote completo e passa a mostrar **os recursos de cada plano**, para
+comparar. Os textos dizem **o que o recurso faz** ("acompanha os seus processos no tribunal e avisa as
+movimentações", "encontra todo dia processos com perícia na sua região", "avisa quando o seu nome aparece numa
+nomeação"), **nunca o nome da fonte ou da ferramenta** (nada de Datajud ou DJEN na tela), como já manda a regra dos
+parceiros em `AGENTS.md`. Sem o pacote, a página da Prospecção mostra
 a oferta e a API recusa (como a Automação faz hoje com `ensureAutomation`). Pacote vencido: as áreas do escritório
 param de contar para a leitura; os `Lead` ficam guardados.
 
