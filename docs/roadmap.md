@@ -12,6 +12,7 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 | Rotas de vistoria com ponto de partida e serviço de rota próprio | `rotas-vistoria` | AD-150 |
 | CRUD de membros só do admin | `gestao-membros` | AD-148 |
 | Imagem de produção da API e arquivos por perícia no S3 | `producao-api` | AD-146 |
+| Prospecção pelo DJEN: oportunidades de assistência técnica, pacote completo de R$ 120 | `prospeccao-djen` | AD-320; design depois da confirmação da perita |
 
 Em paralelo: validação do que já existe pela perita, com pequenas correções direto na `main` (AD-143).
 
@@ -19,7 +20,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 | Item | Notas |
 | --- | --- |
-| Descoberta de nomeações pelo DJEN, construída do zero, com a caixa de nomeações própria | O Datajud só acompanha os processos do escritório (AD-281) |
+| Automação DJEN: nomeação do próprio escritório na caixa de nomeações, intimações dos serviços com texto e prazo, partes e advogados no preenchimento | Módulo próprio, depois da Prospecção pelo DJEN (AD-320); o Datajud só acompanha os processos do escritório (AD-281) |
 | IA: leitura do PDF da ata, redação do laudo e transcrição do áudio | Spec própria com provedor, limite por tenant e LGPD (AD-114, AD-124); adiado (AD-145) |
 | Cartão dentro do Ethica em vez da fatura do Asaas | Dados do cartão passariam pela API (PCI-DSS); PIX e boleto já são no Ethica (AD-251, `cadastro-checkout`) |
 | Assinatura pelo Ethica: trocar de plano, cancelar e ver faturas | Hoje pelo suporte (`cadastro-checkout`, AD-230) |
@@ -57,6 +58,9 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Railway: `S3_BUCKET`, trocar a chave de `ethica-files-api` (apareceu em conversas) e conferir logo e anexo em produção — `producao-api`, `servico-pasta-anexos`
 
 ### Validar e confirmar — você (e a perita)
+
+- [ ] Perita: confirmar a tabela "Assumptions & Open Questions" de `.specs/features/prospeccao-djen/spec.md` (termos de cada pacote de especialidade, prazos, papéis, plano anual do pacote de R$ 120, se o plano de R$ 80 continua) antes do design — `prospeccao-djen`
+- [ ] Escolher o servidor no Brasil para a leitura do DJEN (a API recusa IP de fora com 403) — `prospeccao-djen`
 
 - [ ] Conferir na tela o painel da Automação: faixa de cinco números numa linha, fileira de consultas alinhada aos meses em 6 e 12 meses, roscas filtrando a lista, "contados desde", temas e celular (não renderizado nesta entrega: o código de acesso sai no log da API) — `painel-automacao`
 - [ ] Conferir na tela a hierarquia nova do Dashboard (AD-313): títulos de seção, faixa de números com rótulo em caixa alta (também no Início e em Serviços: cinco números seguem numa linha), centro da rosca sem quebrar e o ritmo da meta legível, nos temas Claro, Escuro e Azul e no celular (não renderizado nesta entrega: o código de acesso sai no log da API) — `dashboard`

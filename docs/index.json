@@ -2,6 +2,28 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "prospeccao-djen",
+      "feature": "Prospecção pelo DJEN (premium)",
+      "descricao": "Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos",
+      "data": "2026-11-29",
+      "status": "planejado",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "apps/worker",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-320"
+      ],
+      "spec": [
+        ".specs/features/prospeccao-djen"
+      ],
+      "planos": [],
+      "doc": "features/prospeccao-djen/feature.md"
+    },
+    {
       "slug": "filtros-lista",
       "feature": "Filtros das listas",
       "descricao": "Botão \"Filtros\" das listas com opções marcáveis, várias por filtro, e exportação da lista em CSV, Excel ou PDF",
@@ -2872,6 +2894,12 @@
       "id": "AD-319",
       "decisao": "Toda lista de itens do `apps/web` é tabela: `DataTable` + `Table*` (`apps/web/src/components/data-table.tsx`, `@ethica/ui/components/table`)",
       "data": "2026-11-28",
+      "status": "active"
+    },
+    {
+      "id": "AD-320",
+      "decisao": "O DJEN entra em dois módulos pagos novos, à parte da Automação processual (Datajud, AD-316). (1) Prospecção (fonte: DJEN), construída primei",
+      "data": "2026-11-29",
       "status": "active"
     }
   ]

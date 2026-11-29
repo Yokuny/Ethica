@@ -50,7 +50,7 @@ A perita descobre tarde que o processo foi suspenso, acabou em acordo ou teve al
 
 - Métrica `automation_suggestions_decided_total` por regra e decisão, com painel em `ops/grafana/api-dashboard.json`.
 
-Fica para depois: descoberta de nomeações pelo DJEN (AD-281), perícias cíveis (TJ), criar a receita junto com o recebimento, circuit breaker por tribunal.
+Fica para depois: descoberta de nomeações pelo DJEN (feature `prospeccao-djen`, AD-320), perícias cíveis (TJ), criar a receita junto com o recebimento, circuit breaker por tribunal.
 
 ## Como testar
 
@@ -64,6 +64,7 @@ A definir.
 
 ## Histórico
 
+- 2026-11-29 — A descoberta de nomeações pelo DJEN virou a feature `prospeccao-djen`: módulo pago à parte, vendido no pacote completo de R$ 120/mês junto com a Automação processual (AD-320). A Automação DJEN (intimações e nomeação do próprio escritório) vem depois, em spec própria.
 - 2026-11-28 — A página `/automation` virou o painel do que a automação fez no período, com a lista paginada no fim; detalhe na feature `painel-automacao` (AD-314).
 - 2026-11-27 — Produção: dados do Datajud apagados a pedido do usuário, sem cópia (MVP), para validar do zero depois da `sugestoes-datajud`: 1 `CourtProcess` (TRT16, 83 movimentos), 1 `CaseCourtSync` e 9 jobs `court_refresh`/`court_refresh_batch`; não havia aviso nem sugestão do Datajud. O worker segue ligado e recria a linha de base na rodada das 05:00. Página de revisão das questões para a perita: `.specs/features/sugestoes-datajud/revisao-perita.html`.
 - 2026-11-27 — Spec da evolução `sugestoes-datajud` (AD-304, proposta): Datajud fica com o estado do processo em código e o preenchimento pelo número; o DJEN, com o conteúdo e as nomeações. Achado na TPU: 14975, 14984 e 14985 da regra de suspensão são filhos de 14974 "Levantamento da causa suspensiva" (retomada); a correção está na spec (SGD-04).

@@ -2071,6 +2071,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-11-28
 - **Status**: active
 
+### AD-320
+- **Decision**: O DJEN entra em dois módulos pagos novos, à parte da Automação processual (Datajud, AD-316). (1) **Prospecção** (fonte: DJEN), construída primeiro: oportunidades de assistência técnica tiradas das nomeações de **outro** perito, com as etapas nomeação, perícia marcada e laudo entregue, vários pacotes de especialidade, TRTs e TJs, funil da equipe e serviço criado ao fechar. Spec: `.specs/features/prospeccao-djen/`. (2) **Automação DJEN**, depois, em spec própria: nomeação do próprio escritório, intimações dos serviços com texto e prazo, partes e advogados no preenchimento, como avisos e sugestões que só valem com a aprovação da pessoa (AD-268). (3) Preço: **pacote completo de R$ 120/mês**, que inclui também a Automação processual (o módulo do Datajud, nome da AD-316); se o acesso base e a futura Automação DJEN estão dentro fica para confirmar na spec. (4) A leitura do DJEN roda num **servidor no Brasil**, porque a API recusa IP de fora com 403. Não revive o `Opportunity` da Prospecção pelo Datajud (AD-281): o modelo nasce do zero no design.
+- **Reason**: pedido do usuário (2026-11-29) sobre o protótipo em HTML da perita. A prospecção é o maior valor e o diferencial: transforma o diário em fonte de clientes. Numa consulta real ao TRT12 ("insalubridade", 26 e 27/11), 759 publicações em dois dias, ~6% nomeações de perito.
+- **Trade-off**: um servidor a mais fora da Railway só para o DJEN; plano anual, a permanência do plano de R$ 80 e os termos de cada pacote ficam para confirmar na spec.
+- **Scope**: `.specs/features/prospeccao-djen/`; depois `apps/worker`, `apps/api`, `apps/web`, `packages/contracts` (planos), `packages/db`.
+- **Date**: 2026-11-29
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.
