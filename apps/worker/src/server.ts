@@ -42,7 +42,14 @@ export const start = async (): Promise<void> => {
       : undefined;
   // The DJEN needs no key; one search at a time, a second apart (its rate limit is undocumented).
   const djen = createDjenClient({ minIntervalMs: 1000 });
-  const handlers = buildHandlers({ mail: createMailProvider(env), appUrl: env.APP_URL, datajud, djen, push });
+  const handlers = buildHandlers({
+    mail: createMailProvider(env),
+    appUrl: env.APP_URL,
+    termsInbox: env.TERMS_INBOX,
+    datajud,
+    djen,
+    push,
+  });
   const beat = () =>
     WorkerHeartbeat.updateOne(
       { instance: env.WORKER_INSTANCE },

@@ -1,4 +1,5 @@
 import { dateInDisplayTz, timeInDisplayTz } from '@ethica/db';
+import { isoWeek } from './jobs/format.js';
 import { enqueue } from './queue/queue.js';
 
 // The scheduler only enqueues (worker plan, section 5): one job per kind and hour, by `dedupeKey`, so a
@@ -10,6 +11,9 @@ export const DIGEST_FROM_HOUR = 7;
 export const COURT_REFRESH_FROM_HOUR = 5;
 // The DJEN reading (AD-323) of the day before, from 04:00, after the others in the queue.
 export const DJEN_READ_FROM_HOUR = 4;
+
+// The weekly review of new terms, Monday from 08:00 (the Ethica team's inbox).
+export const DJEN_TERMS_FROM_HOUR = 8;
 
 export const scheduleTick = async (now: Date = new Date()): Promise<string[]> => {
   const day = dateInDisplayTz(now);
@@ -41,6 +45,14 @@ export const scheduleTick = async (now: Date = new Date()): Promise<string[]> =>
     (await enqueue('djen_read', {}, { dedupeKey: `djen_read:${day}`, priority: 40 }))
   ) {
     enqueued.push('djen_read');
+  }
+  const monday = new Date(`${day}T00:00:00.000Z`).getUTCDay() === 1;
+  if (
+    monday &&
+    hour >= DJEN_TERMS_FROM_HOUR &&
+    (await enqueue('djen_terms', {}, { dedupeKey: `djen_terms:${isoWeek(day)}`, priority: 50 }))
+  ) {
+    enqueued.push('djen_terms');
   }
   return enqueued;
 };

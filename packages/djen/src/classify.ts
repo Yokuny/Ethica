@@ -199,6 +199,17 @@ const SPECIALTY_TERMS: Record<Specialty, { profession: string[]; subject: string
   },
 };
 
+// Flat list of the words already used by the specialty terms (folded, regex marks dropped; a word cut at a
+// `[oa]` stays as its stem), so the weekly review of new terms leaves out what the classification already knows.
+export const SPECIALTY_WORDS: string[] = [
+  ...new Set(
+    Object.values(SPECIALTY_TERMS)
+      .flatMap(({ profession, subject }) => [...profession, ...subject])
+      .flatMap((term) => term.replace(/\[[^\]]*\]|\(\?:[^)]*\)|[?^\\]/g, ' ').split(/[^a-z]+/))
+      .filter((word) => word.length >= 4),
+  ),
+];
+
 const wordsPattern = (terms: string[]) => (terms.length ? new RegExp(`\\b(?:${terms.join('|')})\\b`) : undefined);
 const SPECIALTY_PATTERNS = Object.entries(SPECIALTY_TERMS).map(([specialty, terms]) => ({
   specialty: specialty as Specialty,

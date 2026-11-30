@@ -6,6 +6,7 @@ import type { PushSender } from '../push.js';
 import type { JobHandler } from '../queue/queue.js';
 import { enqueueCourtRefresh, refreshCourtBatch } from './court-refresh.js';
 import { planDjenRead, readDjenCourt } from './djen-read.js';
+import { sendDjenTerms } from './djen-terms.js';
 import { sendDigest } from './email-digest.js';
 import { sendImmediate } from './email-immediate.js';
 import { sweepReminders } from './reminders-sweep.js';
@@ -15,6 +16,7 @@ import { expireSuggestions } from './suggestions-expire.js';
 export const buildHandlers = (deps: {
   mail: MailProvider;
   appUrl: string;
+  termsInbox?: string;
   datajud?: DatajudClient;
   djen: DjenClient;
   push?: PushSender;
@@ -56,6 +58,9 @@ export const buildHandlers = (deps: {
   // The DJEN reading (AD-323): the plan of the day at 04:00, then one job per court and day.
   djen_read: async (_payload, now) => {
     console.log(JSON.stringify({ event: 'worker.djen_read', ...(await planDjenRead(now)) }));
+  },
+  djen_terms: async (_payload, now) => {
+    console.log(JSON.stringify({ event: 'worker.djen_terms', ...(await sendDjenTerms(deps, now)) }));
   },
   djen_read_court: async (payload, now) => {
     const target = payload as { court: string; day: string };

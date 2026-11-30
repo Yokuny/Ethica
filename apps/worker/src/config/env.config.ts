@@ -25,6 +25,12 @@ export const envSchema = z.object({
   DATAJUD_API_KEY: optionalSecret,
   DATAJUD_BASE_URL: z.string().default('https://api-publica.datajud.cnj.jus.br'),
   DATAJUD_MIN_INTERVAL_MS: z.coerce.number().int().min(0).default(1000),
+  // Inbox of the Ethica team for the weekly e-mail of new terms of the Prospecção; without it only the log.
+  TERMS_INBOX: z
+    .string()
+    .email()
+    .optional()
+    .or(z.literal('').transform(() => undefined)),
   // Push (AVS-03): VAPID keys (`npx web-push generate-vapid-keys`) and the contact; without them push stays off.
   VAPID_PUBLIC_KEY: optionalSecret,
   VAPID_PRIVATE_KEY: optionalSecret,

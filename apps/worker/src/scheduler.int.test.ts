@@ -25,4 +25,12 @@ describe('agendador do worker', () => {
     expect(await scheduleTick(new Date('2026-11-25T07:00:00.000Z'))).toContain('djen_read');
     expect(await scheduleTick(new Date('2026-11-25T12:00:00.000Z'))).not.toContain('djen_read');
   });
+
+  it('o e-mail de termos novos sai na segunda a partir das 08:00 de Brasília, uma vez por semana', async () => {
+    // 2026-11-30 is a Monday.
+    expect(await scheduleTick(new Date('2026-11-30T10:59:00.000Z'))).not.toContain('djen_terms');
+    expect(await scheduleTick(new Date('2026-11-30T11:00:00.000Z'))).toContain('djen_terms');
+    expect(await scheduleTick(new Date('2026-11-30T15:00:00.000Z'))).not.toContain('djen_terms');
+    expect(await scheduleTick(new Date('2026-12-01T15:00:00.000Z'))).not.toContain('djen_terms');
+  });
 });
