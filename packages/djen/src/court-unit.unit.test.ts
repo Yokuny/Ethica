@@ -13,6 +13,12 @@ const CITIES: Record<string, string> = {
   'DF|taguatinga': 'Taguatinga',
   'DF|brasilia': 'Brasília',
   'PE|recife': 'Recife',
+  'AL|palmeira dos indios': 'Palmeira dos Índios',
+  'RJ|saquarema': 'Saquarema',
+  'RJ|rio de janeiro': 'Rio de Janeiro',
+  'AP|macapa': 'Macapá',
+  'TO|palmas': 'Palmas',
+  'SP|embu-guacu': 'Embu-Guaçu',
   'PA|belem': 'Belém',
 };
 const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
@@ -41,6 +47,47 @@ describe('COURT_STATES', () => {
     expect(COURT_STATES.TRT1).toEqual(['RJ']);
     expect(COURT_STATES.TJDFT).toEqual(['DF']);
     expect(COURT_STATES.TJGO).toEqual(['GO']);
+  });
+});
+
+describe('cityOfUnit (more formats)', () => {
+  it('maps TJSP foro central and regional to the capital', () => {
+    expect(cityOfUnit('TJSP', 'Foro Regional I - Santana - 5ª Vara Cível', find)).toEqual({
+      state: 'SP',
+      city: 'São Paulo',
+    });
+    expect(cityOfUnit('TJSP', 'Foro Central Cível - 2ª Vara de Falências', find)).toEqual({
+      state: 'SP',
+      city: 'São Paulo',
+    });
+  });
+
+  it('splits a glued hyphen but keeps hyphenated names', () => {
+    expect(cityOfUnit('TJRJ', 'Comarca de Saquarema- Cartório da 1ª Vara', find)).toEqual({
+      state: 'RJ',
+      city: 'Saquarema',
+    });
+    expect(cityOfUnit('TJRJ', 'Comarca da Capital- Cartório da 3ª Vara Cível', find)).toEqual({
+      state: 'RJ',
+      city: 'Rio de Janeiro',
+    });
+    expect(cityOfUnit('TJSP', '1ª Vara de Embu-Guaçu', find)).toEqual({ state: 'SP', city: 'Embu-Guaçu' });
+  });
+
+  it('drops a trailing slash suffix', () => {
+    expect(cityOfUnit('TJAL', '2ª Vara de Palmeira dos Índios / Cível', find)).toEqual({
+      state: 'AL',
+      city: 'Palmeira dos Índios',
+    });
+  });
+
+  it('maps "do DF" to Brasília', () => {
+    expect(cityOfUnit('TJDFT', '4ª Vara da Fazenda Pública do DF', find)).toEqual({ state: 'DF', city: 'Brasília' });
+  });
+
+  it('resolves through the second state of a multi-state TRT', () => {
+    expect(cityOfUnit('TRT10', '1ª Vara do Trabalho de Palmas', find)).toEqual({ state: 'TO', city: 'Palmas' });
+    expect(cityOfUnit('TRT8', 'Vara do Trabalho de Macapá', find)).toEqual({ state: 'AP', city: 'Macapá' });
   });
 });
 

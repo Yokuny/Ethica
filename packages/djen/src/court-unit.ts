@@ -111,9 +111,12 @@ export function cityOfUnit(
     return undefined;
   };
 
-  for (const segment of unitName.split(/\s+-\s+/)) {
+  for (const segment of unitName.split(/\s+-\s+|\s*\/\s*|(?<=\p{L})-\s+/u)) {
     const words = segment.trim().split(/\s+/);
-    if (/^da capital$/i.test(words.slice(-2).join(' '))) {
+    const isCapital =
+      /^(da capital|do df)$/i.test(words.slice(-2).join(' ')) ||
+      (court === 'TJSP' && /^foro (central|regional)/i.test(segment));
+    if (isCapital) {
       const [state] = states;
       return state ? find(CAPITALS[state]) : undefined;
     }
