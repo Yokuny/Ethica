@@ -44,6 +44,7 @@ A definir no `tasks.md`.
 - 2026-11-01 — Spec criada (`.specs/features/gestao-membros/spec.md`).
 - 2026-11-30 — Atuação da pessoa (`practice`, AD-322) obrigatória no model, no cadastro, no aceite de convite e no perfil; sessão, perfil e diretório de usuários devolvem o campo (a tela vem na etapa seguinte).
 - 2026-11-30 — Telas da atuação: escolha obrigatória (começa vazia) no cadastro do escritório e no aceite do convite; em /account é o tópico 2, com o próprio Salvar; em /users aparece no cartão entre o papel e a foto ("Atuação" e o valor, `ItemDescription`/`ItemTitle`). Produção e banco local: todas as pessoas marcadas como "Perito e assistente técnico" (`both`), direto no banco, por decisão do usuário.
+- 2026-11-30 — /users redesenhado como grade de retratos (referência de página de equipe editorial): foto 3:4 em tons de cinza ou iniciais, nome, papel em versalete monoespaçado e, abaixo de uma linha, os detalhes Atuação, E-mail (com copiar) e Permissões ("Editar" discreto no lugar do botão largo; admin mostra "Total"). Duas colunas no celular, três e quatro em telas maiores; no celular o rótulo fica acima do valor.
 
 ## Referências
 
