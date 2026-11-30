@@ -12,7 +12,7 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 | Rotas de vistoria com ponto de partida e serviço de rota próprio | `rotas-vistoria` | AD-150 |
 | CRUD de membros só do admin | `gestao-membros` | AD-148 |
 | Imagem de produção da API e arquivos por perícia no S3 | `producao-api` | AD-146 |
-| Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; design aprovado, planos das etapas 1 e 2 prontos (`.specs/features/prospeccao-djen/tasks.md`) |
+| Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 3 prontas; próxima: etapa 4, telas da Prospecção, com plano a escrever (`.specs/features/prospeccao-djen/tasks.md`) |
 
 Em paralelo: validação do que já existe pela perita, com pequenas correções direto na `main` (AD-143).
 
@@ -59,8 +59,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Validar e confirmar — você (e a perita)
 
-- [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 3) — `prospeccao-djen`
-- [ ] Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324), antes da leitura do DJEN ir para produção — `prospeccao-djen`
+- [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
+- [ ] Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324), antes da leitura do DJEN ir para produção: hoje a Railway recebe 403 do DJEN — `prospeccao-djen`
 
 - [ ] Conferir na tela o painel da Automação: faixa de cinco números numa linha, fileira de consultas alinhada aos meses em 6 e 12 meses, roscas filtrando a lista, "contados desde", temas e celular (não renderizado nesta entrega: o código de acesso sai no log da API) — `painel-automacao`
 - [ ] Conferir na tela a hierarquia nova do Dashboard (AD-313): títulos de seção, faixa de números com rótulo em caixa alta (também no Início e em Serviços: cinco números seguem numa linha), centro da rosca sem quebrar e o ritmo da meta legível, nos temas Claro, Escuro e Azul e no celular (não renderizado nesta entrega: o código de acesso sai no log da API) — `dashboard`
@@ -103,6 +103,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Código que ficou para trás — agente
 
+- [ ] Etapa 4 da Prospecção: telas, e-mail semanal de termos novos e confirmação manual da cidade do órgão (menores da etapa 3 no `feature.md`) — `prospeccao-djen`
 - [ ] Linha clicável de tabela sem acesso por teclado (Tab + Enter): escolha do serviço, prazos e movimentações do serviço eram botões antes da AD-319, e nenhuma listagem tem; decidir com o usuário entre foco na linha ou link na `TableIdentity` — `gestao-escritorio`
 - [ ] Sugestões expiradas legíveis sem o módulo (D2) e evidência da sugestão no diário de bordo — `automacao-datajud`
 - [ ] Acompanhamento das perícias cíveis (TJ) quando o Datajud do TJ responder e houver fixture — `automacao-datajud`

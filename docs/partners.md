@@ -29,3 +29,4 @@ Descarte domínios de teste (`example`, `evil.com`, `web.test`) e os do próprio
 | Resend | Envio de e-mail | `packages/mail/src/resend.mailProvider.ts` |
 | AWS S3 | Guarda dos arquivos | `apps/api/src/providers/file-storage.ts` |
 | IBGE (base `kelvins/municipios-brasileiros`, licença MIT) | Município e coordenadas de cada vara, para filtrar varas por raio | `packages/db/src/municipalities.ts`, `packages/db/src/data/municipalities.json` |
+| DJEN / Comunica PJe (CNJ) | Leitura diária das publicações para a Prospecção; só responde a IP do Brasil (AD-324) | `packages/djen/src/client.ts`, `apps/worker/src/jobs/djen-read.ts` |
