@@ -304,6 +304,9 @@ importers:
       '@ethica/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@ethica/djen':
+        specifier: workspace:*
+        version: link:../../packages/djen
       '@ethica/mail':
         specifier: workspace:*
         version: link:../../packages/mail

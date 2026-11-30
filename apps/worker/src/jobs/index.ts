@@ -1,9 +1,11 @@
 import { type DatajudClient, lookupEgressIp } from '@ethica/datajud';
 import type { TrackedCase } from '@ethica/db';
+import type { DjenClient } from '@ethica/djen';
 import type { MailProvider } from '@ethica/mail';
 import type { PushSender } from '../push.js';
 import type { JobHandler } from '../queue/queue.js';
 import { enqueueCourtRefresh, refreshCourtBatch } from './court-refresh.js';
+import { readDjen } from './djen-read.js';
 import { sendDigest } from './email-digest.js';
 import { sendImmediate } from './email-immediate.js';
 import { sweepReminders } from './reminders-sweep.js';
@@ -14,6 +16,7 @@ export const buildHandlers = (deps: {
   mail: MailProvider;
   appUrl: string;
   datajud?: DatajudClient;
+  djen: DjenClient;
   push?: PushSender;
 }): Record<string, JobHandler> => ({
   reminders_sweep: async (_payload, now) => {
@@ -47,6 +50,23 @@ export const buildHandlers = (deps: {
         day: batch.day,
         cases: batch.cases.length,
         ...result,
+      }),
+    );
+  },
+  // The DJEN reading of the day before (AD-323); a block (403) ends as a `blocked` day, without retrying.
+  djen_read: async (_payload, now) => {
+    const { day, status, courts, withoutDivision } = await readDjen({ djen: deps.djen }, now);
+    const sum = (field: 'read' | 'kept') => courts.reduce((total, court) => total + court[field], 0);
+    console.log(
+      JSON.stringify({
+        event: 'worker.djen_read',
+        day,
+        status,
+        read: sum('read'),
+        kept: sum('kept'),
+        withoutDivision,
+        capped: courts.filter((court) => court.capped).map((court) => court.court),
+        failed: courts.filter((court) => court.failed).map((court) => court.court),
       }),
     );
   },

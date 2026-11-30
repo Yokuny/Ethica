@@ -19,4 +19,10 @@ describe('agendador do worker', () => {
     expect(await scheduleTick(new Date('2026-11-25T08:00:00.000Z'))).toContain('court_refresh');
     expect(await scheduleTick(new Date('2026-11-25T12:00:00.000Z'))).not.toContain('court_refresh');
   });
+
+  it('a leitura do DJEN começa às 04:00 de Brasília, uma vez por dia (AD-323)', async () => {
+    expect(await scheduleTick(new Date('2026-11-25T06:59:00.000Z'))).not.toContain('djen_read');
+    expect(await scheduleTick(new Date('2026-11-25T07:00:00.000Z'))).toContain('djen_read');
+    expect(await scheduleTick(new Date('2026-11-25T12:00:00.000Z'))).not.toContain('djen_read');
+  });
 });

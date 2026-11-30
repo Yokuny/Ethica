@@ -91,12 +91,23 @@ export const runOne = async (
     maxAttempts: job.maxAttempts ?? MAX_ATTEMPTS,
     queuedForMs: now.getTime() - new Date(job.createdAt ?? now).getTime(),
   };
+  // A long job (the DJEN reading takes hours) renews its lease while it runs; a dead worker stops renewing.
+  const renew = setInterval(
+    () =>
+      void WorkerJob.updateOne(
+        { _id: job._id, lockedBy: instance, status: 'running' },
+        { $set: { lockedUntil: new Date(Date.now() + leaseMs) } },
+      ).catch(() => undefined),
+    leaseMs / 2,
+  );
   try {
     if (!handler) throw new Error(`job desconhecido: ${job.kind}`);
     await handler(job.payload ?? {}, now);
+    clearInterval(renew);
     await complete(job._id);
     console.log(JSON.stringify({ event: 'worker.job_done', ...context, durationMs: Date.now() - startedAt }));
   } catch (e) {
+    clearInterval(renew);
     const { retryAt } = await fail(handler === undefined ? { ...job, maxAttempts: job.attempts } : job, e);
     console.error(
       JSON.stringify({

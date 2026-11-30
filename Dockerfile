@@ -28,6 +28,7 @@ COPY apps/web/package.json apps/web/package.json
 COPY apps/worker/package.json apps/worker/package.json
 COPY packages/contracts/package.json packages/contracts/package.json
 COPY packages/datajud/package.json packages/datajud/package.json
+COPY packages/djen/package.json packages/djen/package.json
 COPY packages/db/package.json packages/db/package.json
 COPY packages/mail/package.json packages/mail/package.json
 COPY packages/ui/package.json packages/ui/package.json
@@ -39,6 +40,7 @@ COPY package.json tsconfig.base.json ./
 COPY apps/api apps/api
 COPY packages/contracts packages/contracts
 COPY packages/datajud packages/datajud
+COPY packages/djen packages/djen
 COPY packages/db packages/db
 COPY packages/mail packages/mail
 

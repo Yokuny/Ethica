@@ -35,6 +35,21 @@ describe('fila e trava de entrega do worker (AD-267)', () => {
     });
   });
 
+  it('job longo renova o lease enquanto roda: outro worker não o retoma', async () => {
+    await enqueue('long');
+    let takenMidway: unknown = 'not checked';
+    const handlers = {
+      long: async () => {
+        await new Promise((resolve) => setTimeout(resolve, 350));
+        takenMidway = await claim('w2', 200);
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      },
+    };
+    expect(await runOne(handlers, 'w1', 200)).toBe(true);
+    expect(takenMidway).toBeNull();
+    expect(await WorkerJob.findOne({ kind: 'long' }).lean()).toMatchObject({ status: 'done', attempts: 1 });
+  });
+
   it('job com erro volta para a fila com espera; job desconhecido falha de vez', async () => {
     await enqueue('boom');
     await enqueue('unknown');

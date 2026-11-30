@@ -8,6 +8,8 @@ export const DIGEST_FROM_HOUR = 7;
 // the search queue of the CNJ cluster stayed full and only the attempt near 05:00 passed (logs of 24 and 25/11,
 // AD-303).
 export const COURT_REFRESH_FROM_HOUR = 5;
+// The DJEN reading (AD-323) of the day before, from 04:00, after the others in the queue.
+export const DJEN_READ_FROM_HOUR = 4;
 
 export const scheduleTick = async (now: Date = new Date()): Promise<string[]> => {
   const day = dateInDisplayTz(now);
@@ -33,6 +35,12 @@ export const scheduleTick = async (now: Date = new Date()): Promise<string[]> =>
   }
   if (await enqueue('suggestions_expire', {}, { dedupeKey: `suggestions_expire:${day}`, priority: 30 })) {
     enqueued.push('suggestions_expire');
+  }
+  if (
+    hour >= DJEN_READ_FROM_HOUR &&
+    (await enqueue('djen_read', {}, { dedupeKey: `djen_read:${day}`, priority: 40 }))
+  ) {
+    enqueued.push('djen_read');
   }
   return enqueued;
 };

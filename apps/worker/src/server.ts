@@ -2,6 +2,7 @@ import type { Server } from 'node:http';
 import { pathToFileURL } from 'node:url';
 import { createDatajudClient, lookupEgressIp } from '@ethica/datajud';
 import { connect, disconnect, syncWorkerIndexes, WorkerHeartbeat } from '@ethica/db';
+import { createDjenClient } from '@ethica/djen';
 import { createMailProvider } from '@ethica/mail';
 import { parseEnv } from './config/env.config.js';
 import { startHealthServer } from './health.js';
@@ -39,7 +40,9 @@ export const start = async (): Promise<void> => {
           subject: env.VAPID_SUBJECT ?? env.APP_URL,
         })
       : undefined;
-  const handlers = buildHandlers({ mail: createMailProvider(env), appUrl: env.APP_URL, datajud, push });
+  // The DJEN needs no key; one search at a time, a second apart (its rate limit is undocumented).
+  const djen = createDjenClient({ minIntervalMs: 1000 });
+  const handlers = buildHandlers({ mail: createMailProvider(env), appUrl: env.APP_URL, datajud, djen, push });
   const beat = () =>
     WorkerHeartbeat.updateOne(
       { instance: env.WORKER_INSTANCE },
