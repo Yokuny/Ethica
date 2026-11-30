@@ -15,9 +15,10 @@ services:
     restart: unless-stopped
     env_file: .env.djen.local
     environment:
-      NODE_ENV: production
+      # Este worker não manda e-mail: `development` aceita o provedor de log (em `production` o e-mail é exigido),
+      # e o APP_URL só satisfaz a validação.
+      NODE_ENV: development
+      MAIL_PROVIDER: log
       WORKER_DJEN: only
       WORKER_INSTANCE: djen-reader-local
-      # Este worker não manda e-mail: o provedor de log basta e o APP_URL só satisfaz a validação.
-      MAIL_PROVIDER: log
       APP_URL: http://localhost:15173
