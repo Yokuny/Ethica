@@ -4,11 +4,17 @@ import { effectivePermissions } from '@ethica/contracts';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
+import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CaseRecord } from '@/query/case.js';
 import type { NotificationRecord } from '@/query/notification.js';
 import { sessionQuery } from '@/query/session.js';
 import { CaseDetailsView } from './case-details-view.js';
+
+// The party name links to its record; the router is out of the test.
+vi.mock('@/components/app-link.js', () => ({
+  AppLink: ({ children }: { children: ReactNode }) => <a href="/">{children}</a>,
+}));
 
 // Partnership with only the contractor's name: the other contractor fields and the notes are empty.
 const legalCase = {
@@ -43,6 +49,33 @@ describe('CaseDetailsView — not filled last (AD-238)', () => {
     const notes = screen.getByRole('region', { name: 'Observações' });
     expect(notes).toHaveClass('order-last');
     expect(within(notes).getByText('Não preenchido')).toBeInTheDocument();
+  });
+});
+
+describe('CaseDetailsView — assistência técnica com processo (AD-327)', () => {
+  afterEach(() => cleanup());
+
+  it('shows the court and the parties beside the contractor when filled', () => {
+    const assistance = {
+      ...legalCase,
+      serviceType: 'technical_assistance',
+      processNumber: '0001234-56.2025.5.15.0001',
+      court: 'TRT15',
+      division: '1ª Vara do Trabalho de Campinas',
+      parties: [{ partyId: 'p1', side: 'defendant', type: 'party', name: 'Empresa X Ltda', client: true }],
+    } as unknown as CaseRecord;
+    render(<CaseDetailsView legalCase={assistance} canSeeFinance={false} />);
+
+    expect(screen.getByRole('region', { name: 'Dados do contratante' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Juízo' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Partes' })).toBeInTheDocument();
+  });
+
+  it('a partnership keeps only the contractor', () => {
+    render(<CaseDetailsView legalCase={{ ...legalCase, court: 'TRT15' } as CaseRecord} canSeeFinance={false} />);
+
+    expect(screen.queryByRole('region', { name: 'Juízo' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Partes' })).not.toBeInTheDocument();
   });
 });
 

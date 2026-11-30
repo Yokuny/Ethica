@@ -30,7 +30,7 @@ type Field = { label: string; value: ReactNode; action?: ReactNode; preview?: Re
 
 // Record page: header with process and status, strip with deadlines and
 // fees, and the read groups (court, parties, notes). Outside the perícia (AD-176, AD-310) it shows the contractor
-// in place of the court and the parties. Not filled comes last, dimmed (AD-238): the empty fields close their
+// in place of the court and the parties; the technical assistance also shows them when filled (AD-327). Not filled comes last, dimmed (AD-238): the empty fields close their
 // group and the strip, and a group with nothing filled becomes an empty block. The page's own blocks (deadlines,
 // reports…) come as `children` into the same `PanelGroup` (AD-312), so an empty one sinks below them all.
 // Each suggestion stands beside the data it changes (SGD-01); once `reveal` counts a click (AD-318), it is simulated
@@ -115,60 +115,68 @@ export function CaseDetailsView({
       ? [{ label: own ? t('contracted_fees') : t('fixed_fees'), value: money(legalCase.fixedFeesCents) }]
       : []),
   ];
-  const groups: { id: string; name: string; icon: ReactNode; fields: Field[]; reveal?: number }[] = [
-    own
-      ? {
-          id: 'contractor',
-          name: t('contractor_data'),
-          icon: <Building2 />,
-          fields: [
-            { label: t('service_type'), value: serviceTypeLabel(legalCase.serviceType) },
-            { label: t('name_or_company_name'), value: contractor?.name },
-            { label: t('cpf_cnpj'), value: contractor?.document },
-            { label: t('phone'), value: contractor?.phone },
-            { label: t('email'), value: contractor?.email },
-            { label: t('address'), value: contractor?.address },
-          ],
-        }
-      : {
-          id: 'juizo',
-          name: t('court_header'),
-          icon: <Scale />,
-          reveal: fill.length ? reveal : 0,
-          fields: [
+  type Group = { id: string; name: string; icon: ReactNode; fields: Field[]; reveal?: number };
+  const juizo: Group = {
+    id: 'juizo',
+    name: t('court_header'),
+    icon: <Scale />,
+    reveal: fill.length ? reveal : 0,
+    fields: [
+      // The assistance shows the type in the contractor group, and has no sphere (AD-178).
+      ...(own
+        ? []
+        : [
             { label: t('service_type'), value: serviceTypeLabel(legalCase.serviceType) },
             { label: t('sphere'), value: legalCase.courtType && courtTypeLabel(legalCase.courtType) },
-            { label: t('court'), value: legalCase.court },
-            { label: t('court_division'), value: withFill('division', legalCase.division) },
-            { label: t('judicial_district'), value: legalCase.district },
-            { label: t('lawsuit_filing_date'), value: withFill('docketingDate', day(legalCase.docketingDate)) },
-          ],
-        },
+          ]),
+      { label: t('court'), value: legalCase.court },
+      { label: t('court_division'), value: withFill('division', legalCase.division) },
+      { label: t('judicial_district'), value: legalCase.district },
+      { label: t('lawsuit_filing_date'), value: withFill('docketingDate', day(legalCase.docketingDate)) },
+    ],
+  };
+  const parties: Group = {
+    id: 'parties',
+    name: t('parties'),
+    icon: <Users />,
+    fields: legalCase.parties.length
+      ? legalCase.parties.map((party) => ({
+          label: [sideLabel(party.side, legalCase.courtType), t(party.type), party.client ? t('contracting_party') : '']
+            .filter(Boolean)
+            .join(' · '),
+          value: (
+            <AppLink to="/parties/details" search={{ id: party.partyId }}>
+              {party.name}
+            </AppLink>
+          ),
+        }))
+      : [{ label: t('parties'), value: undefined }],
+  };
+  // The technical assistance comes from a process (AD-327): court and parties beside the contractor, when filled.
+  const assistance = legalCase.serviceType === 'technical_assistance';
+  const hasProcess =
+    assistance &&
+    Boolean(legalCase.court || legalCase.division || legalCase.district || legalCase.docketingDate || fill.length);
+  const groups: Group[] = [
     ...(own
-      ? []
-      : [
+      ? [
           {
-            id: 'parties',
-            name: t('parties'),
-            icon: <Users />,
-            fields: legalCase.parties.length
-              ? legalCase.parties.map((party) => ({
-                  label: [
-                    sideLabel(party.side, legalCase.courtType),
-                    t(party.type),
-                    party.client ? t('contracting_party') : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' · '),
-                  value: (
-                    <AppLink to="/parties/details" search={{ id: party.partyId }}>
-                      {party.name}
-                    </AppLink>
-                  ),
-                }))
-              : [{ label: t('parties'), value: undefined }],
+            id: 'contractor',
+            name: t('contractor_data'),
+            icon: <Building2 />,
+            fields: [
+              { label: t('service_type'), value: serviceTypeLabel(legalCase.serviceType) },
+              { label: t('name_or_company_name'), value: contractor?.name },
+              { label: t('cpf_cnpj'), value: contractor?.document },
+              { label: t('phone'), value: contractor?.phone },
+              { label: t('email'), value: contractor?.email },
+              { label: t('address'), value: contractor?.address },
+            ],
           },
-        ]),
+        ]
+      : []),
+    ...(!own || hasProcess ? [juizo] : []),
+    ...(!own || (assistance && legalCase.parties.length) ? [parties] : []),
     {
       id: 'notes',
       name: t('notes'),

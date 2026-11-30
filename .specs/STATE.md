@@ -941,7 +941,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: serviços antigos suspensos ou recusados perdem a etapa (voltam para "Aguardando agendamento perícia"); assistência antiga perde a esfera na primeira edição; laudo de assistência técnica sem esfera chama as partes de Requerente/Requerido; a importação de PDF/planilha cria sem data da nomeação.
 - **Scope**: `packages/contracts/src/schemas/case.schema.ts`, `packages/db/src/models/case.model.ts`, `apps/api/src/modules/case/`, `apps/api/src/modules/documents/`, `apps/web/src/components/case-labels.ts`, `apps/web/src/routes/_private/expert-cases/`, `apps/web/src/routes/_private/@components/cases-phase-chart.tsx`.
 - **Date**: 2026-11-03
-- **Status**: active (lista de fases ampliada por AD-180; tipo/atuação/fase digitados superseded by AD-310)
+- **Status**: active (lista de fases ampliada por AD-180; tipo/atuação/fase digitados superseded by AD-310; assistência sem processo, vara e partes na tela superseded by AD-327)
 
 ### AD-179
 - **Decision**: Laudo feito fora do Ethica entra pelo PDF: `Report.file` (`key`, `name`, `bytes`) marca o laudo **anexado**, que nasce `completed`, sem itens, com o tipo pelo papel no serviço (`reportRoleType`) e o nome do arquivo em `templateName`. `POST /expert-reports/file` recebe o PDF no corpo (AD-118) e os dados na query; a cota é reservada antes (AD-120). "Registrar a entrega" é o mesmo trecho de concluir (`fileDelivery`). `GET /:id/pdf` devolve o arquivo enviado e o Word responde 404. Excluir aceita rascunho **ou** anexado (`report.repository.remove`); concluído no Ethica continua não saindo (AD-126). Salvar como modelo o anexado lê o texto do PDF e separa títulos numerados em itens pelo nível do número (`templateSectionsFromText`).
@@ -1997,7 +1997,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: o escritório não cria tipo nem fase com nome próprio; um tipo novo é mudança de código.
 - **Scope**: `packages/contracts/src/schemas/{case,report,import,automation-rules,notification}.schema.ts`, `packages/db/src/models/{case,template}.model.ts`, `packages/db/src/workerReads.ts`, `apps/api/src/modules/{case,documents,notifications}/`, `apps/worker/src/jobs/court-refresh.ts`, `apps/web/src/` (rótulos, formulário, filtros, lista, detalhe, dashboard, modelos).
 - **Date**: 2026-11-27
-- **Status**: active
+- **Status**: active (assistência sem processo, vara e partes na tela superseded by AD-327)
 
 ### AD-311
 - **Decision**: Sai o "Marcar todos como lidos" das Notificações: botão, chave `mark_all_as_read`, rota `POST /notifications/read-all` e `markAllRead`; `markRead` (service e repository) passa a exigir o `id` e lê um aviso por vez (`updateOne`). A coluna de ação da lista vira ícones com o texto no tooltip (Rejeitar, Aprovar, Marcar como lido, abrir o dado); a coluna Serviço mostra o contratante em uma linha e os nomes inteiros no tooltip, como a lista de Serviços. Supersede, da AD-282, só o "Marcar todos como lidos continua".
@@ -2124,6 +2124,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Reason**: revisão final da etapa 3 (2026-11-30): apagar a publicação pelo dia dela tirava o trecho original de etapas que o processo ainda mostra.
 - **Trade-off**: processo com etapa nova a cada poucas semanas fica na base indefinidamente; o tamanho será medido antes da Hosteg (`docs/roadmap.md`).
 - **Scope**: `apps/worker/src/jobs/djen-read.ts` (`planDjenRead`).
+- **Date**: 2026-11-30
+- **Status**: active
+
+### AD-327
+- **Decision**: A **assistência técnica** (`serviceType: 'technical_assistance'`) mostra, além do contratante, a seção "Processo" (número, tribunal, vara, comarca e data de autuação, com o "Buscar no tribunal" ao lado do número) e a seção "Partes" no cadastro e na edição; o detalhe mostra o Juízo e as Partes quando preenchidos. O número do processo e o tribunal seguem opcionais para ela, e a esfera continua só na perícia. Parceria e serviço particular seguem só com o contratante. Supersede a parte da AD-178 e da AD-310 que escondia processo, vara e partes na assistência.
+- **Reason**: pedido do usuário (2026-11-30): a assistência técnica nasce de um processo judicial; o "Fechar" da Prospecção já preenche processo, vara e partes, que ficavam escondidos na tela.
+- **Trade-off**: o formulário da assistência fica mais longo; a lista de serviços continua mostrando o contratante na coluna de cliente/comarca.
+- **Scope**: `apps/web/src/routes/_private/expert-cases/@components/case-form-fields.tsx`, `apps/web/src/routes/_private/expert-cases/details/@components/case-details-view.tsx`.
 - **Date**: 2026-11-30
 - **Status**: active
 

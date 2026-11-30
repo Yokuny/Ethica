@@ -16,8 +16,9 @@ import { ServiceTypeField } from './service-type-field.js';
 
 // Case fields shared by `add` and `details` (edit). Editing also includes the fee fixed by the court;
 // the report deadline only at registration (afterwards it is edited in the deadlines panel).
-// Every type but the perícia (AD-178, AD-310) swaps the process for the contractor and drops the perícia date,
-// the parties and the proposed fee; the contracted fee and its payment come already at registration.
+// Every type but the perícia (AD-178, AD-310) asks for the contractor and drops the perícia date and the proposed fee;
+// the contracted fee and its payment come already at registration. The technical assistance keeps the process and
+// the parties beside the contractor (AD-327); partnership and private service have neither.
 export function CaseFormFields({
   control,
   attachments,
@@ -103,11 +104,58 @@ export function CaseFormFields({
     />
   );
 
+  // The process: required in a perícia, optional in the technical assistance, which also comes from a process (AD-327).
+  const processFields = (
+    <div key="process" className="grid gap-4 sm:grid-cols-2">
+      <div className="flex items-end gap-2">
+        <div className="min-w-0 flex-1">
+          <TextField
+            control={control}
+            name="processNumber"
+            label={t('process_number')}
+            placeholder="0000000-00.0000.0.00.0000"
+            required={!own}
+          />
+        </div>
+        <CourtLookupButton />
+      </div>
+      <TextField control={control} name="court" label={t('court')} placeholder={t('example_court')} required={!own} />
+      <TextField
+        control={control}
+        name="division"
+        label={t('court_division')}
+        placeholder={t('example_court_division')}
+      />
+      <TextField
+        control={control}
+        name="district"
+        label={t('judicial_district')}
+        placeholder={t('example_judicial_district')}
+      />
+      {/* Filled by the court too (SGD-06, SGD-07); the report marker [dataAutuacao] reads it. */}
+      <DateField
+        control={control}
+        name="docketingDate"
+        label={t('lawsuit_filing_date')}
+        placeholder={t('choose_day')}
+      />
+    </div>
+  );
+  const partiesSection = {
+    title: t('parties'),
+    description: t('parties_and_lawyers_description'),
+    fields: [<CasePartiesFields key="parties" />],
+  };
+  const assistance = serviceType === 'technical_assistance';
+
   if (own) {
     return (
       <DefaultFormLayout
         sections={[
           { title: t('expert_case'), fields: [serviceFields] },
+          ...(assistance
+            ? [{ title: t('process'), description: t('process_identification_data'), fields: [processFields] }]
+            : []),
           {
             title: t('contractor_data'),
             description: t('contractor_data_description'),
@@ -144,6 +192,7 @@ export function CaseFormFields({
             ],
           },
           { title: t('expert_case'), description: t('object_and_deadlines'), fields: [subject, dates] },
+          ...(assistance ? [partiesSection] : []),
           {
             title: t('fees'),
             fields: [
@@ -166,43 +215,7 @@ export function CaseFormFields({
         {
           title: t('process'),
           description: t('process_identification_data'),
-          fields: [
-            serviceFields,
-            <div key="process" className="grid gap-4 sm:grid-cols-2">
-              <div className="flex items-end gap-2">
-                <div className="min-w-0 flex-1">
-                  <TextField
-                    control={control}
-                    name="processNumber"
-                    label={t('process_number')}
-                    placeholder="0000000-00.0000.0.00.0000"
-                    required
-                  />
-                </div>
-                <CourtLookupButton />
-              </div>
-              <TextField control={control} name="court" label={t('court')} placeholder={t('example_court')} required />
-              <TextField
-                control={control}
-                name="division"
-                label={t('court_division')}
-                placeholder={t('example_court_division')}
-              />
-              <TextField
-                control={control}
-                name="district"
-                label={t('judicial_district')}
-                placeholder={t('example_judicial_district')}
-              />
-              {/* Filled by the court too (SGD-06, SGD-07); the report marker [dataAutuacao] reads it. */}
-              <DateField
-                control={control}
-                name="docketingDate"
-                label={t('lawsuit_filing_date')}
-                placeholder={t('choose_day')}
-              />
-            </div>,
-          ],
+          fields: [serviceFields, processFields],
         },
         {
           title: t('expert_case'),
@@ -227,11 +240,7 @@ export function CaseFormFields({
             />,
           ],
         },
-        {
-          title: t('parties'),
-          description: t('parties_and_lawyers_description'),
-          fields: [<CasePartiesFields key="parties" />],
-        },
+        partiesSection,
         {
           title: t('fees'),
           description: t('proposed_and_fixed_fees'),

@@ -78,7 +78,7 @@ describe('CaseAddPage com oportunidade da Prospecção', () => {
       path === '/expert-cases' ? { success: true, data: { id: 'case1' } } : { success: true, data: {} },
     );
     renderPage();
-    expect(await screen.findByDisplayValue('Empresa X Ltda')).toBeInTheDocument();
+    expect((await screen.findAllByDisplayValue('Empresa X Ltda')).length).toBeGreaterThan(0);
     expect(api.get).toHaveBeenCalledWith(`/prospecting/leads/${encodeURIComponent(LEAD)}/prefill`);
     fireEvent.click(screen.getAllByRole('button', { name: 'Salvar' })[0] as HTMLElement);
 
@@ -103,6 +103,18 @@ describe('CaseAddPage com oportunidade da Prospecção', () => {
     expect(router.navigate).toHaveBeenCalledWith({ to: '/expert-cases/details', search: { id: 'case1' } });
   });
 
+  it('mostra o processo, a vara e as partes além do contratante, com o número opcional (AD-327)', async () => {
+    renderPage();
+    expect(await screen.findByDisplayValue(LEAD)).toBeInTheDocument();
+    expect(screen.getByDisplayValue('TRT15')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('1ª Vara do Trabalho de Campinas')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('Maria Souza')).toBeInTheDocument();
+    expect(screen.getByText('Dados do contratante')).toBeInTheDocument();
+    expect(screen.getByText('Partes')).toBeInTheDocument();
+    expect(screen.getByText('Número do processo').textContent).toBe('Número do processo');
+    expect(screen.getByText('Tribunal').textContent).toBe('Tribunal');
+  });
+
   it('se fechar a oportunidade falha, o serviço fica salvo, a tela avisa e segue para o serviço', async () => {
     api.post.mockImplementation(async (path: string) =>
       path === '/expert-cases'
@@ -110,7 +122,7 @@ describe('CaseAddPage com oportunidade da Prospecção', () => {
         : { success: false, message: 'Esta solicitação já foi usada com outros dados.' },
     );
     renderPage();
-    await screen.findByDisplayValue('Empresa X Ltda');
+    await screen.findAllByDisplayValue('Empresa X Ltda');
     fireEvent.click(screen.getAllByRole('button', { name: 'Salvar' })[0] as HTMLElement);
     await waitFor(() =>
       expect(router.navigate).toHaveBeenCalledWith({ to: '/expert-cases/details', search: { id: 'case1' } }),
@@ -153,6 +165,21 @@ describe('CaseAddPage com "Cadastrar serviço" da Prospecção (Para perito)', (
     // The court type (Esfera) and the nomination day come from the publication.
     expect(screen.getByText('Cível')).toBeInTheDocument();
     expect(screen.getByText('25 nov 2026')).toBeInTheDocument();
+  });
+
+  it('a parceria segue só com o contratante, sem processo nem partes', async () => {
+    router.search = { serviceType: 'partnership' };
+    api.get.mockResolvedValue({ success: true, data: [] });
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+    queryClient.setQueryData(sessionQuery.queryKey, SESSION);
+    render(
+      <QueryClientProvider client={queryClient}>
+        <CaseAddPage />
+      </QueryClientProvider>,
+    );
+    expect(await screen.findByText('Dados do contratante')).toBeInTheDocument();
+    expect(screen.queryByText('Número do processo')).not.toBeInTheDocument();
+    expect(screen.queryByText('Partes')).not.toBeInTheDocument();
   });
 
   it('uma oportunidade sem o lado do cliente é ignorada: o cadastro é o normal', async () => {
