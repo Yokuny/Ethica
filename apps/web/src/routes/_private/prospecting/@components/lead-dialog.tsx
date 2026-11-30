@@ -13,11 +13,15 @@ import { activeUsersQuery } from '@/query/user.js';
 import { useLeadForm } from '../@hooks/use-lead-form.js';
 import { CloseLeadDialog } from './close-lead-dialog.js';
 
+// The empty option of a clearable select: picking it empties the field, which is sent as `null`.
+const NONE = 'none';
+const NONE_ITEM = { value: NONE, label: t('not_informed') };
 const STATUS_ITEMS = OPEN_LEAD_STATUSES.map((value) => ({ value, label: t(value) }));
-const STAGE_ITEMS = PROSPECT_STAGES.map((value) => ({ value, label: t(value) }));
-const SPECIALTY_ITEMS = SPECIALTIES.map((value) => ({ value, label: t(value) }));
+const STAGE_ITEMS = [NONE_ITEM, ...PROSPECT_STAGES.map((value) => ({ value, label: t(value) }))];
+const SPECIALTY_ITEMS = [NONE_ITEM, ...SPECIALTIES.map((value) => ({ value, label: t(value) }))];
 
-export type LeadPermissions = { update: boolean; create: boolean; delete: boolean };
+// `close` = closing the lead creates the service: `prospecting:create` and `expert_cases:create`.
+export type LeadPermissions = { update: boolean; close: boolean; delete: boolean };
 
 // The funnel of a process (situação, responsável, anotações, proposta, retorno, especialidade e etapa do escritório);
 // "Descartar" with `delete`, "Fechar" with `create` (AD-137).
@@ -35,7 +39,10 @@ export function LeadDialog({
   const [closing, setClosing] = useState(false);
   const { control } = form;
   const locked = !can.update || closed;
-  const userItems = (users.data ?? []).map((user) => ({ value: user.id, label: user.name }));
+  const userItems = [NONE_ITEM, ...(users.data ?? []).map((user) => ({ value: user.id, label: user.name }))];
+  const clear = (name: 'userId' | 'specialty' | 'stage') => (value: string) => {
+    if (value === NONE) form.setValue(name, null);
+  };
   if (item.lead?.user && !userItems.some((user) => user.value === item.lead?.user?.id)) {
     userItems.push({ value: item.lead.user.id, label: item.lead.user.name });
   }
@@ -68,6 +75,7 @@ export function LeadDialog({
             <SelectField
               control={control}
               name="userId"
+              onValueChange={clear('userId')}
               label={t('assignee')}
               placeholder={t('select')}
               items={userItems}
@@ -90,6 +98,7 @@ export function LeadDialog({
             <SelectField
               control={control}
               name="specialty"
+              onValueChange={clear('specialty')}
               label={t('specialty')}
               placeholder={item.specialties.length ? item.specialties.map(t).join(', ') : t('specialty_to_confirm')}
               items={SPECIALTY_ITEMS}
@@ -98,6 +107,7 @@ export function LeadDialog({
             <SelectField
               control={control}
               name="stage"
+              onValueChange={clear('stage')}
               label={t('stage')}
               placeholder={t(item.stage.stage)}
               items={STAGE_ITEMS}
@@ -122,7 +132,7 @@ export function LeadDialog({
                 {t('discard')}
               </Button>
             )}
-            {can.create && !closed && (
+            {can.close && !closed && (
               <Button type="button" variant="outline" onClick={() => setClosing(true)} disabled={isPending}>
                 {t('close')}
               </Button>

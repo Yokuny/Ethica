@@ -2,6 +2,7 @@
 import '@testing-library/jest-dom/vitest';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
@@ -44,10 +45,10 @@ const ITEM: AssistanceItem = {
   lead: { status: 'analyzing', user: { id: '6650a1b2c3d4e5f6a7b8c9d0', name: 'Bia' }, followUpOn: today },
 };
 
-const session = (actions: string[]): SessionView => ({
+const session = (actions: string[], caseActions: string[] = []): SessionView => ({
   user: { id: '6650a1b2c3d4e5f6a7b8c9d0', name: 'Bia', email: 'bia@ethica.test' },
   role: ['operator'],
-  permissions: { prospecting: actions } as SessionView['permissions'],
+  permissions: { prospecting: actions, expert_cases: caseActions } as SessionView['permissions'],
 });
 
 // The dialog's ✕ is also named "Fechar": the action is the button that shows the text.
@@ -56,10 +57,10 @@ const action = (dialog: HTMLElement, name: string) =>
     .queryAllByRole('button', { name })
     .find((button) => button.textContent === name);
 
-const renderList = (data: unknown, actions = ['view', 'update']) => {
+const renderList = (data: unknown, actions = ['view', 'update'], caseActions: string[] = []) => {
   api.get.mockResolvedValue({ success: true, data });
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
-  queryClient.setQueryData(sessionQuery.queryKey, session(actions));
+  queryClient.setQueryData(sessionQuery.queryKey, session(actions, caseActions));
   queryClient.setQueryData(activeUsersQuery.queryKey, [{ id: '6650a1b2c3d4e5f6a7b8c9d0', name: 'Bia' }]);
   render(
     <QueryClientProvider client={queryClient}>
@@ -126,8 +127,29 @@ describe('AssistanceList', () => {
     );
   });
 
+  it('o responsável pode ser apagado e vai como null', async () => {
+    const user = userEvent.setup();
+    api.put.mockResolvedValue({ success: true, data: {} });
+    renderList({ items: [ITEM], total: 1 });
+    await user.click(await screen.findByText(ITEM.processNumber));
+    const dialog = await screen.findByRole('dialog');
+    await user.click(within(dialog).getByLabelText('Responsável'));
+    await user.click(await screen.findByRole('option', { name: 'Não informado' }));
+    await user.click(within(dialog).getByRole('button', { name: 'Salvar' }));
+    await waitFor(() => expect(api.put).toHaveBeenCalled());
+    expect(api.put.mock.calls[0]?.[1]).toMatchObject({ userId: null, status: 'analyzing' });
+  });
+
+  it('Fechar também exige poder cadastrar serviço', async () => {
+    renderList({ items: [ITEM], total: 1 }, ['view', 'update', 'create', 'delete'], ['view']);
+    fireEvent.click(await screen.findByText(ITEM.processNumber));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByRole('button', { name: 'Descartar' })).toBeInTheDocument();
+    expect(action(dialog, 'Fechar')).toBeUndefined();
+  });
+
   it('com create e delete, Fechar pergunta o lado e abre o cadastro do serviço', async () => {
-    renderList({ items: [ITEM], total: 1 }, ['view', 'update', 'create', 'delete']);
+    renderList({ items: [ITEM], total: 1 }, ['view', 'update', 'create', 'delete'], ['view', 'create']);
     fireEvent.click(await screen.findByText(ITEM.processNumber));
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByRole('button', { name: 'Descartar' })).toBeInTheDocument();

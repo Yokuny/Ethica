@@ -36,7 +36,7 @@ export function AssistanceList() {
   const [selected, setSelected] = useState<AssistanceItem | null>(null);
   const permissions = {
     update: Boolean(session && can(session, 'prospecting', 'update')),
-    create: Boolean(session && can(session, 'prospecting', 'create')),
+    close: Boolean(session && can(session, 'prospecting', 'create') && can(session, 'expert_cases', 'create')),
     delete: Boolean(session && can(session, 'prospecting', 'delete')),
   };
   const items = query.data?.items ?? [];

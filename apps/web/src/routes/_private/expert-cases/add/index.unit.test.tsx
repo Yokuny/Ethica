@@ -115,6 +115,8 @@ describe('CaseAddPage com oportunidade da Prospecção', () => {
     await waitFor(() =>
       expect(router.navigate).toHaveBeenCalledWith({ to: '/expert-cases/details', search: { id: 'case1' } }),
     );
-    expect(toast.error).toHaveBeenCalledWith('Esta solicitação já foi usada com outros dados.');
+    expect(toast.error).toHaveBeenCalledWith(
+      'Serviço salvo, mas a oportunidade não foi fechada. Feche-a pela Prospecção.',
+    );
   });
 });

@@ -1,4 +1,4 @@
-import type { LeadStatus, Side } from '@ethica/contracts';
+import { type LeadStatus, OPEN_LEAD_STATUSES, type Side } from '@ethica/contracts';
 import type { IndicatorVariant } from '@ethica/ui/components/badge';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import type { ColumnDef } from '@tanstack/react-table';
@@ -19,8 +19,6 @@ export const LEAD_STATUS_VARIANT: Record<LeadStatus, IndicatorVariant> = {
   discarded: 'neutral',
 };
 
-const OPEN = ['new', 'analyzing', 'contacted', 'proposal_sent'];
-
 // Labor courts say reclamante/reclamada; the others, autor/réu.
 export const courtType = (court: string) => (court.startsWith('TRT') ? 'labor' : 'civil');
 const toDate = (day: string) => new Date(`${day}T12:00:00`);
@@ -28,7 +26,8 @@ const toDate = (day: string) => new Date(`${day}T12:00:00`);
 // "Retorno hoje" / "Retorno atrasado": the follow-up date of an open lead reached (display time zone).
 export function followUp(item: AssistanceItem, today = formatDisplayDate(new Date())) {
   const day = item.lead?.followUpOn;
-  if (!day || !OPEN.includes(item.lead?.status ?? 'new') || day > today) return undefined;
+  if (!day || !(OPEN_LEAD_STATUSES as readonly LeadStatus[]).includes(item.lead?.status ?? 'new') || day > today)
+    return undefined;
   return day === today ? 'follow_up_today' : 'follow_up_overdue';
 }
 

@@ -3,6 +3,7 @@ import { Form } from '@ethica/ui/components/form';
 import { ItemDescription } from '@ethica/ui/components/item';
 import { createFileRoute } from '@tanstack/react-router';
 import { FileUp } from 'lucide-react';
+import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from '@/components/page-card.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { CaseAttachmentsField } from '../@components/case-attachments-field.js';
@@ -13,7 +14,7 @@ import { usePdfFill } from './@hooks/use-pdf-fill.js';
 import { type CaseAddSearch, caseAddSearchSchema } from './@interface/add.interface.js';
 
 export function CaseAddPage() {
-  const { form, onSubmit, isPending, errorMessage, attachments, leadFilled } = useCaseForm();
+  const { form, onSubmit, isPending, errorMessage, attachments, leadFilled, leadLoading } = useCaseForm();
   const pdf = usePdfFill(form);
   const formActions = (
     <Button type="submit" disabled={isPending}>
@@ -45,10 +46,15 @@ export function CaseAddPage() {
                 {t('pdf_filled_review_before_saving')}
               </ItemDescription>
             )}
-            <CaseFormFields
-              control={form.control}
-              attachments={<CaseAttachmentsField key="attachments" form={attachments} />}
-            />
+            {/* The lead's process fills the form: nothing is typed before it arrives. */}
+            {leadLoading ? (
+              <DefaultLoading />
+            ) : (
+              <CaseFormFields
+                control={form.control}
+                attachments={<CaseAttachmentsField key="attachments" form={attachments} />}
+              />
+            )}
             {errorMessage && (
               <ItemDescription role="alert" className="text-destructive line-clamp-none">
                 {errorMessage}

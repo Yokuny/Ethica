@@ -34,7 +34,7 @@ export function useCaseForm() {
   const mutation = useMutation(createCaseMutation(queryClient));
   const attachments = useCaseAttachments();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const isPending = mutation.isPending || attachments.isUploading || closeLead.isPending;
+  const isPending = mutation.isPending || attachments.isUploading || closeLead.isPending || prefill.isLoading;
 
   function onSubmit(data: CaseFormValues) {
     if (isPending) return;
@@ -45,7 +45,7 @@ export function useCaseForm() {
         if (lead && client) {
           await closeLead
             .mutateAsync({ processNumber: lead, data: { caseId: created.id, client } })
-            .catch((error: Error) => toast.error(error.message));
+            .catch(() => toast.error(t('saved_but_not_linked')));
         }
         navigate({ to: '/expert-cases/details', search: { id: created.id } });
       },
@@ -66,5 +66,6 @@ export function useCaseForm() {
     errorMessage: errorMessage ?? prefill.error?.message ?? null,
     attachments,
     leadFilled: Boolean(prefill.data),
+    leadLoading: prefill.isLoading,
   };
 }

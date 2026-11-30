@@ -1564,6 +1564,7 @@ const translations: Record<string, string> = {
   which_side_is_client: 'Qual lado é o cliente?',
   close_lead_description:
     'O cadastro da assistência técnica abre preenchido com o processo. Confira os campos e salve para fechar.',
+  saved_but_not_linked: 'Serviço salvo, mas a oportunidade não foi fechada. Feche-a pela Prospecção.',
   lead_filled_review_before_saving:
     'Formulário preenchido com o processo da Prospecção. Confira os campos antes de salvar.',
   no_open_processes_in_region: 'Nenhum processo aberto na sua região',
