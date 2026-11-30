@@ -21,6 +21,9 @@ const FIELD_LABELS: Record<CourtDivisionSuggestionField, string> = {
   virtualDesk: 'virtual_desk',
 };
 
+// The API's `votes` counts correct and wrong ones; its `score` is correct minus wrong.
+const confirmations = ({ votes, score }: { votes: number; score: number }) => (votes + score) / 2;
+
 // Every value suggested for the division's fields (AD-321): each office confirms or denies it, and the most
 // confirmed one applies to all. Voting needs the `update` permission, reading does not.
 export function CourtDivisionSuggestions({
@@ -66,12 +69,16 @@ export function CourtDivisionSuggestions({
           <TableBody>
             {items.map((item) => (
               <TableRow key={item.id}>
-                <TableCell>{t(FIELD_LABELS[item.field])}</TableCell>
+                <TableCell>
+                  <TableStack width="fit">{t(FIELD_LABELS[item.field])}</TableStack>
+                </TableCell>
                 <TableCell>
                   <TableStack width="text">{item.value || '—'}</TableStack>
                 </TableCell>
                 <TableCell>
-                  {`${t('confirmed_by')} ${item.votes} ${t(item.votes === 1 ? 'office_singular' : 'office_plural')}`}
+                  <TableStack width="fit">
+                    {`${t('confirmed_by')} ${confirmations(item)} ${t(confirmations(item) === 1 ? 'office_singular' : 'office_plural')}`}
+                  </TableStack>
                 </TableCell>
                 {canVote && (
                   <TableCell>

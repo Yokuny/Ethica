@@ -11,7 +11,7 @@ vi.mock('@/lib/api/client.api.js', () => ({ ...api }));
 import { CourtDivisionSuggestions } from './court-division-suggestions.js';
 
 const suggestions: CourtDivisionSuggestionRecord[] = [
-  { id: 's1', field: 'phones', value: '(19) 3000-0000', score: 2, votes: 3, myVote: true },
+  { id: 's1', field: 'phones', value: '(19) 3000-0000', score: 1, votes: 3, myVote: true },
   { id: 's2', field: 'phones', value: '(19) 3111-1111', score: -1, votes: 1 },
 ];
 
@@ -34,8 +34,8 @@ describe('CourtDivisionSuggestions (AD-321)', () => {
   it('mostra cada valor sugerido com "confirmado por N"', () => {
     renderSuggestions();
     const row = screen.getByText('(19) 3000-0000').closest('tr') as HTMLElement;
-    expect(within(row).getByText(/Confirmado por 3/)).toBeInTheDocument();
-    expect(screen.getByText('(19) 3111-1111').closest('tr')).toHaveTextContent('Confirmado por 1 escritório');
+    expect(within(row).getByText(/Confirmado por 2 escritórios/)).toBeInTheDocument();
+    expect(screen.getByText('(19) 3111-1111').closest('tr')).toHaveTextContent('Confirmado por 0 escritórios');
   });
 
   it('clicar em errado vota { correct: false } na sugestão', async () => {
