@@ -11,7 +11,7 @@ export function useInviteForm(token: string) {
   const [passkeyToken, setPasskeyToken] = useState<string>();
   const form = useForm<AcceptInvite>({
     resolver: zodResolver(acceptInviteSchema),
-    defaultValues: { name: '', practice: 'court_expert' },
+    defaultValues: { name: '' },
   });
 
   const onSubmit = async (data: AcceptInvite) => {

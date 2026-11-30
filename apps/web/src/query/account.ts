@@ -1,4 +1,4 @@
-import type { UpdateProfile } from '@ethica/contracts';
+import type { Practice, UpdateProfile } from '@ethica/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { apiUrl, del, get, patch, post, put } from '../lib/api/client.api.js';
@@ -9,6 +9,7 @@ import { userKeys } from './user.js';
 // Mirrors AccountView of apps/api/src/modules/identity/account.schema.ts.
 export type AccountView = {
   name: string;
+  practice: Practice;
   avatar?: string;
   cpf?: string;
   professionalRegistration?: string;

@@ -3,6 +3,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@ethica/ui/components/input';
 import { ItemDescription } from '@ethica/ui/components/item';
 import type { UseFormReturn } from 'react-hook-form';
+import { PracticeField } from '@/components/practice-field.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { OfficeForm } from '../@interface/auth.interface.js';
 
@@ -60,6 +61,7 @@ export function AccessOfficeForm({ form, email, errorMessage, onSubmit }: Access
             </FormItem>
           )}
         />
+        <PracticeField control={form.control} />
 
         {errorMessage && <ItemDescription role="alert">{errorMessage}</ItemDescription>}
         <Button type="submit" disabled={form.formState.isSubmitting}>

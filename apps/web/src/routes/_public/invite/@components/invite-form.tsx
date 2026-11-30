@@ -4,6 +4,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@ethica/ui/components/input';
 import { ItemDescription } from '@ethica/ui/components/item';
 import type { UseFormReturn } from 'react-hook-form';
+import { PracticeField } from '@/components/practice-field.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 
 type InviteFormProps = {
@@ -37,6 +38,7 @@ export function InviteForm({ form, tenantName, email, submitError, onSubmit }: I
               </FormItem>
             )}
           />
+          <PracticeField control={form.control} />
 
           {submitError && <ItemDescription role="alert">{submitError}</ItemDescription>}
           <Button type="submit" disabled={form.formState.isSubmitting}>

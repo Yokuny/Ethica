@@ -117,6 +117,17 @@ describe('InvitePage', () => {
     renderInvitePage();
     await user.type(await screen.findByLabelText('Nome'), 'Fulano Novo');
     await user.click(screen.getByRole('button', { name: 'Criar conta' }));
+    expect(postMock).not.toHaveBeenCalled();
+
+    await user.click(screen.getByLabelText(/Atuação/));
+    await user.click(await screen.findByRole('option', { name: 'Assistente técnico' }));
+    await user.click(screen.getByRole('button', { name: 'Criar conta' }));
+    await waitFor(() =>
+      expect(postMock).toHaveBeenCalledWith('/invites/valid-token/accept', {
+        name: 'Fulano Novo',
+        practice: 'technical_assistant',
+      }),
+    );
     expect(navigateMock).not.toHaveBeenCalled();
 
     await user.click(await screen.findByRole('button', { name: 'Ativar neste aparelho' }));

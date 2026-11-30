@@ -134,6 +134,13 @@ describe('AuthPage', () => {
     await user.type(screen.getByLabelText('Nome do escritório'), 'Perícias Nova');
     await user.type(screen.getByLabelText('CPF/CNPJ'), '11.222.333/0001-81');
     await user.click(screen.getByRole('button', { name: 'Criar escritório' }));
+    // Without the practice the office is not created: only the e-mail and the code went to the API.
+    await waitFor(() => expect(document.querySelector('[data-slot="form-message"]')).not.toBeNull());
+    expect(postMock).toHaveBeenCalledTimes(2);
+
+    await user.click(screen.getByLabelText(/Atuação/));
+    await user.click(await screen.findByRole('option', { name: 'Perito' }));
+    await user.click(screen.getByRole('button', { name: 'Criar escritório' }));
 
     await waitFor(() =>
       expect(postMock).toHaveBeenCalledWith('/auth/signup', {

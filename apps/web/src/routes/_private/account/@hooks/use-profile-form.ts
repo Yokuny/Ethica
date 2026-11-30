@@ -9,6 +9,7 @@ import { type AccountView, updateProfileMutation } from '@/query/account.js';
 // Campo profissional vazio vai como '' e a API o apaga (DOC-01).
 const toValues = (profile: AccountView): UpdateProfile => ({
   name: profile.name,
+  practice: profile.practice,
   cpf: profile.cpf ?? '',
   professionalRegistration: profile.professionalRegistration ?? '',
   education: profile.education ?? '',

@@ -3,6 +3,7 @@ import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { Check, Copy, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { practiceLabel } from '@/components/practice-field.js';
 import { apiUrl } from '@/lib/api/client.api.js';
 import { initials } from '@/lib/helpers/initials.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
@@ -80,6 +81,9 @@ function UserCard({ user, featured }: { user: UserDirectoryEntry; featured: bool
           </Button>
         )}
         <ItemTitle>{user.name}</ItemTitle>
+        <ItemDescription>
+          {t('practice')}: {practiceLabel(user.practice)}
+        </ItemDescription>
         <div className="flex w-full min-w-0 max-w-full items-center justify-between gap-2 overflow-hidden">
           <ItemDescription
             className="line-clamp-none block min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap"

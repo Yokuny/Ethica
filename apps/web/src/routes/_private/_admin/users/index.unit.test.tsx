@@ -58,12 +58,14 @@ describe('UsersPage', () => {
           email: 'ana@empresa.com',
           role: ['operator', 'admin'],
           active: false,
+          practice: 'both',
           createdAt: '2024-01-15T12:00:00.000Z',
         },
       ],
     });
     mount(<UsersPage />);
     expect(await screen.findByText('Operador · Admin · Inativo')).toBeVisible();
+    expect(screen.getByText('Atuação: Perito e assistente técnico')).toBeVisible();
     expect(screen.getByText('AS')).toBeVisible();
     expect(screen.getByText('Ana Maria Souza')).toBeVisible();
     expect(screen.getByText('ana@empresa.com')).toBeVisible();

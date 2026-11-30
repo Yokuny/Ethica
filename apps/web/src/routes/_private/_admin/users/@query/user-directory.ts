@@ -1,4 +1,4 @@
-import type { Permissions } from '@ethica/contracts';
+import type { Permissions, Practice } from '@ethica/contracts';
 import { type QueryClient, queryOptions } from '@tanstack/react-query';
 import { get, patch } from '@/lib/api/client.api.js';
 import { t } from '@/lib/helpers/translate.helper.js';
@@ -14,6 +14,7 @@ export type UserDirectoryEntry = {
   // Effective matrix (AD-137): admin with everything.
   permissions: Permissions;
   active: boolean;
+  practice: Practice;
   createdAt: string;
   // Versioned photo path (ACC-09), missing without a photo.
   avatar?: string;
