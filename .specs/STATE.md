@@ -2112,9 +2112,9 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Status**: active
 
 ### AD-325
-- **Decision**: Nas sugestões da vara (AD-321), **um escritório apoia um valor por campo**: ao sugerir um valor, os votos "correto" dele nos outros valores do mesmo campo saem e as pontuações são recalculadas antes de escolher o vencedor. Os votos "errado" ficam.
+- **Decision**: Nas sugestões da vara (AD-321), **um escritório apoia um valor por campo**: ao sugerir um valor ou votar "correto" nele pela lista, os votos "correto" dele nos outros valores do mesmo campo saem e as pontuações são recalculadas antes de escolher o vencedor. Os votos "errado" ficam.
 - **Reason**: revisão final da etapa 1 (2026-11-30): sem isso, o escritório que trocava A por B e voltava para A empatava os dois e o desempate pela mais recente mantinha B, ou seja, desfazer não desfazia.
-- **Trade-off**: votar "correto" num valor pela lista de sugestões não tira o voto do outro; só a sugestão (`PATCH`) troca o apoio.
+- **Trade-off**: a regra vale também para o voto "correto" pela lista de sugestões (ele tira o voto "correto" do mesmo escritório nos outros valores do campo); o escritório não consegue apoiar dois valores do mesmo campo ao mesmo tempo.
 - **Scope**: `apps/api/src/modules/case/court-division.service.ts`.
 - **Date**: 2026-11-30
 - **Status**: active

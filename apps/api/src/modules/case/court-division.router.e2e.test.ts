@@ -348,6 +348,24 @@ describe('contatos das varas (VAR-01, VAR-02, AD-151)', () => {
       expect(await suggestionsOf(b, id)).toHaveLength(2);
     });
 
+    it('voto correto pela lista tira o voto do outro valor do mesmo campo', async () => {
+      const { a, id } = await setup();
+      await a
+        .as(request(app).patch(`/court-divisions/${id}`))
+        .send({ phones: '(11) 4000-0000' })
+        .expect(200);
+      const old = (await suggestionsOf(a, id)).find((item) => item.value === '(11) 3000-0000') as Suggestion;
+      const back = await a
+        .as(request(app).put(`/court-divisions/${id}/suggestions/${old.id}/vote`))
+        .send({ correct: true });
+      expect(back.status).toBe(200);
+      expect(back.body.data.phones).toBe('(11) 3000-0000');
+      const listed = await suggestionsOf(a, id);
+      expect(listed.find((item) => item.value === '(11) 4000-0000')).toMatchObject({ score: 0 });
+      expect(listed.filter((item) => item.myVote === true)).toHaveLength(1);
+      expect(listed.find((item) => item.myVote === true)?.value).toBe('(11) 3000-0000');
+    });
+
     it('escritório que volta ao valor anterior tira o voto do que tinha sugerido', async () => {
       const { a, b, id } = await setup();
       await a

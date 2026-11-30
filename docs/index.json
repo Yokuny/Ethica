@@ -2937,7 +2937,7 @@
     },
     {
       "id": "AD-325",
-      "decisao": "Nas sugestões da vara (AD-321), um escritório apoia um valor por campo: ao sugerir um valor, os votos \"correto\" dele nos outros valores do m",
+      "decisao": "Nas sugestões da vara (AD-321), um escritório apoia um valor por campo: ao sugerir um valor ou votar \"correto\" nele pela lista, os votos \"co",
       "data": "2026-11-30",
       "status": "active"
     }

@@ -64,6 +64,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-11-30 — Voto "correto" pela lista de sugestões também troca o valor apoiado pelo escritório (AD-325): tira o voto "correto" dele nos outros valores do campo e recalcula o vencedor.
 - 2026-11-30 — Sem script de fusão: o sistema não foi lançado e a produção tem contas de teste, então os dados de produção são ajustados direto (decisão do usuário).
 - 2026-11-30 — Revisão final da etapa 1: matriz de permissões gravada com módulo que não existe mais perde o módulo em vez de derrubar a sessão (`effectivePermissions`, `packages/contracts/src/schemas/permission.schema.ts`); um escritório apoia um valor por campo (AD-325), então sugerir um valor tira o voto "correto" dele dos outros valores do campo (voltar ao valor anterior volta de fato); a planilha grava a `observacoes` de vara já cadastrada como nota de quem importou se ele ainda não tem nota lá; a fusão recusa o `--apply` com grupos de esfera diferente sem `--accept-court-type-conflicts`; o contato da vara no detalhe do serviço filtra também pela esfera, porque o serviço não tem UF.
 

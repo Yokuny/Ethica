@@ -141,6 +141,13 @@ export const voteSuggestion = async (
   const suggestions = await courtDivisionRepository.findSuggestions(id);
   const target = suggestions.find((item) => item.id === suggestionId);
   if (!target) throw new CustomError('not_found', 404);
+  // An office backs one value per field: a correct vote replaces its correct vote on the other values.
+  if (correct) {
+    for (const item of suggestions) {
+      if (item.field === target.field && item !== target)
+        item.votes = item.votes.filter((vote) => vote.Tenant !== tenantId || !vote.correct);
+    }
+  }
   target.votes = castVote(target.votes, tenantId, correct);
   return applySuggestions(division, suggestions, [target.field]);
 };
