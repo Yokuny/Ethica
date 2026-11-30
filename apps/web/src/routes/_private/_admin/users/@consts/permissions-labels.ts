@@ -22,7 +22,7 @@ export const PERMISSION_ACTION_KEY: Record<PermissionAction, string> = {
 
 // Prospecting reads `create` as closing a lead and `delete` as discarding it.
 export const permissionActionKey = (module: PermissionModule, action: PermissionAction): string => {
-  if (module === 'prospecting' && action === 'create') return 'permission_close';
-  if (module === 'prospecting' && action === 'delete') return 'permission_discard';
+  if (module === 'prospecting' && action === 'create') return 'close';
+  if (module === 'prospecting' && action === 'delete') return 'discard';
   return PERMISSION_ACTION_KEY[action];
 };
