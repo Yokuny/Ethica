@@ -25,6 +25,10 @@ export type { CourtProcessDocument } from './models/court-process.model.js';
 export { CourtProcess } from './models/court-process.model.js';
 export type { CourtSyncDayDocument } from './models/court-sync-day.model.js';
 export { CourtSyncDay } from './models/court-sync-day.model.js';
+export type { DjenPublicationDocument, DjenSide } from './models/djen-publication.model.js';
+export { DjenPublication } from './models/djen-publication.model.js';
+export type { DjenReadDayDocument } from './models/djen-read-day.model.js';
+export { DJEN_READ_STATUSES, DjenReadDay } from './models/djen-read-day.model.js';
 export type { InspectionDocument, InspectionMediaDocument } from './models/inspection.model.js';
 export { Inspection } from './models/inspection.model.js';
 export type { InviteDocument, InviteStatus } from './models/invite.model.js';
@@ -37,6 +41,8 @@ export type { PartyDocument } from './models/party.model.js';
 export { Party } from './models/party.model.js';
 export type { PasskeyDocument } from './models/passkey.model.js';
 export { Passkey } from './models/passkey.model.js';
+export type { ProspectProcessDocument } from './models/prospect-process.model.js';
+export { ProspectProcess } from './models/prospect-process.model.js';
 export type { PushSubscriptionDocument } from './models/push-subscription.model.js';
 export { PushSubscription } from './models/push-subscription.model.js';
 export type { ReportDocument, ReportMediaDocument, ReportSectionDocument } from './models/report.model.js';
@@ -111,12 +117,15 @@ import { CourtDivisionNote } from './models/court-division-note.model.js';
 import { CourtDivisionSuggestion } from './models/court-division-suggestion.model.js';
 import { CourtProcess } from './models/court-process.model.js';
 import { CourtSyncDay } from './models/court-sync-day.model.js';
+import { DjenPublication } from './models/djen-publication.model.js';
+import { DjenReadDay } from './models/djen-read-day.model.js';
 import { Inspection } from './models/inspection.model.js';
 import { Invite } from './models/invite.model.js';
 import { Notification } from './models/notification.model.js';
 import { NotificationDelivery } from './models/notification-delivery.model.js';
 import { Party } from './models/party.model.js';
 import { Passkey } from './models/passkey.model.js';
+import { ProspectProcess } from './models/prospect-process.model.js';
 import { PushSubscription } from './models/push-subscription.model.js';
 import { Report } from './models/report.model.js';
 import { RetiredServiceOrder, ServiceOrderSequence } from './models/service-order.model.js';
@@ -155,6 +164,9 @@ export const syncIndexes = async (): Promise<void> => {
     Report.createIndexes(),
     Template.createIndexes(),
     Inspection.createIndexes(),
+    DjenPublication.createIndexes(),
+    ProspectProcess.createIndexes(),
+    DjenReadDay.createIndexes(),
   ]);
 };
 
@@ -166,5 +178,8 @@ export const syncWorkerIndexes = async (): Promise<void> => {
     CourtProcess.createIndexes(),
     CaseCourtSync.createIndexes(),
     CourtSyncDay.createIndexes(),
+    DjenPublication.createIndexes(),
+    ProspectProcess.createIndexes(),
+    DjenReadDay.createIndexes(),
   ]);
 };

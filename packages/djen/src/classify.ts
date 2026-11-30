@@ -1,28 +1,7 @@
 // Rule-based reading of a DJEN publication (text already cleaned): stage, specialty, experts and lawyers' side.
 // Patterns run on text folded to lowercase without accents. Terms: .specs/features/prospeccao-djen/termos-especialidades.md.
+import type { ProspectStage, Specialty } from '@ethica/contracts';
 import type { DjenItem } from './client.js';
-
-export type ProspectStage =
-  | 'nomination'
-  | 'reserve_list'
-  | 'examination_ordered'
-  | 'examination_scheduled'
-  | 'report_filed'
-  | 'expert_replaced';
-
-export type Specialty =
-  | 'occupational_safety'
-  | 'medical'
-  | 'accounting'
-  | 'civil_construction'
-  | 'real_estate_appraisal'
-  | 'handwriting'
-  | 'mechanical_electrical'
-  | 'traffic_accident'
-  | 'psychology_social'
-  | 'dentistry'
-  | 'forensic_it'
-  | 'physiotherapy';
 
 export type Classification = {
   stages: ProspectStage[];

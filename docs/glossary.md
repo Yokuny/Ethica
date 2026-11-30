@@ -33,6 +33,11 @@ Termos de domínio usados no código, na interface e nos documentos. A coluna **
 | Movimentação do tribunal | `courtMovement` (`CourtProcess.movements`) | Movimento do processo no Datajud (código TPU, nome, data e complementos); não se confunde com a movimentação do serviço (`movement`). |
 | Acompanhamento do serviço no tribunal | `CaseCourtSync` | Linha de base por serviço: os movimentos já vistos, para só o novo virar aviso. Sem `baselineAt`, o processo foi consultado e não encontrado no tribunal. |
 | Dia de acompanhamento | `CourtSyncDay` | O que a consulta diária ao tribunal fez por um escritório num dia: processos da rodada, os que tiveram resposta (encontrados ou não), movimentações novas e avisos criados. Alimenta o painel da Automação. |
+| Publicação do DJEN | `DjenPublication` (worker, global) | Comunicação do Diário de Justiça Eletrônico lida pela rotina, com o texto limpo, a etapa, a especialidade, os peritos e as partes; igual para todo escritório e única por `djenId`. |
+| Processo prospectado | `ProspectProcess` (worker, global) | Processo visto no DJEN com as etapas que as publicações dele atingiram; um por número de processo. |
+| Leitura do dia | `DjenReadDay` | O que a leitura diária do DJEN fez num dia: por tribunal, publicações lidas e guardadas, se bateu no limite, e as sem vara. Estado `done`, `partial` ou `blocked`. |
+| Etapa da prospecção | `ProspectStage` / `PROSPECT_STAGES` | Ponto do processo que a publicação revela: nomeação, lista de reserva, perícia determinada, perícia agendada, laudo entregue, perito substituído. |
+| Especialidade | `Specialty` / `SPECIALTIES` | Área técnica da perícia deduzida do texto da publicação (segurança do trabalho, médica, contábil…). |
 | Fila do worker | `WorkerJob` | Tarefa de fundo do `apps/worker`, com prioridade, retry e trava por janela (AD-267). |
 | Entrega de notificação | `NotificationDelivery` | Trava de envio por pessoa, canal e chave (consolidado do dia ou imediato), contra envio em dobro. |
 | Honorários propostos | `proposedFeesCents` | Proposta do perito. |

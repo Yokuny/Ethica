@@ -1,5 +1,6 @@
+import type { Specialty } from '@ethica/contracts';
 import { describe, expect, it } from 'vitest';
-import { classify, expertNames, isRelevant, lawyerSides, oabKey, type Specialty } from './classify.js';
+import { classify, expertNames, isRelevant, lawyerSides, oabKey } from './classify.js';
 import type { DjenItem } from './client.js';
 
 // Every text here is synthetic: invented names, numbers and processes.
