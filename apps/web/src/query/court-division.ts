@@ -7,7 +7,7 @@ import type {
 } from '@ethica/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
-import { del, get, patch, post, sendFile } from '../lib/api/client.api.js';
+import { get, patch, post, sendFile } from '../lib/api/client.api.js';
 import { t } from '../lib/helpers/translate.helper.js';
 
 // Mirrors CourtDivisionRecord of apps/api/src/modules/case/court-division.schema.ts (AD-151).
@@ -84,16 +84,6 @@ export const updateCourtDivisionMutation = (
 ): UseMutationOptions<CourtDivisionRecord, Error, { id: string; data: UpdateCourtDivision }> => ({
   mutationFn: async ({ id, data }) =>
     unwrap(await patch<CourtDivisionRecord>(`/court-divisions/${id}`, data), 'save_error'),
-  onSuccess: () => refresh(queryClient),
-});
-
-export const deleteCourtDivisionMutation = (
-  queryClient: QueryClient,
-): UseMutationOptions<void, Error, { id: string }> => ({
-  mutationFn: async ({ id }) => {
-    const res = await del<never>(`/court-divisions/${id}`);
-    if (!res.success) throw new Error(res.message ?? t('remove_error'));
-  },
   onSuccess: () => refresh(queryClient),
 });
 

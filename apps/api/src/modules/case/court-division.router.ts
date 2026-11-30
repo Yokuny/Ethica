@@ -56,6 +56,5 @@ export const createCourtDivisionRouter = (deps: CaseRouterDeps): Router => {
     validBody(updateCourtDivisionSchema),
     courtDivisionController.updateCourtDivision,
   );
-  router.delete('/:id', ...guard, can('court_divisions', 'delete'), byId, courtDivisionController.deleteCourtDivision);
   return router;
 };

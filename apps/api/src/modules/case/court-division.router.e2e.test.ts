@@ -112,10 +112,12 @@ describe('contatos das varas (VAR-01, VAR-02, AD-151)', () => {
       .send({ phones: '(11) 3111-1111', email: '' });
     expect(edited.body.data.phones).toBe('(11) 3111-1111');
     expect(edited.body.data).not.toHaveProperty('email');
+  });
 
-    const other = await seedSession(['admin']);
-    await other.as(request(app).delete(`/court-divisions/${id}`)).expect(404);
-    await admin.as(request(app).delete(`/court-divisions/${id}`)).expect(200);
+  it('não exclui vara', async () => {
+    const admin = await seedSession(['admin']);
+    const created = await admin.as(request(app).post('/court-divisions')).send(DIVISION).expect(201);
+    await admin.as(request(app).delete(`/court-divisions/${created.body.data.id}`)).expect(404);
   });
 
   it('planilha: cria, ignora a já cadastrada e recusa a linha inválida com a coluna', async () => {

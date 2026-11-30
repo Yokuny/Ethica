@@ -786,7 +786,6 @@ const translations: Record<string, string> = {
   no_court_divisions_yet_description: 'Cadastre as varas com que você trabalha ou importe uma planilha.',
   new_court_division: 'Nova vara',
   edit_court_division: 'Editar vara',
-  remove_court_division_question: 'Excluir esta vara?',
   court_divisions_import_description:
     'Baixe o modelo, preencha uma vara por linha (justiça: trabalho, cível ou federal) e envie. Vara já cadastrada na mesma cidade é ignorada.',
   court_division_notes_placeholder: 'Ex.: horário do balcão, nome do diretor de secretaria',

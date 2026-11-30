@@ -53,10 +53,6 @@ export const updateCourtDivision = async (
   }
 };
 
-export const deleteCourtDivision = async (tenantId: string, id: string): Promise<void> => {
-  if (!(await courtDivisionRepository.remove(tenantId, id))) throw new CustomError('not_found', 404);
-};
-
 // Spreadsheet column of each field, to say where a rejected row is wrong.
 const COLUMN_OF: Record<string, CourtDivisionCsvColumn> = {
   courtType: 'justica',

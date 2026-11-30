@@ -8,12 +8,11 @@ import type { CourtDivisionRecord } from '@/query/court-division.js';
 type CourtDivisionsTableProps = {
   data: CourtDivisionRecord[];
   onEdit?: (division: CourtDivisionRecord) => void;
-  onRemove?: (division: CourtDivisionRecord) => void;
 };
 
 // The API returns the whole filtered list (AD-151), so there is no pagination; the row opens the edit form.
-export function CourtDivisionsTable({ data, onEdit, onRemove }: CourtDivisionsTableProps) {
-  const hasActions = Boolean(onEdit || onRemove);
+export function CourtDivisionsTable({ data, onEdit }: CourtDivisionsTableProps) {
+  const hasActions = Boolean(onEdit);
   return (
     <Table>
       <TableHeader>
@@ -52,11 +51,6 @@ export function CourtDivisionsTable({ data, onEdit, onRemove }: CourtDivisionsTa
               <TableCell>
                 <TableRowActions label={t('actions')}>
                   {onEdit && <TableRowAction onClick={() => onEdit(division)}>{t('edit')}</TableRowAction>}
-                  {onRemove && (
-                    <TableRowAction variant="destructive" onClick={() => onRemove(division)}>
-                      {t('remove')}
-                    </TableRowAction>
-                  )}
                 </TableRowActions>
               </TableCell>
             )}

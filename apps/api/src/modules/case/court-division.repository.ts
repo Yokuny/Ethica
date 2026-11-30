@@ -80,9 +80,3 @@ export const update = async (
     ).lean();
     return doc ? toRecord(doc) : null;
   });
-
-export const remove = async (tenantId: string, id: string): Promise<boolean> =>
-  withDbTiming('courtDivision.remove', async () => {
-    const result = await CourtDivision.deleteOne(tenantScoped({ Tenant: tenantId, _id: id }));
-    return result.deletedCount === 1;
-  });

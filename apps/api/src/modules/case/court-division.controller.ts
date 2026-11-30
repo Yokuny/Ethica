@@ -25,11 +25,6 @@ export const updateCourtDivision = async (req: Request, res: Response): Promise<
   res.json(respObj({ data: await courtDivisionService.updateCourtDivision(tenantOf(req), id(req), req.body) }));
 };
 
-export const deleteCourtDivision = async (req: Request, res: Response): Promise<void> => {
-  await courtDivisionService.deleteCourtDivision(tenantOf(req), id(req));
-  res.json(respObj({ message: 'removed_successfully' }));
-};
-
 export const importCsv = async (req: Request, res: Response): Promise<void> => {
   res.json(respObj({ data: await courtDivisionService.importCsv(tenantOf(req), req.body as string) }));
 };

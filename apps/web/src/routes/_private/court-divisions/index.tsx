@@ -1,17 +1,15 @@
 import { Button } from '@ethica/ui/components/button';
 import { DropdownMenuItem } from '@ethica/ui/components/dropdown-menu';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
 import { useState } from 'react';
-import { toast } from 'sonner';
-import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { DataTable } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { PageMenu } from '@/components/page-menu.js';
 import { t } from '@/lib/helpers/translate.helper.js';
-import { type CourtDivisionRecord, courtDivisionsQuery, deleteCourtDivisionMutation } from '@/query/court-division.js';
+import { type CourtDivisionRecord, courtDivisionsQuery } from '@/query/court-division.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { CourtDivisionForm } from './@components/court-division-form.js';
 import { CourtDivisionsImportDialog } from './@components/court-divisions-import-dialog.js';
@@ -27,23 +25,17 @@ const normalize = (text: string) =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase();
 
-type Dialog =
-  | { kind: 'form'; division?: CourtDivisionRecord }
-  | { kind: 'remove'; division: CourtDivisionRecord }
-  | { kind: 'import' };
+type Dialog = { kind: 'form'; division?: CourtDivisionRecord } | { kind: 'import' };
 
 // Contact book of court divisions (VAR-01): filter state and city and see the contacts.
 export function CourtDivisionsPage() {
   const search = useSearch({ strict: false }) as CourtDivisionsSearch;
   const navigate = useNavigate({ from: '/court-divisions/' });
-  const queryClient = useQueryClient();
   const session = useQuery(sessionQuery).data;
   const query = useQuery(courtDivisionsQuery({ state: search.state, city: search.city, courtType: search.courtType }));
-  const removal = useMutation(deleteCourtDivisionMutation(queryClient));
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const canCreate = Boolean(session && can(session, 'court_divisions', 'create'));
   const canUpdate = Boolean(session && can(session, 'court_divisions', 'update'));
-  const canDelete = Boolean(session && can(session, 'court_divisions', 'delete'));
   const filtering = [search.q, search.state, search.city, search.courtType].some(Boolean);
   const items = (query.data ?? []).filter((item) => !search.q || normalize(item.name).includes(normalize(search.q)));
 
@@ -90,28 +82,12 @@ export function CourtDivisionsPage() {
             <CourtDivisionsTable
               data={items}
               onEdit={canUpdate ? (division) => setDialog({ kind: 'form', division }) : undefined}
-              onRemove={canDelete ? (division) => setDialog({ kind: 'remove', division }) : undefined}
             />
           )}
         </DataTable>
       </CardContent>
       {dialog?.kind === 'form' && <CourtDivisionForm division={dialog.division} onClose={() => setDialog(null)} />}
       {dialog?.kind === 'import' && <CourtDivisionsImportDialog onClose={() => setDialog(null)} />}
-      {dialog?.kind === 'remove' && (
-        <ConfirmDialog
-          title={t('remove_court_division_question')}
-          description={dialog.division.name}
-          confirmLabel={t('remove')}
-          pending={removal.isPending}
-          onClose={() => setDialog(null)}
-          onConfirm={() =>
-            removal.mutate(
-              { id: dialog.division.id },
-              { onSuccess: () => setDialog(null), onError: (error) => toast.error(error.message) },
-            )
-          }
-        />
-      )}
     </Card>
   );
 }
