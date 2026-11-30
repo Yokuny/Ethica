@@ -39,6 +39,7 @@ export const acceptInvite = async (token: string, data: AcceptInvite): Promise<{
       tenant: invite.tenant,
       role: invite.role,
       permissions: invite.permissions,
+      practice: data.practice,
     })
     .catch((e: unknown) => {
       if ((e as { code?: unknown }).code === 11000) throw new CustomError('email_already_registered', 409);

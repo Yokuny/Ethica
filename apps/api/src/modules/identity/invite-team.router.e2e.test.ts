@@ -78,6 +78,7 @@ describe('EQP — convites do admin do tenant', () => {
     });
     counter += 1;
     const user = await User.create({
+      practice: 'court_expert',
       name: `Pessoa ${counter}`,
       email: `person-${counter}@empresa.com`,
       Tenant: tenant._id,
@@ -237,7 +238,7 @@ describe('EQP — convites do admin do tenant', () => {
     const accepted = await request(app)
       .post(`/invites/${token}/accept`)
       .set('User-Agent', DEVICE)
-      .send({ name: 'Operador convidado' });
+      .send({ name: 'Operador convidado', practice: 'none' });
     expect(accepted.status).toBe(201);
     const member = await User.findOne({ email: 'accepted-operator@example.com' }).lean();
     expect(member?.role).toEqual(['operator']);

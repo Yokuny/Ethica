@@ -8,7 +8,7 @@ import {
   signupSchema,
   tenantDocumentSchema,
 } from './schemas/access.schema.js';
-import { updateAvatarSchema, updateProfileSchema } from './schemas/account.schema.js';
+import { practiceSchema, updateAvatarSchema, updateProfileSchema } from './schemas/account.schema.js';
 import { listActivityLogQuerySchema } from './schemas/activityLog.schema.js';
 import { createAppointmentSchema, updateAppointmentSchema } from './schemas/appointment.schema.js';
 import { billingPaymentQuerySchema, billingPaySchema } from './schemas/billing.schema.js';
@@ -105,6 +105,7 @@ export const schemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }> = 
   { name: 'createInviteSchema', schema: createInviteSchema },
   { name: 'acceptInviteSchema', schema: acceptInviteSchema },
   { name: 'updateProfileSchema', schema: updateProfileSchema },
+  { name: 'practiceSchema', schema: practiceSchema },
   { name: 'updateAvatarSchema', schema: updateAvatarSchema },
   { name: 'accessKeyRequestSchema', schema: accessKeyRequestSchema },
   { name: 'accessKeyVerifySchema', schema: accessKeyVerifySchema },

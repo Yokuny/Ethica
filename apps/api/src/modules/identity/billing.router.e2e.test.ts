@@ -98,7 +98,13 @@ describe('billing routes (AD-230)', () => {
       status: 'active',
       accessUntil: new Date(),
     });
-    const user = await User.create({ name: 'Pessoa', email: `p${counter}@nova.com`, Tenant: tenant._id, role });
+    const user = await User.create({
+      practice: 'court_expert',
+      name: 'Pessoa',
+      email: `p${counter}@nova.com`,
+      Tenant: tenant._id,
+      role,
+    });
     const raw = jwt.sign({ user: user.id, jti: crypto.randomUUID() }, env.SESSION_JWT_SECRET);
     await Session.create({
       user: user.id,

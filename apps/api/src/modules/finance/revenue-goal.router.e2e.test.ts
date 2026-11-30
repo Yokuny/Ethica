@@ -24,7 +24,13 @@ const seedTenant = async () => {
 };
 const seedSession = async (tenantId: TenantDocument['_id'], role: Role[]) => {
   counter += 1;
-  const user = await User.create({ name: `Pessoa ${counter}`, email: `meta-${counter}@x.com`, Tenant: tenantId, role });
+  const user = await User.create({
+    practice: 'court_expert',
+    name: `Pessoa ${counter}`,
+    email: `meta-${counter}@x.com`,
+    Tenant: tenantId,
+    role,
+  });
   const raw = jwt.sign({ user: user.id, jti: crypto.randomUUID() }, env.SESSION_JWT_SECRET);
   await Session.create({
     user: user.id,

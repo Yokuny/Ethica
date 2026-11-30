@@ -1,4 +1,4 @@
-import type { PasskeyView, UpdateAvatar, UpdateProfile } from '@ethica/contracts';
+import type { PasskeyView, Practice, UpdateAvatar, UpdateProfile } from '@ethica/contracts';
 import { idSchema, updateAvatarSchema, updateProfileSchema } from '@ethica/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
@@ -12,6 +12,8 @@ export type AccountRouterDeps = { validToken: RequestHandler };
 // missing when the person has no photo. DOC-01: professional data, missing when empty.
 export type AccountView = {
   name: string;
+  // AD-322: always there for a user; missing only on the registered signatory of a report (not a user).
+  practice?: Practice;
   avatar?: string;
   cpf?: string;
   professionalRegistration?: string;

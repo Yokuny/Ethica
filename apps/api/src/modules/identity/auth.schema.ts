@@ -3,6 +3,7 @@ import type {
   DeviceKind,
   PasskeyResponse,
   Permissions,
+  Practice,
   Signup,
   TenantUser,
   UpdatePermissions,
@@ -20,7 +21,16 @@ import type { MailProvider } from '@ethica/mail';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 
-export type { AccessKeyVerify, DeviceKind, PasskeyResponse, Permissions, Signup, TenantUser, UpdatePermissions };
+export type {
+  AccessKeyVerify,
+  DeviceKind,
+  PasskeyResponse,
+  Permissions,
+  Practice,
+  Signup,
+  TenantUser,
+  UpdatePermissions,
+};
 // MOD-08: input schemas and module types in a single place.
 export {
   accessKeyRequestSchema,
@@ -53,7 +63,7 @@ export type UserForSignin = {
 };
 
 // `avatar`: versioned photo path (ACC-06), missing without a photo.
-export type UserView = { id: string; name: string; email: string; avatar?: string };
+export type UserView = { id: string; name: string; email: string; practice: Practice; avatar?: string };
 
 // `automationUntil`: the Automação Datajud is on until this instant (AD-275); absent = without the module.
 export type TenantView = { id: string; name: string; status: string; automationUntil?: string };
@@ -86,6 +96,7 @@ export type UserDirectoryEntry = {
   // Effective matrix (AD-137): admin with everything, member with the saved one or the profile preset.
   permissions: Permissions;
   active: boolean;
+  practice: Practice;
   // ISO 8601 (UTC): when the person joined the team.
   createdAt: string;
   avatar?: string;

@@ -141,6 +141,7 @@ describe('AuthPage', () => {
         name: 'Nova Perita',
         officeName: 'Perícias Nova',
         document: '11222333000181',
+        practice: 'court_expert',
       }),
     );
     await activateDevice(user);

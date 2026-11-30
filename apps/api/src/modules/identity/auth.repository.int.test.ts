@@ -13,6 +13,7 @@ const baseUser = (tenant: string, overrides: Partial<Record<string, unknown>> = 
   email: `user-${randomId()}@empresa.com`,
   Tenant: tenant,
   role: ['operator'] as Role[],
+  practice: 'court_expert' as const,
   ...overrides,
 });
 

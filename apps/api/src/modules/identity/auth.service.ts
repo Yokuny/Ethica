@@ -152,6 +152,7 @@ export const signup = async (data: Signup): Promise<{ passkeyToken: string }> =>
     name: data.name,
     officeName: data.officeName,
     document: data.document,
+    practice: data.practice,
   });
   return { passkeyToken: passkeyTicket(user.id) };
 };

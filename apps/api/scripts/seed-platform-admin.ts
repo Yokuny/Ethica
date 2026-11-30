@@ -13,7 +13,7 @@ const run = async (): Promise<void> => {
 
   await User.findOneAndUpdate(
     { email: email.toLowerCase().trim() },
-    { name, email, isPlatformAdmin: true, role: [], active: true },
+    { name, email, isPlatformAdmin: true, role: [], active: true, practice: 'none' },
     { upsert: true, setDefaultsOnInsert: true },
   );
 

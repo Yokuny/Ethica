@@ -1,3 +1,4 @@
+import type { Practice } from '@ethica/contracts';
 import { isTenantOpen, Passkey, Session, Tenant, tenantScoped, User } from '@ethica/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { AccountView, FeedOwner, PasskeyView, UpdateProfile } from './account.schema.js';
@@ -6,12 +7,13 @@ import { avatarPath } from './user.avatar.js';
 // Tenant and user always come from the session (AD-010): every filter is the person themselves.
 const own = (tenantId: string, userId: string) => tenantScoped({ Tenant: tenantId, _id: userId });
 
-const ACCOUNT_FIELDS = 'name avatarUpdatedAt cpf professionalRegistration education';
+const ACCOUNT_FIELDS = 'name practice avatarUpdatedAt cpf professionalRegistration education';
 
 const toAccountView = (
   doc: {
     _id: { toString(): string };
     name: string;
+    practice: Practice;
     avatarUpdatedAt?: Date;
     cpf?: string;
     professionalRegistration?: string;
@@ -21,6 +23,7 @@ const toAccountView = (
   doc
     ? {
         name: doc.name,
+        practice: doc.practice,
         ...(doc.avatarUpdatedAt ? { avatar: avatarPath(doc._id.toString(), doc.avatarUpdatedAt) } : {}),
         ...(doc.cpf ? { cpf: doc.cpf } : {}),
         ...(doc.professionalRegistration ? { professionalRegistration: doc.professionalRegistration } : {}),

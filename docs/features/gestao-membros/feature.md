@@ -42,6 +42,7 @@ A definir no `tasks.md`.
 ## Histórico
 
 - 2026-11-01 — Spec criada (`.specs/features/gestao-membros/spec.md`).
+- 2026-11-30 — Atuação da pessoa (`practice`, AD-322) obrigatória no model, no cadastro, no aceite de convite e no perfil; sessão, perfil e diretório de usuários devolvem o campo (a tela vem na etapa seguinte).
 
 ## Referências
 

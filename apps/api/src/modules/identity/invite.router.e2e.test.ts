@@ -40,6 +40,7 @@ describe('invite routes (public)', () => {
     email?: string;
   }) => {
     const invitedBy = await User.create({
+      practice: 'court_expert',
       name: 'Root',
       email: `root-${params.token}@platform.com`,
       isPlatformAdmin: true,
@@ -116,7 +117,9 @@ describe('invite routes (public)', () => {
       const tenant = await seedTenant('Empresa Aceite');
       await seedInvite({ tenant: tenant.id, token: 'accept-1', email: 'novo@empresa.com' });
 
-      const res = await request(buildTestApp()).post('/invites/accept-1/accept').send({ name: 'Fulano Novo' });
+      const res = await request(buildTestApp())
+        .post('/invites/accept-1/accept')
+        .send({ name: 'Fulano Novo', practice: 'technical_assistant' });
 
       expect(res.status).toBe(201);
       expect(res.headers['set-cookie']).toBeUndefined();
@@ -127,6 +130,7 @@ describe('invite routes (public)', () => {
       expect(user?.name).toBe('Fulano Novo');
       expect(user?.Tenant?.toString()).toBe(tenant.id);
       expect(user?.role).toEqual(['admin']);
+      expect(user?.practice).toBe('technical_assistant');
 
       const invite = await Invite.findOne({ tokenHash: hashToken('accept-1') }).lean();
       expect(invite?.status).toBe('accepted');
@@ -138,13 +142,24 @@ describe('invite routes (public)', () => {
       expect(await Session.countDocuments({ user: user?._id })).toBe(0);
     });
 
+    it('responds 400 and creates no user without practice or with an invalid one (AD-322)', async () => {
+      const tenant = await seedTenant();
+      await seedInvite({ tenant: tenant.id, token: 'no-practice', email: 'sematuacao@empresa.com' });
+
+      for (const body of [{ name: 'Fulano' }, { name: 'Fulano', practice: 'judge' }]) {
+        const res = await request(buildTestApp()).post('/invites/no-practice/accept').send(body);
+        expect(res.status).toBe(400);
+      }
+      expect(await User.countDocuments({ email: 'sematuacao@empresa.com' })).toBe(0);
+    });
+
     it('responds 400 and creates no user when a password is still sent (AD-155)', async () => {
       const tenant = await seedTenant();
       await seedInvite({ tenant: tenant.id, token: 'with-password', email: 'curta@empresa.com' });
 
       const res = await request(buildTestApp())
         .post('/invites/with-password/accept')
-        .send({ name: 'Fulano', password: 'passwordSegura123' });
+        .send({ name: 'Fulano', practice: 'none', password: 'passwordSegura123' });
 
       expect(res.status).toBe(400);
       expect(await User.countDocuments({ email: 'curta@empresa.com' })).toBe(0);
@@ -155,10 +170,10 @@ describe('invite routes (public)', () => {
       await seedInvite({ tenant: tenant.id, token: 'reuso-1', email: 'reuso@empresa.com' });
       const app = buildTestApp();
 
-      const first = await request(app).post('/invites/reuso-1/accept').send({ name: 'Primeiro' });
+      const first = await request(app).post('/invites/reuso-1/accept').send({ name: 'Primeiro', practice: 'none' });
       expect(first.status).toBe(201);
 
-      const second = await request(app).post('/invites/reuso-1/accept').send({ name: 'Segundo' });
+      const second = await request(app).post('/invites/reuso-1/accept').send({ name: 'Segundo', practice: 'none' });
       expect(second.status).toBe(410);
       expect(await User.countDocuments({ email: 'reuso@empresa.com' })).toBe(1);
     });
@@ -169,8 +184,8 @@ describe('invite routes (public)', () => {
       const app = buildTestApp();
 
       const [res1, res2] = await Promise.all([
-        request(app).post('/invites/corrida-1/accept').send({ name: 'Corredor A' }),
-        request(app).post('/invites/corrida-1/accept').send({ name: 'Corredor B' }),
+        request(app).post('/invites/corrida-1/accept').send({ name: 'Corredor A', practice: 'none' }),
+        request(app).post('/invites/corrida-1/accept').send({ name: 'Corredor B', practice: 'none' }),
       ]);
 
       const statuses = [res1.status, res2.status].sort();

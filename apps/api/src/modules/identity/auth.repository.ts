@@ -1,4 +1,4 @@
-import { effectivePermissions } from '@ethica/contracts';
+import { effectivePermissions, type Practice } from '@ethica/contracts';
 import { AccessKey, Passkey, Session, Tenant, tenantScoped, User } from '@ethica/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type {
@@ -34,7 +34,9 @@ export const findUserById = async (userId: string): Promise<UserForSignin | null
 export const findUserView = async (userId: string): Promise<UserView | null> =>
   withDbTiming('auth.findUserView', async () => {
     const user = await User.findById(userId).lean();
-    return user ? { id: user._id.toString(), name: user.name, email: user.email, ...avatarOf(user) } : null;
+    return user
+      ? { id: user._id.toString(), name: user.name, email: user.email, practice: user.practice, ...avatarOf(user) }
+      : null;
   });
 
 export const findTenantView = async (tenantId: string): Promise<TenantView | null> =>
@@ -83,7 +85,7 @@ export const listUsers = async (tenantId: string, options: { activeOnly?: boolea
 export const listUserDirectory = async (tenantId: string): Promise<UserDirectoryEntry[]> =>
   withDbTiming('auth.listUserDirectory', async () => {
     const users = await User.find(tenantScoped({ Tenant: tenantId }))
-      .select('name email role permissions active createdAt avatarUpdatedAt')
+      .select('name email role permissions active practice createdAt avatarUpdatedAt')
       .sort({ name: 1 })
       .lean();
     return users.map((user) => ({
@@ -93,6 +95,7 @@ export const listUserDirectory = async (tenantId: string): Promise<UserDirectory
       role: user.role,
       permissions: effectivePermissions(user.role, user.permissions),
       active: user.active,
+      practice: user.practice,
       createdAt: user.createdAt.toISOString(),
       ...avatarOf(user),
     }));
@@ -209,6 +212,7 @@ export const createOfficeWithAdmin = async (data: {
   name: string;
   officeName: string;
   document: string;
+  practice: Practice;
 }): Promise<{ id: string; tenant: string }> =>
   withDbTiming('auth.createOfficeWithAdmin', async () => {
     // AD-230: no access until the first payment confirmed by Asaas.
@@ -223,6 +227,7 @@ export const createOfficeWithAdmin = async (data: {
       email: data.email,
       Tenant: tenant._id,
       role: ['admin'],
+      practice: data.practice,
     });
     return { id: user.id, tenant: tenant.id };
   });

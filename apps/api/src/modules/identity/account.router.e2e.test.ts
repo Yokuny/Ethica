@@ -79,6 +79,7 @@ describe('account routes (ACC-02..06)', () => {
     });
     counter += 1;
     const user = await User.create({
+      practice: 'court_expert',
       name: `Pessoa ${counter}`,
       email: `account-${counter}@empresa.com`,
       Tenant: tenant._id,
@@ -110,13 +111,45 @@ describe('account routes (ACC-02..06)', () => {
       .set('User-Agent', DEVICE)
       .send({ name: '  Ana Souza  ' });
     expect(res.status).toBe(200);
-    expect(res.body.data).toEqual({ name: 'Ana Souza' });
+    expect(res.body.data).toEqual({ name: 'Ana Souza', practice: 'court_expert' });
     expect((await User.findById(other.user.id).lean())?.name).toBe(other.user.name);
 
-    for (const body of [{ name: 'Al' }, { name: 'Ana', Tenant: other.tenant.id }, {}]) {
+    for (const body of [
+      { name: 'Al' },
+      { name: 'Ana', Tenant: other.tenant.id },
+      { name: 'Ana', practice: 'judge' },
+      { name: 'Ana', practice: '' },
+      {},
+    ]) {
       const bad = await request(app).patch('/me/profile').set('Cookie', cookie).set('User-Agent', DEVICE).send(body);
       expect(bad.status).toBe(400);
     }
+  });
+
+  it('PATCH /me/profile changes the practice of the caller only and the session returns it (AD-322)', async () => {
+    const { user } = await seedUser('77777777000108');
+    const other = await seedUser('77777777000107');
+    const app = buildTestApp();
+    const cookie = await cookieFor(user.id);
+
+    const res = await request(app)
+      .patch('/me/profile')
+      .set('Cookie', cookie)
+      .set('User-Agent', DEVICE)
+      .send({ name: 'Ana Souza', practice: 'none' });
+    expect(res.status).toBe(200);
+    expect(res.body.data.practice).toBe('none');
+    expect((await User.findById(other.user.id).lean())?.practice).toBe('court_expert');
+
+    const session = await request(app).get('/auth/session').set('Cookie', cookie).set('User-Agent', DEVICE);
+    expect(session.body.data.user.practice).toBe('none');
+
+    const kept = await request(app)
+      .patch('/me/profile')
+      .set('Cookie', cookie)
+      .set('User-Agent', DEVICE)
+      .send({ name: 'Ana Souza' });
+    expect(kept.body.data.practice).toBe('none');
   });
 
   it('GET/PATCH /me/profile keeps professional data (DOC-01) and clears an empty field', async () => {
@@ -132,6 +165,7 @@ describe('account routes (ACC-02..06)', () => {
     expect(saved.status).toBe(200);
     expect(saved.body.data).toEqual({
       name: 'Ana Souza',
+      practice: 'court_expert',
       cpf: '12345678909',
       professionalRegistration: 'CREA-SP 123',
       education: 'Eng. Segurança',
@@ -144,6 +178,7 @@ describe('account routes (ACC-02..06)', () => {
       .send({ name: 'Ana Souza', education: '' });
     expect(cleared.body.data).toEqual({
       name: 'Ana Souza',
+      practice: 'court_expert',
       cpf: '12345678909',
       professionalRegistration: 'CREA-SP 123',
     });
@@ -162,6 +197,7 @@ describe('account routes (ACC-02..06)', () => {
   it('PUT/DELETE /me/avatar stores the photo, exposes a versioned path and serves the bytes to the same tenant only', async () => {
     const { user } = await seedUser('77777777000104');
     const teammate = await User.create({
+      practice: 'court_expert',
       name: 'Colega',
       email: 'colega@empresa.com',
       Tenant: user.Tenant,
@@ -209,7 +245,7 @@ describe('account routes (ACC-02..06)', () => {
     }
 
     const removed = await request(app).delete('/me/avatar').set('Cookie', cookie).set('User-Agent', DEVICE);
-    expect(removed.body.data).toEqual({ name: user.name });
+    expect(removed.body.data).toEqual({ name: user.name, practice: 'court_expert' });
     expect((await request(app).get(avatar).set('Cookie', cookie).set('User-Agent', DEVICE)).status).toBe(404);
   });
 

@@ -10,6 +10,7 @@ describe('User model', () => {
     await User.init();
     const tenant = new mongoose.Types.ObjectId();
     await User.create({
+      practice: 'court_expert',
       name: 'Ana',
       email: 'Ana@Example.com',
       Tenant: tenant,
@@ -17,18 +18,38 @@ describe('User model', () => {
     });
 
     await expect(
-      User.create({ name: 'Ana 2', email: 'ana@example.com', Tenant: tenant, role: ['admin'] }),
+      User.create({
+        practice: 'court_expert',
+        name: 'Ana 2',
+        email: 'ana@example.com',
+        Tenant: tenant,
+        role: ['admin'],
+      }),
     ).rejects.toThrow();
   });
 
   it('fails schema validation when Tenant is absent and isPlatformAdmin is not true', async () => {
-    const user = new User({ name: 'Sem Tenant', email: 'sem-tenant@example.com', role: ['admin'] });
+    const user = new User({
+      practice: 'court_expert',
+      name: 'Sem Tenant',
+      email: 'sem-tenant@example.com',
+      role: ['admin'],
+    });
 
     await expect(user.validate()).rejects.toThrow();
   });
 
+  it('requires a practice from the list (AD-322)', async () => {
+    const data = { name: 'Sem Atuação', email: 'sem-atuacao@example.com', Tenant: new mongoose.Types.ObjectId() };
+
+    await expect(new User(data).validate()).rejects.toThrow();
+    await expect(new User({ ...data, practice: 'judge' }).validate()).rejects.toThrow();
+    await expect(new User({ ...data, practice: 'none' }).validate()).resolves.toBeUndefined();
+  });
+
   it('allows Tenant to be absent when isPlatformAdmin is true (AD-016)', async () => {
     const user = new User({
+      practice: 'court_expert',
       name: 'Admin da Plataforma',
       email: 'platform-admin@example.com',
       isPlatformAdmin: true,

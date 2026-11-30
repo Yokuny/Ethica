@@ -18,7 +18,7 @@ describe('accessKeyVerifySchema', () => {
 
 describe('signupSchema', () => {
   it('accepts a CPF or a CNPJ (AD-244), keeping only the digits', () => {
-    const base = { signupToken: 't', name: 'Ana Perita', officeName: 'Escritório Ana' };
+    const base = { signupToken: 't', name: 'Ana Perita', officeName: 'Escritório Ana', practice: 'court_expert' };
     expect(signupSchema.parse({ ...base, document: '12.345.678/0001-95' }).document).toBe('12345678000195');
     expect(signupSchema.parse({ ...base, document: '529.982.247-25' }).document).toBe('52998224725');
     // AD-230: Asaas refuses a document with wrong check digits, so sign-up refuses it first.

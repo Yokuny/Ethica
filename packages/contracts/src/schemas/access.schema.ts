@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { practiceSchema } from './account.schema.js';
 
 // ACE-01: login and sign-up start from the e-mail alone (AD-155).
 const emailSchema = z.string().trim().toLowerCase().email('e-mail inválido');
@@ -79,6 +80,7 @@ export const signupSchema = z
       .min(3, 'nome deve ter entre 3 e 120 caracteres')
       .max(120, 'nome deve ter entre 3 e 120 caracteres'),
     document: tenantDocumentSchema,
+    practice: practiceSchema,
   })
   .strict();
 

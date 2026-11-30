@@ -1,3 +1,4 @@
+import type { Practice } from '@ethica/contracts';
 import { Invite, transitionTenantStatus, User } from '@ethica/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { CreateInviteInput, InviteWithTenant, Permissions, Role } from './invite.schema.js';
@@ -57,6 +58,7 @@ export const createUserFromInvite = async (data: {
   tenant: string;
   role: Role;
   permissions?: Permissions;
+  practice: Practice;
 }): Promise<{ id: string }> =>
   withDbTiming('invite.createUserFromInvite', async () => {
     const user = await User.create({
@@ -65,6 +67,7 @@ export const createUserFromInvite = async (data: {
       Tenant: data.tenant,
       role: [data.role],
       permissions: data.permissions,
+      practice: data.practice,
     });
     return { id: user.id };
   });

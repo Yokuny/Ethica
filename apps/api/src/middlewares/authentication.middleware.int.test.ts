@@ -120,6 +120,7 @@ describe('createAuthMiddleware', () => {
   it('populates req.tenantUser from the database, ignoring role/tenant forged into the token payload (FND-05)', async () => {
     const tenant = await Tenant.create({ name: 'Empresa B', document: '22222222000102', status: 'active' });
     const user = await User.create({
+      practice: 'court_expert',
       name: 'Beatriz',
       email: 'beatriz@example.com',
       Tenant: tenant._id,
@@ -152,6 +153,7 @@ describe('createAuthMiddleware', () => {
   it('revokes every session of the user and logs only {event, userId} on session.device_mismatch — never the raw device or token (FND-06/AC2)', async () => {
     const tenant = await Tenant.create({ name: 'Empresa A', document: '11111111000101', status: 'active' });
     const user = await User.create({
+      practice: 'court_expert',
       name: 'Ana',
       email: 'ana@example.com',
       Tenant: tenant._id,
@@ -184,6 +186,7 @@ describe('createAuthMiddleware', () => {
   it('responds 401 and logs only {event, userId} on session.replay when the JWT is valid but no session exists', async () => {
     const tenant = await Tenant.create({ name: 'Empresa C', document: '33333333000103', status: 'active' });
     const user = await User.create({
+      practice: 'court_expert',
       name: 'Carlos',
       email: 'carlos@example.com',
       Tenant: tenant._id,
@@ -208,6 +211,7 @@ describe('createAuthMiddleware', () => {
   it('applies the same device check via the Authorization header when the cookie is absent (spec edge case)', async () => {
     const tenant = await Tenant.create({ name: 'Empresa D', document: '44444444000104', status: 'active' });
     const user = await User.create({
+      practice: 'court_expert',
       name: 'Duda',
       email: 'duda@example.com',
       Tenant: tenant._id,
@@ -257,6 +261,7 @@ describe('createAuthMiddleware', () => {
     it('throws 401 and logs only {event, userId} on session.replay when the JWT is valid but no Session exists', async () => {
       const tenant = await Tenant.create({ name: 'Empresa E', document: '55555555000105', status: 'active' });
       const user = await User.create({
+        practice: 'court_expert',
         name: 'Elis',
         email: 'elis@example.com',
         Tenant: tenant._id,
@@ -278,6 +283,7 @@ describe('createAuthMiddleware', () => {
     it('throws 401, revokes every session, and logs only {event, userId} on session.device_mismatch', async () => {
       const tenant = await Tenant.create({ name: 'Empresa F', document: '66666666000106', status: 'active' });
       const user = await User.create({
+        practice: 'court_expert',
         name: 'Fábio',
         email: 'fabio@example.com',
         Tenant: tenant._id,
@@ -300,6 +306,7 @@ describe('createAuthMiddleware', () => {
     it('throws CustomError(401, "invalid_session") when the User is inactive', async () => {
       const tenant = await Tenant.create({ name: 'Empresa G', document: '77777777000107', status: 'active' });
       const user = await User.create({
+        practice: 'court_expert',
         name: 'Gabriela',
         email: 'gabriela@example.com',
         Tenant: tenant._id,
@@ -317,6 +324,7 @@ describe('createAuthMiddleware', () => {
     it('returns a TenantUser built strictly from the database, ignoring role/tenant forged into the token payload (FND-05)', async () => {
       const tenant = await Tenant.create({ name: 'Empresa H', document: '88888888000108', status: 'active' });
       const user = await User.create({
+        practice: 'court_expert',
         name: 'Heitor',
         email: 'heitor@example.com',
         Tenant: tenant._id,

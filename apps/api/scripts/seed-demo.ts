@@ -142,6 +142,7 @@ const run = async (): Promise<void> => {
       email: `${role}@pericias.example.com`,
       Tenant: tenant._id,
       role: [role],
+      practice: 'court_expert' as const,
       // Permission matrix (AD-137): manager and operator with the profile preset; admin has everything.
       ...(role === 'admin' ? {} : { permissions: PROFILE_PERMISSIONS[role] }),
       // Professional data for documents (DOC-01).

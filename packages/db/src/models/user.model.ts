@@ -1,4 +1,10 @@
-import { type NotificationPreferences, PERMISSION_MODULES, type Permissions } from '@ethica/contracts';
+import {
+  type NotificationPreferences,
+  PERMISSION_MODULES,
+  type Permissions,
+  PRACTICES,
+  type Practice,
+} from '@ethica/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 export interface UserDocument {
@@ -29,6 +35,8 @@ export interface UserDocument {
   cpf?: string;
   professionalRegistration?: string;
   education?: string;
+  // AD-322: how the person works as a technician; required, changed only by themselves in the profile.
+  practice: Practice;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -47,6 +55,7 @@ const userSchema = new Schema<UserDocument>(
     role: { type: [String], enum: ['admin', 'manager', 'operator'], default: [] },
     isPlatformAdmin: { type: Boolean, default: false, required: true },
     active: { type: Boolean, default: true, required: true },
+    practice: { type: String, enum: PRACTICES, required: true },
     permissions: { type: permissionsSchemaDb, required: false },
     preferences: {
       type: new Schema(

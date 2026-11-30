@@ -51,6 +51,7 @@ describe('schemaRegistry', () => {
         'creaSchema',
         'emailSchema',
         'phoneSchema',
+        'practiceSchema',
         'createPartySchema',
         'updatePartySchema',
         'casePartyInputSchema',

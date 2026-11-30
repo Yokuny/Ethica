@@ -20,6 +20,7 @@ const seedSession = async () => {
     status: 'active',
   });
   const user = await User.create({
+    practice: 'court_expert',
     name: `Perito ${counter}`,
     email: `import-${counter}@x.com`,
     Tenant: tenant._id,

@@ -73,6 +73,7 @@ describe('preferences routes (ENR-03)', () => {
     });
     counter += 1;
     const user = await User.create({
+      practice: 'court_expert',
       name: `Pessoa ${counter}`,
       email: `person-${counter}@empresa.com`,
       Tenant: tenant._id,

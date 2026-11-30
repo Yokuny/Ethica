@@ -128,6 +128,7 @@ describe('auth routes', () => {
   const seedUser = async (overrides: { active?: boolean; role?: Role[] } = {}) => {
     const tenant = await Tenant.create({ name: 'Empresa Login', document: '55555555000191', status: 'active' });
     const user = await User.create({
+      practice: 'court_expert',
       name: 'Usuária Login',
       email: 'login@empresa.com',
       Tenant: tenant._id,
@@ -335,9 +336,13 @@ describe('auth routes', () => {
       expect(verified.status).toBe(200);
       const { signupToken } = verified.body.data as { signupToken: string };
 
-      const res = await request(app)
-        .post('/auth/signup')
-        .send({ signupToken, name: 'Nova Perita', officeName: 'Perícias Nova', document: '11.222.333/0001-81' });
+      const res = await request(app).post('/auth/signup').send({
+        signupToken,
+        name: 'Nova Perita',
+        officeName: 'Perícias Nova',
+        document: '11.222.333/0001-81',
+        practice: 'both',
+      });
       expect(res.status).toBe(201);
       expect(res.headers['set-cookie']).toBeUndefined();
       const registered = await createPasskey(app, res.body.data.passkeyToken);
@@ -356,20 +361,31 @@ describe('auth routes', () => {
         .set('Cookie', cookieOf(registered))
         .set('User-Agent', DEVICE);
       expect(session.body.data.tenant).toMatchObject({ name: 'Perícias Nova', status: 'active' });
-      expect(session.body.data.user).toMatchObject({ name: 'Nova Perita', email: 'nova@perita.com' });
+      expect(session.body.data.user).toMatchObject({ name: 'Nova Perita', email: 'nova@perita.com', practice: 'both' });
       expect(session.body.data.role).toEqual(['admin']);
 
       const twice = await request(app)
         .post('/auth/signup')
-        .send({ signupToken, name: 'Nova Perita', officeName: 'Outro', document: '44555666000181' });
+        .send({ signupToken, name: 'Nova Perita', officeName: 'Outro', document: '44555666000181', practice: 'both' });
       expect(twice.status).toBe(409);
       expect(twice.body.message).toBe('email_already_registered');
+    });
+
+    it('rejects a sign-up without practice or with a value out of the list (AD-322)', async () => {
+      const app = buildTestApp();
+      const signupToken = jwt.sign({ email: 'sem@atuacao.com', purpose: 'signup' }, env.SESSION_JWT_SECRET);
+      const base = { signupToken, name: 'Sem Atuação', officeName: 'Escritório', document: '66666666000191' };
+
+      for (const body of [base, { ...base, practice: '' }, { ...base, practice: 'judge' }]) {
+        expect((await request(app).post('/auth/signup').send(body)).status).toBe(400);
+      }
+      expect(await User.countDocuments({ email: 'sem@atuacao.com' })).toBe(0);
     });
 
     it('rejects a forged sign-up ticket and a document already in use', async () => {
       await seedUser();
       const app = buildTestApp();
-      const base = { name: 'Alguém', officeName: 'Escritório' };
+      const base = { name: 'Alguém', officeName: 'Escritório', practice: 'none' };
 
       const forged = await request(app)
         .post('/auth/signup')
@@ -406,7 +422,7 @@ describe('auth routes', () => {
       expect(res.status).toBe(200);
       expect(res.body.data).toEqual({
         tenant: { id: tenant.id, name: 'Empresa Renomeada', status: 'active' },
-        user: { id: user.id, name: 'Nome Atualizado', email: 'login@empresa.com' },
+        user: { id: user.id, name: 'Nome Atualizado', email: 'login@empresa.com', practice: 'court_expert' },
         role: ['manager'],
         permissions: PROFILE_PERMISSIONS.manager,
       });
@@ -471,6 +487,7 @@ describe('auth routes', () => {
     it('responds 200 with {id,name} for every User of the tenant, sorted by name, never another tenant', async () => {
       const { tenant, user: loginUser } = await seedUser();
       const ana = await User.create({
+        practice: 'court_expert',
         name: 'Ana',
         email: `ana-${randomId()}@empresa.com`,
         Tenant: tenant._id,
@@ -478,6 +495,7 @@ describe('auth routes', () => {
       });
       const otherTenant = await Tenant.create({ name: 'Outra Empresa', document: '55555555000200', status: 'active' });
       await User.create({
+        practice: 'court_expert',
         name: 'De Outro Tenant',
         email: `other-${randomId()}@empresa.com`,
         Tenant: otherTenant._id,
@@ -498,6 +516,7 @@ describe('auth routes', () => {
     it('lists only active users with ?active=true and rejects unknown query keys', async () => {
       const { tenant, user: loginUser } = await seedUser({ role: ['operator'] });
       const inactive = await User.create({
+        practice: 'court_expert',
         name: 'Ex Colaboradora',
         email: `ex-${randomId()}@empresa.com`,
         Tenant: tenant._id,
@@ -549,6 +568,7 @@ describe('auth routes', () => {
     it('responds 200 to an admin with name, email, role and active of every User of the tenant, never a password', async () => {
       const { tenant, user: admin } = await seedUser({ role: ['admin'] });
       const ana = await User.create({
+        practice: 'both',
         name: 'Ana',
         email: `ana-${randomId()}@empresa.com`,
         Tenant: tenant._id,
@@ -557,6 +577,7 @@ describe('auth routes', () => {
       });
       const otherTenant = await Tenant.create({ name: 'Outra Empresa', document: '55555555000200', status: 'active' });
       await User.create({
+        practice: 'court_expert',
         name: 'De Outro Tenant',
         email: `other-${randomId()}@empresa.com`,
         Tenant: otherTenant._id,
@@ -578,6 +599,7 @@ describe('auth routes', () => {
           role: ['operator'],
           permissions: PROFILE_PERMISSIONS.operator,
           active: false,
+          practice: 'both',
           createdAt: ana.createdAt.toISOString(),
         },
         {
@@ -587,6 +609,7 @@ describe('auth routes', () => {
           role: ['admin'],
           permissions: ALL_PERMISSIONS,
           active: true,
+          practice: 'court_expert',
           createdAt: admin.createdAt.toISOString(),
         },
       ]);
@@ -626,6 +649,7 @@ describe('auth routes', () => {
     it('grava a matriz do membro e a sessão dele passa a refleti-la', async () => {
       const { tenant, user: admin } = await seedUser({ role: ['admin'] });
       const member = await User.create({
+        practice: 'court_expert',
         name: 'Secretária',
         email: `sec-${randomId()}@empresa.com`,
         Tenant: tenant._id,
@@ -652,6 +676,7 @@ describe('auth routes', () => {
     it('recusa ajustar o admin (422), quem não é admin (403) e ação sem ver (400)', async () => {
       const { tenant, user: admin } = await seedUser({ role: ['admin'] });
       const manager = await User.create({
+        practice: 'court_expert',
         name: 'Gestor',
         email: `g-${randomId()}@empresa.com`,
         Tenant: tenant._id,

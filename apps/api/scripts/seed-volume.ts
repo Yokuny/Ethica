@@ -243,6 +243,7 @@ const run = async (): Promise<void> => {
         name,
         email: `${words(name).join('.')}${run.slice(-2)}@gmail.com`,
         role: [role],
+        practice: 'court_expert' as const,
         permissions: PROFILE_PERMISSIONS[role],
       };
     }),

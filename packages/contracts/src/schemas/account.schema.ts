@@ -1,5 +1,10 @@
 import { z } from 'zod';
 
+// Practice of the person (AD-322): required on every user; the first two are the case Practice of the glossary.
+export const PRACTICES = ['court_expert', 'technical_assistant', 'both', 'none'] as const;
+export type Practice = (typeof PRACTICES)[number];
+export const practiceSchema = z.enum(PRACTICES);
+
 // ACC-03: same name rule as the invite acceptance (acceptInvite.schema.ts).
 // DOC-01: professional data that goes on the technical documents; `''` clears the field.
 export const updateProfileSchema = z
@@ -16,6 +21,7 @@ export const updateProfileSchema = z
       .optional(),
     professionalRegistration: z.string().trim().max(60, 'registro inválido').optional(),
     education: z.string().trim().max(120, 'formação inválida').optional(),
+    practice: practiceSchema.optional(),
   })
   .strict();
 

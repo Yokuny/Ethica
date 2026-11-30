@@ -83,6 +83,7 @@ describe('platform routes', () => {
   describe('POST /platform/tenants', () => {
     it('creates a Tenant with status provisioned and returns its id for a platform admin (FND-01/AC1)', async () => {
       const admin = await User.create({
+        practice: 'court_expert',
         name: 'Root Admin',
         email: 'root@platform.com',
         isPlatformAdmin: true,
@@ -109,6 +110,7 @@ describe('platform routes', () => {
     it('responds 403 and creates nothing when the caller lacks isPlatformAdmin (FND-01/AC3)', async () => {
       const tenant = await Tenant.create({ name: 'Empresa Existente', document: '99999999000199', status: 'active' });
       const regularUser = await User.create({
+        practice: 'court_expert',
         name: 'Fulano',
         email: 'fulano@empresa.com',
         Tenant: tenant._id,
@@ -132,6 +134,7 @@ describe('platform routes', () => {
     const seedAdminAndTenant = async () => {
       const tenant = await Tenant.create({ name: 'Empresa Gamma', document: '33333333000133', status: 'provisioned' });
       const admin = await User.create({
+        practice: 'court_expert',
         name: 'Root Admin',
         email: `root-${tenant.id}@platform.com`,
         isPlatformAdmin: true,
@@ -229,6 +232,7 @@ describe('platform routes', () => {
     it('responds 409 when the invited e-mail already belongs to a user of this same Tenant (FND-01/AC4)', async () => {
       const { tenant, cookie } = await seedAdminAndTenant();
       await User.create({
+        practice: 'court_expert',
         name: 'Já Membro',
         email: 'jamembro@empresa.com',
         Tenant: tenant._id,
@@ -248,6 +252,7 @@ describe('platform routes', () => {
     it('responds 403 and creates nothing when the caller lacks isPlatformAdmin', async () => {
       const tenant = await Tenant.create({ name: 'Empresa Delta', document: '44444444000144', status: 'active' });
       const regularUser = await User.create({
+        practice: 'court_expert',
         name: 'Fulano',
         email: 'fulano2@empresa.com',
         Tenant: tenant._id,

@@ -37,7 +37,8 @@ export function useAccess(token?: string) {
   });
   const officeForm = useForm<OfficeForm>({
     resolver: zodResolver(officeFormSchema),
-    defaultValues: { name: '', officeName: '', document: '' },
+    // TEMPORARY (Task 2 replaces it with the practice select, no default): keeps the form submittable.
+    defaultValues: { name: '', officeName: '', document: '', practice: 'court_expert' },
   });
 
   const verify = useCallback(async (data: AccessKeyVerify): Promise<AccessStep> => {
