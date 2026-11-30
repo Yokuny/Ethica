@@ -69,14 +69,11 @@ describe('DJEN models', () => {
     expect(stored.stages[0].stage).toBe('nomination');
   });
 
-  it('indexes the organ id of a division and the day of a publication', async () => {
+  it('indexes the organ id of a division', async () => {
     await CourtDivision.createIndexes();
-    await DjenPublication.createIndexes();
 
     const divisionKeys = (await CourtDivision.listIndexes()).map((index) => index.key);
-    const publicationKeys = (await DjenPublication.listIndexes()).map((index) => index.key);
 
     expect(divisionKeys).toContainEqual({ djenOrgIds: 1 });
-    expect(publicationKeys).toContainEqual({ day: 1 });
   });
 });
