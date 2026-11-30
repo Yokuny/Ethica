@@ -143,7 +143,20 @@ export const listAssistance = async (
           pipeline: [
             { $match: { Tenant: toObjectId(tenantId) } },
             { $match: { $expr: { $eq: ['$processNumber', '$$processNumber'] } } },
-            { $project: { _id: 0, status: 1, User: 1, followUpOn: 1, specialty: 1 } },
+            {
+              $project: {
+                _id: 0,
+                status: 1,
+                User: 1,
+                followUpOn: 1,
+                notes: 1,
+                proposalCents: 1,
+                specialty: 1,
+                stage: 1,
+                client: 1,
+                Case: 1,
+              },
+            },
           ],
           as: 'lead',
         },
@@ -174,7 +187,15 @@ export const listAssistance = async (
       items: result.items.map((doc) => ({
         ...doc,
         CourtDivision: doc.CourtDivision.toString(),
-        ...(doc.lead ? { lead: { ...doc.lead, ...(doc.lead.User ? { User: doc.lead.User.toString() } : {}) } } : {}),
+        ...(doc.lead
+          ? {
+              lead: {
+                ...doc.lead,
+                ...(doc.lead.User ? { User: doc.lead.User.toString() } : {}),
+                ...(doc.lead.Case ? { Case: doc.lead.Case.toString() } : {}),
+              },
+            }
+          : {}),
       })),
       total: result.total[0]?.n ?? 0,
     };

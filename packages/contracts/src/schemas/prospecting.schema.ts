@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { clearable } from './case.schema.js';
 import { calendarDateSchema } from './date.schema.js';
 import { idSchema } from './id.schema.js';
 import { partyNameKey, SIDES } from './party.schema.js';
@@ -36,10 +37,8 @@ export type LeadStatus = (typeof LEAD_STATUSES)[number];
 // The statuses the person moves a lead through; closing and discarding have their own action.
 export const OPEN_LEAD_STATUSES = ['new', 'analyzing', 'contacted', 'proposal_sent'] as const;
 
-// A field erased on screen: `null` clears it (AD-177); `notes` is cleared by an empty text.
-const clearable = <T extends z.ZodType>(schema: T) => schema.nullable().optional();
-
-// Creates or updates the office's lead of a process; only the fields sent change.
+// Creates or updates the office's lead of a process; only the fields sent change. `null` clears a field
+// (`clearable`, AD-177); `notes` is cleared by an empty text.
 export const updateLeadSchema = z
   .object({
     status: z.enum(OPEN_LEAD_STATUSES).optional(),

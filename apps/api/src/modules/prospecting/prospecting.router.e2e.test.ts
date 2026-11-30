@@ -532,6 +532,7 @@ describe('prospecção: funil da oportunidade', () => {
   });
   afterEach(async () => {
     await Promise.all([
+      ProspectArea.deleteMany({}),
       ProspectProcess.deleteMany({}),
       CourtDivision.deleteMany({}),
       Lead.deleteMany({}),
@@ -628,6 +629,8 @@ describe('prospecção: funil da oportunidade', () => {
     const discarded = await owner.as(request(app).post(`${lead(processNumber)}/discard`)).expect(200);
     expect(discarded.body.data.status).toBe('discarded');
     expect(discarded.body.data.discardedAt).toBeDefined();
+    const again = await owner.as(request(app).post(`${lead(processNumber)}/discard`)).expect(200);
+    expect(again.body.data.discardedAt).toBe(discarded.body.data.discardedAt);
     await owner
       .as(request(app).put(lead(processNumber)))
       .send({ notes: 'x' })
@@ -670,6 +673,40 @@ describe('prospecção: funil da oportunidade', () => {
       .expect(200);
     expect(closed.body.data).toMatchObject({ status: 'closed', caseId: service.id, client: 'defendant' });
     expect(closed.body.data.closedAt).toBeDefined();
+
+    // Closing again: the same service changes nothing, another one is a conflict.
+    const same = await owner
+      .as(request(app).post(`${lead(processNumber)}/close`))
+      .send({ caseId: service.id, client: 'plaintiff' })
+      .expect(200);
+    expect(same.body.data).toMatchObject({ client: 'defendant', closedAt: closed.body.data.closedAt });
+    const second = await owner
+      .as(request(app).post(`${lead(processNumber)}/close`))
+      .send({ caseId: otherProcess.id, client: 'plaintiff' })
+      .expect(409);
+    expect(second.body.message).toBe('request_conflict');
+
+    // The list item carries what the funnel form edits.
+    await ProspectArea.create({
+      Tenant: owner.tenant,
+      User: owner.user._id,
+      ibgeCode: SAO_PAULO,
+      state: 'SP',
+      city: 'São Paulo',
+      location: { lat: -23.55, lng: -46.63 },
+      radiusKm: 30,
+      specialties: [],
+    });
+    const listed = await owner.as(request(app).get('/prospecting/assistance?status=closed')).expect(200);
+    expect(listed.body.data.items[0].lead).toEqual({
+      status: 'closed',
+      user: { id: colleague.user.id, name: colleague.user.name },
+      proposalCents: 150000,
+      specialty: 'medical',
+      stage: 'nomination',
+      client: 'defendant',
+      caseId: service.id,
+    });
 
     // A closed lead only takes notes and is not discarded.
     await owner

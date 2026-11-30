@@ -113,7 +113,10 @@ export type AssistanceDoc = {
   experts: { name: string; registration?: string; reserve: boolean; keys: string[] }[];
   // The earliest deadline of an open stage.
   openUntil: string;
-  lead?: { status: LeadStatus; User?: string; followUpOn?: string; specialty?: Specialty };
+  lead?: Pick<
+    LeadDoc,
+    'status' | 'User' | 'followUpOn' | 'notes' | 'proposalCents' | 'specialty' | 'stage' | 'client' | 'Case'
+  >;
 };
 
 export type AssistanceItem = {
@@ -132,7 +135,11 @@ export type AssistanceItem = {
   experts: { name: string; registration?: string; reserve: boolean }[];
   // An expert of the office is named with this name but the registration does not confirm it.
   impediment?: 'possible';
-  lead?: { status: LeadStatus; user?: { id: string; name: string }; followUpOn?: string };
+  // The office's lead with what the funnel form edits.
+  lead?: Pick<
+    LeadRecord,
+    'status' | 'followUpOn' | 'notes' | 'proposalCents' | 'specialty' | 'stage' | 'client' | 'caseId'
+  > & { user?: { id: string; name: string } };
 };
 
 export type AssistanceResult = { items: AssistanceItem[]; total: number; needsArea?: true };

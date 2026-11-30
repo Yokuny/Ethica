@@ -1,7 +1,6 @@
 import {
   type BrazilianState,
   type CasePartyInput,
-  type CourtType,
   casePartyInputSchema,
   normalizeOab,
   oabSchema,
@@ -10,7 +9,7 @@ import {
   TECHNICAL_ASSISTANCE_PHASES,
 } from '@ethica/contracts';
 import { dateInDisplayTz, distanceKm, municipalitiesOf, municipalitiesWithin, municipalityByCode } from '@ethica/db';
-import { COURT_STATES, courtsOfStates } from '@ethica/djen';
+import { COURT_STATES, courtsOfStates, courtTypeOf } from '@ethica/djen';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as caseService from '../case/case.service.js';
 import * as courtDivisionService from '../case/court-division.service.js';
@@ -173,15 +172,14 @@ export const listAssistance = async (
   const divisionById = new Map(divisions.map((division) => [division.id, division]));
   const nameById = new Map(members.map(({ id, name }) => [id, name]));
 
-  const toItem = (doc: AssistanceDoc): AssistanceItem => {
+  // A process whose open stage is not found (never expected: the aggregation keeps only those) is left out.
+  const toItem = (doc: AssistanceDoc): AssistanceItem[] => {
     const { id, name, city, state, ibgeCode, location } = divisionById.get(doc.CourtDivision) as (typeof divisions)[0];
     const place = location ?? municipalityByCode(ibgeCode);
-    // The aggregation only returns processes with an open stage, so it is always found.
-    const stage = doc.stages.find(
-      ({ closesOn, cancelled }) => closesOn === doc.openUntil && !cancelled,
-    ) as AssistanceDoc['stages'][number];
+    const stage = doc.stages.find(({ closesOn, cancelled }) => closesOn === doc.openUntil && !cancelled);
+    if (!stage) return [];
     const lead = doc.lead;
-    return {
+    const item: AssistanceItem = {
       processNumber: doc.processNumber,
       court: doc.court,
       ...(doc.className ? { className: doc.className } : {}),
@@ -218,12 +216,19 @@ export const listAssistance = async (
                 ? { user: { id: lead.User, name: nameById.get(lead.User) as string } }
                 : {}),
               ...(lead.followUpOn ? { followUpOn: lead.followUpOn } : {}),
+              ...(lead.notes ? { notes: lead.notes } : {}),
+              ...(lead.proposalCents !== undefined ? { proposalCents: lead.proposalCents } : {}),
+              ...(lead.specialty ? { specialty: lead.specialty } : {}),
+              ...(lead.stage ? { stage: lead.stage } : {}),
+              ...(lead.client ? { client: lead.client } : {}),
+              ...(lead.Case ? { caseId: lead.Case } : {}),
             },
           }
         : {}),
     };
+    return [item];
   };
-  return { items: items.map(toItem), total };
+  return { items: items.flatMap(toItem), total };
 };
 
 const toLeadRecord = ({ User, Case, ...lead }: LeadDoc): LeadRecord => ({
@@ -263,6 +268,7 @@ export const updateLead = async (tenantId: string, processNumber: string, input:
 export const discardLead = async (tenantId: string, processNumber: string): Promise<LeadRecord> => {
   const lead = await leadOf(tenantId, processNumber);
   if (lead?.status === 'closed') throw new CustomError('request_conflict', 409);
+  if (lead?.status === 'discarded') return toLeadRecord(lead);
   const changes: LeadChanges = { set: { status: 'discarded', discardedAt: new Date() }, unset: [] };
   return toLeadRecord(await prospectingRepository.saveLead(tenantId, processNumber, changes));
 };
@@ -273,7 +279,12 @@ export const closeLead = async (
   processNumber: string,
   { caseId, client }: CloseLead,
 ): Promise<LeadRecord> => {
-  await leadOf(tenantId, processNumber);
+  const lead = await leadOf(tenantId, processNumber);
+  // Closing again with the same service changes nothing; another service is a conflict.
+  if (lead?.status === 'closed') {
+    if (lead.Case !== caseId) throw new CustomError('request_conflict', 409);
+    return toLeadRecord(lead);
+  }
   const service = await caseService.getCase(tenantId, caseId);
   if (service.serviceType !== 'technical_assistance' || service.processNumber !== processNumber) {
     throw new CustomError('not_found', 404);
@@ -286,9 +297,6 @@ export const closeLead = async (
 };
 
 const MAX_PARTIES = 30;
-
-const courtTypeOf = (court: string): CourtType | undefined =>
-  court.startsWith('TRT') ? 'labor' : court.startsWith('TJ') ? 'civil' : undefined;
 
 const cut = (text: string, max: number): string => text.trim().slice(0, max).trim();
 
@@ -313,17 +321,16 @@ export const prefillLead = async (tenantId: string, processNumber: string): Prom
     .map((party) => casePartyInputSchema.safeParse(party))
     .flatMap((parsed) => (parsed.success ? [parsed.data] : []))
     .slice(0, MAX_PARTIES);
-  const courtType = courtTypeOf(process.court);
   return {
     serviceType: 'technical_assistance',
     phase: TECHNICAL_ASSISTANCE_PHASES[0],
     processNumber: process.processNumber,
-    ...(courtType ? { courtType } : {}),
+    courtType: courtTypeOf(process.court),
     court: cut(process.court, 20),
     ...(division
       ? { division: cut(division.name, 120), district: cut(division.city, 120) }
       : { division: cut(process.orgName, 120) }),
-    subject: cut(process.className?.trim() || 'Assistência técnica', 500),
+    subject: cut(process.className || 'Assistência técnica', 500),
     parties,
   };
 };

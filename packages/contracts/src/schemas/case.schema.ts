@@ -266,7 +266,7 @@ export const validNominationDate = (data: { serviceType?: ServiceType; nominatio
 // PATCH accepts any subset of the fields + the fee fixed by the court or, in an assistant case, the
 // contracted one (AD-135), and the perícia date, which moves the appointment on the agenda (AEV-04).
 // `null` clears (AD-177): a field erased on screen.
-const clearable = <T extends z.ZodType>(schema: T) => schema.nullable().optional();
+export const clearable = <T extends z.ZodType>(schema: T) => schema.nullable().optional();
 export const updateCaseSchema = caseFields
   .partial()
   .extend({
