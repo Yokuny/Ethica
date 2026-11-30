@@ -34,11 +34,16 @@ const featuresOf = (option: PlanOption, options: PlanOption[]) => {
 };
 
 // Plan cards in the Vercel model (price per month, what it adds, the action at the bottom), kept in the
-// carousel: all of them side by side on the desktop, one at a time on the phone.
+// carousel: all of them side by side on the desktop, one at a time on the phone. Up to three cards fit
+// the desktop row, so they stay together in the middle instead of centering one of them (module upgrade).
 export function BillingPlans({ options, paying, onPay }: BillingPlansProps) {
-  const monthlyIndex = options.findIndex((option) => option.plan === 'monthly');
+  const startIndex = Math.max(
+    0,
+    options.findIndex((option) => option.plan === 'monthly'),
+  );
+  const fits = options.length <= 3;
   const [api, setApi] = useState<CarouselApi>();
-  const [selected, setSelected] = useState(monthlyIndex);
+  const [selected, setSelected] = useState(startIndex);
 
   useEffect(() => {
     if (!api) return;
@@ -50,8 +55,8 @@ export function BillingPlans({ options, paying, onPay }: BillingPlansProps) {
   }, [api]);
 
   return (
-    <Carousel setApi={setApi} opts={{ align: 'center', containScroll: false, startIndex: monthlyIndex }}>
-      <CarouselContent>
+    <Carousel setApi={setApi} opts={{ align: 'center', containScroll: fits ? 'trimSnaps' : false, startIndex }}>
+      <CarouselContent className={cn(fits && 'lg:justify-center')}>
         {options.map((option, index) => {
           const centered = selected === index;
           const { base, features } = featuresOf(option, options);

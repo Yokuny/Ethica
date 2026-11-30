@@ -107,7 +107,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 ### Código que ficou para trás — agente
 
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker` e os da Prospecção); sozinhos passam — `gestao-membros`
-- [ ] Conferir no navegador a tela de planos com o pacote completo (sete colunas na comparação, grupo "Módulos") e `/billing?upgrade=prospecting` — `prospeccao-djen`
+- [ ] Conferir a tela de planos no celular (a emulação de celular do navegador do agente troca o aparelho e derruba a sessão local; precisa de um aparelho de verdade) — `prospeccao-djen`
 - [ ] Aviso no sino quando o pacote completo está para vencer, como o da Automação — `prospeccao-djen`
 - [ ] Aviso no sino no dia do retorno de uma oportunidade (`Lead.followUpOn`): exige o módulo `prospecting` nas notificações e um aviso sem serviço — `prospeccao-djen`
 - [ ] Linha clicável de tabela sem acesso por teclado (Tab + Enter): escolha do serviço, prazos e movimentações do serviço eram botões antes da AD-319, e nenhuma listagem tem; decidir com o usuário entre foco na linha ou link na `TableIdentity` — `gestao-escritorio`
@@ -140,6 +140,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-11-30 — Tela de planos conferida no navegador (desktop): comparação completa com o grupo "Módulos" e `/billing?upgrade=prospecting`; os cartões do upgrade ficavam deslocados à direita e agora ficam juntos no centro — `prospeccao-djen`
 - [x] 2026-11-30 — Prospecção liberada para teste no escritório ETHICA (o único de produção): `prospectingUntil` em 31/12/2027, igual ao acesso e à Automação — `prospeccao-djen`
 - [x] 2026-11-30 — Prospecção, etapa 5: pacote completo Mensal (R$ 120,00) e Anual (R$ 1.224,00), bloqueio da Prospecção sem o pacote e comparação por módulo na tela de planos (AD-329) — `prospeccao-djen`
 
