@@ -57,7 +57,6 @@ pnpm run check && (cd apps/web && pnpm run build)
 ## Pendências
 
 - [ ] Membro com matriz de permissões já salva antes desta feature não vê "Varas" até o admin liberar em Usuários → Permissões (o seed de demonstração já vem com o acesso).
-- [ ] Usuário: conferência visual de `/court-divisions` no navegador (criar, sugerir, votar, nota); não feita (o login local pede o código do e-mail do log da API).
 - [ ] Voto concorrente pode se perder (lê e regrava a lista de votos) e a gravação da sugestão e do vencedor não é atômica; adiado, risco baixo.
 - [ ] Base inicial de varas: vem da carga dos órgãos pelo DJEN (`prospeccao-djen`, etapa 3), no lugar da planilha dos TRTs.
 - [ ] A lista devolve no máximo 500 varas e a busca pelo nome é no navegador; com a carga do DJEN, a busca precisa ir para o servidor (etapa 3).
@@ -77,3 +76,5 @@ pnpm run check && (cd apps/web && pnpm run build)
 - 2026-11-03 — A seção passa a "Varas e comarcas"; base pronta dos 24 TRTs pedida pela perita e pendente em `rotina-servico` (RSV-05).
 - 2026-11-01 — Implementado VAR-01 a VAR-03; validação em `.specs/features/contatos-varas/validation.md`. A justiça reaproveita a da perícia (trabalho, cível e federal) em vez de um tipo novo.
 - 2026-11-01 — Spec criada (`.specs/features/contatos-varas/spec.md`).
+
+- 2026-11-30 — Conferência no navegador (local, celular): lista, sugerir alteração (o telefone mudou na hora), lista de sugestões com "Confirmado por N", voto "Correto" no valor antigo devolvendo o telefone anterior, nota do escritório salva, esfera e UF travadas na edição.
