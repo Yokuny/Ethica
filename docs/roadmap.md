@@ -100,11 +100,13 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Conferir no navegador a lista e o detalhe de Serviços após a AD-238 (linha da OS, tabela em uma linha, "Não preenchido") — `servicos`
 - [ ] Conferir as telas logadas nos temas Escuro e Azul (lista, serviço, agenda, dashboard, Conta/Escritório, celular) — `temas`
 - [ ] Conferir a Logística no navegador e no celular (hub, Mapa com a faixa de dias, Planejamento de rota, Serviços agendados, intervalo de datas, assinaturas e termo em PDF) e confirmar observações internas fora do PDF — `logistica-paginas`
+- [ ] Conferir no navegador a Prospecção: `/prospecting`, `/prospecting/areas` (cadastrar, editar e apagar área; confirmar órgão sem cidade) e o nome "Partes e advogados" — `prospeccao-djen`
 - [ ] Conferir o tour guiado no navegador (menu aberto e recolhido, celular, operador) e revisar os textos — `tour-guiado`
 
 ### Código que ficou para trás — agente
 
-- [ ] Etapa 4 da Prospecção: telas, e-mail semanal de termos novos e confirmação manual da cidade do órgão (menores da etapa 3 no `feature.md`) — `prospeccao-djen`
+- [ ] Etapa 4 da Prospecção, partes B a D: lista para assistente técnico com funil, lista para perito e e-mail semanal de termos novos (`.specs/plans/2026-11-30-telas-prospeccao.md`) — `prospeccao-djen`
+- [ ] Aviso no sino no dia do retorno de uma oportunidade (`Lead.followUpOn`): exige o módulo `prospecting` nas notificações e um aviso sem serviço — `prospeccao-djen`
 - [ ] Linha clicável de tabela sem acesso por teclado (Tab + Enter): escolha do serviço, prazos e movimentações do serviço eram botões antes da AD-319, e nenhuma listagem tem; decidir com o usuário entre foco na linha ou link na `TableIdentity` — `gestao-escritorio`
 - [ ] Sugestões expiradas legíveis sem o módulo (D2) e evidência da sugestão no diário de bordo — `automacao-datajud`
 - [ ] Acompanhamento das perícias cíveis (TJ) quando o Datajud do TJ responder e houver fixture — `automacao-datajud`
@@ -134,6 +136,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-11-30 — Prospecção, etapa 4 parte A: área por cidade e raio, confirmação manual da cidade do órgão, leitura do DJEN só nos tribunais das áreas, permissão `prospecting`, "Partes e advogados" — `prospeccao-djen`
 
 - [x] 2026-11-30 — Revisão final das varas compartilhadas: matriz de permissões gravada com módulo que não existe mais não derruba a sessão; escritório que volta a um valor da vara tira o voto do que tinha sugerido; planilha grava a nota de quem importa na vara já cadastrada; a fusão recusa o `--apply` com esfera divergente sem `--accept-court-type-conflicts`; contato da vara no serviço filtra pela esfera — `contatos-varas`
 

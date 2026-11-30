@@ -26,7 +26,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Planos não arquivados (`.specs/plans/`)
 
-_Nenhum._
+- [Etapa 4 — Telas da Prospecção — Plano de implementação](../.specs/plans/2026-11-30-telas-prospeccao.md)
 
 ## Features (52)
 

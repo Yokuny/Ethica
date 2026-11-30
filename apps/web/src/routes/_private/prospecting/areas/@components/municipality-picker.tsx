@@ -68,7 +68,7 @@ export function MunicipalityPicker({
         placeholder={t('example_judicial_district')}
         list={listId}
         autoComplete="off"
-        disabled={disabled || !state}
+        disabled={disabled || !state || municipalities.isLoading}
         value={text}
         onChange={(event) => handleText(event.target.value)}
         className={states.length > 1 ? undefined : 'sm:col-span-2'}

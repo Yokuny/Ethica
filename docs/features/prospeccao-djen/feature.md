@@ -27,7 +27,13 @@ spec: [.specs/features/prospeccao-djen]
   - 403 vira dia "bloqueado" com pausa de uma hora; DJEN fora do ar depois das tentativas vira dia "indisponível" com pausa de 30 minutos; as duas contadas só a partir do erro real.
   - Retenção (AD-326): o processo sai 90 dias depois da última etapa, junto com as publicações dele; publicação de processo vivo fica.
   - `PROSPECT_STAGES` e `SPECIALTIES` em `packages/contracts`.
-- Etapas 4 (telas) e 5 (pacote completo) ainda não começaram.
+- Etapa 4 (telas), parte A (plano `.specs/plans/2026-11-30-telas-prospeccao.md`):
+  - Módulo `prospecting` na matriz de permissões (AD-137): `view` vê, `update` anota e mexe nas áreas, `create` fecha, `delete` descarta (a matriz mostra "Fechar" e "Descartar"); `manager` e `operator` só `view` e `update`.
+  - `ProspectArea` (área de cada pessoa: cidade do IBGE, raio, especialidades) e `Lead` (oportunidade do escritório) em `packages/db`; peritos da publicação com chaves de nome (`personNameKeys`) para casar o nome da pessoa.
+  - A leitura das 04:00 lê só os tribunais que as áreas tocam (sem área, não lê nada); a retenção guarda o processo que tem `Lead` aberto e apaga o `Lead` descartado há mais de 90 dias.
+  - API `apps/api/src/modules/prospecting`: áreas da pessoa (com varas e tribunais de cada uma), municípios por UF e confirmação da cidade de um órgão sem vara (`linkDjenOrgan` em `court-division.service.ts`).
+  - Web: menu "Prospecção", página `/prospecting` com o convite para cadastrar a área, `/prospecting/areas` (áreas e "Órgãos sem cidade"); `/parties` passa a se chamar "Partes e advogados".
+- Partes B (lista para assistente técnico e funil), C (lista para perito) e D (e-mail de termos novos) da etapa 4 e a etapa 5 (pacote completo) a fazer.
 
 ## Por que
 
@@ -83,6 +89,8 @@ A API do DJEN recusa IP de fora do Brasil (403), por isso a leitura só vai para
 
 - 2026-11-30 — Etapa 3 (leitura do DJEN) concluída. Divergências do design, decididas no plano: lê todos os TRTs e TJs (as áreas só existem na etapa 4); guarda só publicação relevante; órgão sem cidade não vira vara; o e-mail semanal de termos novos fica para depois da etapa 4. Decisões: chave de dedupe do job inclui o dia do planejamento (`djen_read_court:<tribunal>:<dia>:<planDay>`), senão um dia falho ou bloqueado nunca seria replanejado; janelas de lista de reserva e perito substituído de dia+15 de propósito (oportunidades para o perito do escritório). Produção só após a Hosteg (AD-324).
 - 2026-11-30 — Revisão final da etapa 3: retenção pelo processo (90 dias depois da última etapa, com as publicações dele; publicação de processo vivo fica, AD-326); job de tribunal com uma tentativa só (o plano do dia seguinte repete); DJEN fora do ar depois das tentativas vira `unavailable` e pausa os outros tribunais por 30 minutos; o client reserva o horário do pedido antes de esperar; número do processo sempre com a máscara do CNJ; dia mais antigo não troca órgão, vara e classe; cancelada só com data de cancelamento (o `status` diferente de `P` não tem significado conferido).
+
+- 2026-11-30 — Etapa 4, parte A (base): permissão `prospecting`, área e oportunidade, leitura só dos tribunais das áreas, retenção que guarda o funil, API e tela das áreas, "Partes e advogados". Divergências do design decididas no plano: os tribunais do perito são os da área (sem escolha à parte); a lista para perito não terá "citado(a)" nem a posição na reserva (a leitura só extrai nomeação e reserva); "vi" fica no navegador; lembrete de retorno sem aviso no sino nesta etapa; sem bloqueio do pacote até a etapa 5 (em produção as listas ficam vazias por causa do 403). Decisões da implementação: a cidade da área vem de `GET /prospecting/municipalities` (todos os municípios do IBGE por UF), não da lista de cidades das varas, que exige `court_divisions:view` e só tem cidades com vara; o corpo da confirmação do órgão usa `organId` (`orgId` é chave proibida na entrada, AD-010); cidade fora dos estados do tribunal é recusada. Tela não conferida no navegador (sessão local expirada).
 
 ## Referências
 
