@@ -70,10 +70,32 @@ export type AssistanceParams = {
   status?: LeadStatus;
 };
 
+// Mirrors ExpertItem of apps/api/src/modules/prospecting/prospecting.schema.ts: a publication naming people of the
+// office as experts (`id` is the publication's).
+export type ExpertItem = {
+  id: string;
+  processNumber: string;
+  court: string;
+  className?: string;
+  day: string;
+  link?: string;
+  orgName: string;
+  division?: { id: string; name: string; city: string; state: BrazilianState };
+  excerpt: string;
+  matches: { userId: string; name: string; role: 'nominated' | 'reserve'; possibleHomonym: boolean }[];
+  impediment: boolean;
+  lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
+};
+
+export type ExpertResult = { items: ExpertItem[]; total: number; needsArea?: true };
+
+export type ExpertParams = { page: number; limit: number; scope: 'mine' | 'office' };
+
 export const prospectingKeys = {
   all: ['prospecting'] as const,
   areas: () => [...prospectingKeys.all, 'areas'] as const,
   assistance: (params: AssistanceParams) => [...prospectingKeys.all, 'assistance', params] as const,
+  expert: (params: ExpertParams) => [...prospectingKeys.all, 'expert', params] as const,
   prefill: (processNumber: string) => [...prospectingKeys.all, 'prefill', processNumber] as const,
   municipalities: (state: BrazilianState) => [...prospectingKeys.all, 'municipalities', state] as const,
 };
@@ -136,6 +158,19 @@ export const assistanceQuery = (params: AssistanceParams) =>
       for (const [key, value] of Object.entries(params)) if (value !== undefined) search.set(key, String(value));
       return unwrap(await get<AssistanceResult>(`/prospecting/assistance?${search}`), 'load_error');
     },
+  });
+
+// Publications naming me (`mine`) or the office's experts (`office`) as nominated or in reserve.
+export const expertQuery = ({ page, limit, scope }: ExpertParams) =>
+  queryOptions({
+    queryKey: prospectingKeys.expert({ page, limit, scope }),
+    queryFn: async () =>
+      unwrap(
+        await get<ExpertResult>(
+          `/prospecting/expert?${new URLSearchParams({ page: String(page), limit: String(limit), scope })}`,
+        ),
+        'load_error',
+      ),
   });
 
 const leadPath = (processNumber: string) => `/prospecting/leads/${encodeURIComponent(processNumber)}`;

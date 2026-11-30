@@ -120,3 +120,28 @@ describe('CaseAddPage com oportunidade da Prospecção', () => {
     );
   });
 });
+
+describe('CaseAddPage com "Cadastrar serviço" da Prospecção (Para perito)', () => {
+  afterEach(() => {
+    cleanup();
+    vi.clearAllMocks();
+  });
+
+  it('abre com o processo, o tribunal e a perícia, sem ler oportunidade', async () => {
+    router.search = { processNumber: LEAD, court: 'TRT15', serviceType: 'expert_examination' };
+    api.get.mockResolvedValue({ success: true, data: [] });
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+    queryClient.setQueryData(sessionQuery.queryKey, SESSION);
+    render(
+      <QueryClientProvider client={queryClient}>
+        <CaseAddPage />
+      </QueryClientProvider>,
+    );
+    expect(await screen.findByDisplayValue(LEAD)).toBeInTheDocument();
+    expect(screen.getByDisplayValue('TRT15')).toBeInTheDocument();
+    expect(
+      screen.queryByText('Formulário preenchido com o processo da Prospecção. Confira os campos antes de salvar.'),
+    ).not.toBeInTheDocument();
+    expect(api.get.mock.calls.some(([path]) => String(path).startsWith('/prospecting'))).toBe(false);
+  });
+});

@@ -11,8 +11,8 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { type AssistanceItem, assistanceQuery } from '@/query/prospecting.js';
 import { can, sessionQuery } from '@/query/session.js';
-import { useAssistanceSearch } from '../@hooks/use-assistance-search.js';
-import type { AssistanceSearch } from '../@interface/prospecting.interface.js';
+import { useProspectingSearch } from '../@hooks/use-prospecting-search.js';
+import type { ProspectingSearch } from '../@interface/prospecting.interface.js';
 import { AreaInvitation } from './area-invitation.js';
 import { AssistanceTable } from './assistance-table.js';
 import { LeadDialog } from './lead-dialog.js';
@@ -22,7 +22,7 @@ const STATUS_ITEMS = LEAD_STATUSES.map((value) => ({ value, label: t(value) }));
 // "Para assistente técnico": processes with an open stage in the areas, the funnel opening from the row.
 // Without an area in the scope, the invitation (the scope stays reachable: a colleague's area counts in "office").
 export function AssistanceList() {
-  const { search, update, handlePaginationChange, hasFilters, clearFilters } = useAssistanceSearch();
+  const { search, update, handlePaginationChange, hasFilters, clearFilters } = useProspectingSearch();
   const query = useQuery(
     assistanceQuery({
       page: search.page,
@@ -50,7 +50,7 @@ export function AssistanceList() {
             label: t('situation'),
             items: STATUS_ITEMS,
             value: search.status,
-            onChange: (status) => update({ status: status as AssistanceSearch['status'], page: 1 }),
+            onChange: (status) => update({ status: status as ProspectingSearch['status'], page: 1 }),
           },
         }}
         toolbar={
@@ -58,7 +58,7 @@ export function AssistanceList() {
             <ToggleGroup
               aria-label={t('areas')}
               value={search.scope}
-              onValueChange={(scope) => update({ scope: scope as AssistanceSearch['scope'], page: 1 })}
+              onValueChange={(scope) => update({ scope: scope as ProspectingSearch['scope'], page: 1 })}
             >
               <ToggleGroupItem value="mine">{t('my_areas')}</ToggleGroupItem>
               <ToggleGroupItem value="office">{t('whole_office')}</ToggleGroupItem>

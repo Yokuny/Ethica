@@ -18,7 +18,8 @@ export function useCaseForm() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   // "Fechar" of the Prospecção: the lead's process fills the form once, and saving closes the lead.
-  const { lead, client } = useSearch({ strict: false }) as CaseAddSearch;
+  // "Cadastrar serviço" (Para perito): process, court and service type start the form.
+  const { lead, client, processNumber, court, serviceType } = useSearch({ strict: false }) as CaseAddSearch;
   const prefill = useQuery({ ...leadPrefillQuery(lead ?? ''), enabled: Boolean(lead) });
   const closeLead = useMutation(closeLeadMutation(queryClient));
   const filled = useRef(false);
@@ -29,7 +30,14 @@ export function useCaseForm() {
         .refine(validContractor, { message: t('contractor_name_required'), path: ['contractor', 'name'] })
         .refine(validNominationDate, { message: t('nomination_date_required'), path: ['nominationDate'] }),
     ) as unknown as Resolver<CaseFormValues>,
-    defaultValues: DEFAULT_VALUES,
+    defaultValues: lead
+      ? DEFAULT_VALUES
+      : {
+          ...DEFAULT_VALUES,
+          ...(processNumber && { processNumber }),
+          ...(court && { court }),
+          ...(serviceType && { serviceType }),
+        },
   });
   const mutation = useMutation(createCaseMutation(queryClient));
   const attachments = useCaseAttachments();

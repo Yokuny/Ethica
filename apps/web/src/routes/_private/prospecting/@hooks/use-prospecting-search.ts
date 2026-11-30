@@ -1,13 +1,13 @@
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import type { PaginationState, Updater } from '@tanstack/react-table';
-import type { AssistanceSearch } from '../@interface/prospecting.interface.js';
+import type { ProspectingSearch } from '../@interface/prospecting.interface.js';
 
-export function useAssistanceSearch() {
-  const search = useSearch({ strict: false }) as AssistanceSearch;
+export function useProspectingSearch() {
+  const search = useSearch({ strict: false }) as ProspectingSearch;
   const navigate = useNavigate({ from: '/prospecting/' });
 
-  function update(patch: Partial<AssistanceSearch>) {
-    navigate({ search: (prev: AssistanceSearch) => ({ ...prev, ...patch }), replace: true });
+  function update(patch: Partial<ProspectingSearch>) {
+    navigate({ search: (prev: ProspectingSearch) => ({ ...prev, ...patch }), replace: true });
   }
 
   function handlePaginationChange(updater: Updater<PaginationState>) {
