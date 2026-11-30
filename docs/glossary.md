@@ -18,7 +18,9 @@ Termos de domínio usados no código, na interface e nos documentos. A coluna **
 | Movimentação | `Case.movements` | Fato do processo com data (entrega do laudo, notificação de honorários, intimação para esclarecimentos ou laudo complementar) que reinicia a contagem de perícia parada (AD-121). |
 | Perícia parada | `GET /documents/stalled` | Perícia não encerrada sem movimentação há mais de 60 dias (AD-121). |
 | Importação | `POST /expert-cases/import/{pdf,csv}` | PDF da ata/despacho preenche o cadastro para revisão; CSV cria as perícias em lote com relatório por linha (AD-114, AD-118). |
-| Vara (contato) | `CourtDivision` (`case`); na perícia, `division` | Vara do trabalho, cível ou federal na agenda de contatos do escritório (telefones, e-mail, balcão virtual), por UF e cidade (AD-151). |
+| Vara compartilhada | `CourtDivision` (`case`); na perícia, `division` | Vara do trabalho, cível ou federal, única para todos os escritórios, com município e coordenadas do IBGE; ninguém a exclui (AD-321, supera a AD-151). |
+| Sugestão (de vara) | `CourtDivisionSuggestion` | Valor proposto para um campo da vara, com voto de um escritório cada; vence a maior pontuação (corretos − errados), no empate a mais recente (AD-321). |
+| Nota do escritório | `CourtDivisionNote` | Observação que cada escritório guarda sobre a vara; só ele a lê (AD-321). |
 | Mensagem de contato | `ContactMessage` (`contact` module), `POST /contact` | Mensagem que um visitante envia pela página Contato; vai por e-mail ao endereço do Ethica (`CONTACT_EMAIL`) e não é guardada (AD-249). |
 | Nomeação | `nominationDate` | Dia em que o juízo nomeou o perito. |
 | Prazo do laudo | `reportDueDate` (só no cadastro e na importação) | Dia limite de entrega; vira o prazo "Entrega do laudo" do serviço (AD-264). |

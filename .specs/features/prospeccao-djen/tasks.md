@@ -5,7 +5,7 @@ por task. As etapas 3 a 5 ganham plano quando a anterior estiver na `main`, porq
 
 | Etapa | O que entrega | Plano | Depende de | Estado |
 | --- | --- | --- | --- | --- |
-| 1. Varas e comarcas compartilhadas | Base única de varas, município do IBGE, sugestões com votos, nota do escritório, sem exclusão (AD-321) | `.specs/plans/2026-11-30-varas-compartilhadas.md` | — | plano pronto |
+| 1. Varas e comarcas compartilhadas | Base única de varas, município do IBGE, sugestões com votos, nota do escritório, sem exclusão (AD-321) | `.specs/features/prospeccao-djen/plans/2026-11-30-varas-compartilhadas.md` | — | implementada; falta a fusão em produção |
 | 2. Atuação da pessoa | Campo obrigatório no cadastro, convite, /account e /users (AD-322) | `.specs/plans/2026-11-30-atuacao-pessoa.md` | — | plano pronto |
 | 0. Hospedagem na Hosteg | API, web e worker no Brasil (AD-324) | tarefa de infraestrutura, fora do código | — | a fazer (usuário) |
 | 3. Leitura do DJEN | `packages/djen`, rotina `djen_read` às 04:00, carga inicial dos órgãos, classificação por regras, base sem tenant (AD-323) | a escrever | 1, e 0 para produção | — |

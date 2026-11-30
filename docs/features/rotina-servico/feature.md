@@ -62,12 +62,13 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Pendências
 
-- [ ] **Base de varas e comarcas dos 24 TRTs** (RSV-05), pronta para todo escritório: os sites dos tribunais montam a lista por programa na página e 6 deles (TRT1, 5, 13, 17, 21, 22) recusaram acesso automático; a coleta fica para uma próxima rodada.
+- ~~Base de varas dos 24 TRTs copiada por escritório (RSV-05)~~ — não será feita: a vara agora é compartilhada (AD-321) e a carga inicial dos órgãos vem da leitura do DJEN (`prospeccao-djen`, etapa 3).
 - [ ] Conferência visual das telas no navegador.
 - [ ] A planilha aceita uma parte e um advogado por polo; o resto se ajusta na tela.
 
 ## Histórico
 
+- 2026-11-30 — RSV-05 sai do escopo: a base de varas é compartilhada (AD-321) e a carga inicial dos órgãos vem do DJEN (`prospeccao-djen`, etapa 3).
 - 2026-11-03 — Revisto pela `fase-servico` (AD-178): o status único foi dividido em fase (lista da perita) e status (Ativo, Suspenso, Cancelado).
 - 2026-11-03 — Implementado RSV-01 a RSV-04 e RSV-06 (AD-166 a AD-168). RSV-05 pendente. Divergência da spec: a importação recebe os campos por `?fields=` com o próprio arquivo no corpo, sem JSON; sem objeto, o tipo de serviço vira o objeto.
 - 2026-11-03 — Spec criada (`.specs/features/rotina-servico/spec.md`).
