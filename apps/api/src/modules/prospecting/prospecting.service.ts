@@ -335,7 +335,10 @@ export const listExpert = async (tenantId: string, userId: string, query: ListEx
         userId: person.id,
         name: person.name,
         role: expert.reserve ? 'reserve' : 'nominated',
-        possibleHomonym: !expert.registration || normalizeRegistration(expert.registration) !== person.registration,
+        possibleHomonym:
+          !person.registration ||
+          !expert.registration ||
+          normalizeRegistration(expert.registration) !== person.registration,
       })),
       impediment: impededNumbers.has(doc.processNumber),
       lawyers: doc.lawyers.map((lawyer) => ({
