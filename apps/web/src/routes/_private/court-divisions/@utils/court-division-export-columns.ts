@@ -14,5 +14,5 @@ export const courtDivisionExportColumns: TableExportColumn<CourtDivisionRecord>[
   { header: t('phones'), value: (division) => division.phones },
   { header: t('email'), value: (division) => division.email },
   { header: t('virtual_desk'), value: (division) => division.virtualDesk },
-  { header: t('notes'), value: (division) => division.note },
+  { header: t('office_note'), value: (division) => division.note },
 ];

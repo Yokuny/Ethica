@@ -4,7 +4,7 @@ import { Form } from '@ethica/ui/components/form';
 import { ItemDescription } from '@ethica/ui/components/item';
 import { COURT_TYPE_ITEMS } from '@/components/case-labels.js';
 import { FormDialog } from '@/components/form-dialog.js';
-import { SelectField, TextareaField, TextField } from '@/components/form-fields.js';
+import { SelectField, TextField } from '@/components/form-fields.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { CourtDivisionRecord } from '@/query/court-division.js';
 import { useCourtDivisionForm } from '../@hooks/use-court-division-form.js';
@@ -16,7 +16,7 @@ export function CourtDivisionForm({ division, onClose }: { division?: CourtDivis
   const { control } = form;
 
   return (
-    <FormDialog title={t(division ? 'edit_court_division' : 'new_court_division')} onClose={onClose}>
+    <FormDialog title={t(division ? 'suggest_change' : 'new_court_division')} onClose={onClose}>
       <Form {...form}>
         <form noValidate onSubmit={onSubmit} className="grid gap-4">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -26,6 +26,7 @@ export function CourtDivisionForm({ division, onClose }: { division?: CourtDivis
               label={t('court_type')}
               placeholder={t('select')}
               items={COURT_TYPE_ITEMS}
+              disabled={Boolean(division)}
             />
             <TextField control={control} name="court" label={t('court')} placeholder={t('example_court')} />
           </div>
@@ -42,6 +43,7 @@ export function CourtDivisionForm({ division, onClose }: { division?: CourtDivis
               label={t('state')}
               placeholder={t('select')}
               items={STATE_ITEMS}
+              disabled={Boolean(division)}
             />
             <TextField control={control} name="city" label={t('city')} placeholder={t('example_judicial_district')} />
           </div>
@@ -51,12 +53,6 @@ export function CourtDivisionForm({ division, onClose }: { division?: CourtDivis
             <TextField control={control} name="email" label={t('email')} placeholder={t('example_email')} />
           </div>
           <TextField control={control} name="virtualDesk" label={t('virtual_desk_link')} placeholder="https://" />
-          <TextareaField
-            control={control}
-            name="note"
-            label={t('notes')}
-            placeholder={t('court_division_notes_placeholder')}
-          />
           {errorMessage && (
             <ItemDescription role="alert" className="text-destructive line-clamp-none">
               {errorMessage}

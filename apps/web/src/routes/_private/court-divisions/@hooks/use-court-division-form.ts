@@ -1,4 +1,9 @@
-import { type CreateCourtDivision, courtDivisionNoteSchema, createCourtDivisionSchema } from '@ethica/contracts';
+import {
+  COURT_DIVISION_SUGGESTION_FIELDS,
+  type CreateCourtDivision,
+  createCourtDivisionSchema,
+  type UpdateCourtDivision,
+} from '@ethica/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
@@ -6,19 +11,14 @@ import { type Resolver, useForm } from 'react-hook-form';
 import {
   type CourtDivisionRecord,
   createCourtDivisionMutation,
-  saveCourtDivisionNoteMutation,
   updateCourtDivisionMutation,
 } from '@/query/court-division.js';
 
-// The form also edits the office's own note, saved apart from the shared division.
-const formSchema = createCourtDivisionSchema.extend({ note: courtDivisionNoteSchema.shape.text.optional() });
-type FormValues = CreateCourtDivision & { note?: string };
-
-// Same form to register and edit; an emptied optional field is removed on the server.
+// Same form to register and to suggest a change; court type and state are only chosen on registering.
 export function useCourtDivisionForm({ division, onDone }: { division?: CourtDivisionRecord; onDone: () => void }) {
   const queryClient = useQueryClient();
-  const form = useForm<FormValues>({
-    resolver: zodResolver(formSchema) as unknown as Resolver<FormValues>,
+  const form = useForm<CreateCourtDivision>({
+    resolver: zodResolver(createCourtDivisionSchema) as unknown as Resolver<CreateCourtDivision>,
     defaultValues: {
       courtType: division?.courtType ?? 'labor',
       name: division?.name ?? '',
@@ -29,29 +29,27 @@ export function useCourtDivisionForm({ division, onDone }: { division?: CourtDiv
       phones: division?.phones ?? '',
       email: division?.email ?? '',
       virtualDesk: division?.virtualDesk ?? '',
-      note: division?.note ?? '',
     },
   });
   const createMutation = useMutation(createCourtDivisionMutation(queryClient));
   const updateMutation = useMutation(updateCourtDivisionMutation(queryClient));
-  const noteMutation = useMutation(saveCourtDivisionNoteMutation(queryClient));
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const isPending = createMutation.isPending || updateMutation.isPending || noteMutation.isPending;
+  const isPending = createMutation.isPending || updateMutation.isPending;
 
-  async function onSubmit({ note, ...data }: FormValues) {
+  async function onSubmit(data: CreateCourtDivision) {
     if (isPending) return;
     setErrorMessage(null);
-    // Emptied field goes as '' so the server removes it (JSON drops `undefined`).
-    const sent = Object.fromEntries(
-      Object.entries(data).map(([key, value]) => [key, value ?? '']),
-    ) as CreateCourtDivision;
-    // Court type and state are fixed once registered; the other fields go as suggestions (AD-321).
-    const { courtType: _courtType, state: _state, ...suggested } = sent;
     try {
-      const saved = division
-        ? await updateMutation.mutateAsync({ id: division.id, data: suggested })
-        : await createMutation.mutateAsync(data);
-      if ((note ?? '') !== (division?.note ?? '')) await noteMutation.mutateAsync({ id: saved.id, text: note ?? '' });
+      if (!division) {
+        await createMutation.mutateAsync(data);
+      } else {
+        // Only what changed is suggested (AD-321); an emptied field goes as '' so the server removes it.
+        const changes: UpdateCourtDivision = {};
+        for (const field of COURT_DIVISION_SUGGESTION_FIELDS) {
+          if ((data[field] ?? '') !== (division[field] ?? '')) changes[field] = data[field] ?? '';
+        }
+        if (Object.keys(changes).length) await updateMutation.mutateAsync({ id: division.id, data: changes });
+      }
       onDone();
     } catch (error) {
       setErrorMessage((error as Error).message);

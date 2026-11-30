@@ -1,6 +1,7 @@
 import type {
   BrazilianState,
   CourtDivisionCsvColumn,
+  CourtDivisionSuggestionField,
   CourtType,
   CreateCourtDivision,
   UpdateCourtDivision,
@@ -29,6 +30,16 @@ export type CourtDivisionRecord = {
   updatedAt: string;
 };
 
+// Mirrors CourtDivisionSuggestionRecord of apps/api/src/modules/case/court-division.schema.ts (AD-321).
+export type CourtDivisionSuggestionRecord = {
+  id: string;
+  field: CourtDivisionSuggestionField;
+  value: string;
+  score: number;
+  votes: number;
+  myVote?: boolean;
+};
+
 export type CourtDivisionsQueryParams = { state?: BrazilianState[]; city?: string[]; courtType?: CourtType[] };
 
 export type CourtDivisionImportResult = {
@@ -41,6 +52,7 @@ export const courtDivisionKeys = {
   all: ['courtDivision'] as const,
   lists: () => [...courtDivisionKeys.all, 'list'] as const,
   list: (params: CourtDivisionsQueryParams) => [...courtDivisionKeys.lists(), params] as const,
+  suggestions: (id: string) => [...courtDivisionKeys.all, 'suggestions', id] as const,
   cities: (states: BrazilianState[]) => [...courtDivisionKeys.all, 'cities', states] as const,
 };
 
@@ -72,6 +84,13 @@ export const courtDivisionCitiesQuery = (states: BrazilianState[]) =>
       ),
   });
 
+export const courtDivisionSuggestionsQuery = (id: string) =>
+  queryOptions({
+    queryKey: courtDivisionKeys.suggestions(id),
+    queryFn: async () =>
+      unwrap(await get<CourtDivisionSuggestionRecord[]>(`/court-divisions/${id}/suggestions`), 'load_error'),
+  });
+
 const refresh = (queryClient: QueryClient) => queryClient.invalidateQueries({ queryKey: courtDivisionKeys.all });
 
 export const createCourtDivisionMutation = (
@@ -86,6 +105,18 @@ export const updateCourtDivisionMutation = (
 ): UseMutationOptions<CourtDivisionRecord, Error, { id: string; data: UpdateCourtDivision }> => ({
   mutationFn: async ({ id, data }) =>
     unwrap(await patch<CourtDivisionRecord>(`/court-divisions/${id}`, data), 'save_error'),
+  onSuccess: () => refresh(queryClient),
+});
+
+// The office's vote on a suggested value; the winner applies to the division (AD-321).
+export const voteCourtDivisionSuggestionMutation = (
+  queryClient: QueryClient,
+): UseMutationOptions<CourtDivisionRecord, Error, { id: string; suggestionId: string; correct: boolean }> => ({
+  mutationFn: async ({ id, suggestionId, correct }) =>
+    unwrap(
+      await put<CourtDivisionRecord>(`/court-divisions/${id}/suggestions/${suggestionId}/vote`, { correct }),
+      'save_error',
+    ),
   onSuccess: () => refresh(queryClient),
 });
 
