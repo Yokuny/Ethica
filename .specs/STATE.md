@@ -2119,6 +2119,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-11-30
 - **Status**: active
 
+### AD-326
+- **Decision**: A base do DJEN (sem tenant, AD-323) guarda um processo até **90 dias depois da última etapa** lida; ele sai junto com as publicações dele, e publicação de processo ainda vivo fica, mesmo antiga. Base legal: dado público do diário oficial, usado para a finalidade profissional de oferecer assistência técnica às partes; guarda-se só o que a tela mostra (texto limpo, partes, advogados, perito e etapas).
+- **Reason**: revisão final da etapa 3 (2026-11-30): apagar a publicação pelo dia dela tirava o trecho original de etapas que o processo ainda mostra.
+- **Trade-off**: processo com etapa nova a cada poucas semanas fica na base indefinidamente; o tamanho será medido antes da Hosteg (`docs/roadmap.md`).
+- **Scope**: `apps/worker/src/jobs/djen-read.ts` (`planDjenRead`).
+- **Date**: 2026-11-30
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

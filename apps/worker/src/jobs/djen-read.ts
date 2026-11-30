@@ -1,4 +1,4 @@
-import { courtDivisionName, type ProspectStage } from '@ethica/contracts';
+import { courtDivisionName, formatCnjNumber, type ProspectStage } from '@ethica/contracts';
 import {
   COURT_DIVISION_COLLATION,
   CourtDivision,
@@ -36,7 +36,8 @@ import { addDays } from './format.js';
 // Daily DJEN reading (prospecção, stage 3, AD-323): one reading for every office. At 04:00 the plan enqueues one job
 // per court and day (like the court refresh), so the other jobs of the worker run between them. Each job reads every
 // phrase of its court and day; only the publications with a stage are kept (tenant-free), grouped by process and
-// linked to the shared court division. One search at a time: the client keeps the pace of the API.
+// linked to the shared court division. One search at a time: the client keeps the pace of the API. WORKER_CONCURRENCY
+// stays 1 while these jobs run: `keep` reads and rewrites the ProspectProcess.
 
 // Exact phrases of the search (base of terms: .specs/features/prospeccao-djen/termos-especialidades.md).
 export const DJEN_PHRASES = [
@@ -63,6 +64,8 @@ export const DJEN_RETRY_DELAYS_MS = [5_000, 30_000, 120_000];
 const BACKFILL_DAYS = 15;
 // After a 403 the other jobs of the hour do not ask (the block is by IP: they would only repeat it).
 const BLOCK_PAUSE_MS = 60 * 60_000;
+// After a court gives up on a DJEN out of the air, the other jobs of the next half hour do not ask either.
+const OUTAGE_PAUSE_MS = 30 * 60_000;
 const COURT_JOB_PRIORITY = 50;
 const RETENTION_DAYS = 90;
 
@@ -79,8 +82,8 @@ const closesOn = (stage: ProspectStage, day: string, result: Classification): st
 };
 
 // The cancellation date as the DJEN writes it; one it does not parse (format never seen cancelled) is the run's.
-const cancelledAt = (value: string | null | undefined, now: Date): Date => {
-  const date = value ? new Date(value) : now;
+const cancelledAt = (value: string, now: Date): Date => {
+  const date = new Date(value);
   return Number.isNaN(date.getTime()) ? now : date;
 };
 
@@ -170,21 +173,25 @@ const divisionFinder = (court: string): DivisionOf => {
   };
 };
 
+// The process key in one format: the CNJ mask, whether the DJEN sent it masked or only the digits.
+const processNumberOf = (item: DjenItem): string =>
+  formatCnjNumber(item.numeroprocessocommascara || item.numero_processo);
+
 // Writes one relevant publication and its process; `related` are the publications of the process read in this
 // court and day, for the lawyers' side.
 const keep = async (
   context: { court: string; day: string; now: Date; divisionOf: DivisionOf },
-  item: DjenItem,
+  publicationOf: { item: DjenItem; text: string; processNumber: string },
   result: Classification,
   related: DjenItem[],
 ): Promise<boolean> => {
   const { court, day, now } = context;
-  const text = cleanText(item.texto);
+  const { item, text, processNumber } = publicationOf;
   const orgId = item.idOrgao ?? 0;
   const orgName = item.nomeOrgao?.trim() ?? '';
   const division = orgId && orgName ? await context.divisionOf(orgId, orgName) : null;
-  const processNumber = item.numeroprocessocommascara || item.numero_processo;
-  const cancelled = Boolean(item.data_cancelamento) || (item.status !== undefined && item.status !== 'P');
+  // Only the cancellation date says it: every status seen in the field was `P` and the others are not documented.
+  const cancelled = Boolean(item.data_cancelamento);
   const sides = lawyerSides(related);
   const parties = (item.destinatarios ?? []).map(({ nome, polo }) => ({
     name: nome,
@@ -218,7 +225,7 @@ const keep = async (
         ...(item.nomeClasse && { className: item.nomeClasse }),
         ...(item.link && { link: item.link }),
         ...(item.hash && { certificateHash: item.hash }),
-        ...(cancelled && {
+        ...(item.data_cancelamento && {
           cancelledAt: cancelledAt(item.data_cancelamento, now),
           ...(item.motivo_cancelamento && { cancelReason: item.motivo_cancelamento }),
         }),
@@ -238,20 +245,24 @@ const keep = async (
     const deadline = closesOn(stage, day, result);
     stages.push({ stage, day, DjenPublication: publication._id, cancelled, ...(deadline && { closesOn: deadline }) });
   }
+  // A day older than the last one read adds its stage and people, but the organ, division and class stay the newest.
+  const newest = !existing || existing.lastDay <= day;
   await ProspectProcess.updateOne(
     { processNumber },
     {
       $set: {
-        court,
-        orgName,
         stages,
         specialties: [...new Set([...(existing?.specialties ?? []), ...result.specialties])],
         parties: mergeBy(existing?.parties ?? [], parties, (party) => party.name.toLowerCase()),
         lawyers: mergeBy(existing?.lawyers ?? [], lawyers, lawyerKey),
         experts: mergeBy(existing?.experts ?? [], experts, (expert) => expert.name.toLowerCase()),
-        lastDay: existing && existing.lastDay > day ? existing.lastDay : day,
-        ...(division && { CourtDivision: division }),
-        ...(item.nomeClasse && { className: item.nomeClasse }),
+        lastDay: newest ? day : existing.lastDay,
+        ...(newest && {
+          court,
+          orgName,
+          ...(division && { CourtDivision: division }),
+          ...(item.nomeClasse && { className: item.nomeClasse }),
+        }),
       },
     },
     { upsert: true },
@@ -259,9 +270,11 @@ const keep = async (
   return Boolean(division);
 };
 
-// One court on one day (job `djen_read_court`): every phrase, each publication once. A transient error retries the
-// phrase with a growing wait (the publications already seen are skipped); after the last one, or on any other error,
-// the court is `failed` for the day and the error goes back to the queue. A 403 records `blocked` and ends the job.
+// One court on one day (job `djen_read_court`, one attempt: the next plan reads the day again): every phrase, each
+// publication once. A transient error retries the phrase with a growing wait (the publications already seen are
+// skipped); after the last one the court is `unavailable` for the day, on any other error `failed`, and the error goes
+// back to the queue for the log. A 403 records `blocked` and ends the job. After a recent 403 or outage the job does
+// not ask the DJEN: it records the same status with the time of the real one, so a skip never extends the pause.
 export const readDjenCourt = async (
   deps: { djen: DjenClient; sleep?: (ms: number) => Promise<void> },
   { court, day }: { court: string; day: string },
@@ -269,14 +282,17 @@ export const readDjenCourt = async (
 ): Promise<CourtEntry> => {
   const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
   const entry: CourtEntry = { court, status: 'done', read: 0, kept: 0, capped: false, withoutDivision: 0, readAt: now };
-  const recentBlock = await DjenReadDay.findOne(
-    { courts: { $elemMatch: { status: 'blocked', readAt: { $gt: new Date(now.getTime() - BLOCK_PAUSE_MS) } } } },
-    { 'courts.$': 1 },
-  ).lean();
-  const blockedAt = recentBlock?.courts[0]?.readAt;
-  if (blockedAt) {
-    // A skip keeps the time of the real 403, so it never extends the pause.
-    const skipped = { ...entry, status: 'blocked' as const, readAt: blockedAt };
+  for (const [status, pauseMs] of [
+    ['blocked', BLOCK_PAUSE_MS],
+    ['unavailable', OUTAGE_PAUSE_MS],
+  ] as const) {
+    const recent = await DjenReadDay.findOne(
+      { courts: { $elemMatch: { status, readAt: { $gt: new Date(now.getTime() - pauseMs) } } } },
+      { 'courts.$': 1 },
+    ).lean();
+    const since = recent?.courts[0]?.readAt;
+    if (!since) continue;
+    const skipped = { ...entry, status, readAt: since };
     await recordCourt(day, skipped);
     return skipped;
   }
@@ -293,12 +309,13 @@ export const readDjenCourt = async (
         if (seen.has(item.id)) continue;
         seen.add(item.id);
         entry.read += 1;
-        const result = classify(cleanText(item.texto));
+        const text = cleanText(item.texto);
+        const result = classify(text);
         if (!isRelevant(result)) continue;
-        const processNumber = item.numeroprocessocommascara || item.numero_processo;
+        const processNumber = processNumberOf(item);
         const related = [...(byProcess.get(processNumber) ?? []), item];
         byProcess.set(processNumber, related);
-        if (!(await keep(context, item, result, related))) entry.withoutDivision += 1;
+        if (!(await keep(context, { item, text, processNumber }, result, related))) entry.withoutDivision += 1;
         entry.kept += 1;
       }
     }
@@ -323,7 +340,8 @@ export const readDjenCourt = async (
       await recordCourt(day, { ...entry, status: 'blocked' });
       return { ...entry, status: 'blocked' };
     }
-    await recordCourt(day, { ...entry, status: 'failed' }).catch(() => undefined);
+    const status = error instanceof DjenRetryableError ? 'unavailable' : 'failed';
+    await recordCourt(day, { ...entry, status }).catch(() => undefined);
     throw error;
   }
   await recordCourt(day, entry);
@@ -332,8 +350,8 @@ export const readDjenCourt = async (
 
 // The plan of the day (job `djen_read`, 04:00): for every court, each day of the window (the 15 before yesterday and
 // yesterday) not read yet and not already in the queue becomes a job, yesterday first. A court that never read gets
-// the whole window; one up to date, only yesterday; a failed or blocked day comes back while it is in the window.
-// Then the base drops what is older than 90 days.
+// the whole window; one up to date, only yesterday; a day not `done` comes back while it is in the window (one attempt
+// per plan). Then the base drops the processes whose last stage is older than 90 days, with their publications (AD-326).
 export const planDjenRead = async (
   now: Date,
   courts: string[] = DJEN_COURTS,
@@ -361,7 +379,7 @@ export const planDjenRead = async (
       const queued = await enqueue(
         'djen_read_court',
         { court, day },
-        { dedupeKey: `djen_read_court:${key}:${planDay}`, priority: COURT_JOB_PRIORITY },
+        { dedupeKey: `djen_read_court:${key}:${planDay}`, priority: COURT_JOB_PRIORITY, maxAttempts: 1 },
       );
       if (!queued) continue;
       jobs += 1;
@@ -369,7 +387,9 @@ export const planDjenRead = async (
     }
   }
   const cutoff = addDays(yesterday, -RETENTION_DAYS);
-  await ProspectProcess.deleteMany({ lastDay: { $lt: cutoff } });
-  await DjenPublication.deleteMany({ day: { $lt: cutoff } });
+  // The publications first: a crash in between leaves the process, and the next plan deletes both.
+  const expired = await ProspectProcess.find({ lastDay: { $lt: cutoff } }).distinct('processNumber');
+  await DjenPublication.deleteMany({ processNumber: { $in: expired } });
+  await ProspectProcess.deleteMany({ processNumber: { $in: expired } });
   return { jobs, courts: perCourt };
 };

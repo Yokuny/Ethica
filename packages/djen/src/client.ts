@@ -43,10 +43,12 @@ export const createDjenClient = (
   let last = 0;
 
   const get = async (url: string): Promise<Answer> => {
-    // The API has an undocumented rate limit: keep a minimum gap between requests.
-    const wait = last + minIntervalMs - Date.now();
+    // The API has an undocumented rate limit: keep a minimum gap between requests. The slot is taken before the
+    // wait, so concurrent callers queue behind each other.
+    const at = Math.max(Date.now(), last + minIntervalMs);
+    last = at;
+    const wait = at - Date.now();
     if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
-    last = Date.now();
     let response: Response;
     try {
       response = await fetchImpl(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(30_000) });

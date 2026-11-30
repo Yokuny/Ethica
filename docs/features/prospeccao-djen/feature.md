@@ -4,14 +4,14 @@ slug: prospeccao-djen
 descricao: Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos
 data: 2026-11-30
 status: parcial
-areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db]
-decisoes: [AD-320, AD-321, AD-322, AD-323, AD-324]
+areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db, packages/djen]
+decisoes: [AD-320, AD-321, AD-322, AD-323, AD-324, AD-326]
 spec: [.specs/features/prospeccao-djen]
 ---
 
 # Prospecção pelo DJEN (premium)
 
-**Status**: parcial · **Atualizado**: 2026-11-30 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`
+**Status**: parcial · **Atualizado**: 2026-11-30 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`, `packages/djen`
 
 > Documento vivo. A intenção está em `.specs/features/prospeccao-djen/spec.md`.
 > Correlação com o git: `git log --oneline -i --grep='prospeccao-djen'`.
@@ -24,7 +24,8 @@ spec: [.specs/features/prospeccao-djen]
   - `packages/djen`: client da API pública do DJEN (`client.ts`), classificação por regras de texto (`classify.ts`: etapa, especialidade, perito nomeado, lista de reserva, perito substituído) e cidade do órgão julgador (`court-unit.ts`, com busca de município injetada pelo worker).
   - `packages/db`: `DjenPublication`, `ProspectProcess` e `DjenReadDay`, sem tenant; a vara da publicação vem do `CourtDivision` compartilhado.
   - `apps/worker/src/jobs/djen-read.ts`: um planejador às 04:00 enfileira um job por tribunal e dia, na menor prioridade; tribunal novo lê os últimos 15 dias; guarda só publicação relevante (com etapa), já limpa; órgão sem cidade reconhecível não vira vara.
-  - 403 vira dia "bloqueado" com pausa de uma hora, contada só a partir de um 403 real; retenção de 90 dias.
+  - 403 vira dia "bloqueado" com pausa de uma hora; DJEN fora do ar depois das tentativas vira dia "indisponível" com pausa de 30 minutos; as duas contadas só a partir do erro real.
+  - Retenção (AD-326): o processo sai 90 dias depois da última etapa, junto com as publicações dele; publicação de processo vivo fica.
   - `PROSPECT_STAGES` e `SPECIALTIES` em `packages/contracts`.
 - Etapas 4 (telas) e 5 (pacote completo) ainda não começaram.
 
@@ -36,7 +37,19 @@ da perita mostrou que dá para fazer isso automaticamente (AD-320).
 
 ## Como
 
-A definir no design. A leitura do DJEN roda num servidor no Brasil (a API recusa IP de fora com 403).
+A API do DJEN recusa IP de fora do Brasil (403), por isso a leitura só vai para produção com a hospedagem na Hosteg
+(AD-324). Fluxo diário, no worker de sempre (`apps/worker/src/jobs/djen-read.ts`):
+
+1. O `djen_read` das 04:00 planeja um job `djen_read_court` por tribunal (TRTs e TJs) e dia ainda não lido: ontem e os
+   15 dias anteriores. Cada job tem uma tentativa só; o dia que não terminou volta no plano do dia seguinte.
+2. O job busca cada frase do tribunal e dia pelo client de `packages/djen` (um pedido por vez, com intervalo mínimo),
+   limpa o texto, classifica e guarda só a publicação com etapa, agrupada no processo pelo número com a máscara do CNJ.
+3. O órgão julgador vira a vara compartilhada (`CourtDivision`) pelo id já ligado ou pela cidade no nome. Releitura de
+   um dia mais antigo acrescenta etapas e pessoas, mas não troca órgão, vara e classe do processo.
+4. O resultado de cada tribunal e dia fica em `DjenReadDay` (`done`, `failed`, `unavailable`, `blocked`); depois do
+   plano a retenção apaga o que venceu (AD-326).
+
+`WORKER_CONCURRENCY` fica em 1: o job lê e regrava o `ProspectProcess`, e dois jobs ao mesmo tempo perderiam etapas.
 
 ## Como testar
 
@@ -50,12 +63,12 @@ A definir no design. A leitura do DJEN roda num servidor no Brasil (a API recusa
 ## Pendências
 
 - [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento.
-- [ ] Usuário: produção só depois da migração para a Hosteg (AD-324): hoje toda chamada da Railway recebe 403 e ~816 jobs de tribunal sem efeito são enfileirados por dia (aceito).
+- [ ] Usuário: migrar a hospedagem para a Hosteg (AD-324); até lá toda chamada da Railway recebe 403 e ~816 jobs de tribunal sem efeito são enfileirados por dia (aceito).
+- [ ] Usuário: antes de ligar na Hosteg, confirmar o plano do Atlas e medir o tamanho das collections do DJEN depois de alguns dias (`docs/roadmap.md`).
 - [ ] Etapa 4: e-mail semanal de termos novos e confirmação manual da cidade do órgão sem cidade reconhecível.
-- [ ] Menores adiados da etapa 3: a retenção deixa referências de etapa a publicações apagadas; reler um dia só acrescenta etapas; `DjenReadDay` nunca é apagado; a busca de `djenOrgIds` não filtra por tribunal; nomes de órgão sem "de" antes da cidade.
+- [ ] Varas criadas pela leitura do DJEN: um nome mal resolvido cria vara errada para todos. Elas se reconhecem por ter `djenOrgIds` e nenhuma sugestão; a limpeza é apagar essas (ou tirar o id do órgão) e a regra mais estrita de cidade fica para depois.
+- [ ] Menores adiados da etapa 3: reler um dia só acrescenta etapas; `DjenReadDay` nunca é apagado; a busca de `djenOrgIds` não filtra por tribunal; nomes de órgão sem "de" antes da cidade.
 - [ ] Design: o que fazer com os ~19% de nomeações sem especialidade no texto (guardar a especialidade de cada perito vista em outras publicações).
-- [ ] Usuário: migrar a hospedagem para a Hosteg (AD-324).
-- [ ] Glossário: termo para oportunidade e publicação do DJEN antes do código.
 
 ## Histórico
 
@@ -69,6 +82,7 @@ A definir no design. A leitura do DJEN roda num servidor no Brasil (a API recusa
 - 2026-11-30 — Conferido na Railway (projeto em produção): Ethica API e worker rodam em US East (Virgínia, `us-east4`, IPs do Google Cloud) e o DJEN responde 403 aos dois; a Railway só oferece US East, US West, EU West e Southeast Asia, sem região no Brasil. Confirma a AD-324: a leitura do DJEN só roda em produção depois da migração para a Hosteg. O front não está na Railway.
 
 - 2026-11-30 — Etapa 3 (leitura do DJEN) concluída. Divergências do design, decididas no plano: lê todos os TRTs e TJs (as áreas só existem na etapa 4); guarda só publicação relevante; órgão sem cidade não vira vara; o e-mail semanal de termos novos fica para depois da etapa 4. Decisões: chave de dedupe do job inclui o dia do planejamento (`djen_read_court:<tribunal>:<dia>:<planDay>`), senão um dia falho ou bloqueado nunca seria replanejado; janelas de lista de reserva e perito substituído de dia+15 de propósito (oportunidades para o perito do escritório). Produção só após a Hosteg (AD-324).
+- 2026-11-30 — Revisão final da etapa 3: retenção pelo processo (90 dias depois da última etapa, com as publicações dele; publicação de processo vivo fica, AD-326); job de tribunal com uma tentativa só (o plano do dia seguinte repete); DJEN fora do ar depois das tentativas vira `unavailable` e pausa os outros tribunais por 30 minutos; o client reserva o horário do pedido antes de esperar; número do processo sempre com a máscara do CNJ; dia mais antigo não troca órgão, vara e classe; cancelada só com data de cancelamento (o `status` diferente de `P` não tem significado conferido).
 
 ## Referências
 

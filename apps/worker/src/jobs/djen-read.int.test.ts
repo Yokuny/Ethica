@@ -209,8 +209,65 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
       const day = await DjenReadDay.findOne({ day: DAY }).lean();
       expect(day?.courts.map(({ court, status }) => [court, status])).toEqual([
         ['TRT12', 'done'],
-        ['TRT24', 'failed'],
+        ['TRT24', 'unavailable'],
       ]);
+    });
+
+    it('DJEN fora do ar depois das tentativas: por 30 minutos os outros tribunais nem consultam', async () => {
+      const down = fakeDjen(() => new DjenRetryableError('DJEN respondeu 500'));
+      await expect(read(down.djen, 'TRT24')).rejects.toBeInstanceOf(DjenRetryableError);
+
+      const next = fakeDjen(onNomination([NOMINATION]));
+      expect(await read(next.djen, 'TRT12', DAY, new Date(now.getTime() + 10 * 60_000))).toMatchObject({
+        status: 'unavailable',
+        readAt: now,
+      });
+      expect(next.calls).toHaveLength(0);
+      // A skip 20 minutes later keeps the time of the real outage, so it never extends the pause.
+      await read(next.djen, 'TJSC', DAY, new Date(now.getTime() + 20 * 60_000));
+      expect(next.calls).toHaveLength(0);
+      const probe = fakeDjen(onNomination([NOMINATION]));
+      expect(await read(probe.djen, 'TJSP', DAY, new Date(now.getTime() + 35 * 60_000))).toMatchObject({
+        status: 'done',
+      });
+      expect(probe.calls).toHaveLength(DJEN_PHRASES.length);
+    });
+
+    it('erro inesperado não pausa os outros tribunais', async () => {
+      await expect(read(fakeDjen(() => new SyntaxError('Unexpected token')).djen)).rejects.toBeInstanceOf(SyntaxError);
+      const next = fakeDjen(onNomination([NOMINATION]));
+      expect(await read(next.djen, 'TRT24', DAY, new Date(now.getTime() + 60_000))).toMatchObject({ status: 'done' });
+      expect(next.calls).toHaveLength(DJEN_PHRASES.length);
+    });
+
+    it('número com e sem máscara é o mesmo processo', async () => {
+      const masked = item(11, NOMINATION.texto);
+      const digits = item(12, '<p>Laudo pericial juntado aos autos.</p>', { numeroprocessocommascara: undefined });
+      await read(fakeDjen(onNomination([masked, digits])).djen);
+      expect(await ProspectProcess.find({}).distinct('processNumber')).toEqual([NUMBER]);
+      expect(await DjenPublication.find({}).distinct('processNumber')).toEqual([NUMBER]);
+    });
+
+    it('a leitura de um dia mais antigo não troca órgão, tribunal, vara e classe do processo', async () => {
+      await read(fakeDjen(onNomination([NOMINATION])).djen);
+      const before = await ProspectProcess.findOne({ processNumber: NUMBER }).lean();
+      const older = item(13, '<p>Nomeio perita a engenheira Beltrana Exemplo para a perícia.</p>', {
+        idOrgao: 9,
+        nomeOrgao: 'Gabinete da Desembargadora Exemplo',
+        nomeClasse: 'RO',
+      });
+      await read(fakeDjen(onNomination([older])).djen, 'TRT12', '2026-11-20');
+      const after = await ProspectProcess.findOne({ processNumber: NUMBER }).lean();
+      expect(after).toMatchObject({ court: 'TRT12', orgName: ORG, className: 'ATOrd', lastDay: DAY });
+      expect(after?.CourtDivision?.toString()).toBe(before?.CourtDivision?.toString());
+      expect(after?.stages.map(({ day }) => day).sort()).toEqual(['2026-11-20', DAY]);
+    });
+
+    it('status diferente de P sem data de cancelamento não cancela', async () => {
+      await read(fakeDjen(onNomination([{ ...NOMINATION, status: 'X' }])).djen);
+      expect((await DjenPublication.findOne({ djenId: 1 }).lean())?.cancelledAt).toBeUndefined();
+      const process = await ProspectProcess.findOne({ processNumber: NUMBER }).lean();
+      expect(process?.stages).toMatchObject([{ stage: 'nomination', cancelled: false }]);
     });
 
     it('erro inesperado falha só este tribunal', async () => {
@@ -278,6 +335,20 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
       const keys = await planned();
       expect(keys).toHaveLength(17);
       expect(new Set(keys).size).toBe(17);
+    });
+
+    it('cada tribunal e dia é uma tentativa só: o plano do dia seguinte é que repete', async () => {
+      await planDjenRead(now, ['TRT12']);
+      const jobs = await WorkerJob.find({ kind: 'djen_read_court' }).lean();
+      expect(jobs.map(({ maxAttempts }) => maxAttempts)).toEqual(Array(16).fill(1));
+    });
+
+    it('a retenção não apaga a publicação antiga de um processo ainda vivo', async () => {
+      await read(fakeDjen(onNomination([item(8, NOMINATION.texto)])).djen, 'TRT12', '2026-08-01');
+      await read(fakeDjen(onNomination([NOMINATION])).djen);
+      await planDjenRead(now, []);
+      expect((await DjenPublication.find({}).distinct('djenId')).sort()).toEqual([1, 8]);
+      expect(await ProspectProcess.find({}).distinct('processNumber')).toEqual([NUMBER]);
     });
 
     it('apaga publicações e processos de mais de 90 dias', async () => {

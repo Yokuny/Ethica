@@ -91,6 +91,22 @@ describe('createDjenClient.search', () => {
     await collect(createDjenClient({ minIntervalMs: 80, fetch }).search(search));
     expect(Date.now() - started).toBeGreaterThanOrEqual(70);
   });
+
+  it('pedidos simultâneos no mesmo client também respeitam o intervalo', async () => {
+    const at: number[] = [];
+    const fetch = vi.fn<typeof globalThis.fetch>().mockImplementation(async () => {
+      at.push(Date.now());
+      return answer(0, []);
+    });
+    const djen = createDjenClient({ minIntervalMs: 80, fetch });
+    await Promise.all([collect(djen.search(search)), collect(djen.search(search)), collect(djen.search(search))]);
+    const gaps = at
+      .sort((a, b) => a - b)
+      .slice(1)
+      .map((time, index) => time - (at[index] as number));
+    expect(gaps).toHaveLength(2);
+    for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(70);
+  });
 });
 
 describe('cleanText', () => {

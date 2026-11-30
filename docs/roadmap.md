@@ -61,6 +61,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 - [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
 - [ ] Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324), antes da leitura do DJEN ir para produção: hoje a Railway recebe 403 do DJEN — `prospeccao-djen`
+- [ ] Usuário: antes de ligar a leitura do DJEN na Hosteg, confirmar o plano do Atlas e medir o tamanho das collections de `DjenPublication` e `ProspectProcess` depois de alguns dias de leitura (a base cresce até a retenção de 90 dias, AD-326) — `prospeccao-djen`
 
 - [ ] Conferir na tela o painel da Automação: faixa de cinco números numa linha, fileira de consultas alinhada aos meses em 6 e 12 meses, roscas filtrando a lista, "contados desde", temas e celular (não renderizado nesta entrega: o código de acesso sai no log da API) — `painel-automacao`
 - [ ] Conferir na tela a hierarquia nova do Dashboard (AD-313): títulos de seção, faixa de números com rótulo em caixa alta (também no Início e em Serviços: cinco números seguem numa linha), centro da rosca sem quebrar e o ritmo da meta legível, nos temas Claro, Escuro e Azul e no celular (não renderizado nesta entrega: o código de acesso sai no log da API) — `dashboard`

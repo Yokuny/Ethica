@@ -12,14 +12,16 @@
         "apps/web",
         "apps/worker",
         "packages/contracts",
-        "packages/db"
+        "packages/db",
+        "packages/djen"
       ],
       "decisoes": [
         "AD-320",
         "AD-321",
         "AD-322",
         "AD-323",
-        "AD-324"
+        "AD-324",
+        "AD-326"
       ],
       "spec": [
         ".specs/features/prospeccao-djen"
@@ -2939,6 +2941,12 @@
     {
       "id": "AD-325",
       "decisao": "Nas sugestões da vara (AD-321), um escritório apoia um valor por campo: ao sugerir um valor ou votar \"correto\" nele pela lista, os votos \"co",
+      "data": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "AD-326",
+      "decisao": "A base do DJEN (sem tenant, AD-323) guarda um processo até 90 dias depois da última etapa lida; ele sai junto com as publicações dele, e pub",
       "data": "2026-11-30",
       "status": "active"
     }
