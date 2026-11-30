@@ -127,8 +127,14 @@ describe('CaseAddPage com "Cadastrar serviço" da Prospecção (Para perito)', (
     vi.clearAllMocks();
   });
 
-  it('abre com o processo, o tribunal e a perícia, sem ler oportunidade', async () => {
-    router.search = { processNumber: LEAD, court: 'TRT15', serviceType: 'expert_examination' };
+  it('abre com o processo, o tribunal, a justiça, a perícia e a nomeação, sem ler oportunidade', async () => {
+    router.search = {
+      processNumber: '0001234-56.2025.8.26.0100',
+      court: 'TJSP',
+      courtType: 'civil',
+      serviceType: 'expert_examination',
+      nominationDate: '2026-11-25',
+    };
     api.get.mockResolvedValue({ success: true, data: [] });
     const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
     queryClient.setQueryData(sessionQuery.queryKey, SESSION);
@@ -137,11 +143,15 @@ describe('CaseAddPage com "Cadastrar serviço" da Prospecção (Para perito)', (
         <CaseAddPage />
       </QueryClientProvider>,
     );
-    expect(await screen.findByDisplayValue(LEAD)).toBeInTheDocument();
-    expect(screen.getByDisplayValue('TRT15')).toBeInTheDocument();
+    expect(await screen.findByDisplayValue('0001234-56.2025.8.26.0100')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('TJSP')).toBeInTheDocument();
     expect(
       screen.queryByText('Formulário preenchido com o processo da Prospecção. Confira os campos antes de salvar.'),
     ).not.toBeInTheDocument();
     expect(api.get.mock.calls.some(([path]) => String(path).startsWith('/prospecting'))).toBe(false);
+
+    // The court type (Esfera) and the nomination day come from the publication.
+    expect(screen.getByText('Cível')).toBeInTheDocument();
+    expect(screen.getByText('25 nov 2026')).toBeInTheDocument();
   });
 });

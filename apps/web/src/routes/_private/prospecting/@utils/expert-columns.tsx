@@ -7,7 +7,7 @@ import { sideLabel } from '@/components/party-labels.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { ExpertItem } from '@/query/prospecting.js';
-import { courtType } from './assistance-columns.js';
+import { courtType } from './court-type.js';
 
 const ROLE_LABEL = { nominated: 'nominated_person', reserve: 'in_reserve' } as const;
 
@@ -35,7 +35,7 @@ function LawyersCell({ item }: { item: ExpertItem }) {
           </ItemDescription>
           {lawyer.workedWith > 0 && (
             <ItemDescription className="text-xs line-clamp-none">
-              {`${t('worked_with_office_in')} ${lawyer.workedWith} ${t(lawyer.workedWith === 1 ? 'expert_case' : 'expert_cases').toLowerCase()}`}
+              {`${t('worked_together_before')} (${lawyer.workedWith})`}
             </ItemDescription>
           )}
         </div>

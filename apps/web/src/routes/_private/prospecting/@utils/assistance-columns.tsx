@@ -9,6 +9,7 @@ import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { AssistanceItem } from '@/query/prospecting.js';
+import { courtType } from './court-type.js';
 
 export const LEAD_STATUS_VARIANT: Record<LeadStatus, IndicatorVariant> = {
   new: 'info',
@@ -19,8 +20,6 @@ export const LEAD_STATUS_VARIANT: Record<LeadStatus, IndicatorVariant> = {
   discarded: 'neutral',
 };
 
-// Labor courts say reclamante/reclamada; the others, autor/réu.
-export const courtType = (court: string) => (court.startsWith('TRT') ? 'labor' : 'civil');
 const toDate = (day: string) => new Date(`${day}T12:00:00`);
 
 // "Retorno hoje" / "Retorno atrasado": the follow-up date of an open lead reached (display time zone).

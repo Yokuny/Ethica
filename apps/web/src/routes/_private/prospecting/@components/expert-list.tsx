@@ -10,6 +10,7 @@ import { expertQuery } from '@/query/prospecting.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { useProspectingSearch } from '../@hooks/use-prospecting-search.js';
 import type { ProspectingSearch } from '../@interface/prospecting.interface.js';
+import { courtType } from '../@utils/court-type.js';
 import { AreaInvitation } from './area-invitation.js';
 import { ExpertTable } from './expert-table.js';
 
@@ -28,7 +29,7 @@ export function ExpertList() {
     <DataTable
       toolbar={
         <ToggleGroup
-          aria-label={t('court_expert')}
+          aria-label={t('areas')}
           value={search.scope}
           onValueChange={(scope) => update({ scope: scope as ProspectingSearch['scope'], page: 1 })}
         >
@@ -63,7 +64,13 @@ export function ExpertList() {
               ? (item) =>
                   navigate({
                     to: '/expert-cases/add',
-                    search: { processNumber: item.processNumber, court: item.court, serviceType: 'expert_examination' },
+                    search: {
+                      processNumber: item.processNumber,
+                      court: item.court,
+                      courtType: courtType(item.court),
+                      serviceType: 'expert_examination',
+                      nominationDate: item.day,
+                    },
                   })
               : undefined
           }

@@ -80,8 +80,8 @@ describe('ExpertList', () => {
     expect(screen.getByText('Impedimento')).toBeInTheDocument();
     expect(screen.getByText('TRT15 · 1ª Vara do Trabalho')).toBeInTheDocument();
     expect(screen.getByText(ITEM.excerpt)).toBeInTheDocument();
-    expect(screen.getByText('Trabalhou com o escritório em 3 serviços')).toBeInTheDocument();
-    expect(screen.queryAllByText(/Trabalhou com o escritório/)).toHaveLength(1);
+    expect(screen.getByText('Já trabalhamos juntos (3)')).toBeInTheDocument();
+    expect(screen.queryAllByText(/Já trabalhamos juntos/)).toHaveLength(1);
     expect(screen.queryByRole('link', { name: 'Google' })).not.toBeInTheDocument();
   });
 
@@ -129,7 +129,13 @@ describe('ExpertList', () => {
     await waitFor(() =>
       expect(router.navigate).toHaveBeenCalledWith({
         to: '/expert-cases/add',
-        search: { processNumber: ITEM.processNumber, court: 'TRT15', serviceType: 'expert_examination' },
+        search: {
+          processNumber: ITEM.processNumber,
+          court: 'TRT15',
+          courtType: 'labor',
+          serviceType: 'expert_examination',
+          nominationDate: '2026-11-25',
+        },
       }),
     );
   });

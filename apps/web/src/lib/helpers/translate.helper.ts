@@ -1578,7 +1578,6 @@ const translations: Record<string, string> = {
   possible_homonym: 'Possível homônimo',
   impediment: 'Impedimento',
   excerpt: 'Trecho',
-  worked_with_office_in: 'Trabalhou com o escritório em',
   seen: 'Vi',
   open_publication: 'Abrir publicação',
   register_service: 'Cadastrar serviço',
