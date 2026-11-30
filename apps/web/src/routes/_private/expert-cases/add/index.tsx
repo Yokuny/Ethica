@@ -10,9 +10,10 @@ import { CaseFormFields } from '../@components/case-form-fields.js';
 import { PdfFillDialog } from './@components/pdf-fill-dialog.js';
 import { useCaseForm } from './@hooks/use-case-form.js';
 import { usePdfFill } from './@hooks/use-pdf-fill.js';
+import { type CaseAddSearch, caseAddSearchSchema } from './@interface/add.interface.js';
 
 export function CaseAddPage() {
-  const { form, onSubmit, isPending, errorMessage, attachments } = useCaseForm();
+  const { form, onSubmit, isPending, errorMessage, attachments, leadFilled } = useCaseForm();
   const pdf = usePdfFill(form);
   const formActions = (
     <Button type="submit" disabled={isPending}>
@@ -34,6 +35,11 @@ export function CaseAddPage() {
             </CardAction>
           </CardHeader>
           <CardContent>
+            {leadFilled && (
+              <ItemDescription role="status" className="line-clamp-none">
+                {t('lead_filled_review_before_saving')}
+              </ItemDescription>
+            )}
             {pdf.filled && (
               <ItemDescription role="status" className="line-clamp-none">
                 {t('pdf_filled_review_before_saving')}
@@ -62,4 +68,5 @@ export function CaseAddPage() {
 export const Route = createFileRoute('/_private/expert-cases/add/')({
   component: CaseAddPage,
   staticData: { title: t('new_expert_case') },
+  validateSearch: (search: Record<string, unknown>): CaseAddSearch => caseAddSearchSchema.parse(search),
 });

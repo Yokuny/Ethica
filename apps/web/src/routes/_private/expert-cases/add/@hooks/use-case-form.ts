@@ -1,18 +1,27 @@
 import { type CreateCase, createCaseSchema, validContractor, validNominationDate } from '@ethica/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNavigate, useSearch } from '@tanstack/react-router';
+import { useEffect, useRef, useState } from 'react';
 import { type Resolver, useForm } from 'react-hook-form';
+import { toast } from 'sonner';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { createCaseMutation } from '@/query/case.js';
+import { closeLeadMutation, leadPrefillQuery } from '@/query/prospecting.js';
 import { useCaseAttachments } from '../../@hooks/use-case-attachments.js';
 import type { CaseFormValues } from '../../@interface/cases.interface.js';
 import { DEFAULT_VALUES } from '../@consts/default-values.js';
+import type { CaseAddSearch } from '../@interface/add.interface.js';
+import { leadValues } from '../@utils/lead-values.js';
 
 export function useCaseForm() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  // "Fechar" of the Prospecção: the lead's process fills the form once, and saving closes the lead.
+  const { lead, client } = useSearch({ strict: false }) as CaseAddSearch;
+  const prefill = useQuery({ ...leadPrefillQuery(lead ?? ''), enabled: Boolean(lead) });
+  const closeLead = useMutation(closeLeadMutation(queryClient));
+  const filled = useRef(false);
   // The fields are the same as in editing (+ report deadline); the validation is the creation one.
   const form = useForm<CaseFormValues>({
     resolver: zodResolver(
@@ -25,7 +34,7 @@ export function useCaseForm() {
   const mutation = useMutation(createCaseMutation(queryClient));
   const attachments = useCaseAttachments();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const isPending = mutation.isPending || attachments.isUploading;
+  const isPending = mutation.isPending || attachments.isUploading || closeLead.isPending;
 
   function onSubmit(data: CaseFormValues) {
     if (isPending) return;
@@ -33,11 +42,29 @@ export function useCaseForm() {
     mutation.mutate(data as CreateCase, {
       onSuccess: async (created) => {
         await attachments.upload(created.id);
+        if (lead && client) {
+          await closeLead
+            .mutateAsync({ processNumber: lead, data: { caseId: created.id, client } })
+            .catch((error: Error) => toast.error(error.message));
+        }
         navigate({ to: '/expert-cases/details', search: { id: created.id } });
       },
       onError: (error: Error) => setErrorMessage(error.message),
     });
   }
 
-  return { form, onSubmit: form.handleSubmit(onSubmit), isPending, errorMessage, attachments };
+  useEffect(() => {
+    if (!prefill.data || filled.current) return;
+    filled.current = true;
+    form.reset(leadValues(prefill.data, client));
+  }, [prefill.data, client, form]);
+
+  return {
+    form,
+    onSubmit: form.handleSubmit(onSubmit),
+    isPending,
+    errorMessage: errorMessage ?? prefill.error?.message ?? null,
+    attachments,
+    leadFilled: Boolean(prefill.data),
+  };
 }

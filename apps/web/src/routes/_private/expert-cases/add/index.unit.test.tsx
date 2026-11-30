@@ -1,0 +1,120 @@
+// @vitest-environment jsdom
+import '@testing-library/jest-dom/vitest';
+import type { CreateCase } from '@ethica/contracts';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { type SessionView, sessionQuery } from '@/query/session.js';
+
+const api = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn(), put: vi.fn(), patch: vi.fn(), del: vi.fn() }));
+vi.mock('@/lib/api/client.api.js', () => ({ ...api }));
+
+const toast = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn() }));
+vi.mock('sonner', () => ({ toast }));
+
+const LEAD = '0001234-56.2025.5.15.0001';
+const router = vi.hoisted(() => ({ navigate: vi.fn(), search: {} as Record<string, unknown> }));
+vi.mock('@tanstack/react-router', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@tanstack/react-router')>();
+  return {
+    ...actual,
+    useSearch: () => router.search,
+    useNavigate: () => router.navigate,
+    useLocation: () => ({ pathname: '/expert-cases/add' }),
+    useMatches: () => [],
+    useRouter: () => ({ history: { back: vi.fn() } }),
+    Link: ({ to, children }: { to: string; children?: ReactNode }) => <a href={to}>{children}</a>,
+  };
+});
+
+import { CaseAddPage } from './index.js';
+
+// What GET /prospecting/leads/:processNumber/prefill returns (already cut to the case limits by the API).
+const PREFILL: CreateCase = {
+  serviceType: 'technical_assistance',
+  phase: 'assistance_fee_proposal',
+  processNumber: LEAD,
+  courtType: 'labor',
+  court: 'TRT15',
+  division: '1ª Vara do Trabalho de Campinas',
+  district: 'Campinas',
+  subject: 'Ação Trabalhista',
+  parties: [
+    { side: 'plaintiff', type: 'party', name: 'Maria Souza' },
+    { side: 'defendant', type: 'lawyer', name: 'Rui Alves', oab: 'SP654321' },
+    { side: 'defendant', type: 'party', name: 'Empresa X Ltda' },
+  ],
+};
+
+const SESSION: SessionView = {
+  user: { id: 'u1', name: 'Bia', email: 'bia@ethica.test' },
+  role: ['admin'],
+  permissions: {},
+};
+
+const renderPage = () => {
+  router.search = { lead: LEAD, client: 'defendant' };
+  api.get.mockImplementation(async (path: string) =>
+    path.endsWith('/prefill') ? { success: true, data: PREFILL } : { success: true, data: [] },
+  );
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+  queryClient.setQueryData(sessionQuery.queryKey, SESSION);
+  render(
+    <QueryClientProvider client={queryClient}>
+      <CaseAddPage />
+    </QueryClientProvider>,
+  );
+};
+
+describe('CaseAddPage com oportunidade da Prospecção', () => {
+  afterEach(() => {
+    cleanup();
+    vi.clearAllMocks();
+  });
+
+  it('preenche com o processo, marca o cliente do lado escolhido e fecha a oportunidade ao salvar', async () => {
+    api.post.mockImplementation(async (path: string) =>
+      path === '/expert-cases' ? { success: true, data: { id: 'case1' } } : { success: true, data: {} },
+    );
+    renderPage();
+    expect(await screen.findByDisplayValue('Empresa X Ltda')).toBeInTheDocument();
+    expect(api.get).toHaveBeenCalledWith(`/prospecting/leads/${encodeURIComponent(LEAD)}/prefill`);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Salvar' })[0] as HTMLElement);
+
+    await waitFor(() => expect(router.navigate).toHaveBeenCalled());
+    const [, created] = api.post.mock.calls.find(([path]) => path === '/expert-cases') ?? [];
+    expect(created).toMatchObject({
+      serviceType: 'technical_assistance',
+      processNumber: LEAD,
+      court: 'TRT15',
+      contractor: { name: 'Empresa X Ltda' },
+      parties: [
+        { side: 'plaintiff', type: 'party', name: 'Maria Souza' },
+        { side: 'defendant', type: 'lawyer', name: 'Rui Alves', oab: 'SP654321' },
+        { side: 'defendant', type: 'party', name: 'Empresa X Ltda', client: true },
+      ],
+    });
+    expect(created.parties[0].client).toBeUndefined();
+    expect(api.post).toHaveBeenCalledWith(`/prospecting/leads/${encodeURIComponent(LEAD)}/close`, {
+      caseId: 'case1',
+      client: 'defendant',
+    });
+    expect(router.navigate).toHaveBeenCalledWith({ to: '/expert-cases/details', search: { id: 'case1' } });
+  });
+
+  it('se fechar a oportunidade falha, o serviço fica salvo, a tela avisa e segue para o serviço', async () => {
+    api.post.mockImplementation(async (path: string) =>
+      path === '/expert-cases'
+        ? { success: true, data: { id: 'case1' } }
+        : { success: false, message: 'Esta solicitação já foi usada com outros dados.' },
+    );
+    renderPage();
+    await screen.findByDisplayValue('Empresa X Ltda');
+    fireEvent.click(screen.getAllByRole('button', { name: 'Salvar' })[0] as HTMLElement);
+    await waitFor(() =>
+      expect(router.navigate).toHaveBeenCalledWith({ to: '/expert-cases/details', search: { id: 'case1' } }),
+    );
+    expect(toast.error).toHaveBeenCalledWith('Esta solicitação já foi usada com outros dados.');
+  });
+});

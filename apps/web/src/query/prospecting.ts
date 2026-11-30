@@ -1,4 +1,14 @@
-import type { BrazilianState, ProspectAreaInput, Specialty } from '@ethica/contracts';
+import type {
+  BrazilianState,
+  CloseLead,
+  CreateCase,
+  LeadStatus,
+  ProspectAreaInput,
+  ProspectStage,
+  Side,
+  Specialty,
+  UpdateLead,
+} from '@ethica/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, post, put } from '../lib/api/client.api.js';
@@ -23,9 +33,48 @@ export type ProspectAreasResult = { areas: ProspectAreaRecord[]; pendingOrgans: 
 
 export type MunicipalityOption = { ibgeCode: number; name: string };
 
+// Mirrors AssistanceItem of apps/api/src/modules/prospecting/prospecting.schema.ts: a process with an open stage in
+// the areas, with the office's lead (when someone already moved it in the funnel).
+export type AssistanceItem = {
+  processNumber: string;
+  court: string;
+  className?: string;
+  division: { id: string; name: string; city: string; state: BrazilianState; distanceKm?: number };
+  stage: { stage: ProspectStage; day: string; closesOn: string };
+  // Empty = "especialidade a confirmar".
+  specialties: Specialty[];
+  parties: { name: string; side: Side }[];
+  lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
+  experts: { name: string; registration?: string; reserve: boolean }[];
+  impediment?: 'possible';
+  lead?: {
+    status: LeadStatus;
+    user?: { id: string; name: string };
+    followUpOn?: string;
+    notes?: string;
+    proposalCents?: number;
+    specialty?: Specialty;
+    stage?: ProspectStage;
+    client?: Side;
+    caseId?: string;
+  };
+};
+
+export type AssistanceResult = { items: AssistanceItem[]; total: number; needsArea?: true };
+
+export type AssistanceParams = {
+  page: number;
+  limit: number;
+  scope: 'mine' | 'office';
+  hideUnconfirmed?: 'true';
+  status?: LeadStatus;
+};
+
 export const prospectingKeys = {
   all: ['prospecting'] as const,
   areas: () => [...prospectingKeys.all, 'areas'] as const,
+  assistance: (params: AssistanceParams) => [...prospectingKeys.all, 'assistance', params] as const,
+  prefill: (processNumber: string) => [...prospectingKeys.all, 'prefill', processNumber] as const,
   municipalities: (state: BrazilianState) => [...prospectingKeys.all, 'municipalities', state] as const,
 };
 
@@ -52,7 +101,8 @@ export const municipalitiesQuery = (state: BrazilianState) =>
     staleTime: Number.POSITIVE_INFINITY,
   });
 
-const refresh = (queryClient: QueryClient) => queryClient.invalidateQueries({ queryKey: prospectingKeys.areas() });
+// The lists depend on the areas and on the leads: any change refreshes the whole module.
+const refresh = (queryClient: QueryClient) => queryClient.invalidateQueries({ queryKey: prospectingKeys.all });
 
 export const saveProspectAreaMutation = (
   queryClient: QueryClient,
@@ -74,5 +124,46 @@ export const linkOrganMutation = (
   queryClient: QueryClient,
 ): UseMutationOptions<void, Error, { court: string; organId: number; ibgeCode: number }> => ({
   mutationFn: async (data) => ensure(await post<never>('/prospecting/organs', data), 'save_error'),
+  onSuccess: () => refresh(queryClient),
+});
+
+// Processes with an open stage in the areas (`scope`: mine or the whole office).
+export const assistanceQuery = (params: AssistanceParams) =>
+  queryOptions({
+    queryKey: prospectingKeys.assistance(params),
+    queryFn: async () => {
+      const search = new URLSearchParams();
+      for (const [key, value] of Object.entries(params)) if (value !== undefined) search.set(key, String(value));
+      return unwrap(await get<AssistanceResult>(`/prospecting/assistance?${search}`), 'load_error');
+    },
+  });
+
+const leadPath = (processNumber: string) => `/prospecting/leads/${encodeURIComponent(processNumber)}`;
+
+// The service form filled with the process (Fechar).
+export const leadPrefillQuery = (processNumber: string) =>
+  queryOptions({
+    queryKey: prospectingKeys.prefill(processNumber),
+    queryFn: async () => unwrap(await get<CreateCase>(`${leadPath(processNumber)}/prefill`), 'load_error'),
+    staleTime: Number.POSITIVE_INFINITY,
+  });
+
+export const updateLeadMutation = (
+  queryClient: QueryClient,
+): UseMutationOptions<void, Error, { processNumber: string; data: UpdateLead }> => ({
+  mutationFn: async ({ processNumber, data }) => ensure(await put<never>(leadPath(processNumber), data), 'save_error'),
+  onSuccess: () => refresh(queryClient),
+});
+
+export const discardLeadMutation = (queryClient: QueryClient): UseMutationOptions<void, Error, string> => ({
+  mutationFn: async (processNumber) => ensure(await post<never>(`${leadPath(processNumber)}/discard`), 'action_error'),
+  onSuccess: () => refresh(queryClient),
+});
+
+export const closeLeadMutation = (
+  queryClient: QueryClient,
+): UseMutationOptions<void, Error, { processNumber: string; data: CloseLead }> => ({
+  mutationFn: async ({ processNumber, data }) =>
+    ensure(await post<never>(`${leadPath(processNumber)}/close`, data), 'action_error'),
   onSuccess: () => refresh(queryClient),
 });
