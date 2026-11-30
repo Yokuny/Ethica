@@ -101,7 +101,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Conferir as telas logadas nos temas Escuro e Azul (lista, serviço, agenda, dashboard, Conta/Escritório, celular) — `temas`
 - [ ] Conferir a Logística no navegador e no celular (hub, Mapa com a faixa de dias, Planejamento de rota, Serviços agendados, intervalo de datas, assinaturas e termo em PDF) e confirmar observações internas fora do PDF — `logistica-paginas`
 - [ ] Conferir no navegador a Prospecção: `/prospecting` (abas por atuação, lista para perito com "vi" e "Cadastrar serviço", lista para assistente técnico, funil, atalhos de busca, "Fechar" até o serviço salvo), `/prospecting/areas` (cadastrar, editar e apagar área; confirmar órgão sem cidade) e o nome "Partes e advogados" — `prospeccao-djen`
-- [ ] Usuário: decidir se o cadastro de assistência técnica vindo da Prospecção deve mostrar o processo, a vara e as partes preenchidos (hoje o formulário de assistência técnica mostra o contratante no lugar e esses dados são salvos sem aparecer) — `prospeccao-djen`
+- [ ] Produção: apagar as áreas da Prospecção (`prospect_areas`) gravadas antes do tipo da área (sem `kind`), se houver; o usuário de leitura não tem acesso a essa collection — `prospeccao-djen`
+- [ ] Lista de Serviços: a coluna "Cliente/Comarca" da assistência técnica ainda mostra o contratante; decidir se passa a mostrar a comarca do processo (AD-327) — `prospeccao-djen`
 - [ ] Conferir o tour guiado no navegador (menu aberto e recolhido, celular, operador) e revisar os textos — `tour-guiado`
 
 ### Código que ficou para trás — agente
@@ -139,6 +140,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-11-30 — Assistência técnica mostra processo, vara e partes (AD-327); área da Prospecção por raio, estado inteiro ou cidades com comarca — `prospeccao-djen`
 
 - [x] 2026-11-30 — Prospecção, etapa 4 concluída: e-mail semanal de termos novos e revisão final (registro do perito em qualquer formato, esfera pela API, áreas só de pessoas ativas) — `prospeccao-djen`
 
