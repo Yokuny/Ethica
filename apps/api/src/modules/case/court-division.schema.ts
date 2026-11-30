@@ -3,6 +3,8 @@ import type {
   BrazilianState,
   CourtDivisionCsvColumn,
   CourtDivisionNote,
+  CourtDivisionSuggestionField,
+  CourtDivisionVote,
   CourtType,
   CreateCourtDivision,
   UpdateCourtDivision,
@@ -11,6 +13,7 @@ import {
   BRAZILIAN_STATES,
   COURTTYPES,
   courtDivisionNoteSchema,
+  courtDivisionVoteSchema,
   createCourtDivisionSchema,
   idSchema,
   queryListSchema,
@@ -18,10 +21,11 @@ import {
 } from '@ethica/contracts';
 import { z } from 'zod';
 
-export type { CourtDivisionNote, CreateCourtDivision, UpdateCourtDivision };
-export { courtDivisionNoteSchema, createCourtDivisionSchema, updateCourtDivisionSchema };
+export type { CourtDivisionNote, CourtDivisionVote, CreateCourtDivision, UpdateCourtDivision };
+export { courtDivisionNoteSchema, courtDivisionVoteSchema, createCourtDivisionSchema, updateCourtDivisionSchema };
 
 export const courtDivisionIdParamSchema = z.object({ id: idSchema }).strict();
+export const courtDivisionSuggestionParamSchema = z.object({ id: idSchema, suggestionId: idSchema }).strict();
 
 // Without pagination: the state and city filters already narrow it down (AD-151); 500 at most.
 export const listCourtDivisionsQuerySchema = z
@@ -60,4 +64,26 @@ export type CourtDivisionImportResult = {
   created: number;
   skipped: { line: number; name: string }[];
   rejected: { line: number; column?: CourtDivisionCsvColumn; reason: ApiMessageKey }[];
+};
+
+export type SuggestionVote = { Tenant: string; correct: boolean };
+
+// A suggested value as the service handles it; without `id` it is not saved yet, without `Tenant` it is the system value.
+export type CourtDivisionSuggestionItem = {
+  id?: string;
+  field: CourtDivisionSuggestionField;
+  value: string;
+  Tenant?: string;
+  votes: SuggestionVote[];
+  createdAt: Date;
+};
+
+export type CourtDivisionSuggestionRecord = {
+  id: string;
+  field: CourtDivisionSuggestionField;
+  value: string;
+  score: number;
+  votes: number;
+  // The reading office's vote, absent when it has not voted.
+  myVote?: boolean;
 };

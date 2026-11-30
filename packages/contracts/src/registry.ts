@@ -25,6 +25,7 @@ import {
 import { contactMessageSchema } from './schemas/contactMessage.schema.js';
 import {
   courtDivisionNoteSchema,
+  courtDivisionVoteSchema,
   createCourtDivisionSchema,
   updateCourtDivisionSchema,
 } from './schemas/court-division.schema.js';
@@ -145,6 +146,7 @@ export const schemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }> = 
   { name: 'moveSectionSchema', schema: moveSectionSchema },
   { name: 'createReportSchema', schema: createReportSchema },
   { name: 'courtDivisionNoteSchema', schema: courtDivisionNoteSchema },
+  { name: 'courtDivisionVoteSchema', schema: courtDivisionVoteSchema },
   { name: 'createCourtDivisionSchema', schema: createCourtDivisionSchema },
   { name: 'updateCourtDivisionSchema', schema: updateCourtDivisionSchema },
   { name: 'chooseReportSectionsSchema', schema: chooseReportSectionsSchema },

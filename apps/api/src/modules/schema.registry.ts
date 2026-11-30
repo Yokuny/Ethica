@@ -28,6 +28,7 @@ import {
 import {
   courtDivisionCitiesQuerySchema,
   courtDivisionIdParamSchema,
+  courtDivisionSuggestionParamSchema,
   listCourtDivisionsQuerySchema,
 } from './case/court-division.schema.js';
 import { csvImportQuerySchema } from './case/import.schema.js';
@@ -106,6 +107,7 @@ export const apiSchemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }>
   { name: 'signatoryIdParamSchema', schema: signatoryIdParamSchema },
   { name: 'partyIdParamSchema', schema: partyIdParamSchema },
   { name: 'courtDivisionIdParamSchema', schema: courtDivisionIdParamSchema },
+  { name: 'courtDivisionSuggestionParamSchema', schema: courtDivisionSuggestionParamSchema },
   { name: 'listCourtDivisionsQuerySchema', schema: listCourtDivisionsQuerySchema },
   { name: 'courtDivisionCitiesQuerySchema', schema: courtDivisionCitiesQuerySchema },
   { name: 'listPartiesQuerySchema', schema: listPartiesQuerySchema },

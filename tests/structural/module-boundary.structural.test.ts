@@ -41,6 +41,7 @@ const DB_OWNERSHIP: Record<string, readonly string[]> = {
     'Party',
     'CourtDivision',
     'CourtDivisionNote',
+    'CourtDivisionSuggestion',
     'COURT_DIVISION_COLLATION',
     'ServiceOrderSequence',
     'RetiredServiceOrder',

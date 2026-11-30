@@ -21,8 +21,18 @@ export const createCourtDivision = async (req: Request, res: Response): Promise<
   res.status(201).json(respObj({ data, message: 'created_successfully' }));
 };
 
-export const updateCourtDivision = async (req: Request, res: Response): Promise<void> => {
-  res.json(respObj({ data: await courtDivisionService.updateCourtDivision(id(req), req.body) }));
+export const suggestCourtDivision = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await courtDivisionService.suggestCourtDivision(tenantOf(req), id(req), req.body) }));
+};
+
+export const listSuggestions = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await courtDivisionService.listSuggestions(tenantOf(req), id(req)) }));
+};
+
+export const voteSuggestion = async (req: Request, res: Response): Promise<void> => {
+  const suggestionId = req.params.suggestionId as string;
+  const data = await courtDivisionService.voteSuggestion(tenantOf(req), id(req), suggestionId, req.body.correct);
+  res.json(respObj({ data }));
 };
 
 export const saveNote = async (req: Request, res: Response): Promise<void> => {

@@ -45,9 +45,11 @@ export function useCourtDivisionForm({ division, onDone }: { division?: CourtDiv
     const sent = Object.fromEntries(
       Object.entries(data).map(([key, value]) => [key, value ?? '']),
     ) as CreateCourtDivision;
+    // Court type and state are fixed once registered; the other fields go as suggestions (AD-321).
+    const { courtType: _courtType, state: _state, ...suggested } = sent;
     try {
       const saved = division
-        ? await updateMutation.mutateAsync({ id: division.id, data: sent })
+        ? await updateMutation.mutateAsync({ id: division.id, data: suggested })
         : await createMutation.mutateAsync(data);
       if ((note ?? '') !== (division?.note ?? '')) await noteMutation.mutateAsync({ id: saved.id, text: note ?? '' });
       onDone();

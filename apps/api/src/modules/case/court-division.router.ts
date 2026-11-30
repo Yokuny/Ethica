@@ -10,12 +10,14 @@ import {
   courtDivisionCitiesQuerySchema,
   courtDivisionIdParamSchema,
   courtDivisionNoteSchema,
+  courtDivisionSuggestionParamSchema,
+  courtDivisionVoteSchema,
   createCourtDivisionSchema,
   listCourtDivisionsQuerySchema,
   updateCourtDivisionSchema,
 } from './court-division.schema.js';
 
-// Contact book of court divisions (VAR-01..02, AD-151). `/cities` and `/import` come before `/:id`.
+// Contact book of court divisions (VAR-01..02, AD-151), shared by all offices; a change is a suggestion (AD-321). `/cities` and `/import` come before `/:id`.
 export const createCourtDivisionRouter = (deps: CaseRouterDeps): Router => {
   const router = Router();
   const guard = [deps.validToken, tenantAssignmentCheck];
@@ -55,7 +57,22 @@ export const createCourtDivisionRouter = (deps: CaseRouterDeps): Router => {
     can('court_divisions', 'update'),
     byId,
     validBody(updateCourtDivisionSchema),
-    courtDivisionController.updateCourtDivision,
+    courtDivisionController.suggestCourtDivision,
+  );
+  router.get(
+    '/:id/suggestions',
+    ...guard,
+    can('court_divisions', 'view'),
+    byId,
+    courtDivisionController.listSuggestions,
+  );
+  router.put(
+    '/:id/suggestions/:suggestionId/vote',
+    ...guard,
+    can('court_divisions', 'update'),
+    validParams(courtDivisionSuggestionParamSchema),
+    validBody(courtDivisionVoteSchema),
+    courtDivisionController.voteSuggestion,
   );
   router.put(
     '/:id/note',

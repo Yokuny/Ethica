@@ -73,8 +73,28 @@ export type CourtDivisionNote = z.infer<typeof courtDivisionNoteSchema>;
 export const createCourtDivisionSchema = courtDivisionFields.strict();
 export type CreateCourtDivision = z.infer<typeof createCourtDivisionSchema>;
 
-export const updateCourtDivisionSchema = courtDivisionFields.partial().strict();
+// Fields any office may suggest a value for (AD-321); court type and state are fixed at creation.
+export const COURT_DIVISION_SUGGESTION_FIELDS = [
+  'name',
+  'court',
+  'city',
+  'address',
+  'phones',
+  'email',
+  'virtualDesk',
+] as const;
+export type CourtDivisionSuggestionField = (typeof COURT_DIVISION_SUGGESTION_FIELDS)[number];
+
+// A change is a suggestion that applies at once; an emptied optional field suggests "no value".
+export const updateCourtDivisionSchema = courtDivisionFields
+  .pick({ name: true, court: true, city: true, address: true, phones: true, email: true, virtualDesk: true })
+  .partial()
+  .strict();
 export type UpdateCourtDivision = z.infer<typeof updateCourtDivisionSchema>;
+
+// One vote per office on a suggested value; the office's last vote counts.
+export const courtDivisionVoteSchema = z.object({ correct: z.boolean() }).strict();
+export type CourtDivisionVote = z.infer<typeof courtDivisionVoteSchema>;
 
 // Spreadsheet (VAR-02): pt-BR columns, the single source of the template and of the parser.
 export const COURT_DIVISION_CSV_COLUMNS = [

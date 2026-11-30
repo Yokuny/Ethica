@@ -17,6 +17,7 @@ describe('schemaRegistry', () => {
         'signatorySchema',
         'templateIdSchema',
         'courtDivisionNoteSchema',
+        'courtDivisionVoteSchema',
         'createCourtDivisionSchema',
         'updateCourtDivisionSchema',
         'updateAvatarSchema',

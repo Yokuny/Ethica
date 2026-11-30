@@ -1,13 +1,21 @@
-import type { BrazilianState } from '@ethica/contracts';
+import type { BrazilianState, CourtDivisionSuggestionField } from '@ethica/contracts';
 import type { CourtDivisionDocument } from '@ethica/db';
-import { COURT_DIVISION_COLLATION, CourtDivision, CourtDivisionNote, findMunicipality, tenantScoped } from '@ethica/db';
+import {
+  COURT_DIVISION_COLLATION,
+  CourtDivision,
+  CourtDivisionNote,
+  CourtDivisionSuggestion,
+  findMunicipality,
+  tenantScoped,
+} from '@ethica/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type {
   CourtDivisionRecord,
+  CourtDivisionSuggestionItem,
   CreateCourtDivision,
   ListCourtDivisionsQuery,
-  UpdateCourtDivision,
 } from './court-division.schema.js';
+import { scoreOf } from './court-division.suggestion.js';
 
 const LIST_MAX = 500;
 
@@ -76,21 +84,34 @@ export const cities = async (states: string[]): Promise<string[]> =>
     return result.map((item) => item._id);
   });
 
-// Only the given fields; an emptied optional field is removed. A new state or city recomputes the IBGE municipality.
-export const update = async (id: string, data: UpdateCourtDivision): Promise<CourtDivisionRecord | null> =>
-  withDbTiming('courtDivision.update', async () => {
-    const current = await CourtDivision.findById(id).lean();
-    if (!current) return null;
-    const $set: Record<string, unknown> = Object.fromEntries(
-      Object.entries(data).filter(([, value]) => value !== undefined),
-    );
-    const $unset: Record<string, 1> = Object.fromEntries(
-      Object.entries(data)
-        .filter(([, value]) => value === undefined)
-        .map(([field]) => [field, 1]),
-    );
-    if (data.state || data.city) {
-      const place = municipalityFields(data.state ?? current.state, data.city ?? current.city);
+export const findById = async (tenantId: string, id: string): Promise<CourtDivisionRecord | null> =>
+  withDbTiming('courtDivision.findById', async () => {
+    const doc = await CourtDivision.findById(id).lean();
+    return doc ? toRecord(doc, (await notesOf(tenantId, [id])).get(id)) : null;
+  });
+
+// Another division with the same state, city and name (case and accents ignored).
+export const isTaken = async (id: string, state: BrazilianState, city: string, name: string): Promise<boolean> =>
+  withDbTiming('courtDivision.isTaken', async () => {
+    const other = await CourtDivision.findOne({ _id: { $ne: id }, state, city, name })
+      .collation(COURT_DIVISION_COLLATION)
+      .select('_id')
+      .lean();
+    return other !== null;
+  });
+
+// Writes the winning value of each field; an empty one is removed. A new city recomputes the IBGE municipality.
+export const setFields = async (
+  id: string,
+  state: BrazilianState,
+  values: Partial<Record<CourtDivisionSuggestionField, string>>,
+): Promise<CourtDivisionRecord | null> =>
+  withDbTiming('courtDivision.setFields', async () => {
+    const entries = Object.entries(values);
+    const $set: Record<string, unknown> = Object.fromEntries(entries.filter(([, value]) => value));
+    const $unset: Record<string, 1> = Object.fromEntries(entries.filter(([, value]) => !value).map(([f]) => [f, 1]));
+    if (values.city) {
+      const place = municipalityFields(state, values.city);
       if ('ibgeCode' in place) Object.assign($set, place);
       else Object.assign($unset, { ibgeCode: 1, location: 1 });
     }
@@ -100,6 +121,35 @@ export const update = async (id: string, data: UpdateCourtDivision): Promise<Cou
       { returnDocument: 'after', runValidators: true },
     ).lean();
     return doc ? toRecord(doc) : null;
+  });
+
+export const findSuggestions = async (id: string): Promise<CourtDivisionSuggestionItem[]> =>
+  withDbTiming('courtDivision.findSuggestions', async () => {
+    const docs = await CourtDivisionSuggestion.find({ CourtDivision: id })
+      .sort({ field: 1, score: -1, createdAt: -1 })
+      .lean();
+    return docs.map((doc) => ({
+      id: doc._id.toString(),
+      field: doc.field,
+      value: doc.value,
+      Tenant: doc.Tenant?.toString(),
+      votes: doc.votes.map((vote) => ({ Tenant: vote.Tenant.toString(), correct: vote.correct })),
+      createdAt: doc.createdAt,
+    }));
+  });
+
+// New suggestions are inserted; saved ones get their votes and score.
+export const saveSuggestions = async (id: string, items: CourtDivisionSuggestionItem[]): Promise<void> =>
+  withDbTiming('courtDivision.saveSuggestions', async () => {
+    if (!items.length) return;
+    await CourtDivisionSuggestion.bulkWrite(
+      items.map(({ id: suggestionId, votes, ...item }) =>
+        suggestionId
+          ? { updateOne: { filter: { _id: suggestionId }, update: { $set: { votes, score: scoreOf(votes) } } } }
+          : { insertOne: { document: { ...item, CourtDivision: id, votes, score: scoreOf(votes) } } },
+      ),
+      { ordered: true },
+    );
   });
 
 export const exists = async (id: string): Promise<boolean> =>

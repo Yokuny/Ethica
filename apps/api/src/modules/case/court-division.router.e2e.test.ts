@@ -1,7 +1,17 @@
 import crypto from 'node:crypto';
 import type { Role } from '@ethica/contracts';
 import type { TenantDocument } from '@ethica/db';
-import { CourtDivision, CourtDivisionNote, connect, disconnect, hashToken, Session, Tenant, User } from '@ethica/db';
+import {
+  CourtDivision,
+  CourtDivisionNote,
+  CourtDivisionSuggestion,
+  connect,
+  disconnect,
+  hashToken,
+  Session,
+  Tenant,
+  User,
+} from '@ethica/db';
 import * as jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -54,12 +64,17 @@ const DIVISION = {
 describe('contatos das varas (VAR-01, VAR-02, AD-151)', () => {
   beforeAll(async () => {
     await connect(process.env.MONGODB_URI as string);
-    await Promise.all([CourtDivision.createIndexes(), CourtDivisionNote.createIndexes()]);
+    await Promise.all([
+      CourtDivision.createIndexes(),
+      CourtDivisionNote.createIndexes(),
+      CourtDivisionSuggestion.createIndexes(),
+    ]);
   });
   afterEach(async () => {
     await Promise.all([
       CourtDivision.deleteMany({}),
       CourtDivisionNote.deleteMany({}),
+      CourtDivisionSuggestion.deleteMany({}),
       Session.deleteMany({}),
       User.deleteMany({}),
       Tenant.deleteMany({}),
@@ -218,5 +233,147 @@ describe('contatos das varas (VAR-01, VAR-02, AD-151)', () => {
     await a.as(request(app).post('/court-divisions/import')).set('Content-Type', 'text/csv').send(csv).expect(200);
     expect((await a.as(request(app).get('/court-divisions?state=SP'))).body.data[0].note).toBe('fecha às 17h');
     expect((await b.as(request(app).get('/court-divisions?state=SP'))).body.data[0]).not.toHaveProperty('note');
+  });
+  describe('sugestões com votos (AD-321)', () => {
+    const setup = async () => {
+      const a = await seedSession(['admin']);
+      const b = await seedSession(['admin']);
+      const c = await seedSession(['admin']);
+      const created = await a.as(request(app).post('/court-divisions')).send(DIVISION).expect(201);
+      return { a, b, c, id: created.body.data.id as string };
+    };
+    type Suggestion = { id: string; field: string; value: string; score: number; votes: number; myVote?: boolean };
+    const suggestionsOf = async (who: Awaited<ReturnType<typeof seedSession>>, id: string): Promise<Suggestion[]> =>
+      (await who.as(request(app).get(`/court-divisions/${id}/suggestions`)).expect(200)).body.data;
+
+    it('sugestão vale na hora', async () => {
+      const { a, b, id } = await setup();
+      await a
+        .as(request(app).put(`/court-divisions/${id}/note`))
+        .send({ text: 'nota de A' })
+        .expect(204);
+      const suggested = await a
+        .as(request(app).patch(`/court-divisions/${id}`))
+        .send({ phones: '(11) 4000-0000', name: DIVISION.name });
+      expect(suggested.status).toBe(200);
+      expect(suggested.body.data.phones).toBe('(11) 4000-0000');
+      expect(suggested.body.data.note).toBe('nota de A');
+      expect((await b.as(request(app).get('/court-divisions?state=SP'))).body.data[0].phones).toBe('(11) 4000-0000');
+      const listed = await suggestionsOf(b, id);
+      // The unchanged name is not a suggestion; the old phone enters as system value.
+      expect(listed.map(({ field, value, score, votes }) => ({ field, value, score, votes }))).toEqual([
+        { field: 'phones', value: '(11) 4000-0000', score: 1, votes: 1 },
+        { field: 'phones', value: '(11) 3000-0000', score: 0, votes: 0 },
+      ]);
+      expect(listed[0]).not.toHaveProperty('myVote');
+      expect((await suggestionsOf(a, id))[0].myVote).toBe(true);
+    });
+
+    it('votos errados devolvem o valor anterior', async () => {
+      const { a, b, c, id } = await setup();
+      await a
+        .as(request(app).patch(`/court-divisions/${id}`))
+        .send({ phones: '(11) 4000-0000', address: 'Rua Nova, 1' })
+        .expect(200);
+      const listed = await suggestionsOf(b, id);
+      const phone = listed.find((item) => item.value === '(11) 4000-0000') as Suggestion;
+      const address = listed.find((item) => item.value === 'Rua Nova, 1') as Suggestion;
+      const tie = await b
+        .as(request(app).put(`/court-divisions/${id}/suggestions/${phone.id}/vote`))
+        .send({ correct: false });
+      expect(tie.status).toBe(200);
+      expect(tie.body.data.phones).toBe('(11) 4000-0000');
+      const back = await c
+        .as(request(app).put(`/court-divisions/${id}/suggestions/${phone.id}/vote`))
+        .send({ correct: false });
+      expect(back.body.data.phones).toBe('(11) 3000-0000');
+      // The division had no address: wrong votes take the field back to empty.
+      for (const who of [b, c]) {
+        await who
+          .as(request(app).put(`/court-divisions/${id}/suggestions/${address.id}/vote`))
+          .send({ correct: false })
+          .expect(200);
+      }
+      const division = (await a.as(request(app).get('/court-divisions?state=SP'))).body.data[0];
+      expect(division).not.toHaveProperty('address');
+      expect(division.phones).toBe('(11) 3000-0000');
+    });
+
+    it('um voto por escritório', async () => {
+      const { a, b, id } = await setup();
+      await a
+        .as(request(app).patch(`/court-divisions/${id}`))
+        .send({ phones: '(11) 4000-0000' })
+        .expect(200);
+      const old = (await suggestionsOf(b, id)).find((item) => item.value === '(11) 3000-0000') as Suggestion;
+      for (let i = 0; i < 2; i++) {
+        await b
+          .as(request(app).put(`/court-divisions/${id}/suggestions/${old.id}/vote`))
+          .send({ correct: true })
+          .expect(200);
+      }
+      const after = (await suggestionsOf(b, id)).find((item) => item.id === old.id) as Suggestion;
+      expect(after).toMatchObject({ votes: 1, score: 1, myVote: true });
+      // A suggesting the same value again (other case) is the same suggestion with A's vote, not a new one.
+      await a
+        .as(request(app).patch(`/court-divisions/${id}`))
+        .send({ phones: '(11) 3000-0000' })
+        .expect(200);
+      expect(await suggestionsOf(b, id)).toHaveLength(2);
+    });
+
+    it('vota só em sugestão da própria vara; estado e esfera não são sugeríveis', async () => {
+      const { a, id } = await setup();
+      await a
+        .as(request(app).put(`/court-divisions/${id}/suggestions/64b000000000000000000000/vote`))
+        .send({ correct: true })
+        .expect(404);
+      await a
+        .as(request(app).patch(`/court-divisions/${id}`))
+        .send({ state: 'RJ' })
+        .expect(400);
+      await a
+        .as(request(app).patch(`/court-divisions/${id}`))
+        .send({ courtType: 'civil' })
+        .expect(400);
+      await a.as(request(app).get('/court-divisions/64b000000000000000000000/suggestions')).expect(404);
+    });
+
+    it('cidade que duplica outra vara devolve 409', async () => {
+      const { a, id } = await setup();
+      await a
+        .as(request(app).post('/court-divisions'))
+        .send({ ...DIVISION, city: 'Campinas' })
+        .expect(201);
+      const moved = await a.as(request(app).patch(`/court-divisions/${id}`)).send({ city: 'campinas' });
+      expect(moved.status).toBe(409);
+      expect(moved.body.message).toBe('already_exists');
+      expect(await suggestionsOf(a, id)).toEqual([]);
+      const division = await CourtDivision.findById(id).lean();
+      expect(division?.city).toBe('São Paulo');
+    });
+
+    it('cidade fora do IBGE tira o município', async () => {
+      const { a, id } = await setup();
+      const moved = await a.as(request(app).patch(`/court-divisions/${id}`)).send({ city: 'Cidade Inexistente' });
+      expect(moved.status).toBe(200);
+      expect(moved.body.data.city).toBe('Cidade Inexistente');
+      expect(moved.body.data).not.toHaveProperty('ibgeCode');
+      expect(moved.body.data).not.toHaveProperty('location');
+    });
+
+    it('operador vê as sugestões e não vota', async () => {
+      const { a, id } = await setup();
+      const operator = await seedSession(['operator'], a.tenant);
+      await a
+        .as(request(app).patch(`/court-divisions/${id}`))
+        .send({ phones: '(11) 4000-0000' })
+        .expect(200);
+      const [first] = await suggestionsOf(operator, id);
+      await operator
+        .as(request(app).put(`/court-divisions/${id}/suggestions/${first?.id}/vote`))
+        .send({ correct: true })
+        .expect(403);
+    });
   });
 });

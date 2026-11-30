@@ -84,7 +84,7 @@ Grafo atual: `agenda`, `finance`, `notifications` e `automation` → `case`; `no
 | Módulo | Valores do `@ethica/db` só dele |
 | ------ | ------------------------------- |
 | `identity` | `Tenant User Session Passkey Invite AccessKey Activity PushSubscription transitionTenantStatus` (inclui a passkey do aparelho, AD-220, identidade dos documentos, cota de arquivos, AD-120, e o diário de bordo, AD-134) |
-| `case` | `Case Party CourtDivision CourtDivisionNote COURT_DIVISION_COLLATION` (vara compartilhada e a nota de cada escritório, AD-321) `ServiceOrderSequence` (OS, AD-161) `RetiredServiceOrder` (OS de serviço excluído, AD-187) |
+| `case` | `Case Party CourtDivision CourtDivisionNote CourtDivisionSuggestion COURT_DIVISION_COLLATION` (vara compartilhada, a nota de cada escritório e as sugestões com votos, AD-321) `ServiceOrderSequence` (OS, AD-161) `RetiredServiceOrder` (OS de serviço excluído, AD-187) |
 | `agenda` | `Appointment Inspection` (AD-130) `CalendarEntry` (itens de dia inteiro vindos de outros módulos, AD-169) |
 | `finance` | `Transaction` |
 | `documents` | `Report Template` (AD-126) `Signatory` (responsável técnico, AD-162) |

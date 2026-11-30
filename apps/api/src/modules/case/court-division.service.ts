@@ -1,8 +1,10 @@
 import {
   type ApiMessageKey,
   COURT_DIVISION_CSV_REQUIRED,
+  COURT_DIVISION_SUGGESTION_FIELDS,
   COURT_TYPE_CSV,
   type CourtDivisionCsvColumn,
+  type CourtDivisionSuggestionField,
   CSV_IMPORT_MAX_ROWS,
   courtDivisionNoteSchema,
   createCourtDivisionSchema,
@@ -12,10 +14,13 @@ import * as courtDivisionRepository from './court-division.repository.js';
 import type {
   CourtDivisionImportResult,
   CourtDivisionRecord,
+  CourtDivisionSuggestionItem,
+  CourtDivisionSuggestionRecord,
   CreateCourtDivision,
   ListCourtDivisionsQuery,
   UpdateCourtDivision,
 } from './court-division.schema.js';
+import { castVote, pickWinner, sameValue, scoreOf } from './court-division.suggestion.js';
 import { parseCsv } from './import.service.js';
 
 const isDuplicateKey = (e: unknown): boolean =>
@@ -41,15 +46,111 @@ export const saveNote = async (tenantId: string, id: string, text: string): Prom
   await courtDivisionRepository.saveNote(tenantId, id, text);
 };
 
-export const updateCourtDivision = async (id: string, data: UpdateCourtDivision): Promise<CourtDivisionRecord> => {
+const findDivision = async (tenantId: string, id: string): Promise<CourtDivisionRecord> => {
+  const division = await courtDivisionRepository.findById(tenantId, id);
+  if (!division) throw new CustomError('not_found', 404);
+  return division;
+};
+
+// Picks the winner of each touched field, refuses a name or city that repeats another division, then saves the
+// suggestions and the winners. Nothing is written before the check (AD-321).
+const applySuggestions = async (
+  division: CourtDivisionRecord,
+  suggestions: CourtDivisionSuggestionItem[],
+  fields: CourtDivisionSuggestionField[],
+): Promise<CourtDivisionRecord> => {
+  const winners = Object.fromEntries(
+    fields.map((field) => [
+      field,
+      pickWinner(
+        suggestions
+          .filter((item) => item.field === field)
+          .map((item) => ({ value: item.value, score: scoreOf(item.votes), createdAt: item.createdAt })),
+      ),
+    ]),
+  ) as Partial<Record<CourtDivisionSuggestionField, string>>;
+  const name = winners.name ?? division.name;
+  const city = winners.city ?? division.city;
+  if (
+    (name !== division.name || city !== division.city) &&
+    (await courtDivisionRepository.isTaken(division.id, division.state, city, name))
+  ) {
+    throw new CustomError('already_exists', 409);
+  }
   try {
-    const updated = await courtDivisionRepository.update(id, data);
+    await courtDivisionRepository.saveSuggestions(
+      division.id,
+      suggestions.filter((item) => fields.includes(item.field)),
+    );
+    const updated = await courtDivisionRepository.setFields(division.id, division.state, winners);
     if (!updated) throw new CustomError('not_found', 404);
-    return updated;
+    return { ...updated, note: division.note };
   } catch (e) {
     if (isDuplicateKey(e)) throw new CustomError('already_exists', 409);
     throw e;
   }
+};
+
+// A change is a suggestion with the office's correct vote and applies at once. The first change of a field keeps the
+// value that was there as a system suggestion, dated with the division, so wrong votes can bring it back.
+export const suggestCourtDivision = async (
+  tenantId: string,
+  id: string,
+  data: UpdateCourtDivision,
+): Promise<CourtDivisionRecord> => {
+  const division = await findDivision(tenantId, id);
+  const changes = COURT_DIVISION_SUGGESTION_FIELDS.filter((field) => field in data)
+    .map((field) => ({ field, value: data[field] ?? '' }))
+    .filter(({ field, value }) => !sameValue(value, division[field] ?? ''));
+  if (!changes.length) return division;
+  const suggestions = await courtDivisionRepository.findSuggestions(id);
+  for (const { field, value } of changes) {
+    if (!suggestions.some((item) => item.field === field)) {
+      suggestions.push({ field, value: division[field] ?? '', votes: [], createdAt: division.createdAt });
+    }
+    const same = suggestions.find((item) => item.field === field && sameValue(item.value, value));
+    if (same) same.votes = castVote(same.votes, tenantId, true);
+    else
+      suggestions.push({
+        field,
+        value,
+        Tenant: tenantId,
+        votes: [{ Tenant: tenantId, correct: true }],
+        createdAt: new Date(),
+      });
+  }
+  return applySuggestions(
+    division,
+    suggestions,
+    changes.map(({ field }) => field),
+  );
+};
+
+export const voteSuggestion = async (
+  tenantId: string,
+  id: string,
+  suggestionId: string,
+  correct: boolean,
+): Promise<CourtDivisionRecord> => {
+  const division = await findDivision(tenantId, id);
+  const suggestions = await courtDivisionRepository.findSuggestions(id);
+  const target = suggestions.find((item) => item.id === suggestionId);
+  if (!target) throw new CustomError('not_found', 404);
+  target.votes = castVote(target.votes, tenantId, correct);
+  return applySuggestions(division, suggestions, [target.field]);
+};
+
+// Highest score first within each field; `myVote` is the reading office's.
+export const listSuggestions = async (tenantId: string, id: string): Promise<CourtDivisionSuggestionRecord[]> => {
+  if (!(await courtDivisionRepository.exists(id))) throw new CustomError('not_found', 404);
+  return (await courtDivisionRepository.findSuggestions(id)).map((item) => ({
+    id: item.id as string,
+    field: item.field,
+    value: item.value,
+    score: scoreOf(item.votes),
+    votes: item.votes.length,
+    myVote: item.votes.find((vote) => vote.Tenant === tenantId)?.correct,
+  }));
 };
 
 // Spreadsheet column of each field, to say where a rejected row is wrong.
