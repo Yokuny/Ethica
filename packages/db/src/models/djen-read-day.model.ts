@@ -1,43 +1,45 @@
 import mongoose, { Schema } from 'mongoose';
 
-export const DJEN_READ_STATUSES = ['done', 'partial', 'blocked'] as const;
+export const DJEN_READ_STATUSES = ['done', 'failed', 'blocked'] as const;
 
-// What the daily DJEN reading did on one day: per court, publications read and kept, whether the cap was hit and
-// whether the court gave up after the retries. `blocked` = the DJEN refused the run (403 from abroad); `partial` =
-// some court failed or was capped.
+// What the DJEN reading did for one day of publications, one entry per court (each court and day is one worker job):
+// publications read and kept, whether the cap was hit and how many kept ones matched no CourtDivision. `failed` =
+// the court gave up after the retries (the queue tries again); `blocked` = the DJEN refused the IP (403 from abroad).
+// A day without a `done` entry for a court is read again while it is inside the 15-day window.
 export interface DjenReadDayDocument {
   _id: mongoose.Types.ObjectId;
   // `YYYY-MM-DD` of the publications read.
   day: string;
-  status: (typeof DJEN_READ_STATUSES)[number];
-  courts: { court: string; read: number; kept: number; capped: boolean; failed: boolean }[];
-  // Kept publications whose organ matched no CourtDivision.
-  withoutDivision: number;
-  startedAt: Date;
-  finishedAt?: Date;
+  courts: {
+    court: string;
+    status: (typeof DJEN_READ_STATUSES)[number];
+    read: number;
+    kept: number;
+    capped: boolean;
+    withoutDivision: number;
+    readAt: Date;
+  }[];
 }
 
 const djenReadDaySchema = new Schema<DjenReadDayDocument>({
   day: { type: String, required: true, unique: true },
-  status: { type: String, enum: DJEN_READ_STATUSES, required: true },
   courts: {
     type: [
       new Schema(
         {
-          court: String,
+          court: { type: String, required: true },
+          status: { type: String, enum: DJEN_READ_STATUSES, required: true },
           read: { type: Number, default: 0 },
           kept: { type: Number, default: 0 },
-          capped: Boolean,
-          failed: Boolean,
+          capped: { type: Boolean, default: false },
+          withoutDivision: { type: Number, default: 0 },
+          readAt: { type: Date, required: true },
         },
         { _id: false },
       ),
     ],
     default: [],
   },
-  withoutDivision: { type: Number, default: 0 },
-  startedAt: { type: Date, required: true },
-  finishedAt: { type: Date },
 });
 
 export const DjenReadDay = mongoose.model<DjenReadDayDocument>('DjenReadDay', djenReadDaySchema);

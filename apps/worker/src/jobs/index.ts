@@ -5,7 +5,7 @@ import type { MailProvider } from '@ethica/mail';
 import type { PushSender } from '../push.js';
 import type { JobHandler } from '../queue/queue.js';
 import { enqueueCourtRefresh, refreshCourtBatch } from './court-refresh.js';
-import { readDjen } from './djen-read.js';
+import { planDjenRead, readDjenCourt } from './djen-read.js';
 import { sendDigest } from './email-digest.js';
 import { sendImmediate } from './email-immediate.js';
 import { sweepReminders } from './reminders-sweep.js';
@@ -53,21 +53,13 @@ export const buildHandlers = (deps: {
       }),
     );
   },
-  // The DJEN reading of the day before (AD-323); a block (403) ends as a `blocked` day, without retrying.
+  // The DJEN reading (AD-323): the plan of the day at 04:00, then one job per court and day.
   djen_read: async (_payload, now) => {
-    const { day, status, courts, withoutDivision } = await readDjen({ djen: deps.djen }, now);
-    const sum = (field: 'read' | 'kept') => courts.reduce((total, court) => total + court[field], 0);
-    console.log(
-      JSON.stringify({
-        event: 'worker.djen_read',
-        day,
-        status,
-        read: sum('read'),
-        kept: sum('kept'),
-        withoutDivision,
-        capped: courts.filter((court) => court.capped).map((court) => court.court),
-        failed: courts.filter((court) => court.failed).map((court) => court.court),
-      }),
-    );
+    console.log(JSON.stringify({ event: 'worker.djen_read', ...(await planDjenRead(now)) }));
+  },
+  djen_read_court: async (payload, now) => {
+    const target = payload as { court: string; day: string };
+    const result = await readDjenCourt({ djen: deps.djen }, target, now);
+    console.log(JSON.stringify({ event: 'worker.djen_read_court', day: target.day, ...result }));
   },
 });

@@ -44,14 +44,14 @@ describe('DJEN models', () => {
     await expect(ProspectProcess.create(common)).rejects.toThrow();
   });
 
-  it('keeps one read per day and rejects an unknown status', async () => {
+  it('keeps one read per day and rejects an unknown court status', async () => {
     await DjenReadDay.init();
-    const common = { day: '2026-11-30', startedAt: new Date() };
-    await DjenReadDay.create({ ...common, status: 'done' });
+    const entry = { court: 'TRT2', status: 'done' as const, readAt: new Date() };
+    await DjenReadDay.create({ day: '2026-11-30', courts: [entry] });
 
-    await expect(DjenReadDay.create({ ...common, status: 'partial' })).rejects.toThrow();
+    await expect(DjenReadDay.create({ day: '2026-11-30', courts: [] })).rejects.toThrow();
     await expect(
-      DjenReadDay.create({ day: '2026-12-01', startedAt: new Date(), status: 'x' as never }),
+      DjenReadDay.create({ day: '2026-12-01', courts: [{ ...entry, status: 'partial' as never }] }),
     ).rejects.toThrow();
   });
 
