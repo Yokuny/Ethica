@@ -283,27 +283,26 @@ const run = async (): Promise<void> => {
     ),
   );
 
-  // Court divisions with their contacts.
+  // Court divisions are shared by all offices (AD-321): a duplicate (E11000) is skipped, so many offices can be seeded.
   await CourtDivision.insertMany(
-    scoped(
-      Object.entries(COURTS).flatMap(([courtType, courts]) =>
-        courts.flatMap((court) =>
-          court.divisions.map((name) => ({
-            courtType,
-            name,
-            court: court.court,
-            state: court.court.endsWith('4') || court.court === 'TJRS' ? 'RS' : 'SP',
-            city: court.district,
-            ...(chance(0.7) ? { address: pick(STREETS) } : {}),
-            ...(chance(0.7) ? { phones: `(11) 3${digits(3)}-${digits(4)}` } : {}),
-            ...(chance(0.5)
-              ? { email: `${words(name).slice(0, 3).join('')}@${court.court.toLowerCase()}.jus.br` }
-              : {}),
-          })),
-        ),
+    Object.entries(COURTS).flatMap(([courtType, courts]) =>
+      courts.flatMap((court) =>
+        court.divisions.map((name) => ({
+          courtType,
+          name,
+          court: court.court,
+          state: court.court.endsWith('4') || court.court === 'TJRS' ? 'RS' : 'SP',
+          city: court.district,
+          ...(chance(0.7) ? { address: pick(STREETS) } : {}),
+          ...(chance(0.7) ? { phones: `(11) 3${digits(3)}-${digits(4)}` } : {}),
+          ...(chance(0.5) ? { email: `${words(name).slice(0, 3).join('')}@${court.court.toLowerCase()}.jus.br` } : {}),
+        })),
       ),
     ),
-  );
+    { ordered: false },
+  ).catch((error: { code?: number; writeErrors?: { err?: { code?: number } }[] }) => {
+    if (error.code !== 11000 && !error.writeErrors?.every((item) => item.err?.code === 11000)) throw error;
+  });
 
   // Service orders continue the office's sequence (AD-190); without one, the pattern of the office in the photo.
   const year = Number(today.slice(0, 4));

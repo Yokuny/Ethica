@@ -1108,7 +1108,7 @@
     {
       "slug": "contatos-varas",
       "feature": "Contatos das varas",
-      "descricao": "Agenda de contatos das varas do trabalho e cíveis do escritório, filtrável por estado e cidade, com importação por planilha",
+      "descricao": "Base de varas compartilhada por todos os escritórios, com nota própria de cada um, filtrável por UF e cidade, com importação por planilha",
       "data": "2026-11-01",
       "status": "concluido",
       "areas": [
@@ -1123,7 +1123,8 @@
         "AD-134",
         "AD-137",
         "AD-151",
-        "AD-193"
+        "AD-193",
+        "AD-321"
       ],
       "spec": [
         ".specs/features/contatos-varas"

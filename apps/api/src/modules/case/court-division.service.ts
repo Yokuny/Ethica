@@ -21,7 +21,7 @@ import { parseCsv } from './import.service.js';
 const isDuplicateKey = (e: unknown): boolean =>
   typeof e === 'object' && e !== null && 'code' in e && (e as { code: unknown }).code === 11000;
 
-// The same division in the same city (case and accents ignored) is registered once for all offices (AD-151).
+// The same division in the same city (case and accents ignored) is registered once for all offices (AD-321).
 export const createCourtDivision = async (data: CreateCourtDivision): Promise<CourtDivisionRecord> => {
   try {
     return await courtDivisionRepository.create(data);
