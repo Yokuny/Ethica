@@ -33,6 +33,7 @@ const snapshot = async () => {
 
 describe('2026-12-court-divisions-shared', () => {
   const [a, b, c] = [newObjectId(), newObjectId(), newObjectId()];
+  const [first, second] = [newObjectId(), newObjectId()];
   const day = (n: number) => new Date(Date.UTC(2026, 0, n));
   const base = { courtType: 'labor', state: 'SP', updatedAt: day(1) };
 
@@ -47,9 +48,10 @@ describe('2026-12-court-divisions-shared', () => {
       { unique: true, collation: COURT_DIVISION_COLLATION },
     );
     await divisions.insertMany([
-      // Same division for three offices, spelled differently; phones in conflict.
+      // Same division for three offices, spelled differently; phones and courtType in conflict.
       {
         ...base,
+        _id: first,
         Tenant: a,
         name: '1ª Vara do Trabalho',
         city: 'São Paulo',
@@ -59,6 +61,7 @@ describe('2026-12-court-divisions-shared', () => {
       },
       {
         ...base,
+        courtType: 'civil',
         Tenant: b,
         name: '1ª VARA DO TRABALHO',
         city: 'sao paulo',
@@ -76,7 +79,20 @@ describe('2026-12-court-divisions-shared', () => {
         createdAt: day(3),
       },
       // Only one office, city outside the IBGE base.
-      { ...base, Tenant: c, name: '2ª Vara', city: 'Cidade Inventada', notes: '  Nota de C  ', createdAt: day(4) },
+      {
+        ...base,
+        _id: second,
+        Tenant: c,
+        name: '2ª Vara',
+        city: 'Cidade Inventada',
+        notes: '  Nota de C  ',
+        createdAt: day(4),
+      },
+    ]);
+    // Notes saved by the new API before the merge: A's lacks the legacy text, C's already has it.
+    await notes.insertMany([
+      { Tenant: a, CourtDivision: first, text: 'Nota nova de A', createdAt: day(5), updatedAt: day(5) },
+      { Tenant: c, CourtDivision: second, text: 'Nota de C', createdAt: day(5), updatedAt: day(5) },
     ]);
   });
 
@@ -97,10 +113,12 @@ describe('2026-12-court-divisions-shared', () => {
       groupsMerged: 1,
       conflicts: { phones: 1 },
       suggestions: 2,
-      notesMoved: 3,
+      notesMoved: 1,
+      notesAppended: 1,
       legacyFields: 4,
       oldIndex: true,
       withoutIbge: ['2ª Vara — Cidade Inventada/SP'],
+      courtTypeConflicts: ['1ª Vara do Trabalho — São Paulo/SP: labor, civil (fica labor)'],
     });
   });
 
@@ -110,6 +128,7 @@ describe('2026-12-court-divisions-shared', () => {
 
     const merged = await divisions.findOne({ createdAt: day(1) });
     expect(merged).toMatchObject({
+      courtType: 'labor',
       name: '1ª Vara do Trabalho',
       city: 'São Paulo',
       // B and C confirmed the same phone: 2 votes against 1.
@@ -133,7 +152,7 @@ describe('2026-12-court-divisions-shared', () => {
     const texts = (await notes.find().toArray()).map(({ Tenant, text }) => [Tenant.toString(), text]);
     expect(texts).toEqual(
       expect.arrayContaining([
-        [a.toString(), 'Nota de A'],
+        [a.toString(), 'Nota nova de A\n\nNota de A'],
         [b.toString(), 'Nota de B'],
         [c.toString(), 'Nota de C'],
       ]),

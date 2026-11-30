@@ -26,6 +26,15 @@ import { pickWinner, sameValue } from '../../src/modules/case/court-division.sug
 //   pnpm --filter api exec tsx --env-file=<env file> scripts/once/2026-12-court-divisions-shared.ts [--apply]
 //
 // Without --apply it only prints what it would do. It reads the raw collections: the models describe the new shape.
+// The courtType of the oldest record stays; groups whose records disagree on it are listed for a manual check.
+//
+// Deploy sequence (the old API filters by Tenant and lists nothing after the $unset; the new API does not boot while
+// duplicates exist, its syncIndexes builds the unique index):
+//   1. --dry-run against production and review the summary;
+//   2. stop the old API or put it in maintenance (or accept a short window in which a new division may slip in);
+//   3. --apply;
+//   4. deploy the new code.
+// If the final syncIndexes fails (a duplicate created during the window), run --apply again: it merges it.
 
 type ObjectId = CourtDivisionDocument['_id'];
 
@@ -45,7 +54,8 @@ type Suggestion = {
   createdAt: Date;
 };
 
-type Note = { Tenant: ObjectId; CourtDivision: ObjectId; text: string };
+// `existing` is the text of the office's note already saved on the kept division, if any.
+type Note = { Tenant: ObjectId; CourtDivision: ObjectId; text: string; existing?: string };
 
 type Update = { _id: ObjectId; $set: Record<string, unknown>; $unset: Record<string, ''> };
 
@@ -56,10 +66,12 @@ export type MergeSummary = {
   conflicts: Partial<Record<CourtDivisionSuggestionField, number>>;
   suggestions: number;
   notesMoved: number;
+  notesAppended: number;
   divisionsUpdated: number;
   legacyFields: number;
   oldIndex: boolean;
   withoutIbge: string[];
+  courtTypeConflicts: string[];
   changes: number;
 };
 
@@ -99,12 +111,21 @@ export const mergeCourtDivisions = async (apply: boolean): Promise<MergeSummary>
     conflicts: {},
     suggestions: 0,
     notesMoved: 0,
+    notesAppended: 0,
     divisionsUpdated: 0,
     legacyFields: groups.flatMap((group) => group.docs).filter((doc) => 'Tenant' in doc || 'notes' in doc).length,
     oldIndex: Boolean(oldIndex),
     withoutIbge: [],
+    courtTypeConflicts: [],
     changes: 0,
   };
+
+  // Notes already saved on the divisions that stay: a legacy text they lack is appended, never dropped.
+  const savedNotes = await notes
+    .find<{ Tenant: ObjectId; CourtDivision: ObjectId; text: string }>({
+      CourtDivision: { $in: groups.map(({ docs }) => (docs[0] as OldDivision)._id) },
+    })
+    .toArray();
 
   const plans = groups.map(({ docs }) => {
     const [kept, ...duplicates] = docs as [OldDivision, ...OldDivision[]];
@@ -164,6 +185,12 @@ export const mergeCourtDivisions = async (apply: boolean): Promise<MergeSummary>
       if (kept.location !== undefined) update.$unset.location = '';
     }
     if (!Array.isArray(kept.djenOrgIds)) update.$set.djenOrgIds = [];
+    const courtTypes = [...new Set(docs.map((doc) => doc.courtType))];
+    if (courtTypes.length > 1) {
+      summary.courtTypeConflicts.push(
+        `${kept.name} — ${city}/${kept.state}: ${courtTypes.join(', ')} (fica ${kept.courtType})`,
+      );
+    }
 
     const groupNotes: Note[] = [];
     for (const doc of docs) {
@@ -173,20 +200,29 @@ export const mergeCourtDivisions = async (apply: boolean): Promise<MergeSummary>
       if (same) same.text = `${same.text}\n\n${text}`;
       else groupNotes.push({ Tenant: doc.Tenant, CourtDivision: kept._id, text });
     }
+    for (const note of groupNotes) {
+      note.existing = savedNotes.find(
+        (saved) => saved.CourtDivision.equals(kept._id) && saved.Tenant.equals(note.Tenant),
+      )?.text;
+    }
+    const pendingNotes = groupNotes.filter((note) => !note.existing?.includes(note.text));
 
     const changed = Object.keys(update.$set).length + Object.keys(update.$unset).length > 0;
     if (changed) update.$set.updatedAt = new Date();
-    return { update: changed ? update : undefined, duplicates, groupSuggestions, groupNotes };
+    return { update: changed ? update : undefined, duplicates, groupSuggestions, groupNotes: pendingNotes };
   });
 
   summary.suggestions = plans.reduce((total, plan) => total + plan.groupSuggestions.length, 0);
-  summary.notesMoved = plans.reduce((total, plan) => total + plan.groupNotes.length, 0);
+  const allNotes = plans.flatMap((plan) => plan.groupNotes);
+  summary.notesMoved = allNotes.filter((note) => note.existing === undefined).length;
+  summary.notesAppended = allNotes.length - summary.notesMoved;
   summary.divisionsUpdated = plans.filter((plan) => plan.update).length;
   summary.changes =
     summary.divisionsBefore -
     summary.divisionsAfter +
     summary.suggestions +
     summary.notesMoved +
+    summary.notesAppended +
     summary.divisionsUpdated +
     summary.legacyFields +
     Number(summary.oldIndex);
@@ -204,10 +240,12 @@ export const mergeCourtDivisions = async (apply: boolean): Promise<MergeSummary>
         { upsert: true, collation: COURT_DIVISION_COLLATION },
       );
     }
-    for (const { Tenant, CourtDivision: division, text } of groupNotes) {
+    for (const { Tenant, CourtDivision: division, text, existing } of groupNotes) {
       await notes.updateOne(
         { Tenant, CourtDivision: division },
-        { $setOnInsert: { text, createdAt: now, updatedAt: now } },
+        existing === undefined
+          ? { $setOnInsert: { text, createdAt: now, updatedAt: now } }
+          : { $set: { text: `${existing}\n\n${text}`, updatedAt: now } },
         { upsert: true },
       );
     }
@@ -237,11 +275,14 @@ const print = (summary: MergeSummary, apply: boolean): void => {
       `Conflitos por campo: ${conflicts.length ? conflicts.join(', ') : 'nenhum'}`,
       `Sugestões criadas: ${summary.suggestions}`,
       `Notas movidas: ${summary.notesMoved}`,
+      `Notas completadas (o escritório já tinha nota): ${summary.notesAppended}`,
       `Varas atualizadas: ${summary.divisionsUpdated}`,
       `Varas com Tenant/notes: ${summary.legacyFields}`,
       `Índice antigo { Tenant, state, city, name }: ${summary.oldIndex ? 'presente' : 'ausente'}`,
       `Varas sem município do IBGE: ${summary.withoutIbge.length}`,
       ...summary.withoutIbge.map((division) => `  - ${division}`),
+      `Grupos com esfera diferente: ${summary.courtTypeConflicts.length}`,
+      ...summary.courtTypeConflicts.map((division) => `  - ${division}`),
       summary.changes
         ? `${apply ? 'Aplicado' : 'Mudanças previstas'}: ${summary.changes}${apply ? '' : ' (rode com --apply para gravar)'}`
         : 'Nada a mudar.',
