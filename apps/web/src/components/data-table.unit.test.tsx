@@ -52,12 +52,12 @@ describe('DataTable — filtro "todas, exceto"', () => {
     { value: 'c', label: 'Cancelado' },
   ];
 
-  it('"Marcar todas" marca todas as opções para desmarcar as exceções', async () => {
+  it('"Selecionar todas" marca todas as opções para desmarcar as exceções', async () => {
     const onChange = vi.fn();
     render(<DataTable filters={{ items: [{ label: 'Status', items, onChange }] }} />);
     await userEvent.click(screen.getByRole('button', { name: /Filtros/ }));
     await userEvent.click(await screen.findByText('Status'));
-    await userEvent.click(screen.getByRole('button', { name: 'Marcar todas' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Selecionar todas' }));
     expect(onChange).toHaveBeenCalledWith(['a', 's', 'c']);
   });
 

@@ -49,9 +49,9 @@ describe('AreaForm', () => {
     const boxes = () => screen.getAllByRole('checkbox');
     expect(boxes()).toHaveLength(SPECIALTIES.length);
     for (const box of boxes()) expect(box).toHaveAttribute('aria-checked', 'false');
-    fireEvent.click(screen.getByRole('button', { name: 'Marcar todas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Selecionar todas' }));
     for (const box of boxes()) expect(box).toHaveAttribute('aria-checked', 'true');
-    fireEvent.click(screen.getByRole('button', { name: 'Desmarcar todas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Limpar seleção' }));
     for (const box of boxes()) expect(box).toHaveAttribute('aria-checked', 'false');
   });
 
@@ -87,7 +87,7 @@ describe('AreaForm', () => {
     await user.click(await screen.findByRole('option', { name: 'Estado inteiro' }));
     await user.click(screen.getByRole('combobox', { name: 'UF' }));
     await user.click(await screen.findByRole('option', { name: 'MG' }));
-    await user.click(screen.getByRole('button', { name: 'Marcar todas' }));
+    await user.click(screen.getByRole('button', { name: 'Selecionar todas' }));
     await user.click(screen.getByRole('button', { name: 'Salvar' }));
     await waitFor(() =>
       expect(api.post).toHaveBeenCalledWith('/prospecting/areas', {
@@ -123,7 +123,7 @@ describe('AreaForm', () => {
 
   it('sem nenhuma especialidade marcada não salva', async () => {
     renderForm({ ...base, kind: 'state', specialties: ['medical'] });
-    fireEvent.click(screen.getByRole('button', { name: 'Desmarcar todas' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Limpar seleção' }));
     fireEvent.click(screen.getByRole('button', { name: 'Salvar' }));
     expect(await screen.findByText('marque ao menos uma especialidade')).toBeInTheDocument();
     expect(api.put).not.toHaveBeenCalled();

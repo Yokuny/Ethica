@@ -1192,7 +1192,7 @@ const translations: Record<string, string> = {
   choose_template: 'Escolha o modelo',
   choose_template_description: 'Modelos do mesmo tipo de documento do serviço.',
   what_the_report_contains: 'O que deve constar',
-  select_all: 'Marcar todas',
+  select_all: 'Selecionar todas',
   all_except: 'Todas, exceto',
   // Ready-made filters of the list "…" menu (AD-307).
   ready_made_filters: 'Filtros prontos',
@@ -1203,7 +1203,7 @@ const translations: Record<string, string> = {
   last_7_days: 'Últimos 7 dias',
   deletions: 'Exclusões',
   sign_ins: 'Entradas no sistema',
-  clear_selection: 'Desmarcar todas',
+  clear_selection: 'Limpar seleção',
   title_only: 'Apenas título',
   yes: 'Sim',
   no: 'Não',

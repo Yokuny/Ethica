@@ -68,7 +68,7 @@ export type TableFilterItem = { label: string; disabled?: boolean } & (
 type TableFiltersProps = { items: TableFilterItem[]; options?: never } | { options: TableFilterOptions; items?: never };
 
 // What the filter row shows on the right: the option when one, how many when several, and "Todas, exceto …"
-// when every option but a few is checked ("Marcar todas" and uncheck the exceptions).
+// when every option but a few is checked ("Selecionar todas" and uncheck the exceptions).
 function filterSummary(filter: TableFilterItem): string | undefined {
   if ('content' in filter) return filter.summary;
   const value = filter.value ?? [];
@@ -125,7 +125,7 @@ function TableFilterChecklist({
           </InputGroup>
         </div>
       )}
-      {/* Right below the search: "Marcar todas" to uncheck the exceptions, and "Limpar". */}
+      {/* Right below the search: "Selecionar todas" to uncheck the exceptions, and "Limpar". */}
       <div className="flex gap-1 p-1">
         {value.length < items.length && (
           <Button
