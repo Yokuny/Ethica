@@ -4,12 +4,15 @@ import { tenantAssignmentCheck } from '../../middlewares/tenant-assign.middlewar
 import { validBody, validParams, validParsedQuery } from '../../middlewares/validation.middleware.js';
 import * as prospectingController from './prospecting.controller.js';
 import {
+  closeLeadSchema,
+  leadParamSchema,
   linkOrganSchema,
   listAssistanceQuerySchema,
   municipalitiesQuerySchema,
   type ProspectingRouterDeps,
   prospectAreaIdParamSchema,
   prospectAreaSchema,
+  updateLeadSchema,
 } from './prospecting.schema.js';
 
 // Prospecção: the signed-in person's areas, the city of the organs the reading could not place and the lists.
@@ -17,6 +20,7 @@ export const createProspectingRouter = (deps: ProspectingRouterDeps): Router => 
   const router = Router();
   const guard = [deps.validToken, tenantAssignmentCheck];
   const byId = validParams(prospectAreaIdParamSchema);
+  const byProcess = validParams(leadParamSchema);
 
   router.get('/areas', ...guard, can('prospecting', 'view'), prospectingController.listAreas);
   router.get(
@@ -55,6 +59,36 @@ export const createProspectingRouter = (deps: ProspectingRouterDeps): Router => 
     can('prospecting', 'update'),
     validBody(linkOrganSchema),
     prospectingController.linkOrgan,
+  );
+  router.put(
+    '/leads/:processNumber',
+    ...guard,
+    can('prospecting', 'update'),
+    byProcess,
+    validBody(updateLeadSchema),
+    prospectingController.updateLead,
+  );
+  router.post(
+    '/leads/:processNumber/discard',
+    ...guard,
+    can('prospecting', 'delete'),
+    byProcess,
+    prospectingController.discardLead,
+  );
+  router.post(
+    '/leads/:processNumber/close',
+    ...guard,
+    can('prospecting', 'create'),
+    byProcess,
+    validBody(closeLeadSchema),
+    prospectingController.closeLead,
+  );
+  router.get(
+    '/leads/:processNumber/prefill',
+    ...guard,
+    can('prospecting', 'create'),
+    byProcess,
+    prospectingController.prefillLead,
   );
   return router;
 };

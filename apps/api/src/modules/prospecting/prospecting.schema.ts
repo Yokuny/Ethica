@@ -1,10 +1,27 @@
-import type { BrazilianState, LeadStatus, ProspectAreaInput, ProspectStage, Specialty } from '@ethica/contracts';
-import { BRAZILIAN_STATES, idSchema, LEAD_STATUSES, prospectAreaSchema } from '@ethica/contracts';
+import type {
+  BrazilianState,
+  CloseLead,
+  CreateCase,
+  LeadStatus,
+  ProspectAreaInput,
+  ProspectStage,
+  Specialty,
+  UpdateLead,
+} from '@ethica/contracts';
+import {
+  BRAZILIAN_STATES,
+  closeLeadSchema,
+  idSchema,
+  LEAD_STATUSES,
+  processNumberSchema,
+  prospectAreaSchema,
+  updateLeadSchema,
+} from '@ethica/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 
-export type { ProspectAreaInput };
-export { prospectAreaSchema };
+export type { CloseLead, CreateCase, ProspectAreaInput, UpdateLead };
+export { closeLeadSchema, prospectAreaSchema, updateLeadSchema };
 
 export type ProspectingRouterDeps = { validToken: RequestHandler };
 
@@ -103,7 +120,8 @@ export type AssistanceItem = {
   processNumber: string;
   court: string;
   className?: string;
-  division: { id: string; name: string; city: string; state: BrazilianState; distanceKm: number };
+  // `distanceKm` is missing when the division has no location and its municipality is unknown.
+  division: { id: string; name: string; city: string; state: BrazilianState; distanceKm?: number };
   // The open stage with the earliest deadline.
   stage: { stage: ProspectStage; day: string; closesOn: string };
   // The office's specialty of the lead, else the ones read; empty = "a confirmar".
@@ -118,3 +136,40 @@ export type AssistanceItem = {
 };
 
 export type AssistanceResult = { items: AssistanceItem[]; total: number; needsArea?: true };
+
+// The lead of a process is addressed by the CNJ number (masked), the same in every office.
+export const leadParamSchema = z.object({ processNumber: processNumberSchema }).strict();
+
+export type LeadDoc = {
+  id: string;
+  processNumber: string;
+  status: LeadStatus;
+  User?: string;
+  notes?: string;
+  proposalCents?: number;
+  followUpOn?: string;
+  specialty?: Specialty;
+  stage?: ProspectStage;
+  client?: Side;
+  Case?: string;
+  discardedAt?: Date;
+  closedAt?: Date;
+  createdAt: Date;
+  updatedAt: Date;
+};
+
+// What the repository writes: fields to set and fields to clear.
+export type LeadChanges = { set: Record<string, unknown>; unset: string[] };
+
+export type LeadRecord = Omit<LeadDoc, 'User' | 'Case'> & { userId?: string; caseId?: string };
+
+// The DJEN copy of a process the prefill reads.
+export type ProspectProcessDoc = {
+  processNumber: string;
+  court: string;
+  orgName: string;
+  className?: string;
+  CourtDivision?: string;
+  parties: { name: string; side: Side }[];
+  lawyers: { name: string; oab: string; state: string; side?: Side }[];
+};

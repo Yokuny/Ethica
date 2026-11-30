@@ -15,6 +15,8 @@ export type Activity = {
 };
 
 const OBJECT_ID = /^[0-9a-f]{24}$/;
+// A process number (CNJ) in the path names a record, like an id (the lead of a process in the prospecting).
+const PROCESS_NUMBER = /^\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}$/;
 const ESCRITA = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 const ACTION_BY_METHOD: Record<string, ActivityLogAction> = {
   POST: 'create',
@@ -31,6 +33,9 @@ const ACTION_BY_SUFFIX: Record<string, ActivityLogAction> = {
   // A suggestion of the automation accepted or rejected changes the case (AD-268).
   accept: 'update',
   reject: 'update',
+  // A lead of the prospecting dropped, or closed as a service.
+  discard: 'update',
+  close: 'update',
 };
 // Technical effect or a read through POST: not an action of whoever uses the system.
 const IGNORED = ['/me/preferences', '/me/push', '/auth/signin', '/auth/signout', '/invites/', '/platform/'];
@@ -68,7 +73,7 @@ export const describeRequest = (
   const technical = path.endsWith('/geocode') || path.endsWith('/read');
   if (IGNORED.some((prefix) => path.startsWith(prefix)) || technical) return undefined;
   const segments = path.split('/').filter(Boolean);
-  const literals = segments.filter((segment) => !OBJECT_ID.test(segment));
+  const literals = segments.filter((segment) => !OBJECT_ID.test(segment) && !PROCESS_NUMBER.test(segment));
   const module = moduleOf(literals);
   if (!module) return undefined;
   const last = literals.at(-1) ?? '';

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { describeRequest } from './activity-log.middleware.js';
 
 const ID = '6650f1a2b3c4d5e6f7a8b9c0';
+const CNJ = '0001234-56.2025.5.12.0001';
 
 describe('descreverRequisicao — diário de bordo (AD-134)', () => {
   it.each([
@@ -32,6 +33,9 @@ describe('descreverRequisicao — diário de bordo (AD-134)', () => {
     ['POST', '/tenant/invites', { module: 'users', action: 'create' }],
     ['PATCH', `/auth/users/${ID}/permissions`, { module: 'users', action: 'update', resource: 'permissions' }],
     ['PATCH', '/me/profile', { module: 'account', action: 'update', resource: 'profile' }],
+    ['PUT', `/prospecting/leads/${CNJ}`, { module: 'prospecting', action: 'update', resource: 'leads' }],
+    ['POST', `/prospecting/leads/${CNJ}/discard`, { module: 'prospecting', action: 'update', resource: 'leads' }],
+    ['POST', `/prospecting/leads/${CNJ}/close`, { module: 'prospecting', action: 'update', resource: 'leads' }],
   ])('%s %s', (method, path, esperado) => {
     expect(describeRequest(method, path)).toMatchObject(esperado);
   });

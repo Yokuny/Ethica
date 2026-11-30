@@ -85,7 +85,13 @@ export type UserNameSummary = { id: string; name: string };
 export type UserSummary = UserNameSummary & { avatar?: string };
 
 // What the prospecting needs of each member: the practice and, of an expert, the registration to tell homonyms apart.
-export type MemberPractice = { id: string; name: string; practice: Practice; professionalRegistration?: string };
+export type MemberPractice = {
+  id: string;
+  name: string;
+  active: boolean;
+  practice: Practice;
+  professionalRegistration?: string;
+};
 
 export type UserAvatarImage = { contentType: string; data: Buffer };
 

@@ -81,6 +81,8 @@ describe('schemaRegistry', () => {
         'permissionsSchema',
         'updatePermissionsSchema',
         'prospectAreaSchema',
+        'updateLeadSchema',
+        'closeLeadSchema',
         'listActivityLogQuerySchema',
       ].sort(),
     );

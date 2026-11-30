@@ -67,6 +67,7 @@ import {
   rejectSuggestionSchema,
 } from './notifications/notification.schema.js';
 import {
+  leadParamSchema,
   linkOrganSchema,
   listAssistanceQuerySchema,
   municipalitiesQuerySchema,
@@ -138,4 +139,5 @@ export const apiSchemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }>
   { name: 'linkOrganSchema', schema: linkOrganSchema },
   { name: 'municipalitiesQuerySchema', schema: municipalitiesQuerySchema },
   { name: 'listAssistanceQuerySchema', schema: listAssistanceQuerySchema },
+  { name: 'leadParamSchema', schema: leadParamSchema },
 ];

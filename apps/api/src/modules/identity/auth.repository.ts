@@ -83,11 +83,12 @@ export const listUsers = async (tenantId: string, options: { activeOnly?: boolea
 export const listMemberPractices = async (tenantId: string): Promise<MemberPractice[]> =>
   withDbTiming('auth.listMemberPractices', async () => {
     const users = await User.find(tenantScoped({ Tenant: tenantId }))
-      .select('name practice professionalRegistration')
+      .select('name active practice professionalRegistration')
       .lean();
     return users.map((user) => ({
       id: user._id.toString(),
       name: user.name,
+      active: user.active,
       practice: user.practice,
       ...(user.professionalRegistration ? { professionalRegistration: user.professionalRegistration } : {}),
     }));

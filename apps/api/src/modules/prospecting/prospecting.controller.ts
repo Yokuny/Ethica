@@ -38,3 +38,21 @@ export const listAssistance = async (req: Request, res: Response): Promise<void>
   const query = req.query as unknown as ListAssistanceQuery;
   res.json(respObj({ data: await prospectingService.listAssistance(tenantOf(req), userOf(req), query) }));
 };
+
+const processNumberOf = (req: Request): string => req.params.processNumber as string;
+
+export const updateLead = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await prospectingService.updateLead(tenantOf(req), processNumberOf(req), req.body) }));
+};
+
+export const discardLead = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await prospectingService.discardLead(tenantOf(req), processNumberOf(req)) }));
+};
+
+export const closeLead = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await prospectingService.closeLead(tenantOf(req), processNumberOf(req), req.body) }));
+};
+
+export const prefillLead = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await prospectingService.prefillLead(tenantOf(req), processNumberOf(req)) }));
+};

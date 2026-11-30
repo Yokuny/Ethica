@@ -1,12 +1,15 @@
-import type { ProspectAreaDocument } from '@ethica/db';
+import type { LeadDocument, ProspectAreaDocument } from '@ethica/db';
 import { DjenPublication, Lead, ProspectArea, ProspectProcess, tenantScoped, toObjectId } from '@ethica/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type {
   AssistanceDoc,
   AssistanceFilter,
+  LeadChanges,
+  LeadDoc,
   PendingOrgan,
   ProspectAreaData,
   ProspectAreaDoc,
+  ProspectProcessDoc,
 } from './prospecting.schema.js';
 
 const PENDING_ORGANS_MAX = 50;
@@ -151,7 +154,7 @@ export const listAssistance = async (
           specialties: { $cond: [{ $ifNull: ['$lead.specialty', false] }, ['$lead.specialty'], '$specialties'] },
         },
       },
-      { $match: { $and: [{ openUntil: { $gte: today } }, specialtyMatch(filter), statusMatch(filter)] } },
+      { $match: { $and: [specialtyMatch(filter), statusMatch(filter)] } },
       {
         $set: {
           followUpDue: {
@@ -175,4 +178,55 @@ export const listAssistance = async (
       })),
       total: result.total[0]?.n ?? 0,
     };
+  });
+
+export const findProcess = async (processNumber: string): Promise<ProspectProcessDoc | null> =>
+  withDbTiming('prospecting.findProcess', async () => {
+    const doc = await ProspectProcess.findOne({ processNumber })
+      .select('processNumber court orgName className CourtDivision parties lawyers')
+      .lean();
+    if (!doc) return null;
+    return {
+      processNumber: doc.processNumber,
+      court: doc.court,
+      orgName: doc.orgName,
+      ...(doc.className ? { className: doc.className } : {}),
+      ...(doc.CourtDivision ? { CourtDivision: doc.CourtDivision.toString() } : {}),
+      parties: doc.parties.map(({ name, side }) => ({ name, side })),
+      lawyers: doc.lawyers.map(({ name, oab, state, side }) => ({ name, oab, state, ...(side ? { side } : {}) })),
+    };
+  });
+
+export const processExists = async (processNumber: string): Promise<boolean> =>
+  withDbTiming('prospecting.processExists', async () => Boolean(await ProspectProcess.exists({ processNumber })));
+
+const toLead = ({ _id, Tenant, User, Case, ...doc }: LeadDocument): LeadDoc => ({
+  ...doc,
+  id: _id.toString(),
+  ...(User ? { User: User.toString() } : {}),
+  ...(Case ? { Case: Case.toString() } : {}),
+});
+
+export const findLead = async (tenantId: string, processNumber: string): Promise<LeadDoc | null> =>
+  withDbTiming('prospecting.findLead', async () => {
+    const doc = await Lead.findOne(tenantScoped({ Tenant: tenantId, processNumber })).lean();
+    return doc ? toLead(doc) : null;
+  });
+
+// Creates the office's lead of the process or changes it.
+export const saveLead = async (
+  tenantId: string,
+  processNumber: string,
+  { set, unset }: LeadChanges,
+): Promise<LeadDoc> =>
+  withDbTiming('prospecting.saveLead', async () => {
+    const doc = await Lead.findOneAndUpdate(
+      tenantScoped({ Tenant: tenantId, processNumber }),
+      {
+        $set: { ...set, processNumber },
+        ...(unset.length ? { $unset: Object.fromEntries(unset.map((field) => [field, 1])) } : {}),
+      },
+      { upsert: true, returnDocument: 'after', runValidators: true, setDefaultsOnInsert: true },
+    ).lean();
+    return toLead(doc as LeadDocument);
   });

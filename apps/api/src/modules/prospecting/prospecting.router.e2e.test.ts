@@ -1,5 +1,12 @@
 import crypto from 'node:crypto';
-import { type Permissions, type Practice, type ProspectStage, personNameKeys, type Role } from '@ethica/contracts';
+import {
+  createCaseSchema,
+  type Permissions,
+  type Practice,
+  type ProspectStage,
+  personNameKeys,
+  type Role,
+} from '@ethica/contracts';
 import type { ProspectProcessDocument, TenantDocument } from '@ethica/db';
 import {
   Case,
@@ -516,5 +523,255 @@ describe('prospecção: lista para assistente técnico', () => {
     expect((await manager.as(request(app).get('/prospecting/assistance'))).body.data.total).toBe(1);
 
     await owner.as(request(app).get('/prospecting/assistance?scope=all')).expect(400);
+  });
+});
+
+describe('prospecção: funil da oportunidade', () => {
+  beforeAll(async () => {
+    await connect(process.env.MONGODB_URI as string);
+  });
+  afterEach(async () => {
+    await Promise.all([
+      ProspectProcess.deleteMany({}),
+      CourtDivision.deleteMany({}),
+      Lead.deleteMany({}),
+      Case.deleteMany({}),
+      Session.deleteMany({}),
+      User.deleteMany({}),
+      Tenant.deleteMany({}),
+    ]);
+  });
+  afterAll(async () => {
+    await disconnect();
+  });
+
+  const lead = (processNumber: string) => `/prospecting/leads/${processNumber}`;
+
+  it('cria e move a oportunidade, descarta, reabre e fecha com o serviço do escritório', async () => {
+    const owner = await seedSession(['admin'], undefined, undefined, { practice: 'technical_assistant' });
+    const colleague = await seedSession(['operator'], owner.tenant);
+    const inactive = await User.create({
+      name: 'Ex-colega',
+      practice: 'none',
+      email: 'ex-funil@x.com',
+      Tenant: owner.tenant,
+      role: ['operator'],
+      active: false,
+    });
+    const outsider = await seedSession(['admin']);
+    const division = await CourtDivision.create({
+      courtType: 'civil',
+      name: '3ª Vara Cível de São Paulo',
+      court: 'TJSP',
+      state: 'SP',
+      city: 'São Paulo',
+      ibgeCode: SAO_PAULO,
+    });
+    const { processNumber } = await prospectProcess(division._id, [{ closesOn: day(5) }]);
+
+    await owner
+      .as(request(app).put(lead('0009999-00.2026.8.26.0001')))
+      .send({ status: 'analyzing' })
+      .expect(404);
+    await owner
+      .as(request(app).put(lead('123')))
+      .send({})
+      .expect(400);
+
+    const created = await owner
+      .as(request(app).put(lead(processNumber)))
+      .send({
+        status: 'analyzing',
+        userId: colleague.user.id,
+        notes: 'ligar',
+        followUpOn: day(2),
+        proposalCents: 150000,
+      })
+      .expect(200);
+    expect(created.body.data).toMatchObject({
+      processNumber,
+      status: 'analyzing',
+      userId: colleague.user.id,
+      notes: 'ligar',
+      followUpOn: day(2),
+      proposalCents: 150000,
+    });
+
+    const moved = await owner
+      .as(request(app).put(lead(processNumber)))
+      .send({ status: 'contacted', notes: '', followUpOn: null, specialty: 'medical', stage: 'nomination' })
+      .expect(200);
+    expect(moved.body.data).toMatchObject({ status: 'contacted', userId: colleague.user.id, specialty: 'medical' });
+    expect(moved.body.data.notes).toBeUndefined();
+    expect(moved.body.data.followUpOn).toBeUndefined();
+    expect(await Lead.countDocuments({ processNumber })).toBe(1);
+
+    // Only active members of the office answer for a lead.
+    for (const userId of [inactive.id, outsider.user.id]) {
+      await owner
+        .as(request(app).put(lead(processNumber)))
+        .send({ userId })
+        .expect(400);
+    }
+    await owner
+      .as(request(app).put(lead(processNumber)))
+      .send({ status: 'closed' })
+      .expect(400);
+
+    // Another office's lead of the same process is its own.
+    await outsider
+      .as(request(app).put(lead(processNumber)))
+      .send({})
+      .expect(200);
+    expect((await Lead.findOne({ Tenant: outsider.tenant, processNumber }).lean())?.status).toBe('new');
+
+    const discarded = await owner.as(request(app).post(`${lead(processNumber)}/discard`)).expect(200);
+    expect(discarded.body.data.status).toBe('discarded');
+    expect(discarded.body.data.discardedAt).toBeDefined();
+    await owner
+      .as(request(app).put(lead(processNumber)))
+      .send({ notes: 'x' })
+      .expect(409);
+    const reopened = await owner
+      .as(request(app).put(lead(processNumber)))
+      .send({ status: 'new' })
+      .expect(200);
+    expect(reopened.body.data.status).toBe('new');
+    expect(reopened.body.data.discardedAt).toBeUndefined();
+
+    const assistance = (
+      tenant: ObjectId,
+      number: string,
+      serviceType: 'technical_assistance' | 'expert_examination' = 'technical_assistance',
+    ) =>
+      Case.create({
+        Tenant: tenant,
+        processNumber: number,
+        serviceType,
+        phase: serviceType === 'technical_assistance' ? 'hired' : 'awaiting_scheduling',
+        courtType: 'civil',
+        subject: 'Assistência técnica',
+      });
+    const othersCase = await assistance(outsider.tenant, processNumber);
+    const otherProcess = await assistance(owner.tenant, '0001111-00.2026.8.26.0001');
+    const examination = await assistance(owner.tenant, processNumber, 'expert_examination');
+    for (const caseId of [othersCase.id, otherProcess.id, examination.id, newObjectId().toString()]) {
+      const refused = await owner
+        .as(request(app).post(`${lead(processNumber)}/close`))
+        .send({ caseId, client: 'plaintiff' })
+        .expect(404);
+      expect(refused.body.message).toBe('not_found');
+    }
+    await examination.deleteOne(); // one service per process number in the office
+    const service = await assistance(owner.tenant, processNumber);
+    const closed = await owner
+      .as(request(app).post(`${lead(processNumber)}/close`))
+      .send({ caseId: service.id, client: 'defendant' })
+      .expect(200);
+    expect(closed.body.data).toMatchObject({ status: 'closed', caseId: service.id, client: 'defendant' });
+    expect(closed.body.data.closedAt).toBeDefined();
+
+    // A closed lead only takes notes and is not discarded.
+    await owner
+      .as(request(app).put(lead(processNumber)))
+      .send({ notes: 'contrato assinado' })
+      .expect(200);
+    const locked = await owner
+      .as(request(app).put(lead(processNumber)))
+      .send({ status: 'analyzing' })
+      .expect(409);
+    expect(locked.body.message).toBe('request_conflict');
+    await owner.as(request(app).post(`${lead(processNumber)}/discard`)).expect(409);
+  });
+
+  it('descartar e fechar pedem a permissão de cada ação', async () => {
+    const owner = await seedSession(['admin']);
+    const operator = await seedSession(['operator'], owner.tenant);
+    const division = await CourtDivision.create({
+      courtType: 'civil',
+      name: '4ª Vara Cível de São Paulo',
+      court: 'TJSP',
+      state: 'SP',
+      city: 'São Paulo',
+      ibgeCode: SAO_PAULO,
+    });
+    const { processNumber } = await prospectProcess(division._id, [{ closesOn: day(5) }]);
+    await operator
+      .as(request(app).put(lead(processNumber)))
+      .send({ status: 'analyzing' })
+      .expect(200);
+    await operator.as(request(app).post(`${lead(processNumber)}/discard`)).expect(403);
+    await operator
+      .as(request(app).post(`${lead(processNumber)}/close`))
+      .send({ caseId: newObjectId().toString(), client: 'plaintiff' })
+      .expect(403);
+    await operator.as(request(app).get(`${lead(processNumber)}/prefill`)).expect(403);
+  });
+
+  it('preenche o serviço de assistência técnica dentro dos limites do cadastro', async () => {
+    const owner = await seedSession(['admin']);
+    const longName = `${'Vara Cível '.repeat(14)}de Campinas`; // 165 characters
+    const division = await CourtDivision.create({
+      courtType: 'labor',
+      name: longName,
+      court: 'TRT15',
+      state: 'SP',
+      city: 'Campinas',
+      ibgeCode: 3509502,
+    });
+    const parties = Array.from({ length: 40 }, (_, index) => ({
+      name: `Parte ${index + 1}`,
+      side: index % 2 ? ('defendant' as const) : ('plaintiff' as const),
+    }));
+    const { processNumber } = await prospectProcess(division._id, [{ closesOn: day(5) }], {
+      court: 'TRT15',
+      className: 'Ação Trabalhista - Rito Ordinário',
+      parties: [{ name: '   ', side: 'plaintiff' }, ...parties],
+    });
+
+    const { body } = await owner.as(request(app).get(`/prospecting/leads/${processNumber}/prefill`)).expect(200);
+    expect(body.data).toMatchObject({
+      serviceType: 'technical_assistance',
+      phase: 'assistance_fee_proposal',
+      processNumber,
+      courtType: 'labor',
+      court: 'TRT15',
+      district: 'Campinas',
+      subject: 'Ação Trabalhista - Rito Ordinário',
+    });
+    expect(body.data.division.length).toBeLessThanOrEqual(120);
+    expect(body.data.parties).toHaveLength(30);
+    expect(body.data.parties[0]).toEqual({ side: 'plaintiff', type: 'party', name: 'Parte 1' });
+    expect(body.data.parties.some((party: { client?: boolean }) => party.client)).toBe(false);
+    expect(createCaseSchema.safeParse(body.data).success).toBe(true);
+
+    // Without a division: the organ's name, cut; lawyers by side with a valid OAB or none, without a side left out.
+    const { processNumber: other } = await prospectProcess(division._id, [{ closesOn: day(5) }], {
+      court: 'TJSP-COURT-CODE-TOO-LONG',
+      orgName: 'Ó'.repeat(150),
+      parties: [{ name: 'Maria', side: 'plaintiff' }],
+      lawyers: [
+        { name: 'Dr. Válido', oab: '123.456', state: 'SP', side: 'plaintiff' },
+        { name: 'Dr. Torto', oab: 'ABC-99999999', state: 'SP', side: 'defendant' },
+        { name: 'Dr. Sem Lado', oab: '1', state: 'SP' },
+      ],
+    });
+    await ProspectProcess.updateOne({ processNumber: other }, { $unset: { CourtDivision: 1, className: 1 } });
+    const second = await owner.as(request(app).get(`/prospecting/leads/${other}/prefill`)).expect(200);
+    expect(second.body.data).toMatchObject({
+      court: 'TJSP-COURT-CODE-TOO-',
+      courtType: 'civil',
+      division: 'Ó'.repeat(120),
+      subject: 'Assistência técnica',
+      parties: [
+        { side: 'plaintiff', type: 'party', name: 'Maria' },
+        { side: 'plaintiff', type: 'lawyer', name: 'Dr. Válido', oab: 'SP123456' },
+        { side: 'defendant', type: 'lawyer', name: 'Dr. Torto' },
+      ],
+    });
+    expect(second.body.data.district).toBeUndefined();
+    expect(createCaseSchema.safeParse(second.body.data).success).toBe(true);
+
+    await owner.as(request(app).get('/prospecting/leads/0009999-00.2026.8.26.0001/prefill')).expect(404);
   });
 });

@@ -1,7 +1,18 @@
-import { type BrazilianState, normalizeOab, personNameKeys, type Specialty } from '@ethica/contracts';
+import {
+  type BrazilianState,
+  type CasePartyInput,
+  type CourtType,
+  casePartyInputSchema,
+  normalizeOab,
+  oabSchema,
+  personNameKeys,
+  type Specialty,
+  TECHNICAL_ASSISTANCE_PHASES,
+} from '@ethica/contracts';
 import { dateInDisplayTz, distanceKm, municipalitiesOf, municipalitiesWithin, municipalityByCode } from '@ethica/db';
 import { COURT_STATES, courtsOfStates } from '@ethica/djen';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
+import * as caseService from '../case/case.service.js';
 import * as courtDivisionService from '../case/court-division.service.js';
 import * as partyService from '../case/party.service.js';
 import * as authService from '../identity/auth.service.js';
@@ -10,6 +21,11 @@ import type {
   AssistanceDoc,
   AssistanceItem,
   AssistanceResult,
+  CloseLead,
+  CreateCase,
+  LeadChanges,
+  LeadDoc,
+  LeadRecord,
   LinkOrgan,
   ListAssistanceQuery,
   MunicipalityOption,
@@ -18,6 +34,7 @@ import type {
   ProspectAreaInput,
   ProspectAreaRecord,
   ProspectAreasResult,
+  UpdateLead,
 } from './prospecting.schema.js';
 
 const municipalityOf = (ibgeCode: number) => {
@@ -127,7 +144,7 @@ export const listAssistance = async (
   if (!divisions.length) return { items: [], total: 0 };
 
   const experts = members
-    .filter(({ practice }) => EXPERT_PRACTICES.includes(practice))
+    .filter(({ active, practice }) => active && EXPERT_PRACTICES.includes(practice))
     .map(({ name, professionalRegistration }) => ({
       keys: personNameKeys(name),
       registration: professionalRegistration ? normalizeRegistration(professionalRegistration) : '',
@@ -158,8 +175,11 @@ export const listAssistance = async (
 
   const toItem = (doc: AssistanceDoc): AssistanceItem => {
     const { id, name, city, state, ibgeCode, location } = divisionById.get(doc.CourtDivision) as (typeof divisions)[0];
-    const place = location ?? (municipalityByCode(ibgeCode) as { lat: number; lng: number });
-    const stage = doc.stages.find(({ closesOn, cancelled }) => closesOn === doc.openUntil && !cancelled);
+    const place = location ?? municipalityByCode(ibgeCode);
+    // The aggregation only returns processes with an open stage, so it is always found.
+    const stage = doc.stages.find(
+      ({ closesOn, cancelled }) => closesOn === doc.openUntil && !cancelled,
+    ) as AssistanceDoc['stages'][number];
     const lead = doc.lead;
     return {
       processNumber: doc.processNumber,
@@ -170,13 +190,11 @@ export const listAssistance = async (
         name,
         city,
         state,
-        distanceKm: Math.round(Math.min(...areas.map((area) => distanceKm(area.location, place)))),
+        ...(place
+          ? { distanceKm: Math.round(Math.min(...areas.map((area) => distanceKm(area.location, place)))) }
+          : {}),
       },
-      stage: {
-        stage: stage?.stage ?? doc.stages[0].stage,
-        day: stage?.day ?? doc.stages[0].day,
-        closesOn: doc.openUntil,
-      },
+      stage: { stage: stage.stage, day: stage.day, closesOn: doc.openUntil },
       specialties: doc.specialties,
       parties: doc.parties.map(({ name, side }) => ({ name, side })),
       lawyers: doc.lawyers.map((lawyer) => ({
@@ -206,4 +224,106 @@ export const listAssistance = async (
     };
   };
   return { items: items.map(toItem), total };
+};
+
+const toLeadRecord = ({ User, Case, ...lead }: LeadDoc): LeadRecord => ({
+  ...lead,
+  ...(User ? { userId: User } : {}),
+  ...(Case ? { caseId: Case } : {}),
+});
+
+// The lead of a process the reading knows, or a 404.
+const leadOf = async (tenantId: string, processNumber: string): Promise<LeadDoc | null> => {
+  if (!(await prospectingRepository.processExists(processNumber))) throw new CustomError('not_found', 404);
+  return prospectingRepository.findLead(tenantId, processNumber);
+};
+
+// Creates or moves the office's lead. A closed lead only takes notes; a discarded one only comes back to an open
+// status. `null` (or empty notes) clears a field.
+export const updateLead = async (tenantId: string, processNumber: string, input: UpdateLead): Promise<LeadRecord> => {
+  const lead = await leadOf(tenantId, processNumber);
+  const fields = Object.keys(input);
+  if (lead?.status === 'closed' && fields.some((field) => field !== 'notes')) {
+    throw new CustomError('request_conflict', 409);
+  }
+  if (lead?.status === 'discarded' && !input.status) throw new CustomError('request_conflict', 409);
+  if (input.userId && !(await authService.userIsActive(tenantId, input.userId))) {
+    throw new CustomError('invalid_data', 400);
+  }
+  const changes: LeadChanges = { set: {}, unset: lead?.status === 'discarded' ? ['discardedAt'] : [] };
+  for (const [field, value] of Object.entries(input)) {
+    const name = field === 'userId' ? 'User' : field;
+    if (value === null || value === '') changes.unset.push(name);
+    else changes.set[name] = value;
+  }
+  return toLeadRecord(await prospectingRepository.saveLead(tenantId, processNumber, changes));
+};
+
+// The office drops the process; a closed lead stays with its service.
+export const discardLead = async (tenantId: string, processNumber: string): Promise<LeadRecord> => {
+  const lead = await leadOf(tenantId, processNumber);
+  if (lead?.status === 'closed') throw new CustomError('request_conflict', 409);
+  const changes: LeadChanges = { set: { status: 'discarded', discardedAt: new Date() }, unset: [] };
+  return toLeadRecord(await prospectingRepository.saveLead(tenantId, processNumber, changes));
+};
+
+// The lead became a technical assistance service of the office for the same process.
+export const closeLead = async (
+  tenantId: string,
+  processNumber: string,
+  { caseId, client }: CloseLead,
+): Promise<LeadRecord> => {
+  await leadOf(tenantId, processNumber);
+  const service = await caseService.getCase(tenantId, caseId);
+  if (service.serviceType !== 'technical_assistance' || service.processNumber !== processNumber) {
+    throw new CustomError('not_found', 404);
+  }
+  const changes: LeadChanges = {
+    set: { status: 'closed', Case: caseId, client, closedAt: new Date() },
+    unset: ['discardedAt'],
+  };
+  return toLeadRecord(await prospectingRepository.saveLead(tenantId, processNumber, changes));
+};
+
+const MAX_PARTIES = 30;
+
+const courtTypeOf = (court: string): CourtType | undefined =>
+  court.startsWith('TRT') ? 'labor' : court.startsWith('TJ') ? 'civil' : undefined;
+
+const cut = (text: string, max: number): string => text.trim().slice(0, max).trim();
+
+// The registration of the technical assistance service, filled from the reading and cut to what the form accepts:
+// a party whose name does not fit is left out, an OAB out of the pattern goes without OAB, a lawyer without a side
+// stays out. The client is for the person to mark.
+export const prefillLead = async (tenantId: string, processNumber: string): Promise<CreateCase> => {
+  const process = await prospectingRepository.findProcess(processNumber);
+  if (!process) throw new CustomError('not_found', 404);
+  const division = process.CourtDivision
+    ? await courtDivisionService.findCourtDivision(tenantId, process.CourtDivision)
+    : null;
+  const candidates: CasePartyInput[] = [
+    ...process.parties.map(({ name, side }) => ({ side, type: 'party' as const, name })),
+    ...process.lawyers.flatMap(({ name, oab, state, side }) => {
+      if (!side) return [];
+      const parsed = oabSchema.safeParse(state + oab);
+      return [{ side, type: 'lawyer' as const, name, ...(parsed.success && parsed.data ? { oab: parsed.data } : {}) }];
+    }),
+  ];
+  const parties = candidates
+    .map((party) => casePartyInputSchema.safeParse(party))
+    .flatMap((parsed) => (parsed.success ? [parsed.data] : []))
+    .slice(0, MAX_PARTIES);
+  const courtType = courtTypeOf(process.court);
+  return {
+    serviceType: 'technical_assistance',
+    phase: TECHNICAL_ASSISTANCE_PHASES[0],
+    processNumber: process.processNumber,
+    ...(courtType ? { courtType } : {}),
+    court: cut(process.court, 20),
+    ...(division
+      ? { division: cut(division.name, 120), district: cut(division.city, 120) }
+      : { division: cut(process.orgName, 120) }),
+    subject: cut(process.className?.trim() || 'Assistência técnica', 500),
+    parties,
+  };
 };
