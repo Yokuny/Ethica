@@ -32,7 +32,7 @@ _Nenhum._
 
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Prospecção pelo DJEN (premium)](features/prospeccao-djen/feature.md) | Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos | parcial | 2026-11-30 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/djen` | [spec](../.specs/features/prospeccao-djen) | 5 |
+| [Prospecção pelo DJEN (premium)](features/prospeccao-djen/feature.md) | Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos | parcial | 2026-11-30 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/djen` | [spec](../.specs/features/prospeccao-djen) | 6 |
 | [Filtros das listas](features/filtros-lista/feature.md) | Botão "Filtros" das listas com opções marcáveis, várias por filtro, e exportação da lista em CSV, Excel ou PDF | concluido | 2026-11-28 | `apps/api` `apps/web` `packages/contracts` | [spec](../.specs/features/filtros-lista) | — |
 | [Grupo recolhível único e edição do lançamento na página](features/grupo-recolhivel/feature.md) | Blocos recolhíveis numa moldura só com cabeçalho fino e acinzentado, e lançamento editado na própria página de detalhe | concluido | 2026-11-28 | `apps/web` | [spec](../.specs/features/grupo-recolhivel) | 1 |
 | [Logística em páginas por intenção e termo de vistoria assinado](features/logistica-paginas/feature.md) | Logística em hub com Mapa, Planejamento de rota e Serviços agendados, intervalo de datas, e termo da vistoria em PDF com as assinaturas | parcial | 2026-11-28 | `apps/api` `apps/web` | [spec](../.specs/features/logistica-paginas) | 2 |
@@ -104,6 +104,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-328** (2026-11-30, active) — Até a Hosteg (AD-324), a leitura do DJEN dos tribunais (`djen_read_court`) roda num computador da equipe com IP do Brasil, num container Doc
 - **AD-327** (2026-11-30, active) — A assistência técnica (`serviceType: 'technical_assistance'`) mostra, além do contratante, a seção "Processo" (número, tribunal, vara, comar
 - **AD-326** (2026-11-30, active) — A base do DJEN (sem tenant, AD-323) guarda um processo até 90 dias depois da última etapa lida; ele sai junto com as publicações dele, e pub
 - **AD-325** (2026-11-30, active) — Nas sugestões da vara (AD-321), um escritório apoia um valor por campo: ao sugerir um valor ou votar "correto" nele pela lista, os votos "co
@@ -113,7 +114,6 @@ _Nenhum._
 - **AD-321** (2026-11-30, active (supersedes AD-151)) — Varas e comarcas viram uma base única compartilhada, sem `Tenant`: cidade e coordenadas pelo IBGE, órgãos novos vindos da leitura do DJEN, a
 - **AD-320** (2026-11-29, active) — O DJEN entra em dois módulos pagos novos, à parte da Automação processual (Datajud, AD-316). (1) Prospecção (fonte: DJEN), construída primei
 - **AD-319** (2026-11-28, active) — Toda lista de itens do `apps/web` é tabela: `DataTable` + `Table*` (`apps/web/src/components/data-table.tsx`, `@ethica/ui/components/table`)
-- **AD-318** (2026-11-28, active) — A sugestão da automação é vista no próprio campo (supersede o popover do D7 da `sugestoes-datajud` e a forma da SGD-01.4). O botão de borda
 
 ## Outros documentos
 

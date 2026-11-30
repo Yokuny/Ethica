@@ -60,7 +60,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 ### Validar e confirmar — você (e a perita)
 
 - [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
-- [ ] Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324), antes da leitura do DJEN ir para produção: hoje a Railway recebe 403 do DJEN — `prospeccao-djen`
+- [ ] Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324); até lá a leitura do DJEN roda no computador do usuário (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker — `prospeccao-djen`
+- [ ] Usuário: deixar o Docker Desktop abrindo no login do Mac (Settings → General → "Start Docker Desktop when you sign in"), para o leitor do DJEN (`docker-compose.djen.yml`) voltar sozinho — `prospeccao-djen`
 - [ ] Usuário: antes de ligar a leitura do DJEN na Hosteg, confirmar o plano do Atlas e medir o tamanho das collections de `DjenPublication` e `ProspectProcess` depois de alguns dias de leitura (a base cresce até a retenção de 90 dias, AD-326) — `prospeccao-djen`
 
 - [ ] Conferir na tela o painel da Automação: faixa de cinco números numa linha, fileira de consultas alinhada aos meses em 6 e 12 meses, roscas filtrando a lista, "contados desde", temas e celular (não renderizado nesta entrega: o código de acesso sai no log da API) — `painel-automacao`
@@ -137,6 +138,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-11-30 — Leitura do DJEN em produção pelo computador do usuário (AD-328): `WORKER_DJEN=skip` no worker da Railway e container `docker-compose.djen.yml` com `WORKER_DJEN=only` — `prospeccao-djen`
 
 - [x] 2026-11-30 — Worker de produção volta a subir na versão nova: o papel `ethica-worker` do Atlas ganhou permissão em `courtsyncdays`, nas collections da leitura do DJEN, `court_divisions`, `prospect_areas` e `leads`; deploy `12c8e9b7` no ar — `prospeccao-djen`, `painel-automacao`
 

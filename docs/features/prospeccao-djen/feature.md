@@ -5,7 +5,7 @@ descricao: Módulo pago que encontra todo dia, no DJEN, oportunidades de assist�
 data: 2026-11-30
 status: parcial
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db, packages/djen]
-decisoes: [AD-320, AD-321, AD-322, AD-323, AD-324, AD-326]
+decisoes: [AD-320, AD-321, AD-322, AD-323, AD-324, AD-326, AD-327, AD-328]
 spec: [.specs/features/prospeccao-djen]
 ---
 
@@ -65,6 +65,12 @@ A API do DJEN recusa IP de fora do Brasil (403), por isso a leitura só vai para
 4. O resultado de cada tribunal e dia fica em `DjenReadDay` (`done`, `failed`, `unavailable`, `blocked`); depois do
    plano a retenção apaga o que venceu (AD-326).
 
+Até a Hosteg, a leitura dos tribunais roda num computador da equipe com IP do Brasil (AD-328): o worker da Railway
+tem `WORKER_DJEN=skip` (planeja e faz o resto) e o container de `docker-compose.djen.yml` tem `WORKER_DJEN=only` (pega
+só os `djen_read_court` da fila de produção, sem agendador). Subir: `docker compose -f docker-compose.djen.yml up --build -d`,
+com `.env.djen.local` (fora do git) contendo só o `MONGODB_URI` do usuário `ethica-worker`. Os jobs esperam na fila
+enquanto o computador está desligado.
+
 `WORKER_CONCURRENCY` fica em 1: o job lê e regrava o `ProspectProcess`, e dois jobs ao mesmo tempo perderiam etapas.
 
 ## Como testar
@@ -79,7 +85,7 @@ A API do DJEN recusa IP de fora do Brasil (403), por isso a leitura só vai para
 ## Pendências
 
 - [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento.
-- [ ] Usuário: migrar a hospedagem para a Hosteg (AD-324); até lá toda chamada da Railway recebe 403 e ~816 jobs de tribunal sem efeito são enfileirados por dia (aceito).
+- [ ] Usuário: migrar a hospedagem para a Hosteg (AD-324); até lá a leitura roda no computador da equipe (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker.
 - [ ] Usuário: antes de ligar na Hosteg, confirmar o plano do Atlas e medir o tamanho das collections do DJEN depois de alguns dias (`docs/roadmap.md`).
 - [ ] Etapa 4: e-mail semanal de termos novos e confirmação manual da cidade do órgão sem cidade reconhecível.
 - [ ] Varas criadas pela leitura do DJEN: um nome mal resolvido cria vara errada para todos. Elas se reconhecem por ter `djenOrgIds` e nenhuma sugestão; a limpeza é apagar essas (ou tirar o id do órgão) e a regra mais estrita de cidade fica para depois.
@@ -106,6 +112,7 @@ A API do DJEN recusa IP de fora do Brasil (403), por isso a leitura só vai para
 - 2026-11-30 — Etapa 4 concluída com a parte D (e-mail semanal de termos novos) e a revisão final da etapa: registro profissional comparado sem o nome do conselho e com a UF em qualquer posição; responsável desativado não trava o funil; órgão sem id fora da lista de pendentes; confirmar a cidade de um órgão só nos tribunais das próprias áreas; a esfera vem da API (`courtTypeOf`, com TRF federal); áreas de pessoas desativadas não contam; convite para cadastrar área também na lista para perito. Fora do preenchimento ao fechar, ao contrário do design: perito do juízo e data da perícia (o formulário de assistência técnica não tem esses campos). Quem já tinha matriz de permissões gravada não ganha a Prospecção sozinho: o admin marca na matriz. Plano arquivado em `.specs/features/prospeccao-djen/plans/2026-11-30-telas-prospeccao.md`.
 - 2026-11-30 — Pedidos do usuário e da perita depois da etapa 4: área também pelo estado inteiro ou por cidades com comarca escolhidas; especialidades desmarcadas por padrão com "Selecionar todas · Limpar seleção" (o mesmo texto passou a valer nas outras seleções, antes "Marcar todas · Desmarcar todas"); assistência técnica com processo e partes (AD-327). Decisões: a lista de cidades com comarca vem das varas da base compartilhada, então cresce com a base e pode vir curta na produção de hoje; a área de cidades aceita qualquer município do estado vindo da API; distância só para área de raio. Plano: `.specs/features/prospeccao-djen/plans/2026-11-30-areas-e-assistencia.md`.
 - 2026-11-30 — Lista de Serviços: a coluna "Cliente | Comarca" mostra o tribunal e a vara da assistência técnica quando ela tem tribunal (AD-327), na tela e na exportação. Produção: `TERMS_INBOX` definido no worker; as duas áreas sem tipo apagadas com cópia; nenhuma pessoa com matriz de permissões salva. Descoberto: o worker de produção não sobe desde 2026-11-28 porque o papel `ethica-worker` do Atlas não tem permissão nas collections novas (`courtsyncdays` e as da Prospecção); o usuário ampliou o papel no mesmo dia e o worker novo subiu (deploy `12c8e9b7`).
+- 2026-11-30 — Leitura do DJEN em produção pelo computador do usuário até a Hosteg (AD-328): variável `WORKER_DJEN` no worker (`skip` na Railway, `only` no container local de `docker-compose.djen.yml`), que filtra os jobs pegos da fila; no modo `only` o agendador não roda. Uma rodada por dia basta: o plano das 04:00 enfileira e o container pega quando o computador acorda. Plano: `.specs/features/prospeccao-djen/plans/2026-11-30-leitor-djen-local.md`.
 
 ## Referências
 

@@ -43,6 +43,9 @@ export const envSchema = z.object({
   // How often the queue is read when idle, and how often the scheduler enqueues.
   WORKER_POLL_MS: z.coerce.number().int().min(100).default(1000),
   WORKER_SCHEDULER_MS: z.coerce.number().int().min(1000).default(60_000),
+  // Where the DJEN reading of the courts runs (AD-328): `skip` on a host the DJEN blocks, `only` on the machine that
+  // reads it (no scheduler, only that job); without it the worker does everything.
+  WORKER_DJEN: z.enum(['all', 'skip', 'only']).default('all'),
   WORKER_INSTANCE: z.string().default(`${hostname()}-${process.pid}`),
 });
 

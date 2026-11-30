@@ -2135,6 +2135,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-11-30
 - **Status**: active
 
+### AD-328
+- **Decision**: Até a Hosteg (AD-324), a leitura do DJEN dos tribunais (`djen_read_court`) roda num **computador da equipe com IP do Brasil**, num container Docker (`docker-compose.djen.yml`) ligado à fila e ao banco de produção. A variável `WORKER_DJEN` do worker escolhe o que cada processo pega da fila: `skip` (Railway: tudo, inclusive o plano das 04:00 e o e-mail de termos, menos a leitura dos tribunais), `only` (computador: só a leitura dos tribunais, sem agendador) e, sem a variável, tudo. Na Hosteg a variável sai e um worker só volta a fazer tudo.
+- **Reason**: pedido do usuário (2026-11-30): ter a Prospecção com dados reais antes da migração; o worker fala só com o banco, então basta outra máquina pegar esses jobs. Sem o filtro, a Railway pegaria a leitura (403 e pausa de uma hora) e o computador pegaria e-mails, lembretes e Datajud.
+- **Trade-off**: as oportunidades chegam quando o computador está ligado (fora disso os jobs esperam na fila e a carga de 15 dias cobre os dias perdidos); a credencial do `ethica-worker` de produção fica num arquivo local (`.env.djen.local`, fora do git); um job cortado pelo computador dormindo volta só no plano do dia seguinte.
+- **Scope**: `apps/worker/src/config/env.config.ts`, `apps/worker/src/queue/queue.ts`, `apps/worker/src/server.ts`, `docker-compose.djen.yml`, variável `WORKER_DJEN` do worker na Railway.
+- **Date**: 2026-11-30
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

@@ -1,0 +1,23 @@
+# Leitor do DJEN numa máquina com IP do Brasil (AD-328), ponte até a Hosteg (AD-324): o DJEN bloqueia o IP da
+# Railway. Pega da fila de produção só a leitura dos tribunais (`djen_read_court`); o worker da Railway, com
+# WORKER_DJEN=skip, planeja às 04:00 e faz todo o resto. Reinicia sozinho quando o Docker Desktop volta a rodar.
+#
+#   docker compose -f docker-compose.djen.yml up --build -d
+#   docker compose -f docker-compose.djen.yml logs -f
+#
+# .env.djen.local (fora do git) tem só MONGODB_URI: a do usuário ethica-worker do banco de produção.
+services:
+  djen-reader:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: ethica-djen-reader
+    restart: unless-stopped
+    env_file: .env.djen.local
+    environment:
+      NODE_ENV: production
+      WORKER_DJEN: only
+      WORKER_INSTANCE: djen-reader-local
+      # Este worker não manda e-mail: o provedor de log basta e o APP_URL só satisfaz a validação.
+      MAIL_PROVIDER: log
+      APP_URL: http://localhost:15173

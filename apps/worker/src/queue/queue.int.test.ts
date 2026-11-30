@@ -1,7 +1,7 @@
 import { connect, disconnect, NotificationDelivery, newObjectId, syncWorkerIndexes, WorkerJob } from '@ethica/db';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { DELIVERY_LEASE_MS, deliverOnce } from './delivery-lock.js';
-import { claim, enqueue, runOne } from './queue.js';
+import { claim, enqueue, jobScope, runOne } from './queue.js';
 
 describe('fila e trava de entrega do worker (AD-267)', () => {
   beforeAll(async () => {
@@ -33,6 +33,15 @@ describe('fila e trava de entrega do worker (AD-267)', () => {
       lockedBy: 'w2',
       attempts: 2,
     });
+  });
+
+  it('WORKER_DJEN separa a leitura do DJEN do resto da fila (AD-328)', async () => {
+    await enqueue('djen_read_court', { court: 'TJSC', day: '2026-11-29' }, { priority: 50 });
+    await enqueue('email_digest', {}, { priority: 20 });
+    expect(await claim('railway', 60_000, new Date(), jobScope('skip'))).toMatchObject({ kind: 'email_digest' });
+    expect(await claim('railway', 60_000, new Date(), jobScope('skip'))).toBeNull();
+    expect(await claim('mac', 60_000, new Date(), jobScope('only'))).toMatchObject({ kind: 'djen_read_court' });
+    expect(await claim('mac', 60_000, new Date(), jobScope('only'))).toBeNull();
   });
 
   it('job longo renova o lease enquanto roda: outro worker não o retoma', async () => {

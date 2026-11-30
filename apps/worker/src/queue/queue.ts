@@ -30,10 +30,24 @@ export const enqueue = async (
   }
 };
 
-// A queued job whose time came, or a running one whose worker died (lease over).
-export const claim = async (instance: string, leaseMs: number, now = new Date()): Promise<WorkerJobDocument | null> =>
+// Which jobs a worker claims (AD-328): the DJEN reading of a court runs only where the DJEN answers (`only`, a
+// machine with a Brazilian IP), the rest only where it does not (`skip`); `all` claims every job.
+export type DjenMode = 'all' | 'skip' | 'only';
+export type JobScope = { kind?: string | { $ne: string } };
+const DJEN_COURT_JOB = 'djen_read_court';
+export const jobScope = (mode: DjenMode): JobScope =>
+  mode === 'only' ? { kind: DJEN_COURT_JOB } : mode === 'skip' ? { kind: { $ne: DJEN_COURT_JOB } } : {};
+
+// A queued job whose time came, or a running one whose worker died (lease over), within the worker's scope.
+export const claim = async (
+  instance: string,
+  leaseMs: number,
+  now = new Date(),
+  scope: JobScope = {},
+): Promise<WorkerJobDocument | null> =>
   WorkerJob.findOneAndUpdate(
     {
+      ...scope,
       $or: [
         { status: 'queued', runAt: { $lte: now } },
         { status: 'running', lockedUntil: { $lt: now } },
@@ -78,8 +92,9 @@ export const runOne = async (
   instance: string,
   leaseMs: number,
   now = new Date(),
+  scope: JobScope = {},
 ): Promise<boolean> => {
-  const job = await claim(instance, leaseMs, now);
+  const job = await claim(instance, leaseMs, now, scope);
   if (!job) return false;
   const handler: JobHandler | undefined = handlers[job.kind];
   const startedAt = Date.now();

@@ -8,7 +8,7 @@ import { parseEnv } from './config/env.config.js';
 import { startHealthServer } from './health.js';
 import { buildHandlers } from './jobs/index.js';
 import { createPushSender } from './push.js';
-import { runOne } from './queue/queue.js';
+import { jobScope, runOne } from './queue/queue.js';
 import { scheduleTick } from './scheduler.js';
 
 // Background service (AD-267): env → database → its own indexes → /health and /metrics → heartbeat →
@@ -60,16 +60,19 @@ export const start = async (): Promise<void> => {
   const server: Server = startHealthServer(Number(env.WORKER_PORT), env.WORKER_INSTANCE);
 
   let stopping = false;
-  const timers = [
-    setInterval(beat, HEARTBEAT_MS),
-    setInterval(() => void scheduleTick().catch((e) => logError('worker.schedule_failed', e)), env.WORKER_SCHEDULER_MS),
-  ];
-  void scheduleTick().catch((e) => logError('worker.schedule_failed', e));
+  const scope = jobScope(env.WORKER_DJEN);
+  const timers = [setInterval(beat, HEARTBEAT_MS)];
+  // The machine that only reads the DJEN (AD-328) does not schedule: the main worker plans and it takes the queue.
+  if (env.WORKER_DJEN !== 'only') {
+    const tick = () => void scheduleTick().catch((e) => logError('worker.schedule_failed', e));
+    timers.push(setInterval(tick, env.WORKER_SCHEDULER_MS));
+    tick();
+  }
 
   // N loops in parallel; each one sleeps while the queue is empty.
   const loop = async () => {
     while (!stopping) {
-      const worked = await runOne(handlers, env.WORKER_INSTANCE, LEASE_MS).catch((e) => {
+      const worked = await runOne(handlers, env.WORKER_INSTANCE, LEASE_MS, new Date(), scope).catch((e) => {
         logError('worker.loop_failed', e);
         return false;
       });
@@ -81,6 +84,7 @@ export const start = async (): Promise<void> => {
   log('worker.started', {
     instance: env.WORKER_INSTANCE,
     concurrency: env.WORKER_CONCURRENCY,
+    djen: env.WORKER_DJEN,
     datajud: Boolean(datajud),
     datajudMinIntervalMs: env.DATAJUD_MIN_INTERVAL_MS,
     region: process.env.RAILWAY_REPLICA_REGION,
