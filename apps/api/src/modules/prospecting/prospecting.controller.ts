@@ -1,5 +1,6 @@
 import { type BrazilianState, respObj } from '@ethica/contracts';
 import type { Request, Response } from 'express';
+import type { ListAssistanceQuery } from './prospecting.schema.js';
 import * as prospectingService from './prospecting.service.js';
 
 const tenantOf = (req: Request): string => req.tenantUser.tenant as string;
@@ -31,4 +32,9 @@ export const deleteArea = async (req: Request, res: Response): Promise<void> => 
 export const linkOrgan = async (req: Request, res: Response): Promise<void> => {
   await prospectingService.linkOrgan(req.body);
   res.status(204).end();
+};
+
+export const listAssistance = async (req: Request, res: Response): Promise<void> => {
+  const query = req.query as unknown as ListAssistanceQuery;
+  res.json(respObj({ data: await prospectingService.listAssistance(tenantOf(req), userOf(req), query) }));
 };

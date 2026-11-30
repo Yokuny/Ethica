@@ -417,6 +417,20 @@ export const listByParty = async (tenantId: string, partyId: string): Promise<Ca
     return docs.map(toRecord);
   });
 
+// The ids of the cases of each of these parties.
+export const caseIdsByParty = async (tenantId: string, partyIds: string[]): Promise<Record<string, string[]>> =>
+  withDbTiming('case.caseIdsByParty', async () => {
+    if (partyIds.length === 0) return {};
+    const ids = partyIds.map(toObjectId);
+    const rows = await Case.aggregate<{ _id: { toString(): string }; cases: { toString(): string }[] }>([
+      { $match: { Tenant: toObjectId(tenantId), 'parties.Party': { $in: ids } } },
+      { $unwind: '$parties' },
+      { $match: { 'parties.Party': { $in: ids } } },
+      { $group: { _id: '$parties.Party', cases: { $addToSet: '$_id' } } },
+    ]);
+    return Object.fromEntries(rows.map((row) => [row._id.toString(), row.cases.map((id) => id.toString())]));
+  });
+
 const addDays = (day: string, days: number): string => {
   const date = new Date(`${day}T12:00:00.000Z`);
   date.setUTCDate(date.getUTCDate() + days);

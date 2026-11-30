@@ -1,5 +1,5 @@
-import type { BrazilianState, ProspectAreaInput, Specialty } from '@ethica/contracts';
-import { BRAZILIAN_STATES, idSchema, prospectAreaSchema } from '@ethica/contracts';
+import type { BrazilianState, LeadStatus, ProspectAreaInput, ProspectStage, Specialty } from '@ethica/contracts';
+import { BRAZILIAN_STATES, idSchema, LEAD_STATUSES, prospectAreaSchema } from '@ethica/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 
@@ -54,3 +54,67 @@ export type PendingOrgan = { court: string; orgId: number; orgName: string };
 export type PendingOrganRecord = PendingOrgan & { states: BrazilianState[] };
 
 export type ProspectAreasResult = { areas: ProspectAreaRecord[]; pendingOrgans: PendingOrganRecord[] };
+
+// The "Para assistente técnico" list: processes with an open stage in the divisions of the areas.
+export const listAssistanceQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+    // `office`: the areas of everybody in the office (always so for who has no practice).
+    scope: z.enum(['mine', 'office']).default('mine'),
+    // Hides the processes whose specialty is still unknown ("a confirmar").
+    hideUnconfirmed: z.enum(['true', 'false']).optional(),
+    status: z.enum(LEAD_STATUSES).optional(),
+  })
+  .strict();
+export type ListAssistanceQuery = z.infer<typeof listAssistanceQuerySchema>;
+
+type Side = 'plaintiff' | 'defendant';
+
+// What the repository filters by. `specialties` undefined = every specialty; an expert of the office named in the
+// process with the same registration takes it out of the list.
+export type AssistanceFilter = {
+  divisionIds: string[];
+  specialties?: Specialty[];
+  hideUnconfirmed: boolean;
+  status?: LeadStatus;
+  today: string;
+  impediments: { keys: string[]; registration: RegExp }[];
+  page: number;
+  limit: number;
+};
+
+export type AssistanceDoc = {
+  processNumber: string;
+  court: string;
+  CourtDivision: string;
+  className?: string;
+  specialties: Specialty[];
+  stages: { stage: ProspectStage; day: string; closesOn?: string; cancelled: boolean }[];
+  parties: { name: string; side: Side }[];
+  lawyers: { name: string; oab: string; state: string; side?: Side }[];
+  experts: { name: string; registration?: string; reserve: boolean; keys: string[] }[];
+  // The earliest deadline of an open stage.
+  openUntil: string;
+  lead?: { status: LeadStatus; User?: string; followUpOn?: string; specialty?: Specialty };
+};
+
+export type AssistanceItem = {
+  processNumber: string;
+  court: string;
+  className?: string;
+  division: { id: string; name: string; city: string; state: BrazilianState; distanceKm: number };
+  // The open stage with the earliest deadline.
+  stage: { stage: ProspectStage; day: string; closesOn: string };
+  // The office's specialty of the lead, else the ones read; empty = "a confirmar".
+  specialties: Specialty[];
+  parties: { name: string; side: Side }[];
+  // `workedWith`: services of the office with a lawyer of the same OAB.
+  lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
+  experts: { name: string; registration?: string; reserve: boolean }[];
+  // An expert of the office is named with this name but the registration does not confirm it.
+  impediment?: 'possible';
+  lead?: { status: LeadStatus; user?: { id: string; name: string }; followUpOn?: string };
+};
+
+export type AssistanceResult = { items: AssistanceItem[]; total: number; needsArea?: true };

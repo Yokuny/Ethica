@@ -46,6 +46,8 @@ export const listCities = (states: string[]) => courtDivisionRepository.cities(s
 
 export const countInMunicipalities = (ibgeCodes: number[]) => courtDivisionRepository.countInMunicipalities(ibgeCodes);
 
+export const listInMunicipalities = (ibgeCodes: number[]) => courtDivisionRepository.listInMunicipalities(ibgeCodes);
+
 // The division of a DJEN organ, like the daily reading: the one already linked to the organ; else the one of the same
 // name and city in the same court (or registered by hand without a court), which gets the organ; else a new one. The
 // same name and city in another court is refused: the registry keeps one division per name and city.

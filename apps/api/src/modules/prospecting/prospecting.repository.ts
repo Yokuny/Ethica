@@ -1,7 +1,13 @@
 import type { ProspectAreaDocument } from '@ethica/db';
-import { DjenPublication, ProspectArea, ProspectProcess, tenantScoped } from '@ethica/db';
+import { DjenPublication, Lead, ProspectArea, ProspectProcess, tenantScoped, toObjectId } from '@ethica/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
-import type { PendingOrgan, ProspectAreaData, ProspectAreaDoc } from './prospecting.schema.js';
+import type {
+  AssistanceDoc,
+  AssistanceFilter,
+  PendingOrgan,
+  ProspectAreaData,
+  ProspectAreaDoc,
+} from './prospecting.schema.js';
 
 const PENDING_ORGANS_MAX = 50;
 
@@ -21,6 +27,12 @@ const ownedBy = (tenantId: string, userId: string, extra: object = {}) =>
 export const listAreas = async (tenantId: string, userId: string): Promise<ProspectAreaDoc[]> =>
   withDbTiming('prospecting.listAreas', async () =>
     (await ProspectArea.find(ownedBy(tenantId, userId)).sort({ createdAt: 1 }).lean()).map(toDoc),
+  );
+
+// The areas of everybody in the office.
+export const listOfficeAreas = async (tenantId: string): Promise<ProspectAreaDoc[]> =>
+  withDbTiming('prospecting.listOfficeAreas', async () =>
+    (await ProspectArea.find(tenantScoped({ Tenant: tenantId })).lean()).map(toDoc),
   );
 
 export const createArea = async (tenantId: string, userId: string, data: ProspectAreaData): Promise<ProspectAreaDoc> =>
@@ -76,4 +88,91 @@ export const setOrganDivision = async (court: string, orgId: number, divisionId:
       DjenPublication.updateMany(filter, { $set: { CourtDivision: divisionId } }),
       ProspectProcess.updateMany(filter, { $set: { CourtDivision: divisionId } }),
     ]);
+  });
+
+const specialtyMatch = ({ specialties, hideUnconfirmed }: AssistanceFilter): object => {
+  const confirmed = specialties ? { specialties: { $in: specialties } } : { 'specialties.0': { $exists: true } };
+  if (hideUnconfirmed) return confirmed;
+  return specialties ? { $or: [confirmed, { specialties: { $size: 0 } }] } : {};
+};
+
+// Without a status filter, a discarded lead leaves the list; a process without a lead is a new one.
+const statusMatch = ({ status }: AssistanceFilter): object => {
+  if (!status) return { 'lead.status': { $ne: 'discarded' } };
+  if (status === 'new') return { $or: [{ lead: { $exists: false } }, { 'lead.status': 'new' }] };
+  return { 'lead.status': status };
+};
+
+// Processes in the divisions with a stage still open, the office's lead joined; follow-ups due first, then the
+// earliest deadline. The specialty filter reads the lead's specialty when the office set one.
+export const listAssistance = async (
+  tenantId: string,
+  filter: AssistanceFilter,
+): Promise<{ items: AssistanceDoc[]; total: number }> =>
+  withDbTiming('prospecting.listAssistance', async () => {
+    const { today } = filter;
+    const isOpen = { $and: [{ $gte: ['$$this.closesOn', today] }, { $ne: ['$$this.cancelled', true] }] };
+    const [result] = await ProspectProcess.aggregate<{ items: AssistanceDoc[]; total: { n: number }[] }>([
+      {
+        $match: {
+          CourtDivision: { $in: filter.divisionIds.map(toObjectId) },
+          stages: { $elemMatch: { closesOn: { $gte: today }, cancelled: { $ne: true } } },
+          ...(filter.impediments.length
+            ? {
+                $nor: filter.impediments.map(({ keys, registration }) => ({
+                  experts: { $elemMatch: { keys: { $in: keys }, registration } },
+                })),
+              }
+            : {}),
+        },
+      },
+      {
+        $set: {
+          openUntil: {
+            $min: { $map: { input: { $filter: { input: '$stages', cond: isOpen } }, in: '$$this.closesOn' } },
+          },
+        },
+      },
+      {
+        $lookup: {
+          from: Lead.collection.name,
+          let: { processNumber: '$processNumber' },
+          pipeline: [
+            { $match: { Tenant: toObjectId(tenantId) } },
+            { $match: { $expr: { $eq: ['$processNumber', '$$processNumber'] } } },
+            { $project: { _id: 0, status: 1, User: 1, followUpOn: 1, specialty: 1 } },
+          ],
+          as: 'lead',
+        },
+      },
+      { $set: { lead: { $first: '$lead' } } },
+      {
+        $set: {
+          specialties: { $cond: [{ $ifNull: ['$lead.specialty', false] }, ['$lead.specialty'], '$specialties'] },
+        },
+      },
+      { $match: { $and: [{ openUntil: { $gte: today } }, specialtyMatch(filter), statusMatch(filter)] } },
+      {
+        $set: {
+          followUpDue: {
+            $cond: [{ $and: [{ $ifNull: ['$lead.followUpOn', false] }, { $lte: ['$lead.followUpOn', today] }] }, 0, 1],
+          },
+        },
+      },
+      { $sort: { followUpDue: 1, openUntil: 1, processNumber: 1 } },
+      {
+        $facet: {
+          items: [{ $skip: (filter.page - 1) * filter.limit }, { $limit: filter.limit }],
+          total: [{ $count: 'n' }],
+        },
+      },
+    ]);
+    return {
+      items: result.items.map((doc) => ({
+        ...doc,
+        CourtDivision: doc.CourtDivision.toString(),
+        ...(doc.lead ? { lead: { ...doc.lead, ...(doc.lead.User ? { User: doc.lead.User.toString() } : {}) } } : {}),
+      })),
+      total: result.total[0]?.n ?? 0,
+    };
   });

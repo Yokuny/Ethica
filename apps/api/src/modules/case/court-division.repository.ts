@@ -13,6 +13,7 @@ import type {
   CourtDivisionRecord,
   CourtDivisionSuggestionItem,
   CreateCourtDivision,
+  DivisionPlace,
   DjenOrgan,
   ListCourtDivisionsQuery,
 } from './court-division.schema.js';
@@ -188,6 +189,21 @@ export const countInMunicipalities = async (ibgeCodes: number[]): Promise<number
   withDbTiming('courtDivision.countInMunicipalities', () =>
     CourtDivision.countDocuments({ ibgeCode: { $in: ibgeCodes } }),
   );
+
+export const listInMunicipalities = async (ibgeCodes: number[]): Promise<DivisionPlace[]> =>
+  withDbTiming('courtDivision.listInMunicipalities', async () => {
+    const docs = await CourtDivision.find({ ibgeCode: { $in: ibgeCodes } })
+      .select('name state city ibgeCode location')
+      .lean();
+    return docs.map((doc) => ({
+      id: doc._id.toString(),
+      name: doc.name,
+      state: doc.state,
+      city: doc.city,
+      ibgeCode: doc.ibgeCode as number,
+      ...(doc.location ? { location: { lat: doc.location.lat, lng: doc.location.lng } } : {}),
+    }));
+  });
 
 export const findIdByDjenOrg = async (orgId: number): Promise<string | null> =>
   withDbTiming('courtDivision.findIdByDjenOrg', async () => {

@@ -84,6 +84,9 @@ export type UserNameSummary = { id: string; name: string };
 // Directory for selectors and to find the assignee photo on the front (ACC-06).
 export type UserSummary = UserNameSummary & { avatar?: string };
 
+// What the prospecting needs of each member: the practice and, of an expert, the registration to tell homonyms apart.
+export type MemberPractice = { id: string; name: string; practice: Practice; professionalRegistration?: string };
+
 export type UserAvatarImage = { contentType: string; data: Buffer };
 
 // REG-07 (AD-071): row of the user directory of the admin screen. Never

@@ -116,3 +116,13 @@ export const listAll = async (tenantId: string): Promise<PartyRecord[]> =>
       .lean();
     return docs.map(toRecord);
   });
+
+// The lawyers of the tenant with one of these (normalized) OABs.
+export const findLawyersByOab = async (tenantId: string, oabs: string[]): Promise<{ id: string; oab: string }[]> =>
+  withDbTiming('party.findLawyersByOab', async () => {
+    if (oabs.length === 0) return [];
+    const docs = await Party.find(tenantScoped({ Tenant: tenantId, type: 'lawyer' as const, oab: { $in: oabs } }))
+      .select('oab')
+      .lean();
+    return docs.map((doc) => ({ id: doc._id.toString(), oab: doc.oab as string }));
+  });

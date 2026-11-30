@@ -98,3 +98,13 @@ export type DjenOrgan = {
   ibgeCode: number;
   location: { lat: number; lng: number };
 };
+
+// A division placed in a municipality, as the prospecting lists show it and measure the distance to.
+export type DivisionPlace = {
+  id: string;
+  name: string;
+  state: BrazilianState;
+  city: string;
+  ibgeCode: number;
+  location?: { lat: number; lng: number };
+};

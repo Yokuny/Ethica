@@ -5,19 +5,27 @@ import { validBody, validParams, validParsedQuery } from '../../middlewares/vali
 import * as prospectingController from './prospecting.controller.js';
 import {
   linkOrganSchema,
+  listAssistanceQuerySchema,
   municipalitiesQuerySchema,
   type ProspectingRouterDeps,
   prospectAreaIdParamSchema,
   prospectAreaSchema,
 } from './prospecting.schema.js';
 
-// Prospecção: the signed-in person's areas and the city of the organs the reading could not place.
+// Prospecção: the signed-in person's areas, the city of the organs the reading could not place and the lists.
 export const createProspectingRouter = (deps: ProspectingRouterDeps): Router => {
   const router = Router();
   const guard = [deps.validToken, tenantAssignmentCheck];
   const byId = validParams(prospectAreaIdParamSchema);
 
   router.get('/areas', ...guard, can('prospecting', 'view'), prospectingController.listAreas);
+  router.get(
+    '/assistance',
+    ...guard,
+    can('prospecting', 'view'),
+    validParsedQuery(listAssistanceQuerySchema),
+    prospectingController.listAssistance,
+  );
   router.get(
     '/municipalities',
     ...guard,

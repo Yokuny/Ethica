@@ -47,6 +47,22 @@ export const listPartyCases = async (tenantId: string, id: string) => {
   return caseRepository.listByParty(tenantId, id);
 };
 
+// How many services of the office have a lawyer with each of these normalized OABs (a service counts once per OAB).
+export const countCasesByLawyerOab = async (tenantId: string, oabs: string[]): Promise<Record<string, number>> => {
+  const lawyers = await partyRepository.findLawyersByOab(tenantId, [...new Set(oabs)]);
+  const casesByParty = await caseRepository.caseIdsByParty(
+    tenantId,
+    lawyers.map(({ id }) => id),
+  );
+  const casesByOab = new Map<string, Set<string>>();
+  for (const { id, oab } of lawyers) {
+    const cases = casesByOab.get(oab) ?? new Set<string>();
+    for (const caseId of casesByParty[id] ?? []) cases.add(caseId);
+    casesByOab.set(oab, cases);
+  }
+  return Object.fromEntries([...casesByOab].map(([oab, cases]) => [oab, cases.size]));
+};
+
 const CONTACTS = ['document', 'oab', 'crea', 'email', 'phone'] as const;
 
 // What the input brings that the record does not have yet (PSV-06): fills in, never overwrites.

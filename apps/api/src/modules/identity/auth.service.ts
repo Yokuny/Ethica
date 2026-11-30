@@ -311,6 +311,9 @@ export const findUserNamesByIds = authRepository.findUserNamesByIds;
 export const listUsers = (tenantId: string, options: { activeOnly?: boolean } = {}) =>
   authRepository.listUsers(tenantId, options);
 
+// The practice and registration of every member (prospecting: whose areas, which experts are the office's).
+export const listMemberPractices = (tenantId: string) => authRepository.listMemberPractices(tenantId);
+
 // AD-137: the admin adjusts a member's matrix; admin has everything and has no matrix.
 export const updatePermissions = async (tenantId: string, userId: string, data: UpdatePermissions) => {
   const target = await authRepository.findUserRole(tenantId, userId);
