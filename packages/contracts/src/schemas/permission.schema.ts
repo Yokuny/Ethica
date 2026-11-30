@@ -19,18 +19,31 @@ export type PermissionModule = (typeof PERMISSION_MODULES)[number];
 export const PERMISSION_ACTIONS = ['view', 'create', 'update', 'delete'] as const;
 export type PermissionAction = (typeof PERMISSION_ACTIONS)[number];
 
+// Actions each module has: court divisions are a base shared by all offices, so nobody deletes one.
+export const PERMISSION_MODULE_ACTIONS: Record<PermissionModule, readonly PermissionAction[]> = {
+  expert_cases: PERMISSION_ACTIONS,
+  parties: PERMISSION_ACTIONS,
+  court_divisions: ['view', 'create', 'update'],
+  agenda: PERMISSION_ACTIONS,
+  expert_reports: PERMISSION_ACTIONS,
+  report_templates: PERMISSION_ACTIONS,
+  finance: PERMISSION_ACTIONS,
+  reports: PERMISSION_ACTIONS,
+};
+
 export type Permissions = Partial<Record<PermissionModule, PermissionAction[]>>;
 
-const actionsSchema = z
-  .array(z.enum(PERMISSION_ACTIONS))
-  .max(PERMISSION_ACTIONS.length)
-  .refine((actions) => new Set(actions).size === actions.length, 'ação repetida')
-  .refine((actions) => !actions.length || actions.includes('view'), 'inserir, editar e excluir exigem ver');
+const actionsSchema = (module: PermissionModule) =>
+  z
+    .array(z.enum(PERMISSION_MODULE_ACTIONS[module] as [PermissionAction, ...PermissionAction[]]))
+    .max(PERMISSION_MODULE_ACTIONS[module].length)
+    .refine((actions) => new Set(actions).size === actions.length, 'ação repetida')
+    .refine((actions) => !actions.length || actions.includes('view'), 'inserir, editar e excluir exigem ver');
 
 export const permissionsSchema = z
   .object(
-    Object.fromEntries(PERMISSION_MODULES.map((module) => [module, actionsSchema.optional()])) as {
-      [K in PermissionModule]: z.ZodOptional<typeof actionsSchema>;
+    Object.fromEntries(PERMISSION_MODULES.map((module) => [module, actionsSchema(module).optional()])) as {
+      [K in PermissionModule]: z.ZodOptional<ReturnType<typeof actionsSchema>>;
     },
   )
   .strict();
@@ -41,7 +54,9 @@ export type UpdatePermissions = z.infer<typeof updatePermissionsSchema>;
 const TUDO: PermissionAction[] = ['view', 'create', 'update', 'delete'];
 const WITHOUT_DELETE: PermissionAction[] = ['view', 'create', 'update'];
 
-export const ALL_PERMISSIONS: Permissions = Object.fromEntries(PERMISSION_MODULES.map((module) => [module, TUDO]));
+export const ALL_PERMISSIONS: Permissions = Object.fromEntries(
+  PERMISSION_MODULES.map((module) => [module, [...PERMISSION_MODULE_ACTIONS[module]]]),
+);
 
 // Profile presets, the same as the fixed roles of AD-107: manager with everything except deleting
 // a case; operator without finance, without deleting a case and only reading report templates.
@@ -58,10 +73,19 @@ export const PROFILE_PERMISSIONS: Record<Exclude<Role, 'admin'>, Permissions> = 
   },
 };
 
+// A matrix saved before a module lost an action may still carry it: drop it instead of migrating.
+const dropMissingActions = (permissions: Permissions): Permissions =>
+  Object.fromEntries(
+    Object.entries(permissions).map(([module, actions]) => [
+      module,
+      actions.filter((action) => PERMISSION_MODULE_ACTIONS[module as PermissionModule].includes(action)),
+    ]),
+  );
+
 // Admin has everything; the others use the saved matrix or, without it, the role preset.
 export const effectivePermissions = (role: Role[], permissions?: Permissions): Permissions => {
   if (role.includes('admin')) return ALL_PERMISSIONS;
-  if (permissions) return permissions;
+  if (permissions) return dropMissingActions(permissions);
   if (role.includes('manager')) return PROFILE_PERMISSIONS.manager;
   if (role.includes('operator')) return PROFILE_PERMISSIONS.operator;
   return {};

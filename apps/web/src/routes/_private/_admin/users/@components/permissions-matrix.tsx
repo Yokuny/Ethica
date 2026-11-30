@@ -1,5 +1,6 @@
 import {
   PERMISSION_ACTIONS,
+  PERMISSION_MODULE_ACTIONS,
   PERMISSION_MODULES,
   type PermissionAction,
   type PermissionModule,
@@ -28,7 +29,7 @@ export function togglePermission(
   } else {
     current.delete(action);
   }
-  return { ...permissions, [module]: PERMISSION_ACTIONS.filter((item) => current.has(item)) };
+  return { ...permissions, [module]: PERMISSION_MODULE_ACTIONS[module].filter((item) => current.has(item)) };
 }
 
 export function PermissionsMatrix({
@@ -58,12 +59,14 @@ export function PermissionsMatrix({
             </TableCell>
             {PERMISSION_ACTIONS.map((action) => (
               <TableCell key={action}>
-                <Checkbox
-                  aria-label={`${t(PERMISSION_MODULE_KEY[module])}: ${t(PERMISSION_ACTION_KEY[action])}`}
-                  checked={value[module]?.includes(action) ?? false}
-                  disabled={disabled}
-                  onCheckedChange={(checked) => onChange(togglePermission(value, module, action, checked === true))}
-                />
+                {PERMISSION_MODULE_ACTIONS[module].includes(action) && (
+                  <Checkbox
+                    aria-label={`${t(PERMISSION_MODULE_KEY[module])}: ${t(PERMISSION_ACTION_KEY[action])}`}
+                    checked={value[module]?.includes(action) ?? false}
+                    disabled={disabled}
+                    onCheckedChange={(checked) => onChange(togglePermission(value, module, action, checked === true))}
+                  />
+                )}
               </TableCell>
             ))}
           </TableRow>

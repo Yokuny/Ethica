@@ -3,6 +3,7 @@ import {
   ALL_PERMISSIONS,
   effectivePermissions,
   hasPermission,
+  PERMISSION_MODULE_ACTIONS,
   PERMISSION_MODULES,
   PROFILE_PERMISSIONS,
   permissionsSchema,
@@ -11,7 +12,9 @@ import {
 describe('matriz de permissões (AD-137)', () => {
   it('admin tem tudo, mesmo com matriz gravada', () => {
     expect(effectivePermissions(['admin'], { expert_cases: ['view'] })).toEqual(ALL_PERMISSIONS);
-    for (const module of PERMISSION_MODULES) expect(hasPermission(ALL_PERMISSIONS, module, 'delete')).toBe(true);
+    for (const module of PERMISSION_MODULES)
+      for (const action of PERMISSION_MODULE_ACTIONS[module])
+        expect(hasPermission(ALL_PERMISSIONS, module, action)).toBe(true);
   });
 
   it('membro sem matriz gravada usa o preset do papel', () => {
@@ -32,6 +35,20 @@ describe('matriz de permissões (AD-137)', () => {
     expect(hasPermission(PROFILE_PERMISSIONS.operator, 'expert_cases', 'delete')).toBe(false);
     expect(hasPermission(PROFILE_PERMISSIONS.manager, 'finance', 'update')).toBe(true);
     expect(hasPermission(PROFILE_PERMISSIONS.manager, 'expert_cases', 'delete')).toBe(false);
+  });
+
+  it('varas não têm excluir', () => {
+    expect(ALL_PERMISSIONS.court_divisions).toEqual(['view', 'create', 'update']);
+    expect(PROFILE_PERMISSIONS.manager.court_divisions).toEqual(['view', 'create', 'update']);
+  });
+
+  it('recusa ação que o módulo não tem', () => {
+    expect(permissionsSchema.safeParse({ court_divisions: ['view', 'delete'] }).success).toBe(false);
+  });
+
+  it('matriz gravada com ação que o módulo não tem perde a ação', () => {
+    const permissions = effectivePermissions(['operator'], { court_divisions: ['view', 'delete'] });
+    expect(permissions.court_divisions).toEqual(['view']);
   });
 
   it('recusa ação sem ver, ação repetida e módulo desconhecido', () => {
