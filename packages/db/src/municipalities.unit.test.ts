@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { distanceKm, findMunicipality, municipalitiesWithin, municipalityByCode } from './municipalities.js';
+import {
+  distanceKm,
+  findMunicipality,
+  municipalitiesOf,
+  municipalitiesWithin,
+  municipalityByCode,
+} from './municipalities.js';
 
 describe('municipalities', () => {
   it('finds by state and name without accents or case', () => {
@@ -11,6 +17,14 @@ describe('municipalities', () => {
   it('finds by IBGE code', () => {
     expect(municipalityByCode(3550308)?.name).toBe('São Paulo');
     expect(municipalityByCode(1)).toBeUndefined();
+  });
+
+  it('lists the municipalities of a state by name', () => {
+    const names = municipalitiesOf('SP').map((municipality) => municipality.name);
+    expect(names).toHaveLength(645);
+    expect(names[0]).toBe('Adamantina');
+    expect(names).toContain('São Paulo');
+    expect(names).not.toContain('Joinville');
   });
 
   it('does not find a city in the wrong state', () => {

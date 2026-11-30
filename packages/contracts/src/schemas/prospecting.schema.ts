@@ -35,8 +35,12 @@ export type LeadStatus = (typeof LEAD_STATUSES)[number];
 // The area a person works: a city, a radius around it and the specialties wanted (none = all).
 export const prospectAreaSchema = z
   .object({
-    ibgeCode: z.number().int(),
-    radiusKm: z.number().int().min(10).max(500),
+    ibgeCode: z.number('escolha a cidade').int(),
+    radiusKm: z
+      .number('informe o raio')
+      .int('raio em km inteiros')
+      .min(10, 'raio de 10 a 500 km')
+      .max(500, 'raio de 10 a 500 km'),
     specialties: z.array(z.enum(SPECIALTIES)).max(SPECIALTIES.length),
   })
   .strict();

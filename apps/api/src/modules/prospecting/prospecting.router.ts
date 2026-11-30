@@ -1,10 +1,11 @@
 import { Router } from 'express';
 import { can } from '../../middlewares/authorization.middleware.js';
 import { tenantAssignmentCheck } from '../../middlewares/tenant-assign.middleware.js';
-import { validBody, validParams } from '../../middlewares/validation.middleware.js';
+import { validBody, validParams, validParsedQuery } from '../../middlewares/validation.middleware.js';
 import * as prospectingController from './prospecting.controller.js';
 import {
   linkOrganSchema,
+  municipalitiesQuerySchema,
   type ProspectingRouterDeps,
   prospectAreaIdParamSchema,
   prospectAreaSchema,
@@ -17,6 +18,13 @@ export const createProspectingRouter = (deps: ProspectingRouterDeps): Router => 
   const byId = validParams(prospectAreaIdParamSchema);
 
   router.get('/areas', ...guard, can('prospecting', 'view'), prospectingController.listAreas);
+  router.get(
+    '/municipalities',
+    ...guard,
+    can('prospecting', 'view'),
+    validParsedQuery(municipalitiesQuerySchema),
+    prospectingController.listMunicipalities,
+  );
   router.post(
     '/areas',
     ...guard,

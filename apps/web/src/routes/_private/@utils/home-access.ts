@@ -21,6 +21,7 @@ const MODULE_BY_SEGMENT: Record<string, PermissionModule> = {
   finance: 'finance',
   automation: 'expert_cases',
   reports: 'reports',
+  prospecting: 'prospecting',
 };
 
 export function moduleFromRoute(pathname: string): PermissionModule | undefined {

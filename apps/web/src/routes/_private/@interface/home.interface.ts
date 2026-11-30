@@ -6,6 +6,7 @@ export type HomeSection = {
     | '/notifications'
     | '/field'
     | '/expert-reports'
+    | '/prospecting'
     | '/parties'
     | '/court-divisions'
     | '/agenda'

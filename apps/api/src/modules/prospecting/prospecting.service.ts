@@ -1,10 +1,12 @@
-import { municipalitiesWithin, municipalityByCode } from '@ethica/db';
-import { courtsOfStates } from '@ethica/djen';
+import type { BrazilianState } from '@ethica/contracts';
+import { municipalitiesOf, municipalitiesWithin, municipalityByCode } from '@ethica/db';
+import { COURT_STATES, courtsOfStates } from '@ethica/djen';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as courtDivisionService from '../case/court-division.service.js';
 import * as prospectingRepository from './prospecting.repository.js';
 import type {
   LinkOrgan,
+  MunicipalityOption,
   ProspectAreaData,
   ProspectAreaDoc,
   ProspectAreaInput,
@@ -37,8 +39,15 @@ const describe = async ({ location, ...area }: ProspectAreaDoc): Promise<Prospec
 export const listAreas = async (tenantId: string, userId: string): Promise<ProspectAreasResult> => {
   const areas = await Promise.all((await prospectingRepository.listAreas(tenantId, userId)).map(describe));
   const courts = [...new Set(areas.flatMap((area) => area.courts))];
-  return { areas, pendingOrgans: await prospectingRepository.pendingOrgans(courts) };
+  const pendingOrgans = await prospectingRepository.pendingOrgans(courts);
+  return {
+    areas,
+    pendingOrgans: pendingOrgans.map((organ) => ({ ...organ, states: COURT_STATES[organ.court] ?? [] })),
+  };
 };
+
+export const listMunicipalities = (state: BrazilianState): MunicipalityOption[] =>
+  municipalitiesOf(state).map(({ ibgeCode, name }) => ({ ibgeCode, name }));
 
 export const createArea = async (
   tenantId: string,

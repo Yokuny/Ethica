@@ -1,4 +1,4 @@
-import { respObj } from '@ethica/contracts';
+import { type BrazilianState, respObj } from '@ethica/contracts';
 import type { Request, Response } from 'express';
 import * as prospectingService from './prospecting.service.js';
 
@@ -8,6 +8,10 @@ const id = (req: Request): string => req.params.id as string;
 
 export const listAreas = async (req: Request, res: Response): Promise<void> => {
   res.json(respObj({ data: await prospectingService.listAreas(tenantOf(req), userOf(req)) }));
+};
+
+export const listMunicipalities = (req: Request, res: Response): void => {
+  res.json(respObj({ data: prospectingService.listMunicipalities(req.query.state as BrazilianState) }));
 };
 
 export const createArea = async (req: Request, res: Response): Promise<void> => {

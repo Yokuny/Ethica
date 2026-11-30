@@ -42,7 +42,7 @@ export function PartiesIndexPage() {
 
   return (
     <Card asPage>
-      <CardHeader title={t('parties')} description={t('parties_page_description')}>
+      <CardHeader title={t('parties_and_lawyers')} description={t('parties_page_description')}>
         {session && (isAdminSession(session) || can(session, 'parties', 'create')) && (
           <CardAction>
             {can(session, 'parties', 'create') && <Button onClick={() => setCreating(true)}>{t('add')}</Button>}
@@ -77,7 +77,7 @@ export function PartiesIndexPage() {
             },
           }}
           export={{
-            title: t('parties'),
+            title: t('parties_and_lawyers'),
             columns: partyExportColumns,
             rows: items,
             fetchPage: (page, limit) => queryClient.fetchQuery(partiesQuery({ ...params, page, limit })),
@@ -116,6 +116,6 @@ export function PartiesIndexPage() {
 
 export const Route = createFileRoute('/_private/parties/')({
   component: PartiesIndexPage,
-  staticData: { title: t('parties') },
+  staticData: { title: t('parties_and_lawyers') },
   validateSearch: (search: Record<string, unknown>): PartiesSearch => partiesSearchSchema.parse(search),
 });

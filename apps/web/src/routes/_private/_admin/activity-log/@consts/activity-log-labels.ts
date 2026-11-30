@@ -3,7 +3,7 @@ import type { ActivityLogAction, ActivityLogModule } from '@ethica/contracts';
 // Activity log translation keys (AD-134): literals, so the dictionary checks each one.
 export const ACTIVITY_LOG_MODULE_KEY: Record<ActivityLogModule, string> = {
   expert_cases: 'expert_cases',
-  parties: 'parties',
+  parties: 'parties_and_lawyers',
   court_divisions: 'court_divisions',
   prospecting: 'prospecting',
   agenda: 'agenda',

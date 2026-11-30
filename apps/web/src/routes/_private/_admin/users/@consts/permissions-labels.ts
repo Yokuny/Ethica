@@ -3,7 +3,7 @@ import type { PermissionAction, PermissionModule } from '@ethica/contracts';
 // Matrix translation keys (AD-137): literals, so the dictionary checks each one.
 export const PERMISSION_MODULE_KEY: Record<PermissionModule, string> = {
   expert_cases: 'expert_cases',
-  parties: 'parties',
+  parties: 'parties_and_lawyers',
   court_divisions: 'court_divisions',
   agenda: 'agenda',
   expert_reports: 'reports_and_opinions',

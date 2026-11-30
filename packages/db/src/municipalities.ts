@@ -30,6 +30,12 @@ export function municipalityByCode(ibgeCode: number): Municipality | undefined {
   return byCode.get(ibgeCode);
 }
 
+export function municipalitiesOf(state: BrazilianState): Municipality[] {
+  return (data as Municipality[])
+    .filter((municipality) => municipality.state === state)
+    .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+}
+
 type Point = { lat: number; lng: number };
 
 export function distanceKm(a: Point, b: Point): number {

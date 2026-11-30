@@ -129,8 +129,13 @@ describe('prospecção: áreas e cidade do órgão', () => {
     expect(listed.body.data.areas).toHaveLength(1);
     expect(listed.body.data.areas[0]).toMatchObject({ id, divisions: 1 });
     expect(listed.body.data.pendingOrgans).toEqual([
-      { court: 'TRT2', orgId: 10, orgName: 'VARA DO TRABALHO DE ALGUM LUGAR' },
+      { court: 'TRT2', orgId: 10, orgName: 'VARA DO TRABALHO DE ALGUM LUGAR', states: ['SP'] },
     ]);
+
+    const municipalities = await operator.as(request(app).get('/prospecting/municipalities?state=SP')).expect(200);
+    expect(municipalities.body.data).toHaveLength(645);
+    expect(municipalities.body.data).toContainEqual({ ibgeCode: SAO_PAULO, name: 'São Paulo' });
+    await operator.as(request(app).get('/prospecting/municipalities?state=XX')).expect(400);
 
     const updated = await operator
       .as(request(app).put(`/prospecting/areas/${id}`))
@@ -164,6 +169,7 @@ describe('prospecção: áreas e cidade do órgão', () => {
     expect(await ProspectArea.countDocuments({ _id: id, city: 'São Paulo' })).toBe(1);
 
     await without.as(request(app).get('/prospecting/areas')).expect(403);
+    await without.as(request(app).get('/prospecting/municipalities?state=SP')).expect(403);
     await without
       .as(request(app).post('/prospecting/areas'))
       .send({ ibgeCode: SAO_PAULO, radiusKm: 30, specialties: [] })

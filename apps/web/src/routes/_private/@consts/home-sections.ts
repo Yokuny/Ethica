@@ -11,6 +11,7 @@ import {
   Landmark,
   MapPinned,
   Radar,
+  Target,
   Users,
   Wallet,
 } from 'lucide-react';
@@ -53,8 +54,15 @@ export const HOME_SECTIONS = [
     access: 'expert_reports',
   },
   {
+    to: '/prospecting',
+    titleKey: 'prospecting',
+    descriptionKey: 'prospecting_page_description',
+    icon: Target,
+    access: 'prospecting',
+  },
+  {
     to: '/parties',
-    titleKey: 'parties',
+    titleKey: 'parties_and_lawyers',
     descriptionKey: 'parties_page_description',
     icon: Contact,
     access: 'parties',
