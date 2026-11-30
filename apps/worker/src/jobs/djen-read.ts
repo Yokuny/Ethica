@@ -1,4 +1,10 @@
-import { courtDivisionName, formatCnjNumber, type ProspectStage } from '@ethica/contracts';
+import {
+  type BrazilianState,
+  courtDivisionName,
+  formatCnjNumber,
+  type ProspectStage,
+  personNameKeys,
+} from '@ethica/contracts';
 import {
   COURT_DIVISION_COLLATION,
   CourtDivision,
@@ -9,16 +15,19 @@ import {
   type DjenReadDayDocument,
   dateInDisplayTz,
   findMunicipality,
+  Lead,
+  municipalitiesWithin,
+  ProspectArea,
   ProspectProcess,
   type ProspectProcessDocument,
   WorkerJob,
 } from '@ethica/db';
 import {
   type Classification,
-  COURT_STATES,
   cityOfUnit,
   classify,
   cleanText,
+  courtsOfStates,
   courtTypeOf,
   DjenBlockedError,
   type DjenClient,
@@ -34,7 +43,7 @@ import { enqueue } from '../queue/queue.js';
 import { addDays } from './format.js';
 
 // Daily DJEN reading (prospecção, stage 3, AD-323): one reading for every office. At 04:00 the plan enqueues one job
-// per court and day (like the court refresh), so the other jobs of the worker run between them. Each job reads every
+// per court of the offices' areas and day (like the court refresh), so the other jobs of the worker run between them. Each job reads every
 // phrase of its court and day; only the publications with a stage are kept (tenant-free), grouped by process and
 // linked to the shared court division. One search at a time: the client keeps the pace of the API. WORKER_CONCURRENCY
 // stays 1 while these jobs run: `keep` reads and rewrites the ProspectProcess.
@@ -54,8 +63,6 @@ export const DJEN_PHRASES = [
   'em caso de recusa',
   'perícia',
 ];
-// TRT1…TRT24 and the 27 TJs.
-export const DJEN_COURTS = Object.keys(COURT_STATES);
 // The API counts up to about 10 thousand: a search at the cap may have more, so the day says it (never in silence).
 export const DJEN_COUNT_CAP = 10_000;
 // Waits before each new attempt of a search that failed for a transient reason (429, 5xx, network, empty page).
@@ -68,6 +75,7 @@ const BLOCK_PAUSE_MS = 60 * 60_000;
 const OUTAGE_PAUSE_MS = 30 * 60_000;
 const COURT_JOB_PRIORITY = 50;
 const RETENTION_DAYS = 90;
+const DAY_MS = 24 * 60 * 60_000;
 
 const SIDE_BY_POLO: Record<string, LawyerSide> = { A: 'plaintiff', P: 'defendant' };
 const DEADLINE_DAYS = 15;
@@ -203,7 +211,7 @@ const keep = async (
     state: advogado.uf_oab ?? '',
     side: sides.get(oabKey(advogado)),
   }));
-  const experts = expertNames(text);
+  const experts = expertNames(text).map((expert) => ({ ...expert, keys: personNameKeys(expert.name) }));
 
   const publication = await DjenPublication.findOneAndUpdate(
     { djenId: item.id },
@@ -349,14 +357,30 @@ export const readDjenCourt = async (
   return entry;
 };
 
-// The plan of the day (job `djen_read`, 04:00): for every court, each day of the window (the 15 before yesterday and
+// The courts to read: those of the states every area reaches (the municipalities inside its radius), without repeats.
+// No area, no court. Areas of the same city and radius are worked out once.
+const courtsOfAreas = async (): Promise<string[]> => {
+  const statesOf = new Map<string, BrazilianState[]>();
+  for (const { ibgeCode, location, radiusKm } of await ProspectArea.find({}).lean()) {
+    const key = `${ibgeCode}:${radiusKm}`;
+    if (!statesOf.has(key)) {
+      statesOf.set(key, [...new Set(municipalitiesWithin(location, radiusKm).map(({ state }) => state))]);
+    }
+  }
+  return courtsOfStates([...new Set([...statesOf.values()].flat())]);
+};
+
+// The plan of the day (job `djen_read`, 04:00): for every court of the areas, each day of the window (the 15 before yesterday and
 // yesterday) not read yet and not already in the queue becomes a job, yesterday first. A court that never read gets
 // the whole window; one up to date, only yesterday; a day not `done` comes back while it is in the window (one attempt
-// per plan). Then the base drops the processes whose last stage is older than 90 days, with their publications (AD-326).
+// per plan). Then the base drops the processes whose last stage is older than 90 days, with their publications (AD-326),
+// except those an office keeps as an opportunity (`Lead` not discarded); a `Lead` discarded for more than 90 days goes first.
+// `courts` only replaces the areas in tests.
 export const planDjenRead = async (
   now: Date,
-  courts: string[] = DJEN_COURTS,
+  courts?: string[],
 ): Promise<{ jobs: number; courts: Record<string, number> }> => {
+  const toRead = courts ?? (await courtsOfAreas());
   const planDay = dateInDisplayTz(now);
   const yesterday = addDays(planDay, -1);
   const days = Array.from({ length: BACKFILL_DAYS + 1 }, (_, index) => addDays(yesterday, -index));
@@ -373,7 +397,7 @@ export const planDjenRead = async (
   const perCourt: Record<string, number> = {};
   let jobs = 0;
   for (const day of days) {
-    for (const court of courts) {
+    for (const court of toRead) {
       const key = `${court}:${day}`;
       if (done.has(key) || active.has(key)) continue;
       // The plan day in the key: a day that failed or was blocked is planned again the next day.
@@ -389,7 +413,15 @@ export const planDjenRead = async (
   }
   const cutoff = addDays(yesterday, -RETENTION_DAYS);
   // The publications first: a crash in between leaves the process, and the next plan deletes both.
-  const expired = await ProspectProcess.find({ lastDay: { $lt: cutoff } }).distinct('processNumber');
+  await Lead.deleteMany({
+    status: 'discarded',
+    discardedAt: { $lt: new Date(now.getTime() - RETENTION_DAYS * DAY_MS) },
+  });
+  const old = await ProspectProcess.find({ lastDay: { $lt: cutoff } }).distinct('processNumber');
+  const kept = new Set(
+    await Lead.find({ processNumber: { $in: old }, status: { $ne: 'discarded' } }).distinct('processNumber'),
+  );
+  const expired = old.filter((processNumber) => !kept.has(processNumber));
   await DjenPublication.deleteMany({ processNumber: { $in: expired } });
   await ProspectProcess.deleteMany({ processNumber: { $in: expired } });
   return { jobs, courts: perCourt };

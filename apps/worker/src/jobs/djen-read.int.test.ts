@@ -4,6 +4,9 @@ import {
   DjenPublication,
   DjenReadDay,
   disconnect,
+  Lead,
+  newObjectId,
+  ProspectArea,
   ProspectProcess,
   syncWorkerIndexes,
   WorkerJob,
@@ -67,7 +70,7 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
   afterEach(async () => {
     sleeps.length = 0;
     await Promise.all(
-      [CourtDivision, DjenPublication, DjenReadDay, ProspectProcess, WorkerJob].map((model) =>
+      [CourtDivision, DjenPublication, DjenReadDay, Lead, ProspectArea, ProspectProcess, WorkerJob].map((model) =>
         (model as typeof DjenReadDay).deleteMany({}),
       ),
     );
@@ -96,6 +99,7 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
         day: DAY,
         stages: ['nomination'],
         text: 'Nomeio perito o engenheiro Fulano Exemplo, CREA-SC 123, para a perícia.',
+        experts: [{ name: 'Fulano Exemplo', keys: ['fulano exemplo'] }],
         parties: [{ name: 'Parte Autora Exemplo', side: 'plaintiff' }],
         lawyers: [{ name: 'Advogada Exemplo', oab: '1001', state: 'SC', side: 'plaintiff' }],
       });
@@ -358,6 +362,45 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
       await planDjenRead(now, []);
       expect(await DjenPublication.find({}).distinct('djenId')).toEqual([1]);
       expect(await ProspectProcess.find({}).distinct('processNumber')).toEqual([NUMBER]);
+    });
+
+    it('sem área não enfileira nada; com uma área em Florianópolis de 50 km, só TRT12 e TJSC', async () => {
+      expect((await planDjenRead(now)).jobs).toBe(0);
+      await ProspectArea.create({
+        Tenant: newObjectId(),
+        User: newObjectId(),
+        ibgeCode: 4205407,
+        state: 'SC',
+        city: 'Florianópolis',
+        location: { lat: -27.5954, lng: -48.548 },
+        radiusKm: 50,
+      });
+      await planDjenRead(now);
+      expect(new Set((await planned()).map((key) => key.split(':')[0]))).toEqual(new Set(['TRT12', 'TJSC']));
+    });
+
+    it('a retenção guarda o processo com oportunidade aberta e leva o sem oportunidade', async () => {
+      const other = item(9, NOMINATION.texto, { numeroprocessocommascara: '0000909-99.2026.5.12.0001' });
+      await read(fakeDjen(onNomination([item(8, NOMINATION.texto)])).djen, 'TRT12', '2026-08-01');
+      await read(fakeDjen(onNomination([other])).djen, 'TRT12', '2026-08-01');
+      await Lead.create({ Tenant: newObjectId(), processNumber: NUMBER, status: 'analyzing' });
+      await planDjenRead(now, []);
+      expect(await ProspectProcess.find({}).distinct('processNumber')).toEqual([NUMBER]);
+      expect(await DjenPublication.find({}).distinct('djenId')).toEqual([8]);
+    });
+
+    it('oportunidade descartada há mais de 90 dias sai com o processo', async () => {
+      await read(fakeDjen(onNomination([NOMINATION])).djen, 'TRT12', '2026-08-01');
+      await Lead.create({
+        Tenant: newObjectId(),
+        processNumber: NUMBER,
+        status: 'discarded',
+        discardedAt: new Date('2026-08-30T09:00:00.000Z'),
+      });
+      await planDjenRead(now, []);
+      expect(await Lead.countDocuments({})).toBe(0);
+      expect(await ProspectProcess.countDocuments({})).toBe(0);
+      expect(await DjenPublication.countDocuments({})).toBe(0);
     });
   });
 });
