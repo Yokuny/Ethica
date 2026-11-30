@@ -70,6 +70,7 @@ import {
   leadParamSchema,
   linkOrganSchema,
   listAssistanceQuerySchema,
+  listExpertQuerySchema,
   municipalitiesQuerySchema,
   prospectAreaIdParamSchema,
 } from './prospecting/prospecting.schema.js';
@@ -139,5 +140,6 @@ export const apiSchemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }>
   { name: 'linkOrganSchema', schema: linkOrganSchema },
   { name: 'municipalitiesQuerySchema', schema: municipalitiesQuerySchema },
   { name: 'listAssistanceQuerySchema', schema: listAssistanceQuerySchema },
+  { name: 'listExpertQuerySchema', schema: listExpertQuerySchema },
   { name: 'leadParamSchema', schema: leadParamSchema },
 ];

@@ -383,6 +383,8 @@ export const caseDashboard = (tenantId: string, now: Date = new Date()) => {
     Array.from({ length: 25 }, (_, index) => shiftMonth(month, index - 24)),
   );
 };
+export const technicalAssistanceNumbers = (tenantId: string, processNumbers: string[]) =>
+  caseRepository.technicalAssistanceNumbers(tenantId, processNumbers);
 export const findSummariesByIds = (tenantId: string, ids: string[]) => caseRepository.findSummariesByIds(tenantId, ids);
 
 // The cases of the office the worker follows in court (PAC-03): the same rule the worker uses.

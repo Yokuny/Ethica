@@ -8,6 +8,7 @@ import {
   leadParamSchema,
   linkOrganSchema,
   listAssistanceQuerySchema,
+  listExpertQuerySchema,
   municipalitiesQuerySchema,
   type ProspectingRouterDeps,
   prospectAreaIdParamSchema,
@@ -29,6 +30,13 @@ export const createProspectingRouter = (deps: ProspectingRouterDeps): Router => 
     can('prospecting', 'view'),
     validParsedQuery(listAssistanceQuerySchema),
     prospectingController.listAssistance,
+  );
+  router.get(
+    '/expert',
+    ...guard,
+    can('prospecting', 'view'),
+    validParsedQuery(listExpertQuerySchema),
+    prospectingController.listExpert,
   );
   router.get(
     '/municipalities',

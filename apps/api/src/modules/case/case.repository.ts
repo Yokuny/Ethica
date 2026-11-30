@@ -133,6 +133,20 @@ export const findIdByNumber = async (tenantId: string, processNumber: string): P
     return doc?._id.toString();
   });
 
+// The process numbers, among these, of the office's technical assistance services.
+export const technicalAssistanceNumbers = async (tenantId: string, processNumbers: string[]): Promise<string[]> =>
+  withDbTiming('case.technicalAssistanceNumbers', async () => {
+    if (!processNumbers.length) return [];
+    return Case.distinct(
+      'processNumber',
+      tenantScoped({
+        Tenant: tenantId,
+        serviceType: 'technical_assistance' as const,
+        processNumber: { $in: processNumbers },
+      }),
+    );
+  });
+
 // Number of the service registered last (AD-190), for the indicator of the services screen.
 export const lastServiceOrder = async (tenantId: string): Promise<string | undefined> =>
   withDbTiming('case.lastServiceOrder', async () => {

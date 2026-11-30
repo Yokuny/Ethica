@@ -1,6 +1,6 @@
 import { type BrazilianState, respObj } from '@ethica/contracts';
 import type { Request, Response } from 'express';
-import type { ListAssistanceQuery } from './prospecting.schema.js';
+import type { ListAssistanceQuery, ListExpertQuery } from './prospecting.schema.js';
 import * as prospectingService from './prospecting.service.js';
 
 const tenantOf = (req: Request): string => req.tenantUser.tenant as string;
@@ -37,6 +37,11 @@ export const linkOrgan = async (req: Request, res: Response): Promise<void> => {
 export const listAssistance = async (req: Request, res: Response): Promise<void> => {
   const query = req.query as unknown as ListAssistanceQuery;
   res.json(respObj({ data: await prospectingService.listAssistance(tenantOf(req), userOf(req), query) }));
+};
+
+export const listExpert = async (req: Request, res: Response): Promise<void> => {
+  const query = req.query as unknown as ListExpertQuery;
+  res.json(respObj({ data: await prospectingService.listExpert(tenantOf(req), userOf(req), query) }));
 };
 
 const processNumberOf = (req: Request): string => req.params.processNumber as string;

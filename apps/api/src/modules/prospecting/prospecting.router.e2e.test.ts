@@ -812,3 +812,190 @@ describe('prospecção: funil da oportunidade', () => {
     await owner.as(request(app).get('/prospecting/leads/0009999-00.2026.8.26.0001/prefill')).expect(404);
   });
 });
+
+describe('prospecção: lista para perito', () => {
+  beforeAll(async () => {
+    await connect(process.env.MONGODB_URI as string);
+  });
+  afterEach(async () => {
+    await Promise.all([
+      ProspectArea.deleteMany({}),
+      DjenPublication.deleteMany({}),
+      CourtDivision.deleteMany({}),
+      Party.deleteMany({}),
+      Case.deleteMany({}),
+      Session.deleteMany({}),
+      User.deleteMany({}),
+      Tenant.deleteMany({}),
+    ]);
+  });
+  afterAll(async () => {
+    await disconnect();
+  });
+
+  let expertSeq = 0;
+  type Expert = { name: string; registration?: string; reserve?: boolean };
+  const named = (offset: number, experts: Expert[], extra: Record<string, unknown> = {}) => {
+    expertSeq += 1;
+    djenId += 1;
+    return DjenPublication.create({
+      djenId,
+      court: 'TJSP',
+      orgId: 500 + expertSeq,
+      orgName: 'Foro de Guarulhos - 1ª Vara Cível',
+      processNumber: `00${String(expertSeq).padStart(5, '0')}-00.2026.8.26.0224`,
+      day: day(offset),
+      kind: 'Intimação',
+      text: 'Despacho sem o nome.',
+      experts: experts.map(({ name, registration, reserve }) => ({
+        name,
+        ...(registration && { registration }),
+        reserve: reserve ?? false,
+        keys: personNameKeys(name),
+      })),
+      ...extra,
+    });
+  };
+  const area = (session: Awaited<ReturnType<typeof seedSession>>) =>
+    session
+      .as(request(app).post('/prospecting/areas'))
+      .send({ ibgeCode: SAO_PAULO, radiusKm: 30, specialties: [] })
+      .expect(201);
+
+  it('casa o nome sem acento e sem o nome do meio, marca homônimo e impedimento, só do escritório e dos 15 dias', async () => {
+    const me = await seedSession(['admin'], undefined, undefined, {
+      practice: 'court_expert',
+      name: 'José Antônio da Silva',
+      professionalRegistration: 'CREA-SP 123.456',
+    });
+    const colleague = await seedSession(['operator'], me.tenant, undefined, { practice: 'both', name: 'Ana Lima' });
+    await seedSession(['operator'], me.tenant, undefined, { practice: 'technical_assistant', name: 'Paulo Reis' });
+    const outsider = await seedSession(['admin'], undefined, undefined, { name: 'Carlos Pereira' });
+    await area(me);
+    await area(outsider);
+
+    const division = await CourtDivision.create({
+      courtType: 'civil',
+      name: '1ª Vara Cível de Guarulhos',
+      court: 'TJSP',
+      state: 'SP',
+      city: 'Guarulhos',
+      ibgeCode: GUARULHOS,
+    });
+    const prefix = 'Vistos. '.repeat(100);
+    const nominated = await named(-1, [{ name: 'JOSE SILVA', registration: 'crea sp 123456' }], {
+      CourtDivision: division._id,
+      className: 'Procedimento Comum Cível',
+      link: 'https://example.test/certidao/1',
+      text: `${prefix}Nomeio como perito o engenheiro JOSE   SILVA, que deverá apresentar proposta.${'Fim. '.repeat(100)}`,
+      lawyers: [
+        { name: 'Dr. Fulano', oab: '111.222', state: 'SP', side: 'plaintiff' },
+        { name: 'Dra. Nova', oab: '999', state: 'SP' },
+      ],
+    });
+    const reserve = await named(-2, [{ name: 'José Antônio da Silva', reserve: true }]);
+    const colleagues = await named(-3, [
+      { name: 'Ana Lima', registration: 'CRM 1' },
+      { name: 'Jose Antonio da Silva', registration: 'CREA-SP 999' },
+    ]);
+    await named(-16, [{ name: 'José Antônio da Silva' }]); // older than 15 days
+    await named(-1, [{ name: 'José Antônio da Silva' }], { cancelledAt: new Date() }); // cancelled
+    await named(-1, [{ name: 'José Antônio da Silva' }], { court: 'TJRJ' }); // court outside the area
+    const outsiders = await named(-1, [{ name: 'Carlos Pereira' }]);
+
+    const lawyer = await Party.create({ Tenant: me.tenant, type: 'lawyer', name: 'Fulano', oab: 'SP111222' });
+    await Case.create({
+      Tenant: me.tenant,
+      processNumber: nominated.processNumber,
+      serviceType: 'technical_assistance',
+      phase: 'hired',
+      courtType: 'civil',
+      subject: 'Assistência técnica',
+      parties: [{ Party: lawyer._id, side: 'plaintiff', type: 'lawyer', name: 'Fulano' }],
+    });
+    // Another office's assistance of the reserve process does not make an impediment here.
+    await Case.create({
+      Tenant: outsider.tenant,
+      processNumber: reserve.processNumber,
+      serviceType: 'technical_assistance',
+      phase: 'hired',
+      courtType: 'civil',
+      subject: 'Assistência técnica',
+    });
+
+    const mine = await me.as(request(app).get('/prospecting/expert')).expect(200);
+    expect(mine.body.data.total).toBe(3);
+    expect(mine.body.data.needsArea).toBeUndefined();
+    const [first, second, third] = mine.body.data.items;
+    expect(first).toMatchObject({
+      id: nominated.id,
+      processNumber: nominated.processNumber,
+      court: 'TJSP',
+      className: 'Procedimento Comum Cível',
+      day: day(-1),
+      link: 'https://example.test/certidao/1',
+      orgName: 'Foro de Guarulhos - 1ª Vara Cível',
+      division: { id: division.id, name: '1ª Vara Cível de Guarulhos', city: 'Guarulhos', state: 'SP' },
+      matches: [{ userId: me.user.id, name: 'José Antônio da Silva', role: 'nominated', possibleHomonym: false }],
+      impediment: true,
+      lawyers: [
+        { name: 'Dr. Fulano', oab: '111.222', state: 'SP', side: 'plaintiff', workedWith: 1 },
+        { name: 'Dra. Nova', oab: '999', state: 'SP', workedWith: 0 },
+      ],
+    });
+    expect(first.excerpt.length).toBeLessThanOrEqual(400);
+    expect(first.excerpt).toContain('JOSE   SILVA');
+    expect(second).toMatchObject({
+      id: reserve.id,
+      orgName: 'Foro de Guarulhos - 1ª Vara Cível',
+      excerpt: 'Despacho sem o nome.',
+      matches: [{ userId: me.user.id, role: 'reserve', possibleHomonym: true }],
+      impediment: false,
+    });
+    expect(second.division).toBeUndefined();
+    // Same name with another registration: still listed, as a possible homonym; the colleague is not in `mine`.
+    expect(third).toMatchObject({
+      id: colleagues.id,
+      matches: [{ userId: me.user.id, role: 'nominated', possibleHomonym: true }],
+    });
+
+    const page = await me.as(request(app).get('/prospecting/expert?page=2&limit=2')).expect(200);
+    expect(page.body.data.total).toBe(3);
+    expect(page.body.data.items.map((item: { id: string }) => item.id)).toEqual([colleagues.id]);
+
+    const office = await colleague.as(request(app).get('/prospecting/expert?scope=office')).expect(200);
+    expect(office.body.data.items.map((item: { id: string }) => item.id)).toEqual([
+      nominated.id,
+      reserve.id,
+      colleagues.id,
+    ]);
+    expect(office.body.data.items[2].matches).toEqual([
+      { userId: me.user.id, name: 'José Antônio da Silva', role: 'nominated', possibleHomonym: true },
+      { userId: colleague.user.id, name: 'Ana Lima', role: 'nominated', possibleHomonym: true },
+    ]);
+
+    const theirs = await outsider.as(request(app).get('/prospecting/expert')).expect(200);
+    expect(theirs.body.data.items.map((item: { id: string }) => item.id)).toEqual([outsiders.id]);
+  });
+
+  it('sem área pede o cadastro; quem não é perito em "mine" recebe lista vazia; scope inválido é 400', async () => {
+    const expert = await seedSession(['admin'], undefined, undefined, { name: 'Bruna Costa' });
+    await named(-1, [{ name: 'Bruna Costa' }]);
+    const none = await expert.as(request(app).get('/prospecting/expert')).expect(200);
+    expect(none.body.data).toEqual({ items: [], total: 0, needsArea: true });
+
+    const assistant = await seedSession(['admin'], expert.tenant, undefined, { practice: 'technical_assistant' });
+    await area(assistant);
+    const empty = await assistant.as(request(app).get('/prospecting/expert')).expect(200);
+    expect(empty.body.data).toEqual({ items: [], total: 0 });
+    // The office's areas reach the expert's name.
+    const office = await assistant.as(request(app).get('/prospecting/expert?scope=office')).expect(200);
+    expect(office.body.data.total).toBe(1);
+
+    const manager = await seedSession(['admin'], expert.tenant, undefined, { practice: 'none' });
+    const always = await manager.as(request(app).get('/prospecting/expert')).expect(200);
+    expect(always.body.data.total).toBe(1);
+
+    await expert.as(request(app).get('/prospecting/expert?scope=all')).expect(400);
+  });
+});

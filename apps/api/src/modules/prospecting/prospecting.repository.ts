@@ -4,6 +4,8 @@ import { withDbTiming } from '../../metrics/db.metric.js';
 import type {
   AssistanceDoc,
   AssistanceFilter,
+  ExpertDoc,
+  ExpertFilter,
   LeadChanges,
   LeadDoc,
   PendingOrgan,
@@ -199,6 +201,51 @@ export const listAssistance = async (
       })),
       total: result.total[0]?.n ?? 0,
     };
+  });
+
+// Publications not cancelled since the first day, in the courts, naming one of the keys; the latest first.
+export const listExpert = async ({
+  courts,
+  keys,
+  since,
+  page,
+  limit,
+}: ExpertFilter): Promise<{ items: ExpertDoc[]; total: number }> =>
+  withDbTiming('prospecting.listExpert', async () => {
+    const filter = {
+      'experts.keys': { $in: keys },
+      day: { $gte: since },
+      court: { $in: courts },
+      cancelledAt: { $exists: false },
+    };
+    const [docs, total] = await Promise.all([
+      DjenPublication.find(filter)
+        .select('processNumber court orgName CourtDivision className day text link lawyers experts')
+        .sort({ day: -1, _id: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+      DjenPublication.countDocuments(filter),
+    ]);
+    const items = docs.map((doc) => ({
+      id: doc._id.toString(),
+      processNumber: doc.processNumber,
+      court: doc.court,
+      orgName: doc.orgName,
+      ...(doc.CourtDivision ? { CourtDivision: doc.CourtDivision.toString() } : {}),
+      ...(doc.className ? { className: doc.className } : {}),
+      day: doc.day,
+      text: doc.text,
+      ...(doc.link ? { link: doc.link } : {}),
+      lawyers: doc.lawyers.map(({ name, oab, state, side }) => ({ name, oab, state, ...(side ? { side } : {}) })),
+      experts: doc.experts.map(({ name, registration, reserve, keys }) => ({
+        name,
+        ...(registration ? { registration } : {}),
+        reserve: Boolean(reserve),
+        keys,
+      })),
+    }));
+    return { items, total };
   });
 
 export const findProcess = async (processNumber: string): Promise<ProspectProcessDoc | null> =>

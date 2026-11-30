@@ -205,6 +205,16 @@ export const listInMunicipalities = async (ibgeCodes: number[]): Promise<Divisio
     }));
   });
 
+// Name and place of these divisions, for a list of publications.
+export const listByIds = async (ids: string[]): Promise<Pick<DivisionPlace, 'id' | 'name' | 'state' | 'city'>[]> =>
+  withDbTiming('courtDivision.listByIds', async () => {
+    if (!ids.length) return [];
+    const docs = await CourtDivision.find({ _id: { $in: ids } })
+      .select('name state city')
+      .lean();
+    return docs.map((doc) => ({ id: doc._id.toString(), name: doc.name, state: doc.state, city: doc.city }));
+  });
+
 export const findIdByDjenOrg = async (orgId: number): Promise<string | null> =>
   withDbTiming('courtDivision.findIdByDjenOrg', async () => {
     const doc = await CourtDivision.findOne({ djenOrgIds: orgId }).select('_id').lean();

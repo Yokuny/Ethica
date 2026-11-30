@@ -144,6 +144,56 @@ export type AssistanceItem = {
 
 export type AssistanceResult = { items: AssistanceItem[]; total: number; needsArea?: true };
 
+// The "Para perito" list: recent publications that name an expert of the office.
+export const listExpertQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(100).default(20),
+    // `office`: every expert of the office (always so for who has no practice).
+    scope: z.enum(['mine', 'office']).default('mine'),
+  })
+  .strict();
+export type ListExpertQuery = z.infer<typeof listExpertQuerySchema>;
+
+// What the repository filters by: the courts of the areas, the name keys of the people and the first day.
+export type ExpertFilter = { courts: string[]; keys: string[]; since: string; page: number; limit: number };
+
+export type ExpertDoc = {
+  id: string;
+  processNumber: string;
+  court: string;
+  orgName: string;
+  CourtDivision?: string;
+  className?: string;
+  day: string;
+  text: string;
+  link?: string;
+  lawyers: { name: string; oab: string; state: string; side?: Side }[];
+  experts: { name: string; registration?: string; reserve: boolean; keys: string[] }[];
+};
+
+export type ExpertItem = {
+  // The publication.
+  id: string;
+  processNumber: string;
+  court: string;
+  className?: string;
+  day: string;
+  link?: string;
+  // The organ as read; `division` when it is linked to a registered division.
+  orgName: string;
+  division?: { id: string; name: string; city: string; state: BrazilianState };
+  // Up to 400 characters of the text around the first matched name.
+  excerpt: string;
+  // The office's people named: nominated or in the reserve; `possibleHomonym` when the registration does not confirm.
+  matches: { userId: string; name: string; role: 'nominated' | 'reserve'; possibleHomonym: boolean }[];
+  // The office has a technical assistance service of this process.
+  impediment: boolean;
+  lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
+};
+
+export type ExpertResult = { items: ExpertItem[]; total: number; needsArea?: true };
+
 // The lead of a process is addressed by the CNJ number (masked), the same in every office.
 export const leadParamSchema = z.object({ processNumber: processNumberSchema }).strict();
 

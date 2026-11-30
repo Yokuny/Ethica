@@ -48,6 +48,8 @@ export const countInMunicipalities = (ibgeCodes: number[]) => courtDivisionRepos
 
 export const listInMunicipalities = (ibgeCodes: number[]) => courtDivisionRepository.listInMunicipalities(ibgeCodes);
 
+export const listByIds = (ids: string[]) => courtDivisionRepository.listByIds(ids);
+
 export const findCourtDivision = (tenantId: string, id: string) => courtDivisionRepository.findById(tenantId, id);
 
 // The division of a DJEN organ, like the daily reading: the one already linked to the organ; else the one of the same

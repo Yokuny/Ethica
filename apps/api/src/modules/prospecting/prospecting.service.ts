@@ -4,6 +4,7 @@ import {
   casePartyInputSchema,
   normalizeOab,
   oabSchema,
+  partyNameKey,
   personNameKeys,
   type Specialty,
   TECHNICAL_ASSISTANCE_PHASES,
@@ -22,11 +23,15 @@ import type {
   AssistanceResult,
   CloseLead,
   CreateCase,
+  ExpertDoc,
+  ExpertItem,
+  ExpertResult,
   LeadChanges,
   LeadDoc,
   LeadRecord,
   LinkOrgan,
   ListAssistanceQuery,
+  ListExpertQuery,
   MunicipalityOption,
   ProspectAreaData,
   ProspectAreaDoc,
@@ -229,6 +234,120 @@ export const listAssistance = async (
     return [item];
   };
   return { items: items.flatMap(toItem), total };
+};
+
+const EXPERT_DAYS = 15;
+const EXCERPT_LENGTH = 400;
+
+// The text folded as the name keys are (no accents, lowercase, single spaces), with the original index of each char.
+const foldText = (text: string): { folded: string; origin: number[] } => {
+  let folded = '';
+  const origin: number[] = [];
+  for (let index = 0; index < text.length; index += 1) {
+    // A lone combining accent folds to nothing and is skipped.
+    const char = /\s/.test(text[index] as string) ? ' ' : partyNameKey(text[index] as string);
+    if (!char || (char === ' ' && folded.endsWith(' '))) continue;
+    for (const piece of char) {
+      folded += piece;
+      origin.push(index);
+    }
+  }
+  return { folded, origin };
+};
+
+// Up to 400 characters of the text around the first occurrence of the name (accents and case ignored), or its start.
+const excerptOf = (text: string, name: string): string => {
+  const { folded, origin } = foldText(text);
+  const at = folded.indexOf(partyNameKey(name));
+  if (at < 0) return text.slice(0, EXCERPT_LENGTH).trim();
+  const begin = origin[at] as number;
+  const start = Math.max(
+    0,
+    Math.min(begin - Math.floor((EXCERPT_LENGTH - name.length) / 2), text.length - EXCERPT_LENGTH),
+  );
+  return text.slice(start, start + EXCERPT_LENGTH).trim();
+};
+
+const daysBefore = (day: string, days: number): string => {
+  const date = new Date(`${day}T12:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() - days);
+  return date.toISOString().slice(0, 10);
+};
+
+// For a court expert: the publications of the last 15 days, in the courts of the areas, that name the person (or an
+// expert of the office), each with who was named, whether the registration confirms it and whether the office assists
+// a party in the same process.
+export const listExpert = async (tenantId: string, userId: string, query: ListExpertQuery): Promise<ExpertResult> => {
+  const members = await authService.listMemberPractices(tenantId);
+  const office = query.scope === 'office' || members.find(({ id }) => id === userId)?.practice === 'none';
+  const people = members
+    .filter(({ active, practice }) => active && EXPERT_PRACTICES.includes(practice))
+    .filter(({ id }) => office || id === userId)
+    .map((member) => ({
+      ...member,
+      keys: personNameKeys(member.name),
+      registration: member.professionalRegistration ? normalizeRegistration(member.professionalRegistration) : '',
+    }));
+  if (!people.length) return { items: [], total: 0 };
+
+  const areas = office
+    ? await prospectingRepository.listOfficeAreas(tenantId)
+    : await prospectingRepository.listAreas(tenantId, userId);
+  if (!areas.length) return { items: [], total: 0, needsArea: true };
+  const states = areas.flatMap((area) => municipalitiesWithin(area.location, area.radiusKm).map(({ state }) => state));
+
+  const { items, total } = await prospectingRepository.listExpert({
+    courts: courtsOfStates([...new Set(states)]),
+    keys: [...new Set(people.flatMap(({ keys }) => keys))],
+    since: daysBefore(dateInDisplayTz(new Date()), EXPERT_DAYS),
+    page: query.page,
+    limit: query.limit,
+  });
+
+  const [impeded, divisions, workedWith] = await Promise.all([
+    caseService.technicalAssistanceNumbers(tenantId, [...new Set(items.map(({ processNumber }) => processNumber))]),
+    courtDivisionService.listByIds([...new Set(items.flatMap(({ CourtDivision }) => CourtDivision ?? []))]),
+    partyService.countCasesByLawyerOab(
+      tenantId,
+      items.flatMap(({ lawyers }) => lawyers.map(lawyerOab)).filter(Boolean),
+    ),
+  ]);
+  const impededNumbers = new Set(impeded);
+  const divisionById = new Map(divisions.map((division) => [division.id, division]));
+
+  const toItem = (doc: ExpertDoc): ExpertItem => {
+    const named = people.flatMap((person) => {
+      const expert = doc.experts.find(({ keys }) => keys.some((key) => person.keys.includes(key)));
+      return expert ? [{ person, expert }] : [];
+    });
+    const division = doc.CourtDivision ? divisionById.get(doc.CourtDivision) : undefined;
+    return {
+      id: doc.id,
+      processNumber: doc.processNumber,
+      court: doc.court,
+      ...(doc.className ? { className: doc.className } : {}),
+      day: doc.day,
+      ...(doc.link ? { link: doc.link } : {}),
+      orgName: doc.orgName,
+      ...(division ? { division } : {}),
+      excerpt: excerptOf(doc.text, named[0]?.expert.name ?? ''),
+      matches: named.map(({ person, expert }) => ({
+        userId: person.id,
+        name: person.name,
+        role: expert.reserve ? 'reserve' : 'nominated',
+        possibleHomonym: !expert.registration || normalizeRegistration(expert.registration) !== person.registration,
+      })),
+      impediment: impededNumbers.has(doc.processNumber),
+      lawyers: doc.lawyers.map((lawyer) => ({
+        name: lawyer.name,
+        oab: lawyer.oab,
+        state: lawyer.state,
+        ...(lawyer.side ? { side: lawyer.side } : {}),
+        workedWith: workedWith[lawyerOab(lawyer)] ?? 0,
+      })),
+    };
+  };
+  return { items: items.map(toItem), total };
 };
 
 const toLeadRecord = ({ User, Case, ...lead }: LeadDoc): LeadRecord => ({
