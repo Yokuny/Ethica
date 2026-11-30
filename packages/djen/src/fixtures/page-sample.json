@@ -1,0 +1,103 @@
+{
+  "status": "success",
+  "message": "ok",
+  "count": 3,
+  "items": [
+    {
+      "id": 1,
+      "data_disponibilizacao": "2026-11-27",
+      "siglaTribunal": "TRT2",
+      "idOrgao": 10,
+      "nomeOrgao": "1a Vara do Trabalho de Exemplo",
+      "numero_processo": "00012345620265020001",
+      "numeroprocessocommascara": "0001234-56.2026.5.02.0001",
+      "nomeClasse": "ATOrd",
+      "tipoComunicacao": "Intimação",
+      "texto": "<p>Nomeio perito Fulano de Tal.</p>",
+      "link": "https://exemplo.invalid/c/1",
+      "hash": "h1",
+      "status": "P",
+      "data_cancelamento": null,
+      "motivo_cancelamento": null,
+      "destinatarios": [
+        {
+          "nome": "Maria Exemplo",
+          "polo": "A"
+        }
+      ],
+      "destinatarioadvogados": [
+        {
+          "advogado": {
+            "nome": "Joao Advogado Teste",
+            "numero_oab": "123456",
+            "uf_oab": "SP"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "data_disponibilizacao": "2026-11-27",
+      "siglaTribunal": "TRT2",
+      "idOrgao": 10,
+      "nomeOrgao": "1a Vara do Trabalho de Exemplo",
+      "numero_processo": "00012345620265020001",
+      "numeroprocessocommascara": "0001234-56.2026.5.02.0001",
+      "nomeClasse": "ATOrd",
+      "tipoComunicacao": "Intimação",
+      "texto": "<p>Nomeio perito Fulano de Tal.</p>",
+      "link": "https://exemplo.invalid/c/2",
+      "hash": "h2",
+      "status": "P",
+      "data_cancelamento": null,
+      "motivo_cancelamento": null,
+      "destinatarios": [
+        {
+          "nome": "Maria Exemplo",
+          "polo": "A"
+        }
+      ],
+      "destinatarioadvogados": [
+        {
+          "advogado": {
+            "nome": "Joao Advogado Teste",
+            "numero_oab": "123456",
+            "uf_oab": "SP"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "data_disponibilizacao": "2026-11-27",
+      "siglaTribunal": "TRT2",
+      "idOrgao": 10,
+      "nomeOrgao": "1a Vara do Trabalho de Exemplo",
+      "numero_processo": "00012345620265020001",
+      "numeroprocessocommascara": "0001234-56.2026.5.02.0001",
+      "nomeClasse": "ATOrd",
+      "tipoComunicacao": "Intimação",
+      "texto": "<p>Nomeio perito Fulano de Tal.</p>",
+      "link": "https://exemplo.invalid/c/3",
+      "hash": "h3",
+      "status": "P",
+      "data_cancelamento": null,
+      "motivo_cancelamento": null,
+      "destinatarios": [
+        {
+          "nome": "Maria Exemplo",
+          "polo": "A"
+        }
+      ],
+      "destinatarioadvogados": [
+        {
+          "advogado": {
+            "nome": "Joao Advogado Teste",
+            "numero_oab": "123456",
+            "uf_oab": "SP"
+          }
+        }
+      ]
+    }
+  ]
+}
