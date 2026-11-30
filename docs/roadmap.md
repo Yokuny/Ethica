@@ -105,7 +105,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Código que ficou para trás — agente
 
-- [ ] Usuário (Atlas): o worker de produção não sobe desde 2026-11-28 (está no ar uma versão anterior): o papel `ethica-worker` do banco não tem permissão nas collections novas. Em Database Access → Custom Roles → `ethica-worker`, acrescentar no banco `ethica`: `courtsyncdays`, `djenpublications`, `prospectprocesses`, `djenreaddays` com find, insert, update, remove e createIndex; `court_divisions` com find, insert e update; `prospect_areas` com find; `leads` com find e remove — `prospeccao-djen`, `painel-automacao`
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker` e os da Prospecção); sozinhos passam — `gestao-membros`
 - [ ] Etapa 5 da Prospecção: pacote completo (`complete_monthly`/`complete_yearly`), `ensureProspecting` e recursos na tela de planos, com plano a escrever — `prospeccao-djen`
 - [ ] Aviso no sino no dia do retorno de uma oportunidade (`Lead.followUpOn`): exige o módulo `prospecting` nas notificações e um aviso sem serviço — `prospeccao-djen`
@@ -138,6 +137,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-11-30 — Worker de produção volta a subir na versão nova: o papel `ethica-worker` do Atlas ganhou permissão em `courtsyncdays`, nas collections da leitura do DJEN, `court_divisions`, `prospect_areas` e `leads`; deploy `12c8e9b7` no ar — `prospeccao-djen`, `painel-automacao`
 
 - [x] 2026-11-30 — Coluna "Cliente | Comarca" mostra o tribunal e a vara da assistência técnica com processo (AD-327); `TERMS_INBOX` definido no worker de produção e no `.env` local; produção: as duas áreas da Prospecção sem tipo apagadas (cópia em `ethica-backups`) e nenhuma matriz de permissões salva a completar — `prospeccao-djen`
 
