@@ -12,6 +12,7 @@ export const PERMISSION_MODULES = [
   'report_templates',
   'finance',
   'reports',
+  'prospecting',
 ] as const;
 export type PermissionModule = (typeof PERMISSION_MODULES)[number];
 
@@ -29,6 +30,7 @@ export const PERMISSION_MODULE_ACTIONS: Record<PermissionModule, readonly Permis
   report_templates: PERMISSION_ACTIONS,
   finance: PERMISSION_ACTIONS,
   reports: PERMISSION_ACTIONS,
+  prospecting: PERMISSION_ACTIONS,
 };
 
 export type Permissions = Partial<Record<PermissionModule, PermissionAction[]>>;
@@ -61,7 +63,7 @@ export const ALL_PERMISSIONS: Permissions = Object.fromEntries(
 // Profile presets, the same as the fixed roles of AD-107: manager with everything except deleting
 // a case; operator without finance, without deleting a case and only reading report templates.
 export const PROFILE_PERMISSIONS: Record<Exclude<Role, 'admin'>, Permissions> = {
-  manager: { ...ALL_PERMISSIONS, expert_cases: WITHOUT_DELETE },
+  manager: { ...ALL_PERMISSIONS, expert_cases: WITHOUT_DELETE, prospecting: ['view', 'update'] },
   operator: {
     expert_cases: WITHOUT_DELETE,
     parties: WITHOUT_DELETE,
@@ -70,6 +72,7 @@ export const PROFILE_PERMISSIONS: Record<Exclude<Role, 'admin'>, Permissions> = 
     expert_reports: TUDO,
     report_templates: ['view'],
     reports: ['view'],
+    prospecting: ['view', 'update'],
   },
 };
 

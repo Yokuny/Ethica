@@ -66,6 +66,7 @@ import {
   updatePartySchema,
 } from './schemas/party.schema.js';
 import { permissionsSchema, updatePermissionsSchema } from './schemas/permission.schema.js';
+import { prospectAreaSchema } from './schemas/prospecting.schema.js';
 import { provisionTenantSchema } from './schemas/provisionTenant.schema.js';
 import {
   addReportSectionSchema,
@@ -138,6 +139,7 @@ export const schemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }> = 
   { name: 'creaSchema', schema: creaSchema },
   { name: 'emailSchema', schema: emailSchema },
   { name: 'phoneSchema', schema: phoneSchema },
+  { name: 'prospectAreaSchema', schema: prospectAreaSchema },
   { name: 'createPartySchema', schema: createPartySchema },
   { name: 'updatePartySchema', schema: updatePartySchema },
   { name: 'casePartyInputSchema', schema: casePartyInputSchema },

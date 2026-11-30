@@ -80,6 +80,7 @@ describe('schemaRegistry', () => {
         'updateMediaSchema',
         'permissionsSchema',
         'updatePermissionsSchema',
+        'prospectAreaSchema',
         'listActivityLogQuerySchema',
       ].sort(),
     );

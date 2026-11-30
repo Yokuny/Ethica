@@ -60,6 +60,7 @@ export const API_MESSAGE_KEYS = [
   'court_unavailable',
   'invalid_contracting_party',
   'party_not_found',
+  'municipality_not_found',
   // Case import (AD-114, AD-115, AD-118): file, CSV row and PDF warnings
   'unsupported_file_type',
   'file_too_large',

@@ -37,6 +37,12 @@ describe('matriz de permissões (AD-137)', () => {
     expect(hasPermission(PROFILE_PERMISSIONS.manager, 'expert_cases', 'delete')).toBe(false);
   });
 
+  it('a Prospecção vem sem fechar nem descartar para gerente e operador', () => {
+    expect(PROFILE_PERMISSIONS.manager.prospecting).toEqual(['view', 'update']);
+    expect(PROFILE_PERMISSIONS.operator.prospecting).toEqual(['view', 'update']);
+    expect(ALL_PERMISSIONS.prospecting).toEqual(['view', 'create', 'update', 'delete']);
+  });
+
   it('varas não têm excluir', () => {
     expect(ALL_PERMISSIONS.court_divisions).toEqual(['view', 'create', 'update']);
     expect(PROFILE_PERMISSIONS.manager.court_divisions).toEqual(['view', 'create', 'update']);
@@ -52,7 +58,7 @@ describe('matriz de permissões (AD-137)', () => {
   });
 
   it('matriz gravada com módulo que não existe mais perde o módulo', () => {
-    const permissions = effectivePermissions(['operator'], { prospecting: ['view'], agenda: ['view'] } as never);
+    const permissions = effectivePermissions(['operator'], { old_module: ['view'], agenda: ['view'] } as never);
     expect(permissions).toEqual({ agenda: ['view'] });
   });
 

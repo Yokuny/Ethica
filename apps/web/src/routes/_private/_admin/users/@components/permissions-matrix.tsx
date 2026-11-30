@@ -10,7 +10,7 @@ import { ItemDescription } from '@ethica/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { Checkbox } from '@/components/checkbox.js';
 import { t } from '@/lib/helpers/translate.helper.js';
-import { PERMISSION_ACTION_KEY, PERMISSION_MODULE_KEY } from '../@consts/permissions-labels.js';
+import { PERMISSION_ACTION_KEY, PERMISSION_MODULE_KEY, permissionActionKey } from '../@consts/permissions-labels.js';
 
 // Member module × action matrix (AD-137), in the invite and in Users. Checking create, update
 // or delete checks view; unchecking view clears the row (the API rejects an action without view).
@@ -60,12 +60,17 @@ export function PermissionsMatrix({
             {PERMISSION_ACTIONS.map((action) => (
               <TableCell key={action}>
                 {PERMISSION_MODULE_ACTIONS[module].includes(action) && (
-                  <Checkbox
-                    aria-label={`${t(PERMISSION_MODULE_KEY[module])}: ${t(PERMISSION_ACTION_KEY[action])}`}
-                    checked={value[module]?.includes(action) ?? false}
-                    disabled={disabled}
-                    onCheckedChange={(checked) => onChange(togglePermission(value, module, action, checked === true))}
-                  />
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      aria-label={`${t(PERMISSION_MODULE_KEY[module])}: ${t(permissionActionKey(module, action))}`}
+                      checked={value[module]?.includes(action) ?? false}
+                      disabled={disabled}
+                      onCheckedChange={(checked) => onChange(togglePermission(value, module, action, checked === true))}
+                    />
+                    {permissionActionKey(module, action) !== PERMISSION_ACTION_KEY[action] && (
+                      <ItemDescription>{t(permissionActionKey(module, action))}</ItemDescription>
+                    )}
+                  </div>
                 )}
               </TableCell>
             ))}

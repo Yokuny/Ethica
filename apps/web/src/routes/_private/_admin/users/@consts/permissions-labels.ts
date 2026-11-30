@@ -10,6 +10,7 @@ export const PERMISSION_MODULE_KEY: Record<PermissionModule, string> = {
   report_templates: 'report_templates',
   finance: 'finance',
   reports: 'reports',
+  prospecting: 'prospecting',
 };
 
 export const PERMISSION_ACTION_KEY: Record<PermissionAction, string> = {
@@ -17,4 +18,11 @@ export const PERMISSION_ACTION_KEY: Record<PermissionAction, string> = {
   create: 'permission_create',
   update: 'permission_update',
   delete: 'permission_delete',
+};
+
+// Prospecting reads `create` as closing a lead and `delete` as discarding it.
+export const permissionActionKey = (module: PermissionModule, action: PermissionAction): string => {
+  if (module === 'prospecting' && action === 'create') return 'permission_close';
+  if (module === 'prospecting' && action === 'delete') return 'permission_discard';
+  return PERMISSION_ACTION_KEY[action];
 };

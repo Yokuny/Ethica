@@ -36,6 +36,8 @@ Termos de domínio usados no código, na interface e nos documentos. A coluna **
 | Publicação do DJEN | `DjenPublication` (worker, global) | Comunicação do Diário de Justiça Eletrônico lida pela rotina, com o texto limpo, a etapa, a especialidade, os peritos e as partes; igual para todo escritório e única por `djenId`. |
 | Processo prospectado | `ProspectProcess` (worker, global) | Processo visto no DJEN com as etapas que as publicações dele atingiram; um por número de processo. |
 | Leitura do dia | `DjenReadDay` | O que a leitura do DJEN fez num dia de publicações, por tribunal: publicações lidas e guardadas, se bateu no limite, as sem vara e o estado (`done`, `failed`, `unavailable` ou `blocked`). |
+| Oportunidade | `Lead` (`prospecting`) | Processo prospectado que um escritório acompanha para virar serviço, com situação (`LEAD_STATUSES`), anotação e data de retorno; fechar cria o serviço, descartar tira da lista. |
+| Área de prospecção | `ProspectArea` (`prospecting`) | Cidade (código IBGE), raio em km e especialidades que uma pessoa atende; define os tribunais e as publicações que ela vê. |
 | Etapa da prospecção | `ProspectStage` / `PROSPECT_STAGES` | Ponto do processo que a publicação revela: nomeação, lista de reserva, perícia determinada, perícia agendada, laudo entregue, perito substituído. |
 | Especialidade | `Specialty` / `SPECIALTIES` | Área técnica da perícia deduzida do texto da publicação (segurança do trabalho, médica, contábil…). |
 | Fila do worker | `WorkerJob` | Tarefa de fundo do `apps/worker`, com prioridade, retry e trava por janela (AD-267). |
