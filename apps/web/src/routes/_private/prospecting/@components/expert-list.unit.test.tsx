@@ -29,6 +29,7 @@ const ITEM: ExpertItem = {
   id: 'pub1',
   processNumber: '0001234-56.2025.5.15.0001',
   court: 'TRT15',
+  courtType: 'labor',
   className: 'Ação Trabalhista',
   day: '2026-11-25',
   link: 'https://example.test/certidao/1',

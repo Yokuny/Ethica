@@ -20,6 +20,7 @@ import {
   ProspectArea,
   ProspectProcess,
   type ProspectProcessDocument,
+  User,
   WorkerJob,
 } from '@ethica/db';
 import {
@@ -357,11 +358,12 @@ export const readDjenCourt = async (
   return entry;
 };
 
-// The courts to read: those of the states every area reaches (the municipalities inside its radius), without repeats.
-// No area, no court. Areas of the same city and radius are worked out once.
+// The courts to read: those of the states every area of an active person reaches (the municipalities inside its
+// radius), without repeats. No area, no court. Areas of the same city and radius are worked out once.
 const courtsOfAreas = async (): Promise<string[]> => {
   const statesOf = new Map<string, BrazilianState[]>();
-  for (const { ibgeCode, location, radiusKm } of await ProspectArea.find({}).lean()) {
+  const active = await User.find({ active: true }).distinct('_id');
+  for (const { ibgeCode, location, radiusKm } of await ProspectArea.find({ User: { $in: active } }).lean()) {
     const key = `${ibgeCode}:${radiusKm}`;
     if (!statesOf.has(key)) {
       statesOf.set(key, [...new Set(municipalitiesWithin(location, radiusKm).map(({ state }) => state))]);

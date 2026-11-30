@@ -8,6 +8,7 @@ import type {
   ExpertFilter,
   LeadChanges,
   LeadDoc,
+  NamedExpertsDoc,
   PendingOrgan,
   ProspectAreaData,
   ProspectAreaDoc,
@@ -34,10 +35,10 @@ export const listAreas = async (tenantId: string, userId: string): Promise<Prosp
     (await ProspectArea.find(ownedBy(tenantId, userId)).sort({ createdAt: 1 }).lean()).map(toDoc),
   );
 
-// The areas of everybody in the office.
-export const listOfficeAreas = async (tenantId: string): Promise<ProspectAreaDoc[]> =>
+// The areas of the office's people given (the active ones).
+export const listOfficeAreas = async (tenantId: string, userIds: string[]): Promise<ProspectAreaDoc[]> =>
   withDbTiming('prospecting.listOfficeAreas', async () =>
-    (await ProspectArea.find(tenantScoped({ Tenant: tenantId })).lean()).map(toDoc),
+    (await ProspectArea.find(tenantScoped({ Tenant: tenantId, User: { $in: userIds } })).lean()).map(toDoc),
   );
 
 export const createArea = async (tenantId: string, userId: string, data: ProspectAreaData): Promise<ProspectAreaDoc> =>
@@ -66,12 +67,13 @@ export const deleteArea = async (tenantId: string, userId: string, id: string): 
     return deletedCount > 0;
   });
 
-// Organs of the courts whose publications have no division yet, each once.
+// Organs of the courts whose publications have no division yet, each once (a publication without organ, `orgId` 0,
+// has nothing to place).
 export const pendingOrgans = async (courts: string[]): Promise<PendingOrgan[]> =>
   withDbTiming('prospecting.pendingOrgans', async () => {
     if (!courts.length) return [];
     const rows = await DjenPublication.aggregate<{ _id: { court: string; orgId: number }; orgName: string }>([
-      { $match: { court: { $in: courts }, CourtDivision: { $exists: false } } },
+      { $match: { court: { $in: courts }, orgId: { $gt: 0 }, CourtDivision: { $exists: false } } },
       { $group: { _id: { court: '$court', orgId: '$orgId' }, orgName: { $first: '$orgName' } } },
       { $sort: { '_id.court': 1, orgName: 1 } },
       { $limit: PENDING_ORGANS_MAX },
@@ -108,6 +110,25 @@ const statusMatch = ({ status }: AssistanceFilter): object => {
   return { 'lead.status': status };
 };
 
+// The processes of the divisions that name one of the keys as expert, with the experts read.
+export const namedExperts = async (divisionIds: string[], keys: string[]): Promise<NamedExpertsDoc[]> =>
+  withDbTiming('prospecting.namedExperts', async () => {
+    if (!keys.length) return [];
+    const docs = await ProspectProcess.find({
+      CourtDivision: { $in: divisionIds.map(toObjectId) },
+      'experts.keys': { $in: keys },
+    })
+      .select('processNumber experts')
+      .lean();
+    return docs.map(({ processNumber, experts }) => ({
+      processNumber,
+      experts: experts.map(({ keys: names, registration }) => ({
+        keys: names,
+        ...(registration ? { registration } : {}),
+      })),
+    }));
+  });
+
 // Processes in the divisions with a stage still open, the office's lead joined; follow-ups due first, then the
 // earliest deadline. The specialty filter reads the lead's specialty when the office set one.
 export const listAssistance = async (
@@ -122,13 +143,7 @@ export const listAssistance = async (
         $match: {
           CourtDivision: { $in: filter.divisionIds.map(toObjectId) },
           stages: { $elemMatch: { closesOn: { $gte: today }, cancelled: { $ne: true } } },
-          ...(filter.impediments.length
-            ? {
-                $nor: filter.impediments.map(({ keys, registration }) => ({
-                  experts: { $elemMatch: { keys: { $in: keys }, registration } },
-                })),
-              }
-            : {}),
+          ...(filter.excluded.length ? { processNumber: { $nin: filter.excluded } } : {}),
         },
       },
       {

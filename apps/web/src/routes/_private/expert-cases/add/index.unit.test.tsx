@@ -154,4 +154,18 @@ describe('CaseAddPage com "Cadastrar serviço" da Prospecção (Para perito)', (
     expect(screen.getByText('Cível')).toBeInTheDocument();
     expect(screen.getByText('25 nov 2026')).toBeInTheDocument();
   });
+
+  it('uma oportunidade sem o lado do cliente é ignorada: o cadastro é o normal', async () => {
+    router.search = { lead: LEAD, processNumber: '0001234-56.2025.8.26.0100', court: 'TJSP' };
+    api.get.mockResolvedValue({ success: true, data: [] });
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
+    queryClient.setQueryData(sessionQuery.queryKey, SESSION);
+    render(
+      <QueryClientProvider client={queryClient}>
+        <CaseAddPage />
+      </QueryClientProvider>,
+    );
+    expect(await screen.findByDisplayValue('0001234-56.2025.8.26.0100')).toBeInTheDocument();
+    expect(api.get.mock.calls.some(([path]) => String(path).startsWith('/prospecting'))).toBe(false);
+  });
 });

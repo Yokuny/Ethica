@@ -30,7 +30,7 @@ export const deleteArea = async (req: Request, res: Response): Promise<void> => 
 };
 
 export const linkOrgan = async (req: Request, res: Response): Promise<void> => {
-  await prospectingService.linkOrgan(req.body);
+  await prospectingService.linkOrgan(tenantOf(req), userOf(req), req.body);
   res.status(204).end();
 };
 

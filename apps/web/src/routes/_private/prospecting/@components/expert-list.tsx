@@ -10,7 +10,6 @@ import { expertQuery } from '@/query/prospecting.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { useProspectingSearch } from '../@hooks/use-prospecting-search.js';
 import type { ProspectingSearch } from '../@interface/prospecting.interface.js';
-import { courtType } from '../@utils/court-type.js';
 import { AreaInvitation } from './area-invitation.js';
 import { ExpertTable } from './expert-table.js';
 
@@ -67,7 +66,7 @@ export function ExpertList() {
                     search: {
                       processNumber: item.processNumber,
                       court: item.court,
-                      courtType: courtType(item.court),
+                      courtType: item.courtType,
                       serviceType: 'expert_examination',
                       nominationDate: item.day,
                     },

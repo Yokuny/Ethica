@@ -86,7 +86,9 @@ const CAPITALS: Record<BrazilianState, string> = {
 
 const PREPOSITIONS = new Set(['de', 'da', 'do', 'das', 'dos', 'em']);
 
-export const courtTypeOf = (court: string): CourtType => (court.startsWith('TRT') ? 'labor' : 'civil');
+// TRT labor, TRF federal, the others civil.
+export const courtTypeOf = (court: string): CourtType =>
+  court.startsWith('TRT') ? 'labor' : court.startsWith('TRF') ? 'federal' : 'civil';
 
 export type MunicipalityLookup = (
   state: BrazilianState,

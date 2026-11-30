@@ -31,6 +31,7 @@ const today = formatDisplayDate(new Date());
 const ITEM: AssistanceItem = {
   processNumber: '0001234-56.2025.5.15.0001',
   court: 'TRT15',
+  courtType: 'labor',
   className: 'Ação Trabalhista',
   division: { id: 'd1', name: '1ª Vara do Trabalho', city: 'Campinas', state: 'SP', distanceKm: 92 },
   stage: { stage: 'examination_ordered', day: '2026-11-25', closesOn: '2026-12-10' },

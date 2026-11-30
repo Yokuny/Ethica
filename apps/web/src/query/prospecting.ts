@@ -1,6 +1,7 @@
 import type {
   BrazilianState,
   CloseLead,
+  CourtType,
   CreateCase,
   LeadStatus,
   ProspectAreaInput,
@@ -38,6 +39,7 @@ export type MunicipalityOption = { ibgeCode: number; name: string };
 export type AssistanceItem = {
   processNumber: string;
   court: string;
+  courtType: CourtType;
   className?: string;
   division: { id: string; name: string; city: string; state: BrazilianState; distanceKm?: number };
   stage: { stage: ProspectStage; day: string; closesOn: string };
@@ -76,6 +78,7 @@ export type ExpertItem = {
   id: string;
   processNumber: string;
   court: string;
+  courtType: CourtType;
   className?: string;
   day: string;
   link?: string;

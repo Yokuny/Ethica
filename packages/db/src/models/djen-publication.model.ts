@@ -1,8 +1,5 @@
-import { PROSPECT_STAGES, type ProspectStage, SPECIALTIES, type Specialty } from '@ethica/contracts';
+import { PROSPECT_STAGES, type ProspectStage, SIDES, type Side, SPECIALTIES, type Specialty } from '@ethica/contracts';
 import mongoose, { Schema } from 'mongoose';
-
-export type DjenSide = 'plaintiff' | 'defendant';
-const SIDES: DjenSide[] = ['plaintiff', 'defendant'];
 
 // Sub-documents shared with ProspectProcess.
 export const djenPartySchema = new Schema({ name: String, side: { type: String, enum: SIDES } }, { _id: false });
@@ -33,8 +30,8 @@ export interface DjenPublicationDocument {
   text: string;
   link?: string;
   certificateHash?: string;
-  parties: { name: string; side: DjenSide }[];
-  lawyers: { name: string; oab: string; state: string; side?: DjenSide }[];
+  parties: { name: string; side: Side }[];
+  lawyers: { name: string; oab: string; state: string; side?: Side }[];
   stages: ProspectStage[];
   specialties: Specialty[];
   experts: { name: string; registration?: string; reserve: boolean; keys: string[] }[];

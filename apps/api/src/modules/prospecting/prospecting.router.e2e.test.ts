@@ -199,6 +199,29 @@ describe('prospecção: áreas e cidade do órgão', () => {
     const operator = await seedSession(['operator']);
     const orgName = 'VARA DO TRABALHO DE ALGUM LUGAR';
     const pub = await publication('TRT2', 10, orgName, '0000001-00.2026.5.02.0001');
+    await publication('TJRJ', 20, 'Vara Cível do Rio', '0000003-00.2026.8.19.0001');
+
+    // Only the courts of the person's own areas: without an area, none; an area in São Paulo does not reach TJRJ.
+    const noArea = await operator
+      .as(request(app).post('/prospecting/organs'))
+      .send({ court: 'TRT2', organId: 10, ibgeCode: SAO_PAULO });
+    expect(noArea.status).toBe(400);
+    expect(noArea.body.message).toBe('invalid_data');
+    const colleague = await seedSession(['operator'], operator.tenant);
+    await colleague
+      .as(request(app).post('/prospecting/areas'))
+      .send({ ibgeCode: RIO, radiusKm: 30, specialties: [] })
+      .expect(201);
+    await operator
+      .as(request(app).post('/prospecting/areas'))
+      .send({ ibgeCode: SAO_PAULO, radiusKm: 30, specialties: [] })
+      .expect(201);
+    const outside = await operator
+      .as(request(app).post('/prospecting/organs'))
+      .send({ court: 'TJRJ', organId: 20, ibgeCode: RIO });
+    expect(outside.status).toBe(400);
+    expect(outside.body.message).toBe('invalid_data');
+    expect(await CourtDivision.countDocuments({})).toBe(0);
     await ProspectProcess.create({
       processNumber: '0000001-00.2026.5.02.0001',
       court: 'TRT2',
@@ -351,7 +374,8 @@ describe('prospecção: lista para assistente técnico', () => {
     // The office's expert with the same registration: out of the list.
     await prospectProcess(near._id, [{ closesOn: day(6) }], {
       experts: [
-        { name: 'Maria Souza', registration: 'crm-sp 12345', reserve: false, keys: personNameKeys('Maria Souza') },
+        // "CRM/SP 12.345" written with the UF after the number.
+        { name: 'Maria Souza', registration: 'CRM 12345/SP', reserve: false, keys: personNameKeys('Maria Souza') },
       ],
     });
     // Same name, other registration: stays with a warning.
@@ -419,6 +443,7 @@ describe('prospecção: lista para assistente técnico', () => {
     expect(second.specialties).toEqual([]);
     expect(third).toMatchObject({
       court: 'TJSP',
+      courtType: 'civil',
       division: { id: near.id, name: '1ª Vara Cível de Guarulhos', city: 'Guarulhos', state: 'SP' },
       stage: { stage: 'nomination', closesOn: day(10) },
       specialties: ['medical'],
@@ -508,6 +533,28 @@ describe('prospecção: lista para assistente técnico', () => {
 
     const noArea = await owner.as(request(app).get('/prospecting/assistance')).expect(200);
     expect(noArea.body.data).toEqual({ items: [], total: 0, needsArea: true });
+
+    // The area of an inactive person does not count for the office.
+    const former = await User.create({
+      name: 'Ex-colega',
+      practice: 'technical_assistant',
+      email: 'ex-area@x.com',
+      Tenant: owner.tenant,
+      role: ['operator'],
+      active: false,
+    });
+    await ProspectArea.create({
+      Tenant: owner.tenant,
+      User: former._id,
+      ibgeCode: SAO_PAULO,
+      state: 'SP',
+      city: 'São Paulo',
+      location: { lat: -23.55, lng: -46.63 },
+      radiusKm: 30,
+      specialties: [],
+    });
+    const formerOnly = await colleague.as(request(app).get('/prospecting/assistance?scope=office')).expect(200);
+    expect(formerOnly.body.data).toEqual({ items: [], total: 0, needsArea: true });
 
     await owner
       .as(request(app).post('/prospecting/areas'))
@@ -614,6 +661,14 @@ describe('prospecção: funil da oportunidade', () => {
         .send({ userId })
         .expect(400);
     }
+    // The responsible deactivated since: the form sends the same person back and the lead still saves.
+    await User.updateOne({ _id: colleague.user._id }, { active: false });
+    const kept = await owner
+      .as(request(app).put(lead(processNumber)))
+      .send({ userId: colleague.user.id, status: 'contacted' })
+      .expect(200);
+    expect(kept.body.data).toMatchObject({ userId: colleague.user.id, status: 'contacted' });
+    await User.updateOne({ _id: colleague.user._id }, { active: true });
     await owner
       .as(request(app).put(lead(processNumber)))
       .send({ status: 'closed' })
@@ -931,6 +986,7 @@ describe('prospecção: lista para perito', () => {
       id: nominated.id,
       processNumber: nominated.processNumber,
       court: 'TJSP',
+      courtType: 'civil',
       className: 'Procedimento Comum Cível',
       day: day(-1),
       link: 'https://example.test/certidao/1',
@@ -985,6 +1041,9 @@ describe('prospecção: lista para perito', () => {
     expect(none.body.data).toEqual({ items: [], total: 0, needsArea: true });
 
     const assistant = await seedSession(['admin'], expert.tenant, undefined, { practice: 'technical_assistant' });
+    // Without an area, the invitation comes first even for who is not an expert.
+    const invite = await assistant.as(request(app).get('/prospecting/expert')).expect(200);
+    expect(invite.body.data).toEqual({ items: [], total: 0, needsArea: true });
     await area(assistant);
     const empty = await assistant.as(request(app).get('/prospecting/expert')).expect(200);
     expect(empty.body.data).toEqual({ items: [], total: 0 });

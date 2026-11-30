@@ -3,11 +3,12 @@ import {
   type LeadStatus,
   PROSPECT_STAGES,
   type ProspectStage,
+  SIDES,
+  type Side,
   SPECIALTIES,
   type Specialty,
 } from '@ethica/contracts';
 import mongoose, { Schema } from 'mongoose';
-import type { DjenSide } from './djen-publication.model.js';
 
 // A process the office took interest in, from the first look to becoming a service (`Case`) or being discarded.
 export interface LeadDocument {
@@ -23,7 +24,7 @@ export interface LeadDocument {
   followUpOn?: string;
   specialty?: Specialty;
   stage?: ProspectStage;
-  client?: DjenSide;
+  client?: Side;
   Case?: mongoose.Types.ObjectId;
   discardedAt?: Date;
   closedAt?: Date;
@@ -42,7 +43,7 @@ const leadSchema = new Schema<LeadDocument>(
     followUpOn: { type: String, match: /^\d{4}-\d{2}-\d{2}$/ },
     specialty: { type: String, enum: SPECIALTIES },
     stage: { type: String, enum: PROSPECT_STAGES },
-    client: { type: String, enum: ['plaintiff', 'defendant'] },
+    client: { type: String, enum: SIDES },
     Case: { type: Schema.Types.ObjectId, ref: 'Case' },
     discardedAt: { type: Date },
     closedAt: { type: Date },
@@ -52,5 +53,7 @@ const leadSchema = new Schema<LeadDocument>(
 
 leadSchema.index({ Tenant: 1, processNumber: 1 }, { unique: true });
 leadSchema.index({ status: 1, discardedAt: 1 });
+// The worker's retention looks up the leads of a process in every office.
+leadSchema.index({ processNumber: 1 });
 
 export const Lead = mongoose.model<LeadDocument>('Lead', leadSchema);

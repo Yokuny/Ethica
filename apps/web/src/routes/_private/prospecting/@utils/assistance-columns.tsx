@@ -9,7 +9,6 @@ import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { AssistanceItem } from '@/query/prospecting.js';
-import { courtType } from './court-type.js';
 
 export const LEAD_STATUS_VARIANT: Record<LeadStatus, IndicatorVariant> = {
   new: 'info',
@@ -50,7 +49,7 @@ function PartiesCell({ item }: { item: AssistanceItem }) {
     <div className="flex min-w-44 max-w-56 flex-col gap-1">
       {sides.map(({ side, names }) => (
         <div key={side}>
-          <ItemDescription className="text-xs">{sideLabel(side, courtType(item.court))}</ItemDescription>
+          <ItemDescription className="text-xs">{sideLabel(side, item.courtType)}</ItemDescription>
           <ItemTitle className="font-normal">{names.join(', ')}</ItemTitle>
         </div>
       ))}
@@ -66,10 +65,7 @@ function LawyersCell({ item }: { item: AssistanceItem }) {
         <div key={`${lawyer.name}-${lawyer.state}-${lawyer.oab}`} className="flex flex-col gap-1">
           <ItemTitle className="font-normal">{lawyer.name}</ItemTitle>
           <ItemDescription className="text-xs line-clamp-none">
-            {[
-              lawyer.oab && `OAB/${lawyer.state} ${lawyer.oab}`,
-              lawyer.side && sideLabel(lawyer.side, courtType(item.court)),
-            ]
+            {[lawyer.oab && `OAB/${lawyer.state} ${lawyer.oab}`, lawyer.side && sideLabel(lawyer.side, item.courtType)]
               .filter(Boolean)
               .join(' · ')}
           </ItemDescription>

@@ -25,7 +25,7 @@ export type { CourtProcessDocument } from './models/court-process.model.js';
 export { CourtProcess } from './models/court-process.model.js';
 export type { CourtSyncDayDocument } from './models/court-sync-day.model.js';
 export { CourtSyncDay } from './models/court-sync-day.model.js';
-export type { DjenPublicationDocument, DjenSide } from './models/djen-publication.model.js';
+export type { DjenPublicationDocument } from './models/djen-publication.model.js';
 export { DjenPublication } from './models/djen-publication.model.js';
 export type { DjenReadDayDocument } from './models/djen-read-day.model.js';
 export { DJEN_READ_STATUSES, DjenReadDay } from './models/djen-read-day.model.js';

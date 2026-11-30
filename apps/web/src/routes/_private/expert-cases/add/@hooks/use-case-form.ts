@@ -19,7 +19,9 @@ export function useCaseForm() {
   const queryClient = useQueryClient();
   // "Fechar" of the Prospecção: the lead's process fills the form once, and saving closes the lead.
   // "Cadastrar serviço" (Para perito): process, court, court type, service type and nomination day start the form.
-  const { lead, client, ...initial } = useSearch({ strict: false }) as CaseAddSearch;
+  // A lead without the side that hired the assistant is not a "Fechar": the add is the normal one.
+  const { lead: leadParam, client, ...initial } = useSearch({ strict: false }) as CaseAddSearch;
+  const lead = client ? leadParam : undefined;
   const prefill = useQuery({ ...leadPrefillQuery(lead ?? ''), enabled: Boolean(lead) });
   const closeLead = useMutation(closeLeadMutation(queryClient));
   const filled = useRef(false);

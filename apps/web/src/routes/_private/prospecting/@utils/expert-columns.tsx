@@ -7,7 +7,6 @@ import { sideLabel } from '@/components/party-labels.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { ExpertItem } from '@/query/prospecting.js';
-import { courtType } from './court-type.js';
 
 const ROLE_LABEL = { nominated: 'nominated_person', reserve: 'in_reserve' } as const;
 
@@ -26,10 +25,7 @@ function LawyersCell({ item }: { item: ExpertItem }) {
         <div key={`${lawyer.name}-${lawyer.state}-${lawyer.oab}`} className="flex flex-col gap-1">
           <ItemTitle className="font-normal">{lawyer.name}</ItemTitle>
           <ItemDescription className="text-xs line-clamp-none">
-            {[
-              lawyer.oab && `OAB/${lawyer.state} ${lawyer.oab}`,
-              lawyer.side && sideLabel(lawyer.side, courtType(item.court)),
-            ]
+            {[lawyer.oab && `OAB/${lawyer.state} ${lawyer.oab}`, lawyer.side && sideLabel(lawyer.side, item.courtType)]
               .filter(Boolean)
               .join(' · ')}
           </ItemDescription>

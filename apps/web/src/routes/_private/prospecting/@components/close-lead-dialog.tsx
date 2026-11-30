@@ -5,7 +5,6 @@ import { FormDialog } from '@/components/form-dialog.js';
 import { sideLabel } from '@/components/party-labels.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { AssistanceItem } from '@/query/prospecting.js';
-import { courtType } from '../@utils/court-type.js';
 
 // "Fechar": which side hired the assistant; the service registration opens filled with the process.
 export function CloseLeadDialog({ item, onClose }: { item: AssistanceItem; onClose: () => void }) {
@@ -22,7 +21,7 @@ export function CloseLeadDialog({ item, onClose }: { item: AssistanceItem; onClo
             type="button"
             onClick={() => navigate({ to: '/expert-cases/add', search: { lead: item.processNumber, client: side } })}
           >
-            {sideLabel(side, courtType(item.court))}
+            {sideLabel(side, item.courtType)}
           </Button>
         ))}
       </div>

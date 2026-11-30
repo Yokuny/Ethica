@@ -16,6 +16,7 @@ import * as caseService from '../case/case.service.js';
 import * as courtDivisionService from '../case/court-division.service.js';
 import * as partyService from '../case/party.service.js';
 import * as authService from '../identity/auth.service.js';
+import { sameRegistration } from './prospecting.registration.js';
 import * as prospectingRepository from './prospecting.repository.js';
 import type {
   AssistanceDoc,
@@ -97,9 +98,22 @@ export const deleteArea = async (tenantId: string, userId: string, id: string): 
   if (!(await prospectingRepository.deleteArea(tenantId, userId, id))) throw new CustomError('not_found', 404);
 };
 
+// The courts the areas reach (the states of the municipalities inside each radius).
+const courtsOfAreas = (areas: ProspectAreaDoc[]): string[] =>
+  courtsOfStates([
+    ...new Set(areas.flatMap((area) => municipalitiesWithin(area.location, area.radiusKm).map(({ state }) => state))),
+  ]);
+
 // The person says the organ's city: the organ joins (or creates) its division, and its publications and processes
-// without a division get it. A city outside the court's states is refused.
-export const linkOrgan = async ({ court, organId: orgId, ibgeCode }: LinkOrgan): Promise<void> => {
+// without a division get it. A court outside the person's areas, or a city outside the court's states, is refused.
+export const linkOrgan = async (
+  tenantId: string,
+  userId: string,
+  { court, organId: orgId, ibgeCode }: LinkOrgan,
+): Promise<void> => {
+  if (!courtsOfAreas(await prospectingRepository.listAreas(tenantId, userId)).includes(court)) {
+    throw new CustomError('invalid_data', 400);
+  }
   const { state, name: city, lat, lng } = municipalityOf(ibgeCode);
   if (!courtsOfStates([state]).includes(court)) throw new CustomError('invalid_data', 400);
   const orgName = await prospectingRepository.organName(court, orgId);
@@ -118,12 +132,19 @@ export const linkOrgan = async ({ court, organId: orgId, ibgeCode }: LinkOrgan):
 
 const EXPERT_PRACTICES = ['court_expert', 'both'];
 
-// "CREA-SC 184822-0" and "sc1848220" are the same registration.
-const normalizeRegistration = (raw: string): string => raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
-
-// Matches the raw registration of a publication equal to the normalized one, whatever the punctuation or case.
-const registrationPattern = (normalized: string): RegExp =>
-  new RegExp(`^[^A-Za-z0-9]*${normalized.split('').join('[^A-Za-z0-9]*')}[^A-Za-z0-9]*$`, 'i');
+// The person's areas or, for the office, those of its active people (an inactive person's areas do not count).
+const areasOf = (
+  tenantId: string,
+  userId: string,
+  office: boolean,
+  members: { id: string; active: boolean }[],
+): Promise<ProspectAreaDoc[]> =>
+  office
+    ? prospectingRepository.listOfficeAreas(
+        tenantId,
+        members.filter(({ active }) => active).map(({ id }) => id),
+      )
+    : prospectingRepository.listAreas(tenantId, userId);
 
 const lawyerOab = ({ oab, state }: { oab: string; state: string }): string => (oab ? normalizeOab(state + oab) : '');
 
@@ -136,9 +157,7 @@ export const listAssistance = async (
 ): Promise<AssistanceResult> => {
   const members = await authService.listMemberPractices(tenantId);
   const office = query.scope === 'office' || members.find(({ id }) => id === userId)?.practice === 'none';
-  const areas = office
-    ? await prospectingRepository.listOfficeAreas(tenantId)
-    : await prospectingRepository.listAreas(tenantId, userId);
+  const areas = await areasOf(tenantId, userId, office, members);
   if (!areas.length) return { items: [], total: 0, needsArea: true };
 
   const ibgeCodes = areas.flatMap((area) =>
@@ -151,21 +170,39 @@ export const listAssistance = async (
     .filter(({ active, practice }) => active && EXPERT_PRACTICES.includes(practice))
     .map(({ name, professionalRegistration }) => ({
       keys: personNameKeys(name),
-      registration: professionalRegistration ? normalizeRegistration(professionalRegistration) : '',
+      registration: professionalRegistration ?? '',
     }));
   const expertKeys = new Set(experts.flatMap(({ keys }) => keys));
+  const divisionIds = divisions.map(({ id }) => id);
+  // A process where an expert of the office is named with the same registration is the office's own nomination.
+  const registered = experts.filter(({ registration }) => registration);
+  const named = await prospectingRepository.namedExperts(
+    divisionIds,
+    registered.flatMap(({ keys }) => keys),
+  );
+  const excluded = named
+    .filter((process) =>
+      process.experts.some(
+        (expert) =>
+          expert.registration &&
+          registered.some(
+            ({ keys, registration }) =>
+              expert.keys.some((key) => keys.includes(key)) &&
+              sameRegistration(registration, expert.registration as string),
+          ),
+      ),
+    )
+    .map(({ processNumber }) => processNumber);
   const today = dateInDisplayTz(new Date());
   const { items, total } = await prospectingRepository.listAssistance(tenantId, {
-    divisionIds: divisions.map(({ id }) => id),
+    divisionIds,
     specialties: areas.some(({ specialties }) => !specialties.length)
       ? undefined
       : [...new Set<Specialty>(areas.flatMap(({ specialties }) => specialties))],
     hideUnconfirmed: query.hideUnconfirmed === 'true',
     status: query.status,
     today,
-    impediments: experts
-      .filter(({ registration }) => registration)
-      .map(({ keys, registration }) => ({ keys, registration: registrationPattern(registration) })),
+    excluded,
     page: query.page,
     limit: query.limit,
   });
@@ -187,6 +224,7 @@ export const listAssistance = async (
     const item: AssistanceItem = {
       processNumber: doc.processNumber,
       court: doc.court,
+      courtType: courtTypeOf(doc.court),
       ...(doc.className ? { className: doc.className } : {}),
       division: {
         id,
@@ -280,24 +318,16 @@ const daysBefore = (day: string, days: number): string => {
 export const listExpert = async (tenantId: string, userId: string, query: ListExpertQuery): Promise<ExpertResult> => {
   const members = await authService.listMemberPractices(tenantId);
   const office = query.scope === 'office' || members.find(({ id }) => id === userId)?.practice === 'none';
+  const areas = await areasOf(tenantId, userId, office, members);
+  if (!areas.length) return { items: [], total: 0, needsArea: true };
   const people = members
     .filter(({ active, practice }) => active && EXPERT_PRACTICES.includes(practice))
     .filter(({ id }) => office || id === userId)
-    .map((member) => ({
-      ...member,
-      keys: personNameKeys(member.name),
-      registration: member.professionalRegistration ? normalizeRegistration(member.professionalRegistration) : '',
-    }));
+    .map((member) => ({ ...member, keys: personNameKeys(member.name) }));
   if (!people.length) return { items: [], total: 0 };
 
-  const areas = office
-    ? await prospectingRepository.listOfficeAreas(tenantId)
-    : await prospectingRepository.listAreas(tenantId, userId);
-  if (!areas.length) return { items: [], total: 0, needsArea: true };
-  const states = areas.flatMap((area) => municipalitiesWithin(area.location, area.radiusKm).map(({ state }) => state));
-
   const { items, total } = await prospectingRepository.listExpert({
-    courts: courtsOfStates([...new Set(states)]),
+    courts: courtsOfAreas(areas),
     keys: [...new Set(people.flatMap(({ keys }) => keys))],
     since: daysBefore(dateInDisplayTz(new Date()), EXPERT_DAYS),
     page: query.page,
@@ -325,6 +355,7 @@ export const listExpert = async (tenantId: string, userId: string, query: ListEx
       id: doc.id,
       processNumber: doc.processNumber,
       court: doc.court,
+      courtType: courtTypeOf(doc.court),
       ...(doc.className ? { className: doc.className } : {}),
       day: doc.day,
       ...(doc.link ? { link: doc.link } : {}),
@@ -336,9 +367,9 @@ export const listExpert = async (tenantId: string, userId: string, query: ListEx
         name: person.name,
         role: expert.reserve ? 'reserve' : 'nominated',
         possibleHomonym:
-          !person.registration ||
+          !person.professionalRegistration ||
           !expert.registration ||
-          normalizeRegistration(expert.registration) !== person.registration,
+          !sameRegistration(person.professionalRegistration, expert.registration),
       })),
       impediment: impededNumbers.has(doc.processNumber),
       lawyers: doc.lawyers.map((lawyer) => ({
@@ -374,7 +405,8 @@ export const updateLead = async (tenantId: string, processNumber: string, input:
     throw new CustomError('request_conflict', 409);
   }
   if (lead?.status === 'discarded' && !input.status) throw new CustomError('request_conflict', 409);
-  if (input.userId && !(await authService.userIsActive(tenantId, input.userId))) {
+  // Only a new responsible must be active; keeping the current one (even if since deactivated) is fine.
+  if (input.userId && input.userId !== lead?.User && !(await authService.userIsActive(tenantId, input.userId))) {
     throw new CustomError('invalid_data', 400);
   }
   const changes: LeadChanges = { set: {}, unset: lead?.status === 'discarded' ? ['discardedAt'] : [] };

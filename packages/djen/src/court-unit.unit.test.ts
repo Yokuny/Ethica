@@ -28,8 +28,9 @@ const find = (state: BrazilianState, name: string) => {
 };
 
 describe('courtTypeOf', () => {
-  it('maps TRT to labor and TJ to civil', () => {
+  it('maps TRT to labor, TRF to federal and TJ to civil', () => {
     expect(courtTypeOf('TRT2')).toBe('labor');
+    expect(courtTypeOf('TRF4')).toBe('federal');
     expect(courtTypeOf('TJSP')).toBe('civil');
     expect(courtTypeOf('TJDFT')).toBe('civil');
   });

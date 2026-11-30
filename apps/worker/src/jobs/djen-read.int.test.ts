@@ -9,6 +9,7 @@ import {
   ProspectArea,
   ProspectProcess,
   syncWorkerIndexes,
+  User,
   WorkerJob,
 } from '@ethica/db';
 import { DjenBlockedError, type DjenClient, type DjenItem, type DjenPage, DjenRetryableError } from '@ethica/djen';
@@ -70,7 +71,7 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
   afterEach(async () => {
     sleeps.length = 0;
     await Promise.all(
-      [CourtDivision, DjenPublication, DjenReadDay, Lead, ProspectArea, ProspectProcess, WorkerJob].map((model) =>
+      [CourtDivision, DjenPublication, DjenReadDay, Lead, ProspectArea, ProspectProcess, User, WorkerJob].map((model) =>
         (model as typeof DjenReadDay).deleteMany({}),
       ),
     );
@@ -366,15 +367,36 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
 
     it('sem área não enfileira nada; com uma área em Florianópolis de 50 km, só TRT12 e TJSC', async () => {
       expect((await planDjenRead(now)).jobs).toBe(0);
-      await ProspectArea.create({
-        Tenant: newObjectId(),
-        User: newObjectId(),
-        ibgeCode: 4205407,
-        state: 'SC',
-        city: 'Florianópolis',
-        location: { lat: -27.5954, lng: -48.548 },
-        radiusKm: 50,
-      });
+      const area = (
+        User: ReturnType<typeof newObjectId>,
+        ibgeCode: number,
+        state: 'RJ' | 'SC',
+        city: string,
+        lat: number,
+        lng: number,
+      ) =>
+        ProspectArea.create({
+          Tenant: newObjectId(),
+          User,
+          ibgeCode,
+          state,
+          city,
+          location: { lat, lng },
+          radiusKm: 50,
+        });
+      const tenant = newObjectId();
+      const person = (active: boolean) =>
+        User.create({
+          name: 'Perita',
+          email: `djen-${active}@x.com`,
+          Tenant: tenant,
+          role: ['admin'],
+          practice: 'court_expert',
+          active,
+        });
+      // The area of an inactive person does not count.
+      await area((await person(false))._id, 3304557, 'RJ', 'Rio de Janeiro', -22.9068, -43.1729);
+      await area((await person(true))._id, 4205407, 'SC', 'Florianópolis', -27.5954, -48.548);
       await planDjenRead(now);
       expect(new Set((await planned()).map((key) => key.split(':')[0]))).toEqual(new Set(['TRT12', 'TJSC']));
     });

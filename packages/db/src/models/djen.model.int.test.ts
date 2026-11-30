@@ -102,8 +102,9 @@ describe('DJEN models', () => {
     await expect(Lead.create({ ...lead, processNumber: 'x', followUpOn: '30/11/2026' })).rejects.toThrow();
   });
 
-  it('indexes the expert keys, the organ and the division city', async () => {
+  it('indexes the expert keys, the organ, the division city and the lead process', async () => {
     await Promise.all([
+      Lead.createIndexes(),
       DjenPublication.createIndexes(),
       ProspectProcess.createIndexes(),
       CourtDivision.createIndexes(),
@@ -116,5 +117,6 @@ describe('DJEN models', () => {
     expect(await keysOf(ProspectProcess)).toContainEqual({ 'experts.keys': 1 });
     expect(await keysOf(ProspectProcess)).toContainEqual({ court: 1, orgId: 1 });
     expect(await keysOf(CourtDivision)).toContainEqual({ ibgeCode: 1 });
+    expect(await keysOf(Lead)).toContainEqual({ processNumber: 1 });
   });
 });

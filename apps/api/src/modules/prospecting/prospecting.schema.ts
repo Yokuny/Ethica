@@ -1,10 +1,12 @@
 import type {
   BrazilianState,
   CloseLead,
+  CourtType,
   CreateCase,
   LeadStatus,
   ProspectAreaInput,
   ProspectStage,
+  Side,
   Specialty,
   UpdateLead,
 } from '@ethica/contracts';
@@ -86,17 +88,18 @@ export const listAssistanceQuerySchema = z
   .strict();
 export type ListAssistanceQuery = z.infer<typeof listAssistanceQuerySchema>;
 
-type Side = 'plaintiff' | 'defendant';
+// The experts read in a process, to tell whether one of the office is the court's expert.
+export type NamedExpertsDoc = { processNumber: string; experts: { keys: string[]; registration?: string }[] };
 
-// What the repository filters by. `specialties` undefined = every specialty; an expert of the office named in the
-// process with the same registration takes it out of the list.
+// What the repository filters by. `specialties` undefined = every specialty; `excluded`: the processes where an
+// expert of the office is named with the same registration.
 export type AssistanceFilter = {
   divisionIds: string[];
   specialties?: Specialty[];
   hideUnconfirmed: boolean;
   status?: LeadStatus;
   today: string;
-  impediments: { keys: string[]; registration: RegExp }[];
+  excluded: string[];
   page: number;
   limit: number;
 };
@@ -122,6 +125,8 @@ export type AssistanceDoc = {
 export type AssistanceItem = {
   processNumber: string;
   court: string;
+  // By the court's acronym: the sides' labels and the service form.
+  courtType: CourtType;
   className?: string;
   // `distanceKm` is missing when the division has no location and its municipality is unknown.
   division: { id: string; name: string; city: string; state: BrazilianState; distanceKm?: number };
@@ -177,6 +182,8 @@ export type ExpertItem = {
   id: string;
   processNumber: string;
   court: string;
+  // By the court's acronym: the sides' labels and the service form.
+  courtType: CourtType;
   className?: string;
   day: string;
   link?: string;
