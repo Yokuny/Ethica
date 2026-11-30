@@ -23,7 +23,11 @@ import {
   updateCaseSchema,
 } from './schemas/case.schema.js';
 import { contactMessageSchema } from './schemas/contactMessage.schema.js';
-import { createCourtDivisionSchema, updateCourtDivisionSchema } from './schemas/court-division.schema.js';
+import {
+  courtDivisionNoteSchema,
+  createCourtDivisionSchema,
+  updateCourtDivisionSchema,
+} from './schemas/court-division.schema.js';
 import { createInviteSchema } from './schemas/createInvite.schema.js';
 import { calendarDateSchema, wallTimeSchema } from './schemas/date.schema.js';
 import {
@@ -140,6 +144,7 @@ export const schemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }> = 
   { name: 'templateSectionSchema', schema: templateSectionSchema },
   { name: 'moveSectionSchema', schema: moveSectionSchema },
   { name: 'createReportSchema', schema: createReportSchema },
+  { name: 'courtDivisionNoteSchema', schema: courtDivisionNoteSchema },
   { name: 'createCourtDivisionSchema', schema: createCourtDivisionSchema },
   { name: 'updateCourtDivisionSchema', schema: updateCourtDivisionSchema },
   { name: 'chooseReportSectionsSchema', schema: chooseReportSectionsSchema },

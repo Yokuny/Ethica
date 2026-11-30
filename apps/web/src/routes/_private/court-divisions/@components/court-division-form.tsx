@@ -53,7 +53,7 @@ export function CourtDivisionForm({ division, onClose }: { division?: CourtDivis
           <TextField control={control} name="virtualDesk" label={t('virtual_desk_link')} placeholder="https://" />
           <TextareaField
             control={control}
-            name="notes"
+            name="note"
             label={t('notes')}
             placeholder={t('court_division_notes_placeholder')}
           />

@@ -16,6 +16,7 @@ describe('schemaRegistry', () => {
         'reportLayoutSchema',
         'signatorySchema',
         'templateIdSchema',
+        'courtDivisionNoteSchema',
         'createCourtDivisionSchema',
         'updateCourtDivisionSchema',
         'updateAvatarSchema',

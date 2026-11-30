@@ -1,8 +1,7 @@
 import { z } from 'zod';
 import { COURTTYPES } from './case.schema.js';
 
-// Contact book of court divisions (varas) kept by the office (AD-151): it starts empty and grows on
-// screen or by spreadsheet. The court type reuses the case one (labor, civil, federal).
+// Court divisions (varas) shared by all offices (AD-151): grow on screen or by spreadsheet. The court type reuses the case one (labor, civil, federal).
 export const BRAZILIAN_STATES = [
   'AC',
   'AL',
@@ -63,8 +62,13 @@ const courtDivisionFields = z.object({
     .refine((value) => value === '' || /^https?:\/\/\S+$/i.test(value), 'link do balcão virtual inválido')
     .transform((value) => value || undefined)
     .optional(),
-  notes: optionalText(1000, 'observações inválidas'),
 });
+
+// The office's own note on a division; empty text removes it.
+export const courtDivisionNoteSchema = z
+  .object({ text: z.string().trim().max(1000, 'observações inválidas') })
+  .strict();
+export type CourtDivisionNote = z.infer<typeof courtDivisionNoteSchema>;
 
 export const createCourtDivisionSchema = courtDivisionFields.strict();
 export type CreateCourtDivision = z.infer<typeof createCourtDivisionSchema>;

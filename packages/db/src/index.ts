@@ -17,6 +17,8 @@ export type { CaseCourtSyncDocument } from './models/case-court-sync.model.js';
 export { CaseCourtSync } from './models/case-court-sync.model.js';
 export type { CourtDivisionDocument } from './models/court-division.model.js';
 export { COURT_DIVISION_COLLATION, CourtDivision } from './models/court-division.model.js';
+export type { CourtDivisionNoteDocument } from './models/court-division-note.model.js';
+export { CourtDivisionNote } from './models/court-division-note.model.js';
 export type { CourtProcessDocument } from './models/court-process.model.js';
 export { CourtProcess } from './models/court-process.model.js';
 export type { CourtSyncDayDocument } from './models/court-sync-day.model.js';
@@ -103,6 +105,7 @@ import { CalendarEntry } from './models/calendar-entry.model.js';
 import { Case } from './models/case.model.js';
 import { CaseCourtSync } from './models/case-court-sync.model.js';
 import { CourtDivision } from './models/court-division.model.js';
+import { CourtDivisionNote } from './models/court-division-note.model.js';
 import { CourtProcess } from './models/court-process.model.js';
 import { CourtSyncDay } from './models/court-sync-day.model.js';
 import { Inspection } from './models/inspection.model.js';
@@ -140,6 +143,7 @@ export const syncIndexes = async (): Promise<void> => {
     RetiredServiceOrder.createIndexes(),
     Party.createIndexes(),
     CourtDivision.createIndexes(),
+    CourtDivisionNote.createIndexes(),
     Notification.createIndexes(),
     Appointment.createIndexes(),
     CalendarEntry.createIndexes(),

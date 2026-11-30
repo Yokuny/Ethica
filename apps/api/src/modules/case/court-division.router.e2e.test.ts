@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import type { Role } from '@ethica/contracts';
 import type { TenantDocument } from '@ethica/db';
-import { CourtDivision, connect, disconnect, hashToken, Session, Tenant, User } from '@ethica/db';
+import { CourtDivision, CourtDivisionNote, connect, disconnect, hashToken, Session, Tenant, User } from '@ethica/db';
 import * as jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -54,11 +54,12 @@ const DIVISION = {
 describe('contatos das varas (VAR-01, VAR-02, AD-151)', () => {
   beforeAll(async () => {
     await connect(process.env.MONGODB_URI as string);
-    await CourtDivision.createIndexes();
+    await Promise.all([CourtDivision.createIndexes(), CourtDivisionNote.createIndexes()]);
   });
   afterEach(async () => {
     await Promise.all([
       CourtDivision.deleteMany({}),
+      CourtDivisionNote.deleteMany({}),
       Session.deleteMany({}),
       User.deleteMany({}),
       Tenant.deleteMany({}),
@@ -114,6 +115,66 @@ describe('contatos das varas (VAR-01, VAR-02, AD-151)', () => {
     expect(edited.body.data).not.toHaveProperty('email');
   });
 
+  it('vara criada por um escritório aparece para outro', async () => {
+    const a = await seedSession(['admin']);
+    const b = await seedSession(['admin']);
+    const created = await a.as(request(app).post('/court-divisions')).send(DIVISION).expect(201);
+    const listed = await b.as(request(app).get('/court-divisions?state=SP'));
+    expect(listed.body.data).toHaveLength(1);
+    expect(listed.body.data[0].id).toBe(created.body.data.id);
+    expect((await b.as(request(app).get('/court-divisions/cities?state=SP'))).body.data).toEqual(['São Paulo']);
+  });
+
+  it('a mesma vara de novo devolve 409', async () => {
+    const a = await seedSession(['admin']);
+    const b = await seedSession(['admin']);
+    await a.as(request(app).post('/court-divisions')).send(DIVISION).expect(201);
+    const again = await b.as(request(app).post('/court-divisions')).send(DIVISION);
+    expect(again.status).toBe(409);
+    expect(again.body.message).toBe('already_exists');
+  });
+
+  it('nota é só do escritório', async () => {
+    const a = await seedSession(['admin']);
+    const b = await seedSession(['admin']);
+    const created = await a.as(request(app).post('/court-divisions')).send(DIVISION).expect(201);
+    const id = created.body.data.id;
+    await a
+      .as(request(app).put(`/court-divisions/${id}/note`))
+      .send({ text: 'balcão às 13h' })
+      .expect(204);
+    expect((await a.as(request(app).get('/court-divisions?state=SP'))).body.data[0].note).toBe('balcão às 13h');
+    expect((await b.as(request(app).get('/court-divisions?state=SP'))).body.data[0]).not.toHaveProperty('note');
+    await a
+      .as(request(app).put(`/court-divisions/${id}/note`))
+      .send({ text: '' })
+      .expect(204);
+    expect((await a.as(request(app).get('/court-divisions?state=SP'))).body.data[0]).not.toHaveProperty('note');
+  });
+
+  it('nota de vara inexistente devolve 404', async () => {
+    const a = await seedSession(['admin']);
+    await a.as(request(app).put('/court-divisions/64b000000000000000000000/note')).send({ text: 'x' }).expect(404);
+  });
+
+  it('grava o município do IBGE', async () => {
+    const admin = await seedSession(['admin']);
+    const created = await admin.as(request(app).post('/court-divisions')).send(DIVISION).expect(201);
+    expect(created.body.data.ibgeCode).toBe(3550308);
+    expect(created.body.data.location.lat).toBeTypeOf('number');
+    expect(created.body.data.location.lng).toBeTypeOf('number');
+    const unknown = await admin
+      .as(request(app).post('/court-divisions'))
+      .send({ ...DIVISION, name: 'Outra', city: 'Cidade Inexistente' })
+      .expect(201);
+    expect(unknown.body.data).not.toHaveProperty('ibgeCode');
+    expect(unknown.body.data).not.toHaveProperty('location');
+    const moved = await admin
+      .as(request(app).patch(`/court-divisions/${created.body.data.id}`))
+      .send({ city: 'Campinas' });
+    expect(moved.body.data.ibgeCode).toBe(3509502);
+  });
+
   it('não exclui vara', async () => {
     const admin = await seedSession(['admin']);
     const created = await admin.as(request(app).post('/court-divisions')).send(DIVISION).expect(201);
@@ -145,5 +206,17 @@ describe('contatos das varas (VAR-01, VAR-02, AD-151)', () => {
       .send('vara;cidade\nX;Y');
     expect(header.status).toBe(400);
     expect(header.body.message).toBe('csv_invalid_header');
+  });
+
+  it('CSV: observacoes vira a nota de quem importou', async () => {
+    const a = await seedSession(['admin']);
+    const b = await seedSession(['admin']);
+    const csv = [
+      'justica;vara;uf;cidade;observacoes',
+      'trabalho;1ª Vara do Trabalho de Santos;SP;Santos;fecha às 17h',
+    ].join('\n');
+    await a.as(request(app).post('/court-divisions/import')).set('Content-Type', 'text/csv').send(csv).expect(200);
+    expect((await a.as(request(app).get('/court-divisions?state=SP'))).body.data[0].note).toBe('fecha às 17h');
+    expect((await b.as(request(app).get('/court-divisions?state=SP'))).body.data[0]).not.toHaveProperty('note');
   });
 });

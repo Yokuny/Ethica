@@ -9,6 +9,7 @@ import * as courtDivisionController from './court-division.controller.js';
 import {
   courtDivisionCitiesQuerySchema,
   courtDivisionIdParamSchema,
+  courtDivisionNoteSchema,
   createCourtDivisionSchema,
   listCourtDivisionsQuerySchema,
   updateCourtDivisionSchema,
@@ -55,6 +56,14 @@ export const createCourtDivisionRouter = (deps: CaseRouterDeps): Router => {
     byId,
     validBody(updateCourtDivisionSchema),
     courtDivisionController.updateCourtDivision,
+  );
+  router.put(
+    '/:id/note',
+    ...guard,
+    can('court_divisions', 'update'),
+    byId,
+    validBody(courtDivisionNoteSchema),
+    courtDivisionController.saveNote,
   );
   return router;
 };

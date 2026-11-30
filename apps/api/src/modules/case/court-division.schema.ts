@@ -2,6 +2,7 @@ import type {
   ApiMessageKey,
   BrazilianState,
   CourtDivisionCsvColumn,
+  CourtDivisionNote,
   CourtType,
   CreateCourtDivision,
   UpdateCourtDivision,
@@ -9,6 +10,7 @@ import type {
 import {
   BRAZILIAN_STATES,
   COURTTYPES,
+  courtDivisionNoteSchema,
   createCourtDivisionSchema,
   idSchema,
   queryListSchema,
@@ -16,8 +18,8 @@ import {
 } from '@ethica/contracts';
 import { z } from 'zod';
 
-export type { CreateCourtDivision, UpdateCourtDivision };
-export { createCourtDivisionSchema, updateCourtDivisionSchema };
+export type { CourtDivisionNote, CreateCourtDivision, UpdateCourtDivision };
+export { courtDivisionNoteSchema, createCourtDivisionSchema, updateCourtDivisionSchema };
 
 export const courtDivisionIdParamSchema = z.object({ id: idSchema }).strict();
 
@@ -46,7 +48,10 @@ export type CourtDivisionRecord = {
   phones?: string;
   email?: string;
   virtualDesk?: string;
-  notes?: string;
+  ibgeCode?: number;
+  location?: { lat: number; lng: number };
+  // The reading office's own note, absent when it has none.
+  note?: string;
   createdAt: Date;
   updatedAt: Date;
 };

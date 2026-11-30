@@ -13,16 +13,21 @@ export const listCourtDivisions = async (req: Request, res: Response): Promise<v
 
 export const listCities = async (req: Request, res: Response): Promise<void> => {
   const states = req.query.state as unknown as string[];
-  res.json(respObj({ data: await courtDivisionService.listCities(tenantOf(req), states) }));
+  res.json(respObj({ data: await courtDivisionService.listCities(states) }));
 };
 
 export const createCourtDivision = async (req: Request, res: Response): Promise<void> => {
-  const data = await courtDivisionService.createCourtDivision(tenantOf(req), req.body);
+  const data = await courtDivisionService.createCourtDivision(req.body);
   res.status(201).json(respObj({ data, message: 'created_successfully' }));
 };
 
 export const updateCourtDivision = async (req: Request, res: Response): Promise<void> => {
-  res.json(respObj({ data: await courtDivisionService.updateCourtDivision(tenantOf(req), id(req), req.body) }));
+  res.json(respObj({ data: await courtDivisionService.updateCourtDivision(id(req), req.body) }));
+};
+
+export const saveNote = async (req: Request, res: Response): Promise<void> => {
+  await courtDivisionService.saveNote(tenantOf(req), id(req), req.body.text);
+  res.status(204).end();
 };
 
 export const importCsv = async (req: Request, res: Response): Promise<void> => {

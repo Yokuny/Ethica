@@ -7,7 +7,7 @@ import type {
 } from '@ethica/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
-import { get, patch, post, sendFile } from '../lib/api/client.api.js';
+import { get, patch, post, put, sendFile } from '../lib/api/client.api.js';
 import { t } from '../lib/helpers/translate.helper.js';
 
 // Mirrors CourtDivisionRecord of apps/api/src/modules/case/court-division.schema.ts (AD-151).
@@ -22,7 +22,9 @@ export type CourtDivisionRecord = {
   phones?: string;
   email?: string;
   virtualDesk?: string;
-  notes?: string;
+  ibgeCode?: number;
+  location?: { lat: number; lng: number };
+  note?: string;
   createdAt: string;
   updatedAt: string;
 };
@@ -84,6 +86,17 @@ export const updateCourtDivisionMutation = (
 ): UseMutationOptions<CourtDivisionRecord, Error, { id: string; data: UpdateCourtDivision }> => ({
   mutationFn: async ({ id, data }) =>
     unwrap(await patch<CourtDivisionRecord>(`/court-divisions/${id}`, data), 'save_error'),
+  onSuccess: () => refresh(queryClient),
+});
+
+// The office's own note; empty text removes it.
+export const saveCourtDivisionNoteMutation = (
+  queryClient: QueryClient,
+): UseMutationOptions<void, Error, { id: string; text: string }> => ({
+  mutationFn: async ({ id, text }) => {
+    const res = await put<never>(`/court-divisions/${id}/note`, { text });
+    if (!res.success) throw new Error(res.message ?? t('save_error'));
+  },
   onSuccess: () => refresh(queryClient),
 });
 

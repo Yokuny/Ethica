@@ -30,7 +30,7 @@ export function CourtDivisionContacts({ division }: { division: CourtDivisionRec
         ),
       },
       division.address && { key: 'address', icon: <MapPin />, content: division.address },
-      division.notes && { key: 'notes', icon: <StickyNote />, content: division.notes },
+      division.note && { key: 'note', icon: <StickyNote />, content: division.note },
     ] as Array<Row | '' | undefined>
   ).filter((row): row is Row => Boolean(row));
 

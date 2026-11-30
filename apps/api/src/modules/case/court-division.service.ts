@@ -4,6 +4,7 @@ import {
   COURT_TYPE_CSV,
   type CourtDivisionCsvColumn,
   CSV_IMPORT_MAX_ROWS,
+  courtDivisionNoteSchema,
   createCourtDivisionSchema,
 } from '@ethica/contracts';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
@@ -20,13 +21,10 @@ import { parseCsv } from './import.service.js';
 const isDuplicateKey = (e: unknown): boolean =>
   typeof e === 'object' && e !== null && 'code' in e && (e as { code: unknown }).code === 11000;
 
-// The same division in the same city (case and accents ignored) is registered once (AD-151).
-export const createCourtDivision = async (
-  tenantId: string,
-  data: CreateCourtDivision,
-): Promise<CourtDivisionRecord> => {
+// The same division in the same city (case and accents ignored) is registered once for all offices (AD-151).
+export const createCourtDivision = async (data: CreateCourtDivision): Promise<CourtDivisionRecord> => {
   try {
-    return await courtDivisionRepository.create(tenantId, data);
+    return await courtDivisionRepository.create(data);
   } catch (e) {
     if (isDuplicateKey(e)) throw new CustomError('already_exists', 409);
     throw e;
@@ -36,15 +34,16 @@ export const createCourtDivision = async (
 export const listCourtDivisions = (tenantId: string, query: ListCourtDivisionsQuery) =>
   courtDivisionRepository.list(tenantId, query);
 
-export const listCities = (tenantId: string, states: string[]) => courtDivisionRepository.cities(tenantId, states);
+export const listCities = (states: string[]) => courtDivisionRepository.cities(states);
 
-export const updateCourtDivision = async (
-  tenantId: string,
-  id: string,
-  data: UpdateCourtDivision,
-): Promise<CourtDivisionRecord> => {
+export const saveNote = async (tenantId: string, id: string, text: string): Promise<void> => {
+  if (!(await courtDivisionRepository.exists(id))) throw new CustomError('not_found', 404);
+  await courtDivisionRepository.saveNote(tenantId, id, text);
+};
+
+export const updateCourtDivision = async (id: string, data: UpdateCourtDivision): Promise<CourtDivisionRecord> => {
   try {
-    const updated = await courtDivisionRepository.update(tenantId, id, data);
+    const updated = await courtDivisionRepository.update(id, data);
     if (!updated) throw new CustomError('not_found', 404);
     return updated;
   } catch (e) {
@@ -64,7 +63,7 @@ const COLUMN_OF: Record<string, CourtDivisionCsvColumn> = {
   phones: 'telefones',
   email: 'email',
   virtualDesk: 'balcao_virtual',
-  notes: 'observacoes',
+  note: 'observacoes',
 };
 
 // VAR-02: same rules as the case spreadsheet (AD-118): `;` separator, report by line.
@@ -92,15 +91,16 @@ export const importCsv = async (tenantId: string, text: string): Promise<CourtDi
       phones: get('telefones'),
       email: get('email'),
       virtualDesk: get('balcao_virtual'),
-      notes: get('observacoes'),
     });
-    if (!parsed.success) {
-      const field = String(parsed.error.issues[0]?.path[0] ?? '');
+    const note = courtDivisionNoteSchema.safeParse({ text: get('observacoes') });
+    if (!parsed.success || !note.success) {
+      const field = parsed.success ? 'note' : String(parsed.error.issues[0]?.path[0] ?? '');
       result.rejected.push({ line, column: COLUMN_OF[field], reason: 'invalid_data' satisfies ApiMessageKey });
       continue;
     }
     try {
-      await courtDivisionRepository.create(tenantId, parsed.data);
+      const created = await courtDivisionRepository.create(parsed.data);
+      if (note.data.text) await courtDivisionRepository.saveNote(tenantId, created.id, note.data.text);
       result.created++;
     } catch (e) {
       if (!isDuplicateKey(e)) throw e;
