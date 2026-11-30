@@ -234,6 +234,32 @@ describe('contatos das varas (VAR-01, VAR-02, AD-151)', () => {
     expect((await a.as(request(app).get('/court-divisions?state=SP'))).body.data[0].note).toBe('fecha às 17h');
     expect((await b.as(request(app).get('/court-divisions?state=SP'))).body.data[0]).not.toHaveProperty('note');
   });
+
+  it('CSV: observacoes de vara já cadastrada vira a nota de quem importou, sem trocar a que ele já tem', async () => {
+    const a = await seedSession(['admin']);
+    const b = await seedSession(['admin']);
+    const created = await a.as(request(app).post('/court-divisions')).send(DIVISION).expect(201);
+    await a
+      .as(request(app).put(`/court-divisions/${created.body.data.id}/note`))
+      .send({ text: 'nota de A' })
+      .expect(204);
+    const csv = (note: string) =>
+      ['justica;vara;uf;cidade;observacoes', `trabalho;1ª VARA DO TRABALHO DE SAO PAULO;SP;sao paulo;${note}`].join(
+        '\n',
+      );
+    for (const [who, note] of [
+      [a, 'outra de A'],
+      [b, 'nota de B'],
+    ] as const) {
+      const result = await who
+        .as(request(app).post('/court-divisions/import'))
+        .set('Content-Type', 'text/csv')
+        .send(csv(note));
+      expect(result.body.data.skipped).toEqual([{ line: 2, name: '1ª VARA DO TRABALHO DE SAO PAULO' }]);
+    }
+    expect((await a.as(request(app).get('/court-divisions?state=SP'))).body.data[0].note).toBe('nota de A');
+    expect((await b.as(request(app).get('/court-divisions?state=SP'))).body.data[0].note).toBe('nota de B');
+  });
   describe('sugestões com votos (AD-321)', () => {
     const setup = async () => {
       const a = await seedSession(['admin']);
@@ -314,12 +340,44 @@ describe('contatos das varas (VAR-01, VAR-02, AD-151)', () => {
       }
       const after = (await suggestionsOf(b, id)).find((item) => item.id === old.id) as Suggestion;
       expect(after).toMatchObject({ votes: 1, score: 1, myVote: true });
-      // A suggesting the same value again (other case) is the same suggestion with A's vote, not a new one.
+      // A going back to the old value votes on that suggestion instead of adding a new one.
       await a
         .as(request(app).patch(`/court-divisions/${id}`))
         .send({ phones: '(11) 3000-0000' })
         .expect(200);
       expect(await suggestionsOf(b, id)).toHaveLength(2);
+    });
+
+    it('escritório que volta ao valor anterior tira o voto do que tinha sugerido', async () => {
+      const { a, b, id } = await setup();
+      await a
+        .as(request(app).patch(`/court-divisions/${id}`))
+        .send({ phones: '(11) 4000-0000' })
+        .expect(200);
+      const back = await a.as(request(app).patch(`/court-divisions/${id}`)).send({ phones: '(11) 3000-0000' });
+      expect(back.body.data.phones).toBe('(11) 3000-0000');
+      const scores = (await suggestionsOf(b, id)).map(({ value, score }) => ({ value, score }));
+      expect(scores).toEqual([
+        { value: '(11) 3000-0000', score: 1 },
+        { value: '(11) 4000-0000', score: 0 },
+      ]);
+    });
+
+    it('nome sugerido de novo com outra grafia é a mesma sugestão', async () => {
+      const { a, b, c, id } = await setup();
+      await a
+        .as(request(app).patch(`/court-divisions/${id}`))
+        .send({ name: 'Vara Única de São Paulo' })
+        .expect(200);
+      await b
+        .as(request(app).patch(`/court-divisions/${id}`))
+        .send({ name: 'Vara Velha' })
+        .expect(200);
+      const merged = await c.as(request(app).patch(`/court-divisions/${id}`)).send({ name: 'VARA UNICA DE SAO PAULO' });
+      expect(merged.body.data.name).toBe('Vara Única de São Paulo');
+      const names = (await suggestionsOf(c, id)).filter((item) => item.field === 'name');
+      expect(names).toHaveLength(3);
+      expect(names[0]).toMatchObject({ value: 'Vara Única de São Paulo', score: 2, myVote: true });
     });
 
     it('vota só em sugestão da própria vara; estado e esfera não são sugeríveis', async () => {

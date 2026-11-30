@@ -92,7 +92,8 @@ const applySuggestions = async (
 };
 
 // A change is a suggestion with the office's correct vote and applies at once. The first change of a field keeps the
-// value that was there as a system suggestion, dated with the division, so wrong votes can bring it back.
+// value that was there as a system suggestion, dated with the division, so wrong votes can bring it back. An office
+// backs one value per field: its correct votes on the other values of the field are removed.
 export const suggestCourtDivision = async (
   tenantId: string,
   id: string,
@@ -107,6 +108,10 @@ export const suggestCourtDivision = async (
   for (const { field, value } of changes) {
     if (!suggestions.some((item) => item.field === field)) {
       suggestions.push({ field, value: division[field] ?? '', votes: [], createdAt: division.createdAt });
+    }
+    for (const item of suggestions) {
+      if (item.field === field && !sameValue(item.value, value))
+        item.votes = item.votes.filter((vote) => vote.Tenant !== tenantId || !vote.correct);
     }
     const same = suggestions.find((item) => item.field === field && sameValue(item.value, value));
     if (same) same.votes = castVote(same.votes, tenantId, true);
@@ -205,7 +210,11 @@ export const importCsv = async (tenantId: string, text: string): Promise<CourtDi
       result.created++;
     } catch (e) {
       if (!isDuplicateKey(e)) throw e;
-      result.skipped.push({ line, name: parsed.data.name });
+      // Already registered: the importer's note goes there unless the office already has one.
+      const { state, city, name } = parsed.data;
+      const existing = note.data.text ? await courtDivisionRepository.findIdByKey(state, city, name) : null;
+      if (existing) await courtDivisionRepository.addNote(tenantId, existing, note.data.text);
+      result.skipped.push({ line, name });
     }
   }
   return result;

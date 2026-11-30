@@ -73,13 +73,13 @@ export const PROFILE_PERMISSIONS: Record<Exclude<Role, 'admin'>, Permissions> = 
   },
 };
 
-// A matrix saved before a module lost an action may still carry it: drop it instead of migrating.
+// A matrix saved before a module or an action was removed may still carry it: drop it instead of migrating.
 const dropMissingActions = (permissions: Permissions): Permissions =>
   Object.fromEntries(
-    Object.entries(permissions).map(([module, actions]) => [
-      module,
-      actions.filter((action) => PERMISSION_MODULE_ACTIONS[module as PermissionModule].includes(action)),
-    ]),
+    PERMISSION_MODULES.flatMap((module) => {
+      const actions = permissions[module];
+      return actions ? [[module, actions.filter((action) => PERMISSION_MODULE_ACTIONS[module].includes(action))]] : [];
+    }),
   );
 
 // Admin has everything; the others use the saved matrix or, without it, the role preset.

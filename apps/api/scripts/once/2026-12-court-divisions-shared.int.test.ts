@@ -122,8 +122,16 @@ describe('2026-12-court-divisions-shared', () => {
     });
   });
 
+  it('apply refuses while groups disagree on courtType, unless they are accepted', async () => {
+    const before = await snapshot();
+    await expect(mergeCourtDivisions(true)).rejects.toThrow(
+      /--accept-court-type-conflicts[\s\S]*1ª Vara do Trabalho — São Paulo\/SP: labor, civil \(fica labor\)/,
+    );
+    expect(await snapshot()).toEqual(before);
+  });
+
   it('apply merges into one shared division, then a second run changes nothing', async () => {
-    await mergeCourtDivisions(true);
+    await mergeCourtDivisions(true, true);
     const { divisions, notes, suggestions } = raw();
 
     const merged = await divisions.findOne({ createdAt: day(1) });
@@ -164,7 +172,7 @@ describe('2026-12-court-divisions-shared', () => {
     expect(keys).not.toContainEqual({ Tenant: 1, state: 1, city: 1, name: 1 });
 
     const afterFirst = await snapshot();
-    const again = await mergeCourtDivisions(true);
+    const again = await mergeCourtDivisions(true, true);
     expect(again.changes).toBe(0);
     expect(await snapshot()).toEqual(afterFirst);
   });

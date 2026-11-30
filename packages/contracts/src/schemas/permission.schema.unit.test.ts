@@ -51,6 +51,11 @@ describe('matriz de permissões (AD-137)', () => {
     expect(permissions.court_divisions).toEqual(['view']);
   });
 
+  it('matriz gravada com módulo que não existe mais perde o módulo', () => {
+    const permissions = effectivePermissions(['operator'], { prospecting: ['view'], agenda: ['view'] } as never);
+    expect(permissions).toEqual({ agenda: ['view'] });
+  });
+
   it('recusa ação sem ver, ação repetida e módulo desconhecido', () => {
     expect(permissionsSchema.safeParse({ expert_cases: ['create'] }).success).toBe(false);
     expect(permissionsSchema.safeParse({ expert_cases: ['view', 'view'] }).success).toBe(false);

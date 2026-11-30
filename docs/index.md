@@ -103,6 +103,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-325** (2026-11-30, active) — Nas sugestões da vara (AD-321), um escritório apoia um valor por campo: ao sugerir um valor, os votos "correto" dele nos outros valores do m
 - **AD-324** (2026-11-30, active) — Toda a hospedagem (API, web, worker) migra para a Hosteg, no Brasil, em vez de um servidor à parte só para o DJEN.
 - **AD-323** (2026-11-30, active) — A leitura do DJEN é uma só para todos os escritórios: o worker lê às 04:00 o dia anterior dos tribunais que tocam a área de alguém, grava pu
 - **AD-322** (2026-11-30, active) — Toda pessoa tem uma atuação obrigatória: perito, assistente técnico, ambos ou não atua como técnico. É escolhida no cadastro do escritório e
@@ -112,7 +113,6 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 - **AD-318** (2026-11-28, active) — A sugestão da automação é vista no próprio campo (supersede o popover do D7 da `sugestoes-datajud` e a forma da SGD-01.4). O botão de borda
 - **AD-317** (2026-11-28, active) — As células da faixa `RecordStats variant="band"` (Início, Serviços, Dashboard, Automação processual) dividem quatro linhas por `subgrid` (ró
 - **AD-316** (2026-11-28, active) — O módulo se chama Automação processual para o usuário, no lugar de "Acompanhamento processual" (AD-315): mesmas chaves (`automation_offer_ti
-- **AD-315** (2026-11-28, active; o nome "Acompanhamento processual" superseded by AD-316) — O usuário não lê "Datajud" em lugar nenhum: o módulo se chama Acompanhamento processual na tela, no menu, no tour, nos planos e no e-mail de
 
 ## Outros documentos
 

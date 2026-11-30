@@ -5,7 +5,7 @@ descricao: Base de varas compartilhada por todos os escritórios, com nota próp
 data: 2026-11-01
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
-decisoes: [AD-054, AD-118, AD-134, AD-137, AD-151, AD-193, AD-321]
+decisoes: [AD-054, AD-118, AD-134, AD-137, AD-151, AD-193, AD-321, AD-325]
 spec: [.specs/features/contatos-varas]
 ---
 
@@ -19,8 +19,8 @@ spec: [.specs/features/contatos-varas]
 ## O que foi feito
 
 - **Varas** (menu Trabalho, `/court-divisions`): base única das varas do trabalho, cíveis e federais, compartilhada por todos os escritórios (cidade e coordenadas pelo IBGE), com filtro por UF, cidade e justiça e busca pelo nome. Telefone, e-mail e balcão virtual abrem direto.
-- Cadastro e edição em diálogo (ninguém exclui vara; a observação é a nota própria do escritório, que só ele vê) e **importação de planilha** (modelo para baixar; vara já cadastrada na mesma cidade é ignorada; linha inválida é recusada com a coluna).
-- **Contato da vara no detalhe da perícia** quando a comarca é uma cidade cadastrada e o nome da vara cadastrada contém a vara da perícia.
+- Cadastro e edição em diálogo (ninguém exclui vara; a observação é a nota própria do escritório, que só ele vê) e **importação de planilha** (modelo para baixar; vara já cadastrada na mesma cidade é ignorada, mas a observação vira a nota de quem importou se ele ainda não tem nota nela; linha inválida é recusada com a coluna).
+- **Contato da vara no detalhe da perícia** quando a comarca é uma cidade cadastrada da mesma esfera do serviço e o nome da vara cadastrada contém a vara da perícia.
 - Permissão própria na matriz (`court_divisions`): admin e gestor editam, operador consulta.
 
 ## Por que
@@ -57,17 +57,20 @@ pnpm run check && (cd apps/web && pnpm run build)
 ## Pendências
 
 - [ ] Membro com matriz de permissões já salva antes desta feature não vê "Varas" até o admin liberar em Usuários → Permissões (o seed de demonstração já vem com o acesso).
-- [ ] Usuário: rodar a fusão em produção pela sequência do cabeçalho de `apps/api/scripts/once/2026-12-court-divisions-shared.ts` (dry-run, conferir, parar a API antiga, `--apply`, só então o deploy). O usuário comum de produção não lê `court_divisions` e a conexão de admin precisa da permissão dele. O código novo **não** pode subir antes do `--apply`: o índice único novo falha com duplicatas.
+- [ ] Usuário: rodar a fusão em produção pela sequência do cabeçalho de `apps/api/scripts/once/2026-12-court-divisions-shared.ts` (dry-run, conferir, parar a API antiga, `--apply`, só então o deploy). O `--apply` recusa enquanto houver grupo com esfera diferente: corrigir à mão ou rodar com `--accept-court-type-conflicts` (fica a esfera da mais antiga). O usuário comum de produção não lê `court_divisions` e a conexão de admin precisa da permissão dele. O código novo **não** pode subir antes do `--apply`: o índice único novo falha com duplicatas.
 - [ ] Usuário: conferência visual de `/court-divisions` no navegador (criar, sugerir, votar, nota); não feita (o login local pede o código do e-mail do log da API).
 - [ ] Voto concorrente pode se perder (lê e regrava a lista de votos) e a gravação da sugestão e do vencedor não é atômica; adiado, risco baixo.
 - [ ] Base inicial de varas: vem da carga dos órgãos pelo DJEN (`prospeccao-djen`, etapa 3), no lugar da planilha dos TRTs.
+- [ ] A lista devolve no máximo 500 varas e a busca pelo nome é no navegador; com a carga do DJEN, a busca precisa ir para o servidor (etapa 3).
 
 ## Histórico
+
+- 2026-11-30 — Revisão final da etapa 1: matriz de permissões gravada com módulo que não existe mais perde o módulo em vez de derrubar a sessão (`effectivePermissions`, `packages/contracts/src/schemas/permission.schema.ts`); um escritório apoia um valor por campo (AD-325), então sugerir um valor tira o voto "correto" dele dos outros valores do campo (voltar ao valor anterior volta de fato); a planilha grava a `observacoes` de vara já cadastrada como nota de quem importou se ele ainda não tem nota lá; a fusão recusa o `--apply` com grupos de esfera diferente sem `--accept-court-type-conflicts`; o contato da vara no detalhe do serviço filtra também pela esfera, porque o serviço não tem UF.
 
 - 2026-11-30 — Etapa 1 da `prospeccao-djen` concluída no código: municípios do IBGE com coordenadas (`packages/db`), vara e nota compartilhadas, sugestões com votos, tela e script de fusão das varas dos escritórios (dry-run por padrão, `--apply`). A permissão passa a ter ações por módulo (vara sem excluir). Falta rodar a fusão em produção (Pendências). Plano arquivado em `.specs/features/prospeccao-djen/plans/2026-11-30-varas-compartilhadas.md`.
 - 2026-11-30 — AD-321, tela: a tabela de varas não tem mais excluir; a linha abre as sugestões da vara (valor, "Confirmado por N escritórios", botões correto/errado para quem pode atualizar). "Sugerir alteração" reaproveita o formulário e envia só os campos que mudaram, com esfera e UF só leitura; a "Nota do escritório" tem ação e janela próprias (`court-division-note-dialog.tsx`), salva à parte, e some do cadastro. Componente em `apps/web/src/routes/_private/court-divisions/@components/court-division-suggestions.tsx`.
 - 2026-11-30 — AD-321: editar a vara vira **sugestão com votos** (`CourtDivisionSuggestion`). O `PATCH /court-divisions/:id` aceita só os campos sugeríveis (`COURT_DIVISION_SUGGESTION_FIELDS` em `packages/contracts/src/schemas/court-division.schema.ts`; esfera e UF ficam fixas) e vale na hora; a primeira mudança de um campo guarda o valor anterior como sugestão de sistema. `GET /court-divisions/:id/suggestions` lista com pontuação, número de votos e o voto do escritório; `PUT /court-divisions/:id/suggestions/:suggestionId/vote` registra um voto por escritório (o último vale). Vence a maior pontuação (corretos − errados), no empate a mais recente, e o vencedor é gravado na vara; nome ou cidade que repetiria outra vara devolve 409 sem gravar nada. A tela de sugestões veio na entrada acima; o formulário de edição deixa de enviar esfera e UF.
-- 2026-11-30 — AD-321 (supera a AD-151): a vara é uma só para todos os escritórios (sem `Tenant`), com município e coordenadas do IBGE (`ibgeCode`, `location`) e `djenOrgIds`; a observação vira nota própria de cada escritório (`CourtDivisionNote`, `PUT /court-divisions/:id/note`, lida só por quem a gravou; a coluna `observacoes` do CSV é a nota de quem importou). Exclusão de vara removida. O `PATCH` segue como edição direta até virar sugestão. Migração dos dados em produção fica para o script da etapa 1 do plano `prospeccao-djen`.
+- 2026-11-30 — AD-321 (supera a AD-151): a vara é uma só para todos os escritórios (sem `Tenant`), com município e coordenadas do IBGE (`ibgeCode`, `location`) e `djenOrgIds`; a observação vira nota própria de cada escritório (`CourtDivisionNote`, `PUT /court-divisions/:id/note`, lida só por quem a gravou; a coluna `observacoes` do CSV é a nota de quem importou, também na vara já cadastrada quando o escritório ainda não tem nota nela, sem trocar a que ele tem). Exclusão de vara removida. O `PATCH` segue como edição direta até virar sugestão. Migração dos dados em produção fica para o script da etapa 1 do plano `prospeccao-djen`.
 - 2026-11-22 — A lista de varas vira tabela no padrão das outras listagens (vara, local e contato, menu ⋮ com editar e excluir, linha abre a edição); sai o cartão `court-division-card.tsx`. Sem paginação: a API devolve a lista filtrada inteira.
 - 2026-11-05 — Varas no padrão de lista: busca pelo nome e "Filtros" (UF, cidade, esfera) na barra do `DataTable` (AD-193).
 - 2026-11-03 — A seção passa a "Varas e comarcas"; base pronta dos 24 TRTs pedida pela perita e pendente em `rotina-servico` (RSV-05).

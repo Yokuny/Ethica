@@ -94,7 +94,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Revisar os textos das fases (`fase-servico`) e os textos-base do laudo e da biblioteca NR-15/NR-16 (`laudo-montagem`, `laudos`, `novo-laudo`)
 - [ ] Testar a leitura com atas e processos reais de outros tribunais — `importacao-processos`, `laudo-montagem`
 - [ ] Assinar o feed num Google Agenda de verdade — `prazos-recebimentos`
-- [ ] Usuário: rodar em produção o script de fusão das varas (`apps/api/scripts/once/2026-12-court-divisions-shared.ts`: dry-run, conferir, parar a API antiga, `--apply`, depois o deploy); o código novo não sobe antes do `--apply` — `contatos-varas`
+- [ ] Usuário: rodar em produção o script de fusão das varas (`apps/api/scripts/once/2026-12-court-divisions-shared.ts`: dry-run, conferir, parar a API antiga, `--apply`, depois o deploy); o código novo não sobe antes do `--apply`, e o `--apply` recusa enquanto houver grupo com esfera diferente (corrigir à mão ou rodar com `--accept-court-type-conflicts`) — `contatos-varas`
 - [ ] Conferir no navegador `/court-divisions` (criar, sugerir, votar, nota do escritório) — `contatos-varas`
 - [ ] Voto concorrente em sugestão de vara pode se perder e a gravação sugestão + vencedor não é atômica (baixo risco) — `contatos-varas`
 - [ ] Conferir no navegador a lista e o detalhe de Serviços após a AD-238 (linha da OS, tabela em uma linha, "Não preenchido") — `servicos`
@@ -130,8 +130,11 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Confirmar a busca de endereço no formato novo quando o OpenStreetMap voltar a aceitar (AD-214) — `custo-deslocamento`
 - [ ] Investigar o estouro de tempo esporádico dos testes de tela — `fundacao-ethica`
 - [ ] Filtro de categoria na lista de lançamentos, para as categorias do Dashboard abrirem os lançamentos (AD-253) — `dashboard`
+- [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-11-30 — Revisão final das varas compartilhadas: matriz de permissões gravada com módulo que não existe mais não derruba a sessão; escritório que volta a um valor da vara tira o voto do que tinha sugerido; planilha grava a nota de quem importa na vara já cadastrada; a fusão recusa o `--apply` com esfera divergente sem `--accept-court-type-conflicts`; contato da vara no serviço filtra pela esfera — `contatos-varas`
 
 - [x] 2026-11-28 — Toda lista de itens em tabela (`DataTable`), como o Mapa do campo; `ItemGroup` e as linhas-cartão saem do código e dos padrões (AD-319) — `gestao-escritorio`
 - [x] 2026-11-28 — Botão de sugestão leva ao campo e mostra nele o valor novo com Rejeitar/Aprovar, no detalhe do serviço e do lançamento (AD-318) — `sugestoes-datajud`

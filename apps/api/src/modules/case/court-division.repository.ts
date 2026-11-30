@@ -152,6 +152,16 @@ export const saveSuggestions = async (id: string, items: CourtDivisionSuggestion
     );
   });
 
+// Division with this state, city and name (case and accents ignored).
+export const findIdByKey = async (state: BrazilianState, city: string, name: string): Promise<string | null> =>
+  withDbTiming('courtDivision.findIdByKey', async () => {
+    const doc = await CourtDivision.findOne({ state, city, name })
+      .collation(COURT_DIVISION_COLLATION)
+      .select('_id')
+      .lean();
+    return doc ? doc._id.toString() : null;
+  });
+
 export const exists = async (id: string): Promise<boolean> =>
   withDbTiming('courtDivision.exists', async () => (await CourtDivision.exists({ _id: id })) !== null);
 
@@ -161,4 +171,14 @@ export const saveNote = async (tenantId: string, id: string, text: string): Prom
     const filter = tenantScoped({ Tenant: tenantId, CourtDivision: id });
     if (!text) await CourtDivisionNote.deleteOne(filter);
     else await CourtDivisionNote.updateOne(filter, { $set: { text } }, { upsert: true });
+  });
+
+// Saves the office's note only where it has none.
+export const addNote = async (tenantId: string, id: string, text: string): Promise<void> =>
+  withDbTiming('courtDivision.addNote', async () => {
+    await CourtDivisionNote.updateOne(
+      tenantScoped({ Tenant: tenantId, CourtDivision: id }),
+      { $setOnInsert: { text } },
+      { upsert: true },
+    );
   });

@@ -17,10 +17,14 @@ const normalize = (text: string) =>
 
 // VAR-03: contact of the case division when the district is a registered city and the registered name
 // contains the case division ("1ª Vara do Trabalho" finds "1ª Vara do Trabalho de Campinas", not the 11ª).
+// Cases have no state: the case's courtType keeps a homonym city of another court out.
 export function CaseCourtDivision({ legalCase }: { legalCase: CaseRecord }) {
-  const { division, district } = legalCase;
+  const { division, district, courtType } = legalCase;
   const query = useQuery({
-    ...courtDivisionsQuery({ city: district ? [district] : undefined }),
+    ...courtDivisionsQuery({
+      city: district ? [district] : undefined,
+      courtType: courtType ? [courtType] : undefined,
+    }),
     enabled: Boolean(division && district),
   });
   const found = division && query.data?.find((item) => normalize(item.name).includes(normalize(division)));

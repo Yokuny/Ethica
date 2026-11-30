@@ -23,10 +23,13 @@ import { pickWinner, sameValue } from '../../src/modules/case/court-division.sug
 // and the old index { Tenant, state, city, name } go away and the new indexes are created. A blank value is "the
 // office had nothing", not a vote. Running it again changes nothing.
 //
-//   pnpm --filter api exec tsx --env-file=<env file> scripts/once/2026-12-court-divisions-shared.ts [--apply]
+//   pnpm --filter api exec tsx --env-file=<env file> scripts/once/2026-12-court-divisions-shared.ts \
+//     [--apply [--accept-court-type-conflicts]]
 //
 // Without --apply it only prints what it would do. It reads the raw collections: the models describe the new shape.
-// The courtType of the oldest record stays; groups whose records disagree on it are listed for a manual check.
+// The courtType of the oldest record stays; groups whose records disagree on it are listed, and --apply refuses
+// (exits with an error listing them, writing nothing) until they are fixed by hand or --accept-court-type-conflicts
+// says the oldest courtType may stay.
 //
 // Deploy sequence (the old API filters by Tenant and lists nothing after the $unset; the new API does not boot while
 // duplicates exist, its syncIndexes builds the unique index):
@@ -89,7 +92,7 @@ const collections = () => {
 
 const sameKey = (key: Record<string, unknown>): boolean => JSON.stringify(key) === JSON.stringify(OLD_INDEX_KEY);
 
-export const mergeCourtDivisions = async (apply: boolean): Promise<MergeSummary> => {
+export const mergeCourtDivisions = async (apply: boolean, acceptCourtTypeConflicts = false): Promise<MergeSummary> => {
   const { divisions, notes, suggestions } = collections();
   const indexes = await divisions.indexes().catch(() => []);
   const oldIndex = indexes.find((index) => sameKey(index.key));
@@ -228,6 +231,14 @@ export const mergeCourtDivisions = async (apply: boolean): Promise<MergeSummary>
     Number(summary.oldIndex);
 
   if (!apply) return summary;
+  if (summary.courtTypeConflicts.length && !acceptCourtTypeConflicts) {
+    throw new Error(
+      [
+        'Grupos com esfera diferente: corrija à mão ou rode com --accept-court-type-conflicts para manter a da mais antiga.',
+        ...summary.courtTypeConflicts.map((division) => `  - ${division}`),
+      ].join('\n'),
+    );
+  }
 
   if (oldIndex?.name) await divisions.dropIndex(oldIndex.name);
   const now = new Date();
@@ -298,7 +309,7 @@ const main = async (): Promise<void> => {
   await connect(uri, { autoIndex: false, autoCreate: false });
   console.log(`Banco: ${CourtDivision.db.host}/${CourtDivision.db.name} — ${apply ? '--apply' : '--dry-run'}`);
   try {
-    print(await mergeCourtDivisions(apply), apply);
+    print(await mergeCourtDivisions(apply, process.argv.includes('--accept-court-type-conflicts')), apply);
   } finally {
     await disconnect();
   }
