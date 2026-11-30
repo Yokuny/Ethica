@@ -1494,6 +1494,7 @@ const translations: Record<string, string> = {
   notice_sent: 'Aviso enviado às partes.',
   // Office management (gestao-escritorio): matrix, activity log, phases, client and home.
   permissions: 'Permissões',
+  edit_permissions: 'Editar permissões',
   permissions_invite_description:
     'O perfil traz as permissões sugeridas; ajuste o que este membro pode ver, inserir, editar e excluir.',
   module: 'Módulo',

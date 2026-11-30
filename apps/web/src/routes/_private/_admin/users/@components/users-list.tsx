@@ -1,6 +1,6 @@
 import { Button } from '@ethica/ui/components/button';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Check, Copy, ShieldCheck } from 'lucide-react';
+import { Check, Copy, Pencil } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { practiceLabel } from '@/components/practice-field.js';
@@ -12,7 +12,8 @@ import { PermissionsDialog } from './permissions-dialog.js';
 
 // REG-08: the team as a portrait grid (editorial team page). A single grid, managers first; each
 // person has the 3:4 portrait (account photo in grayscale or initials, ACC-09), the name, the role
-// in small caps and, under a rule, the details: practice (AD-322) and e-mail with a copy button.
+// in small caps with a pencil to edit the permissions and, under a rule, the details: practice
+// (AD-322) and e-mail with a copy button.
 // With no user detail screen, the blocks are static.
 // Click feedback: the icon switches from Copy to Check (scale + opacity +
 // blur) and comes back by itself; the button sinks a little while pressed.
@@ -75,9 +76,24 @@ function UserCard({ user, featured }: { user: UserDirectoryEntry; featured: bool
         )}
       </div>
       <ItemTitle className="mt-5 line-clamp-1 text-lg tracking-tight">{user.name}</ItemTitle>
-      <ItemDescription className="mt-1 line-clamp-1 font-mono text-[11px] tracking-wider uppercase">
-        {roles}
-      </ItemDescription>
+      <div className="mt-1 flex min-h-7 min-w-0 items-center justify-between gap-2">
+        <ItemDescription className="line-clamp-1 font-mono text-[11px] tracking-wider uppercase">
+          {roles}
+        </ItemDescription>
+        {/* Admin has everything and has no matrix (AD-137). */}
+        {!user.role.includes('admin') && (
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="shrink-0 transition-transform duration-150 active:scale-90 motion-reduce:transition-none"
+            aria-label={t('edit_permissions')}
+            onClick={() => setAjustando(true)}
+          >
+            <Pencil aria-hidden="true" />
+          </Button>
+        )}
+      </div>
       <dl className="mt-3 grid gap-1.5 border-t pt-3 text-xs">
         <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
           <dt className="shrink-0 sm:w-14">
@@ -99,22 +115,6 @@ function UserCard({ user, featured }: { user: UserDirectoryEntry; featured: bool
               {user.email}
             </ItemDescription>
             <CopyEmailButton email={user.email} />
-          </dd>
-        </div>
-        <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
-          <dt className="shrink-0 sm:w-14">
-            <ItemDescription className="text-xs opacity-60">{t('permissions')}</ItemDescription>
-          </dt>
-          <dd className="min-w-0">
-            {/* Admin has everything and has no matrix (AD-137). */}
-            {user.role.includes('admin') ? (
-              <ItemTitle className="text-xs font-normal">{t('total')}</ItemTitle>
-            ) : (
-              <Button type="button" size="xs" variant="ghost" className="-ml-2" onClick={() => setAjustando(true)}>
-                <ShieldCheck aria-hidden="true" />
-                {t('edit')}
-              </Button>
-            )}
           </dd>
         </div>
       </dl>
