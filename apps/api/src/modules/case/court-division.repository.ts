@@ -13,6 +13,7 @@ import type {
   CourtDivisionRecord,
   CourtDivisionSuggestionItem,
   CreateCourtDivision,
+  DivisionArea,
   DivisionPlace,
   DjenOrgan,
   ListCourtDivisionsQuery,
@@ -185,25 +186,31 @@ export const addNote = async (tenantId: string, id: string, text: string): Promi
     );
   });
 
-export const countInMunicipalities = async (ibgeCodes: number[]): Promise<number> =>
-  withDbTiming('courtDivision.countInMunicipalities', () =>
-    CourtDivision.countDocuments({ ibgeCode: { $in: ibgeCodes } }),
-  );
+const inArea = ({ ibgeCodes, states }: DivisionArea) => ({
+  $or: [{ ibgeCode: { $in: ibgeCodes } }, { state: { $in: states } }],
+});
 
-export const listInMunicipalities = async (ibgeCodes: number[]): Promise<DivisionPlace[]> =>
-  withDbTiming('courtDivision.listInMunicipalities', async () => {
-    const docs = await CourtDivision.find({ ibgeCode: { $in: ibgeCodes } })
-      .select('name state city ibgeCode location')
-      .lean();
+export const countInArea = async (area: DivisionArea): Promise<number> =>
+  withDbTiming('courtDivision.countInArea', () => CourtDivision.countDocuments(inArea(area)));
+
+export const listInArea = async (area: DivisionArea): Promise<DivisionPlace[]> =>
+  withDbTiming('courtDivision.listInArea', async () => {
+    const docs = await CourtDivision.find(inArea(area)).select('name state city ibgeCode location').lean();
     return docs.map((doc) => ({
       id: doc._id.toString(),
       name: doc.name,
       state: doc.state,
       city: doc.city,
-      ibgeCode: doc.ibgeCode as number,
+      ...(doc.ibgeCode !== undefined ? { ibgeCode: doc.ibgeCode } : {}),
       ...(doc.location ? { location: { lat: doc.location.lat, lng: doc.location.lng } } : {}),
     }));
   });
+
+// The IBGE municipalities of the state that have a division (the cities with a district).
+export const districtMunicipalities = async (state: BrazilianState): Promise<number[]> =>
+  withDbTiming('courtDivision.districtMunicipalities', () =>
+    CourtDivision.distinct('ibgeCode', { state, ibgeCode: { $exists: true } }),
+  );
 
 // Name and place of these divisions, for a list of publications.
 export const listByIds = async (ids: string[]): Promise<Pick<DivisionPlace, 'id' | 'name' | 'state' | 'city'>[]> =>

@@ -71,6 +71,7 @@ export type { WorkerJobDocument, WorkerJobStatus } from './models/worker-job.mod
 export { WORKER_JOB_STATUS, WorkerJob } from './models/worker-job.model.js';
 export type { Municipality } from './municipalities.js';
 export {
+  areaStates,
   distanceKm,
   findMunicipality,
   municipalitiesOf,

@@ -49,3 +49,15 @@ export function distanceKm(a: Point, b: Point): number {
 export function municipalitiesWithin(center: Point, radiusKm: number): Municipality[] {
   return (data as Municipality[]).filter((municipality) => distanceKm(center, municipality) <= radiusKm);
 }
+
+// The states an area of the prospecting reaches: those of the municipalities inside a radius, or the area's own
+// state (a whole state, or cities of one state). The courts read and listed are those of these states.
+export function areaStates(area: {
+  kind: string;
+  state: BrazilianState;
+  location?: Point;
+  radiusKm?: number;
+}): BrazilianState[] {
+  if (area.kind !== 'radius' || !area.location || area.radiusKm === undefined) return [area.state];
+  return [...new Set(municipalitiesWithin(area.location, area.radiusKm).map(({ state }) => state))];
+}

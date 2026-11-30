@@ -1,5 +1,6 @@
 import {
   type ApiMessageKey,
+  type BrazilianState,
   COURT_DIVISION_CSV_REQUIRED,
   COURT_DIVISION_SUGGESTION_FIELDS,
   COURT_TYPE_CSV,
@@ -19,6 +20,7 @@ import type {
   CourtDivisionSuggestionItem,
   CourtDivisionSuggestionRecord,
   CreateCourtDivision,
+  DivisionArea,
   DjenOrgan,
   ListCourtDivisionsQuery,
   UpdateCourtDivision,
@@ -44,9 +46,11 @@ export const listCourtDivisions = (tenantId: string, query: ListCourtDivisionsQu
 
 export const listCities = (states: string[]) => courtDivisionRepository.cities(states);
 
-export const countInMunicipalities = (ibgeCodes: number[]) => courtDivisionRepository.countInMunicipalities(ibgeCodes);
+export const countInArea = (area: DivisionArea) => courtDivisionRepository.countInArea(area);
 
-export const listInMunicipalities = (ibgeCodes: number[]) => courtDivisionRepository.listInMunicipalities(ibgeCodes);
+export const listInArea = (area: DivisionArea) => courtDivisionRepository.listInArea(area);
+
+export const districtMunicipalities = (state: BrazilianState) => courtDivisionRepository.districtMunicipalities(state);
 
 export const listByIds = (ids: string[]) => courtDivisionRepository.listByIds(ids);
 

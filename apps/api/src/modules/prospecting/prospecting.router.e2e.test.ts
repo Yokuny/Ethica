@@ -6,6 +6,7 @@ import {
   type ProspectStage,
   personNameKeys,
   type Role,
+  SPECIALTIES,
 } from '@ethica/contracts';
 import type { ProspectProcessDocument, TenantDocument } from '@ethica/db';
 import {
@@ -35,6 +36,8 @@ const DEVICE = 'test-agent';
 const app = buildApp();
 const SAO_PAULO = 3550308;
 const RIO = 3304557;
+const ALL_SPECIALTIES = [...SPECIALTIES];
+const GUARULHOS = 3518800;
 
 let counter = 0;
 type Profile = { practice?: Practice; name?: string; professionalRegistration?: string };
@@ -125,13 +128,13 @@ describe('prospecção: áreas e cidade do órgão', () => {
 
     const unknown = await operator
       .as(request(app).post('/prospecting/areas'))
-      .send({ ibgeCode: 1, radiusKm: 30, specialties: [] });
+      .send({ kind: 'radius', ibgeCode: 1, radiusKm: 30, specialties: ALL_SPECIALTIES });
     expect(unknown.status).toBe(400);
     expect(unknown.body.message).toBe('municipality_not_found');
 
     const created = await operator
       .as(request(app).post('/prospecting/areas'))
-      .send({ ibgeCode: SAO_PAULO, radiusKm: 30, specialties: ['medical'] });
+      .send({ kind: 'radius', ibgeCode: SAO_PAULO, radiusKm: 30, specialties: ['medical'] });
     expect(created.status).toBe(201);
     expect(created.body.data).toMatchObject({
       ibgeCode: SAO_PAULO,
@@ -158,7 +161,7 @@ describe('prospecção: áreas e cidade do órgão', () => {
 
     const updated = await operator
       .as(request(app).put(`/prospecting/areas/${id}`))
-      .send({ ibgeCode: RIO, radiusKm: 20, specialties: [] });
+      .send({ kind: 'radius', ibgeCode: RIO, radiusKm: 20, specialties: ALL_SPECIALTIES });
     expect(updated.status).toBe(200);
     expect(updated.body.data).toMatchObject({ id, state: 'RJ', city: 'Rio de Janeiro', radiusKm: 20, divisions: 0 });
     expect(updated.body.data.courts).toEqual(expect.arrayContaining(['TRT1', 'TJRJ']));
@@ -168,20 +171,107 @@ describe('prospecção: áreas e cidade do órgão', () => {
     expect(empty.body.data).toEqual({ areas: [], pendingOrgans: [] });
   });
 
+  it('área do estado inteiro e de cidades com comarca; especialidade vazia é recusada; trocar o tipo limpa o anterior', async () => {
+    const operator = await seedSession(['operator']);
+    const division = (name: string, city: string, ibgeCode?: number) =>
+      CourtDivision.create({
+        courtType: 'civil',
+        name,
+        court: 'TJSP',
+        state: 'SP',
+        city,
+        ...(ibgeCode && { ibgeCode }),
+      });
+    await division('1ª Vara Cível de Guarulhos', 'Guarulhos', GUARULHOS);
+    await division('2ª Vara Cível de Guarulhos', 'Guarulhos', GUARULHOS);
+    await division('1ª Vara Cível de São Paulo', 'São Paulo', SAO_PAULO);
+    await division('Vara de Lugar Nenhum', 'Lugar Nenhum');
+    await CourtDivision.create({
+      courtType: 'civil',
+      name: '1ª Vara Cível do Rio',
+      court: 'TJRJ',
+      state: 'RJ',
+      city: 'Rio de Janeiro',
+      ibgeCode: RIO,
+    });
+
+    const cities = await operator.as(request(app).get('/prospecting/district-cities?state=SP')).expect(200);
+    expect(cities.body.data).toEqual([
+      { ibgeCode: GUARULHOS, name: 'Guarulhos' },
+      { ibgeCode: SAO_PAULO, name: 'São Paulo' },
+    ]);
+    await operator.as(request(app).get('/prospecting/district-cities?state=XX')).expect(400);
+
+    const noSpecialty = await operator
+      .as(request(app).post('/prospecting/areas'))
+      .send({ kind: 'state', state: 'SP', specialties: [] });
+    expect(noSpecialty.status).toBe(400);
+    await operator
+      .as(request(app).post('/prospecting/areas'))
+      .send({ kind: 'state', state: 'SP', radiusKm: 30, specialties: ['medical'] })
+      .expect(400);
+
+    const whole = await operator
+      .as(request(app).post('/prospecting/areas'))
+      .send({ kind: 'state', state: 'SP', specialties: ['medical'] })
+      .expect(201);
+    expect(whole.body.data).toMatchObject({ kind: 'state', state: 'SP', specialties: ['medical'], divisions: 4 });
+    expect(whole.body.data.courts).toEqual(expect.arrayContaining(['TRT2', 'TRT15', 'TJSP']));
+    expect(whole.body.data.courts).not.toContain('TJRJ');
+
+    // A city of another state is refused.
+    const wrongState = await operator
+      .as(request(app).post('/prospecting/areas'))
+      .send({ kind: 'cities', state: 'SP', ibgeCodes: [GUARULHOS, RIO], specialties: ['medical'] });
+    expect(wrongState.status).toBe(400);
+    expect(wrongState.body.message).toBe('invalid_data');
+
+    const listed = await operator
+      .as(request(app).post('/prospecting/areas'))
+      .send({ kind: 'cities', state: 'SP', ibgeCodes: [SAO_PAULO, GUARULHOS, SAO_PAULO], specialties: ['medical'] })
+      .expect(201);
+    expect(listed.body.data).toMatchObject({
+      kind: 'cities',
+      state: 'SP',
+      cities: [
+        { ibgeCode: GUARULHOS, name: 'Guarulhos' },
+        { ibgeCode: SAO_PAULO, name: 'São Paulo' },
+      ],
+      divisions: 3,
+    });
+    expect(listed.body.data.courts).toEqual(expect.arrayContaining(['TJSP']));
+
+    // From a radius to a whole state: the radius fields go away.
+    const radius = await operator
+      .as(request(app).post('/prospecting/areas'))
+      .send({ kind: 'radius', ibgeCode: RIO, radiusKm: 30, specialties: ['medical'] })
+      .expect(201);
+    const changed = await operator
+      .as(request(app).put(`/prospecting/areas/${radius.body.data.id}`))
+      .send({ kind: 'state', state: 'RJ', specialties: ['medical'] })
+      .expect(200);
+    expect(changed.body.data).toMatchObject({ kind: 'state', state: 'RJ', divisions: 1 });
+    const saved = await ProspectArea.findById(radius.body.data.id).lean();
+    expect(saved).toMatchObject({ kind: 'state', state: 'RJ' });
+    expect(saved).not.toHaveProperty('radiusKm');
+    expect(saved).not.toHaveProperty('location');
+    expect(saved).not.toHaveProperty('ibgeCode');
+  });
+
   it('não vê nem mexe na área de outra pessoa; sem permissão é 403', async () => {
     const owner = await seedSession(['operator']);
     const colleague = await seedSession(['admin'], owner.tenant);
     const without = await seedSession(['operator'], owner.tenant, { expert_cases: ['view'] });
     const created = await owner
       .as(request(app).post('/prospecting/areas'))
-      .send({ ibgeCode: SAO_PAULO, radiusKm: 30, specialties: [] })
+      .send({ kind: 'radius', ibgeCode: SAO_PAULO, radiusKm: 30, specialties: ALL_SPECIALTIES })
       .expect(201);
     const id = created.body.data.id;
 
     expect((await colleague.as(request(app).get('/prospecting/areas'))).body.data.areas).toEqual([]);
     const edit = await colleague
       .as(request(app).put(`/prospecting/areas/${id}`))
-      .send({ ibgeCode: RIO, radiusKm: 30, specialties: [] });
+      .send({ kind: 'radius', ibgeCode: RIO, radiusKm: 30, specialties: ALL_SPECIALTIES });
     expect(edit.status).toBe(404);
     expect(edit.body.message).toBe('not_found');
     await colleague.as(request(app).delete(`/prospecting/areas/${id}`)).expect(404);
@@ -191,7 +281,7 @@ describe('prospecção: áreas e cidade do órgão', () => {
     await without.as(request(app).get('/prospecting/municipalities?state=SP')).expect(403);
     await without
       .as(request(app).post('/prospecting/areas'))
-      .send({ ibgeCode: SAO_PAULO, radiusKm: 30, specialties: [] })
+      .send({ kind: 'radius', ibgeCode: SAO_PAULO, radiusKm: 30, specialties: ALL_SPECIALTIES })
       .expect(403);
   });
 
@@ -210,11 +300,11 @@ describe('prospecção: áreas e cidade do órgão', () => {
     const colleague = await seedSession(['operator'], operator.tenant);
     await colleague
       .as(request(app).post('/prospecting/areas'))
-      .send({ ibgeCode: RIO, radiusKm: 30, specialties: [] })
+      .send({ kind: 'radius', ibgeCode: RIO, radiusKm: 30, specialties: ALL_SPECIALTIES })
       .expect(201);
     await operator
       .as(request(app).post('/prospecting/areas'))
-      .send({ ibgeCode: SAO_PAULO, radiusKm: 30, specialties: [] })
+      .send({ kind: 'radius', ibgeCode: SAO_PAULO, radiusKm: 30, specialties: ALL_SPECIALTIES })
       .expect(201);
     const outside = await operator
       .as(request(app).post('/prospecting/organs'))
@@ -268,7 +358,6 @@ describe('prospecção: áreas e cidade do órgão', () => {
   });
 });
 
-const GUARULHOS = 3518800;
 const today = dateInDisplayTz(new Date());
 const day = (offset: number): string => {
   const date = new Date(`${today}T12:00:00.000Z`);
@@ -335,7 +424,7 @@ describe('prospecção: lista para assistente técnico', () => {
     const other = await seedSession(['admin'], undefined, undefined, { practice: 'technical_assistant' });
     await assistant
       .as(request(app).post('/prospecting/areas'))
-      .send({ ibgeCode: SAO_PAULO, radiusKm: 30, specialties: ['medical'] })
+      .send({ kind: 'radius', ibgeCode: SAO_PAULO, radiusKm: 30, specialties: ['medical'] })
       .expect(201);
 
     // Guarulhos is ~17 km from São Paulo, inside the radius; the division has no location (the municipality is used).
@@ -546,19 +635,20 @@ describe('prospecção: lista para assistente técnico', () => {
     await ProspectArea.create({
       Tenant: owner.tenant,
       User: former._id,
+      kind: 'radius',
       ibgeCode: SAO_PAULO,
       state: 'SP',
       city: 'São Paulo',
       location: { lat: -23.55, lng: -46.63 },
       radiusKm: 30,
-      specialties: [],
+      specialties: ALL_SPECIALTIES,
     });
     const formerOnly = await colleague.as(request(app).get('/prospecting/assistance?scope=office')).expect(200);
     expect(formerOnly.body.data).toEqual({ items: [], total: 0, needsArea: true });
 
     await owner
       .as(request(app).post('/prospecting/areas'))
-      .send({ ibgeCode: SAO_PAULO, radiusKm: 30, specialties: [] })
+      .send({ kind: 'radius', ibgeCode: SAO_PAULO, radiusKm: 30, specialties: ALL_SPECIALTIES })
       .expect(201);
     const mine = await owner.as(request(app).get('/prospecting/assistance')).expect(200);
     expect(mine.body.data.total).toBe(1);
@@ -745,12 +835,13 @@ describe('prospecção: funil da oportunidade', () => {
     await ProspectArea.create({
       Tenant: owner.tenant,
       User: owner.user._id,
+      kind: 'radius',
       ibgeCode: SAO_PAULO,
       state: 'SP',
       city: 'São Paulo',
       location: { lat: -23.55, lng: -46.63 },
       radiusKm: 30,
-      specialties: [],
+      specialties: ALL_SPECIALTIES,
     });
     const listed = await owner.as(request(app).get('/prospecting/assistance?status=closed')).expect(200);
     expect(listed.body.data.items[0].lead).toEqual({
@@ -914,7 +1005,7 @@ describe('prospecção: lista para perito', () => {
   const area = (session: Awaited<ReturnType<typeof seedSession>>) =>
     session
       .as(request(app).post('/prospecting/areas'))
-      .send({ ibgeCode: SAO_PAULO, radiusKm: 30, specialties: [] })
+      .send({ kind: 'radius', ibgeCode: SAO_PAULO, radiusKm: 30, specialties: ALL_SPECIALTIES })
       .expect(201);
 
   it('casa o nome sem acento e sem o nome do meio, marca homônimo e impedimento, só do escritório e dos 15 dias', async () => {

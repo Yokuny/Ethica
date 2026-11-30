@@ -45,6 +45,13 @@ export const createProspectingRouter = (deps: ProspectingRouterDeps): Router => 
     validParsedQuery(municipalitiesQuerySchema),
     prospectingController.listMunicipalities,
   );
+  router.get(
+    '/district-cities',
+    ...guard,
+    can('prospecting', 'view'),
+    validParsedQuery(municipalitiesQuerySchema),
+    prospectingController.listDistrictCities,
+  );
   router.post(
     '/areas',
     ...guard,

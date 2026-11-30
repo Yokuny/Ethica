@@ -1,11 +1,6 @@
+import { courtDivisionName, formatCnjNumber, type ProspectStage, personNameKeys } from '@ethica/contracts';
 import {
-  type BrazilianState,
-  courtDivisionName,
-  formatCnjNumber,
-  type ProspectStage,
-  personNameKeys,
-} from '@ethica/contracts';
-import {
+  areaStates,
   COURT_DIVISION_COLLATION,
   CourtDivision,
   type CourtDivisionDocument,
@@ -16,7 +11,6 @@ import {
   dateInDisplayTz,
   findMunicipality,
   Lead,
-  municipalitiesWithin,
   ProspectArea,
   ProspectProcess,
   type ProspectProcessDocument,
@@ -358,18 +352,12 @@ export const readDjenCourt = async (
   return entry;
 };
 
-// The courts to read: those of the states every area of an active person reaches (the municipalities inside its
-// radius), without repeats. No area, no court. Areas of the same city and radius are worked out once.
+// The courts to read: those of the states the areas of active people reach (`areaStates`), without repeats.
+// No area, no court.
 const courtsOfAreas = async (): Promise<string[]> => {
-  const statesOf = new Map<string, BrazilianState[]>();
   const active = await User.find({ active: true }).distinct('_id');
-  for (const { ibgeCode, location, radiusKm } of await ProspectArea.find({ User: { $in: active } }).lean()) {
-    const key = `${ibgeCode}:${radiusKm}`;
-    if (!statesOf.has(key)) {
-      statesOf.set(key, [...new Set(municipalitiesWithin(location, radiusKm).map(({ state }) => state))]);
-    }
-  }
-  return courtsOfStates([...new Set([...statesOf.values()].flat())]);
+  const areas = await ProspectArea.find({ User: { $in: active } }).lean();
+  return courtsOfStates([...new Set(areas.flatMap(areaStates))]);
 };
 
 // The plan of the day (job `djen_read`, 04:00): for every court of the areas, each day of the window (the 15 before yesterday and

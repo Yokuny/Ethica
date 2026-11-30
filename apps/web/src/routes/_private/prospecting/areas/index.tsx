@@ -16,13 +16,22 @@ import { can, sessionQuery } from '@/query/session.js';
 import { AreaInvitation } from '../@components/area-invitation.js';
 import { AreaForm } from './@components/area-form.js';
 import { PendingOrgans } from './@components/pending-organs.js';
+import { AREA_KIND_LABELS } from './@consts/area-kinds.js';
 
 const specialtiesText = (area: ProspectAreaRecord) =>
-  !area.specialties.length || area.specialties.length === SPECIALTIES.length
+  area.specialties.length === SPECIALTIES.length
     ? t('all_specialties')
     : area.specialties.map((specialty) => t(specialty)).join(', ');
 
-// "Minhas áreas": where the person looks for services (city, radius, specialties) and the organs to place in a city.
+// Where the area is and, under it, its kind (with the radius or how many cities).
+const placeText = (area: ProspectAreaRecord) => {
+  if (area.kind === 'radius')
+    return { title: `${area.city}/${area.state}`, description: `${t('radius')} ${area.radiusKm} km` };
+  if (area.kind === 'state') return { title: area.state, description: t(AREA_KIND_LABELS.state) };
+  return { title: area.state, description: `${t(AREA_KIND_LABELS.cities)} · ${area.cities.length}` };
+};
+
+// "Minhas áreas": where the person looks for services (a radius, a state or cities; specialties) and the organs to place in a city.
 export function ProspectAreasPage() {
   const queryClient = useQueryClient();
   const session = useQuery(sessionQuery).data;
@@ -63,7 +72,7 @@ export function ProspectAreasPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>{t('city')}</TableHead>
+                  <TableHead>{t('area')}</TableHead>
                   <TableHead>{t('specialties')}</TableHead>
                   <TableHead>{t('court_divisions')}</TableHead>
                   <TableHead>{t('courts')}</TableHead>
@@ -78,11 +87,7 @@ export function ProspectAreasPage() {
                     className={canEdit ? 'cursor-pointer' : undefined}
                   >
                     <TableCell>
-                      <TableIdentity
-                        icon={MapPin}
-                        title={`${area.city}/${area.state}`}
-                        description={`${t('radius')} ${area.radiusKm} km`}
-                      />
+                      <TableIdentity icon={MapPin} {...placeText(area)} />
                     </TableCell>
                     <TableCell>
                       <TableStack width="text">{specialtiesText(area)}</TableStack>

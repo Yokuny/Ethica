@@ -378,11 +378,13 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
         ProspectArea.create({
           Tenant: newObjectId(),
           User,
+          kind: 'radius',
           ibgeCode,
           state,
           city,
           location: { lat, lng },
           radiusKm: 50,
+          specialties: ['medical'],
         });
       const tenant = newObjectId();
       const person = (active: boolean) =>
@@ -397,6 +399,27 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
       // The area of an inactive person does not count.
       await area((await person(false))._id, 3304557, 'RJ', 'Rio de Janeiro', -22.9068, -43.1729);
       await area((await person(true))._id, 4205407, 'SC', 'Florianópolis', -27.5954, -48.548);
+      await planDjenRead(now);
+      expect(new Set((await planned()).map((key) => key.split(':')[0]))).toEqual(new Set(['TRT12', 'TJSC']));
+    });
+
+    it('uma área do estado inteiro lê os tribunais do estado', async () => {
+      const tenant = newObjectId();
+      const user = await User.create({
+        name: 'Perita',
+        email: 'djen-state@x.com',
+        Tenant: tenant,
+        role: ['admin'],
+        practice: 'court_expert',
+        active: true,
+      });
+      await ProspectArea.create({
+        Tenant: tenant,
+        User: user._id,
+        kind: 'state',
+        state: 'SC',
+        specialties: ['medical'],
+      });
       await planDjenRead(now);
       expect(new Set((await planned()).map((key) => key.split(':')[0]))).toEqual(new Set(['TRT12', 'TJSC']));
     });

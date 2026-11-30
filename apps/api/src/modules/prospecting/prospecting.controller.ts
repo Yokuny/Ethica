@@ -15,6 +15,10 @@ export const listMunicipalities = (req: Request, res: Response): void => {
   res.json(respObj({ data: prospectingService.listMunicipalities(req.query.state as BrazilianState) }));
 };
 
+export const listDistrictCities = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await prospectingService.listDistrictCities(req.query.state as BrazilianState) }));
+};
+
 export const createArea = async (req: Request, res: Response): Promise<void> => {
   const data = await prospectingService.createArea(tenantOf(req), userOf(req), req.body);
   res.status(201).json(respObj({ data, message: 'created_successfully' }));

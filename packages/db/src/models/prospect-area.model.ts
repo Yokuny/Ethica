@@ -1,16 +1,26 @@
-import { BRAZILIAN_STATES, type BrazilianState, SPECIALTIES, type Specialty } from '@ethica/contracts';
+import {
+  AREA_KINDS,
+  type AreaKind,
+  BRAZILIAN_STATES,
+  type BrazilianState,
+  SPECIALTIES,
+  type Specialty,
+} from '@ethica/contracts';
 import mongoose, { Schema } from 'mongoose';
 
-// The area a person works in the prospecting: a city, a radius around it and the specialties wanted (none = all).
+// The area a person works in the prospecting, by kind: `radius` (a city, its location and the radius around it),
+// `state` (the whole state) or `cities` (a list of IBGE municipalities of the state); and the specialties wanted.
 export interface ProspectAreaDocument {
   _id: mongoose.Types.ObjectId;
   Tenant: mongoose.Types.ObjectId;
   User: mongoose.Types.ObjectId;
-  ibgeCode: number;
+  kind: AreaKind;
   state: BrazilianState;
-  city: string;
-  location: { lat: number; lng: number };
-  radiusKm: number;
+  ibgeCode?: number;
+  city?: string;
+  location?: { lat: number; lng: number };
+  radiusKm?: number;
+  ibgeCodes?: number[];
   specialties: Specialty[];
   createdAt: Date;
   updatedAt: Date;
@@ -20,12 +30,14 @@ const prospectAreaSchema = new Schema<ProspectAreaDocument>(
   {
     Tenant: { type: Schema.Types.ObjectId, ref: 'Tenant', required: true },
     User: { type: Schema.Types.ObjectId, ref: 'User', required: true },
-    ibgeCode: { type: Number, required: true },
+    kind: { type: String, enum: AREA_KINDS, required: true },
     state: { type: String, enum: BRAZILIAN_STATES, required: true },
-    city: { type: String, required: true },
-    location: { type: new Schema({ lat: Number, lng: Number }, { _id: false }), required: true },
-    radiusKm: { type: Number, required: true },
-    specialties: { type: [{ type: String, enum: SPECIALTIES }], default: [] },
+    ibgeCode: Number,
+    city: String,
+    location: { type: new Schema({ lat: Number, lng: Number }, { _id: false }) },
+    radiusKm: Number,
+    ibgeCodes: { type: [Number], default: undefined },
+    specialties: { type: [{ type: String, enum: SPECIALTIES }], required: true },
   },
   { timestamps: true, collection: 'prospect_areas' },
 );

@@ -8,7 +8,7 @@ import { municipalitiesQuery } from '@/query/prospecting.js';
 
 export type Municipality = { ibgeCode: number; name: string; state: BrazilianState };
 
-const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+export const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
 
 // State, then the city typed with the IBGE municipalities of that state as suggestions. A name only counts when it
 // is one of them (names repeat across states); otherwise `onChange(undefined)`. One state = no state choice.

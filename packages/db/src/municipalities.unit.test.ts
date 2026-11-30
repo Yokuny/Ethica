@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  areaStates,
   distanceKm,
   findMunicipality,
   municipalitiesOf,
@@ -55,5 +56,15 @@ describe('municipalities', () => {
     if (!center) throw new Error('missing municipality');
     const states = new Set(municipalitiesWithin(center, 60).map((municipality) => municipality.state));
     expect(states).toEqual(new Set(['SC', 'RS']));
+  });
+
+  it('tells the states an area reaches by its kind', () => {
+    const center = findMunicipality('SC', 'Itapiranga');
+    if (!center) throw new Error('missing municipality');
+    expect(new Set(areaStates({ kind: 'radius', state: 'SC', location: center, radiusKm: 60 }))).toEqual(
+      new Set(['SC', 'RS']),
+    );
+    expect(areaStates({ kind: 'state', state: 'MG' })).toEqual(['MG']);
+    expect(areaStates({ kind: 'cities', state: 'BA' })).toEqual(['BA']);
   });
 });

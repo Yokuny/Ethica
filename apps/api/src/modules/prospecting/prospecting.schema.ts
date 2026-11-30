@@ -29,7 +29,7 @@ export type ProspectingRouterDeps = { validToken: RequestHandler };
 
 export const prospectAreaIdParamSchema = z.object({ id: idSchema }).strict();
 
-// The municipalities of a state, to choose the center of an area or the city of an organ.
+// The municipalities of a state (to choose the center of an area or the city of an organ) or its cities with a district.
 export const municipalitiesQuerySchema = z.object({ state: z.enum(BRAZILIAN_STATES) }).strict();
 
 export type MunicipalityOption = { ibgeCode: number; name: string };
@@ -45,27 +45,29 @@ export const linkOrganSchema = z
   .strict();
 export type LinkOrgan = z.infer<typeof linkOrganSchema>;
 
-// What the repository saves: the input plus the IBGE municipality of the center.
-export type ProspectAreaData = ProspectAreaInput & {
-  state: BrazilianState;
-  city: string;
-  location: { lat: number; lng: number };
-};
+// What the repository saves, by kind: a radius keeps the IBGE municipality of its center; a list of cities, their
+// IBGE codes; a whole state, nothing else.
+export type ProspectAreaData = { state: BrazilianState; specialties: Specialty[] } & (
+  | { kind: 'radius'; ibgeCode: number; city: string; location: { lat: number; lng: number }; radiusKm: number }
+  | { kind: 'state' }
+  | { kind: 'cities'; ibgeCodes: number[] }
+);
 
 export type ProspectAreaDoc = ProspectAreaData & { id: string };
 
 export type ProspectAreaRecord = {
   id: string;
-  ibgeCode: number;
   state: BrazilianState;
-  city: string;
-  radiusKm: number;
   specialties: Specialty[];
-  // Court divisions registered in the municipalities inside the radius.
+  // Court divisions registered in the area.
   divisions: number;
-  // Courts of the states the radius reaches.
+  // Courts of the states the area reaches.
   courts: string[];
-};
+} & (
+  | { kind: 'radius'; ibgeCode: number; city: string; radiusKm: number }
+  | { kind: 'state' }
+  | { kind: 'cities'; cities: MunicipalityOption[] }
+);
 
 export type PendingOrgan = { court: string; orgId: number; orgName: string };
 

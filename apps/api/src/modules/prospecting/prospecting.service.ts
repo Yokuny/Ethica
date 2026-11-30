@@ -9,7 +9,14 @@ import {
   type Specialty,
   TECHNICAL_ASSISTANCE_PHASES,
 } from '@ethica/contracts';
-import { dateInDisplayTz, distanceKm, municipalitiesOf, municipalitiesWithin, municipalityByCode } from '@ethica/db';
+import {
+  areaStates,
+  dateInDisplayTz,
+  distanceKm,
+  municipalitiesOf,
+  municipalitiesWithin,
+  municipalityByCode,
+} from '@ethica/db';
 import { COURT_STATES, courtsOfStates, courtTypeOf } from '@ethica/djen';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as caseService from '../case/case.service.js';
@@ -49,18 +56,55 @@ const municipalityOf = (ibgeCode: number) => {
 };
 
 const areaData = (input: ProspectAreaInput): ProspectAreaData => {
+  if (input.kind === 'state') return input;
+  if (input.kind === 'cities') {
+    const ibgeCodes = [...new Set(input.ibgeCodes)];
+    if (ibgeCodes.some((ibgeCode) => municipalityOf(ibgeCode).state !== input.state)) {
+      throw new CustomError('invalid_data', 400);
+    }
+    return { ...input, ibgeCodes };
+  }
   const { state, name, lat, lng } = municipalityOf(input.ibgeCode);
   return { ...input, state, city: name, location: { lat, lng } };
 };
 
-// The area as the screen shows it: how many divisions and which courts its radius reaches.
-const describe = async ({ location, ...area }: ProspectAreaDoc): Promise<ProspectAreaRecord> => {
-  const municipalities = municipalitiesWithin(location, area.radiusKm);
-  return {
-    ...area,
-    divisions: await courtDivisionService.countInMunicipalities(municipalities.map(({ ibgeCode }) => ibgeCode)),
-    courts: courtsOfStates([...new Set(municipalities.map(({ state }) => state))]),
+// The courts the areas reach (those of the states of each area).
+const courtsOfAreas = (areas: ProspectAreaDoc[]): string[] => courtsOfStates([...new Set(areas.flatMap(areaStates))]);
+
+// Where the areas look for divisions: the municipalities inside each radius, the cities listed and the whole states.
+const divisionArea = (areas: ProspectAreaDoc[]) => ({
+  ibgeCodes: [
+    ...new Set(
+      areas.flatMap((area) =>
+        area.kind === 'radius'
+          ? municipalitiesWithin(area.location, area.radiusKm).map(({ ibgeCode }) => ibgeCode)
+          : area.kind === 'cities'
+            ? area.ibgeCodes
+            : [],
+      ),
+    ),
+  ],
+  states: [...new Set(areas.flatMap((area) => (area.kind === 'state' ? [area.state] : [])))],
+});
+
+const cityOptions = (ibgeCodes: number[]): MunicipalityOption[] =>
+  ibgeCodes
+    .flatMap((ibgeCode) => {
+      const municipality = municipalityByCode(ibgeCode);
+      return municipality ? [{ ibgeCode, name: municipality.name }] : [];
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+
+// The area as the screen shows it: how many divisions and which courts it reaches.
+const describe = async (area: ProspectAreaDoc): Promise<ProspectAreaRecord> => {
+  const reach = {
+    divisions: await courtDivisionService.countInArea(divisionArea([area])),
+    courts: courtsOfAreas([area]),
   };
+  const base = { id: area.id, state: area.state, specialties: area.specialties, ...reach };
+  if (area.kind === 'state') return { ...base, kind: 'state' };
+  if (area.kind === 'cities') return { ...base, kind: 'cities', cities: cityOptions(area.ibgeCodes) };
+  return { ...base, kind: 'radius', ibgeCode: area.ibgeCode, city: area.city, radiusKm: area.radiusKm };
 };
 
 // The person's areas and, over the courts of all of them, the organs whose city is not known yet.
@@ -76,6 +120,10 @@ export const listAreas = async (tenantId: string, userId: string): Promise<Prosp
 
 export const listMunicipalities = (state: BrazilianState): MunicipalityOption[] =>
   municipalitiesOf(state).map(({ ibgeCode, name }) => ({ ibgeCode, name }));
+
+// The cities of the state with a district (a division of the shared base placed in an IBGE municipality), by name.
+export const listDistrictCities = async (state: BrazilianState): Promise<MunicipalityOption[]> =>
+  cityOptions(await courtDivisionService.districtMunicipalities(state));
 
 export const createArea = async (
   tenantId: string,
@@ -97,12 +145,6 @@ export const updateArea = async (
 export const deleteArea = async (tenantId: string, userId: string, id: string): Promise<void> => {
   if (!(await prospectingRepository.deleteArea(tenantId, userId, id))) throw new CustomError('not_found', 404);
 };
-
-// The courts the areas reach (the states of the municipalities inside each radius).
-const courtsOfAreas = (areas: ProspectAreaDoc[]): string[] =>
-  courtsOfStates([
-    ...new Set(areas.flatMap((area) => municipalitiesWithin(area.location, area.radiusKm).map(({ state }) => state))),
-  ]);
 
 // The person says the organ's city: the organ joins (or creates) its division, and its publications and processes
 // without a division get it. A court outside the person's areas, or a city outside the court's states, is refused.
@@ -160,10 +202,7 @@ export const listAssistance = async (
   const areas = await areasOf(tenantId, userId, office, members);
   if (!areas.length) return { items: [], total: 0, needsArea: true };
 
-  const ibgeCodes = areas.flatMap((area) =>
-    municipalitiesWithin(area.location, area.radiusKm).map(({ ibgeCode }) => ibgeCode),
-  );
-  const divisions = await courtDivisionService.listInMunicipalities([...new Set(ibgeCodes)]);
+  const divisions = await courtDivisionService.listInArea(divisionArea(areas));
   if (!divisions.length) return { items: [], total: 0 };
 
   const experts = members
@@ -196,9 +235,7 @@ export const listAssistance = async (
   const today = dateInDisplayTz(new Date());
   const { items, total } = await prospectingRepository.listAssistance(tenantId, {
     divisionIds,
-    specialties: areas.some(({ specialties }) => !specialties.length)
-      ? undefined
-      : [...new Set<Specialty>(areas.flatMap(({ specialties }) => specialties))],
+    specialties: [...new Set<Specialty>(areas.flatMap(({ specialties }) => specialties))],
     hideUnconfirmed: query.hideUnconfirmed === 'true',
     status: query.status,
     today,
@@ -212,12 +249,28 @@ export const listAssistance = async (
     items.flatMap(({ lawyers }) => lawyers.map(lawyerOab)).filter(Boolean),
   );
   const divisionById = new Map(divisions.map((division) => [division.id, division]));
+  // The distance to the nearest center of a radius area holding the division's municipality; none outside every radius.
+  const radiusAreas = areas.flatMap((area) =>
+    area.kind === 'radius'
+      ? [
+          {
+            center: area.location,
+            ibgeCodes: new Set(municipalitiesWithin(area.location, area.radiusKm).map(({ ibgeCode }) => ibgeCode)),
+          },
+        ]
+      : [],
+  );
+  const distanceTo = (ibgeCode: number | undefined, place: { lat: number; lng: number }): number | undefined => {
+    const holding = radiusAreas.filter((area) => ibgeCode !== undefined && area.ibgeCodes.has(ibgeCode));
+    return holding.length ? Math.round(Math.min(...holding.map(({ center }) => distanceKm(center, place)))) : undefined;
+  };
   const nameById = new Map(members.map(({ id, name }) => [id, name]));
 
   // A process whose open stage is not found (never expected: the aggregation keeps only those) is left out.
   const toItem = (doc: AssistanceDoc): AssistanceItem[] => {
     const { id, name, city, state, ibgeCode, location } = divisionById.get(doc.CourtDivision) as (typeof divisions)[0];
-    const place = location ?? municipalityByCode(ibgeCode);
+    const place = location ?? (ibgeCode === undefined ? undefined : municipalityByCode(ibgeCode));
+    const distance = place && distanceTo(ibgeCode, place);
     const stage = doc.stages.find(({ closesOn, cancelled }) => closesOn === doc.openUntil && !cancelled);
     if (!stage) return [];
     const lead = doc.lead;
@@ -231,9 +284,7 @@ export const listAssistance = async (
         name,
         city,
         state,
-        ...(place
-          ? { distanceKm: Math.round(Math.min(...areas.map((area) => distanceKm(area.location, place)))) }
-          : {}),
+        ...(distance !== undefined ? { distanceKm: distance } : {}),
       },
       stage: { stage: stage.stage, day: stage.day, closesOn: doc.openUntil },
       specialties: doc.specialties,

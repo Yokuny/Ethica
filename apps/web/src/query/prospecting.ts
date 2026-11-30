@@ -18,14 +18,15 @@ import { t } from '../lib/helpers/translate.helper.js';
 // Mirrors ProspectAreaRecord of apps/api/src/modules/prospecting/prospecting.schema.ts.
 export type ProspectAreaRecord = {
   id: string;
-  ibgeCode: number;
   state: BrazilianState;
-  city: string;
-  radiusKm: number;
   specialties: Specialty[];
   divisions: number;
   courts: string[];
-};
+} & (
+  | { kind: 'radius'; ibgeCode: number; city: string; radiusKm: number }
+  | { kind: 'state' }
+  | { kind: 'cities'; cities: MunicipalityOption[] }
+);
 
 // An organ whose city the reading could not tell; its city is in one of `states` (those of the court).
 export type PendingOrganRecord = { court: string; orgId: number; orgName: string; states: BrazilianState[] };
@@ -101,6 +102,7 @@ export const prospectingKeys = {
   expert: (params: ExpertParams) => [...prospectingKeys.all, 'expert', params] as const,
   prefill: (processNumber: string) => [...prospectingKeys.all, 'prefill', processNumber] as const,
   municipalities: (state: BrazilianState) => [...prospectingKeys.all, 'municipalities', state] as const,
+  districtCities: (state: BrazilianState) => [...prospectingKeys.all, 'district-cities', state] as const,
 };
 
 const unwrap = <T>(res: { success: boolean; data?: T; message?: string }, fallback: string): T => {
@@ -124,6 +126,14 @@ export const municipalitiesQuery = (state: BrazilianState) =>
     queryFn: async () =>
       unwrap(await get<MunicipalityOption[]>(`/prospecting/municipalities?state=${state}`), 'load_error'),
     staleTime: Number.POSITIVE_INFINITY,
+  });
+
+// The cities of the state with a district in the shared base of divisions.
+export const districtCitiesQuery = (state: BrazilianState) =>
+  queryOptions({
+    queryKey: prospectingKeys.districtCities(state),
+    queryFn: async () =>
+      unwrap(await get<MunicipalityOption[]>(`/prospecting/district-cities?state=${state}`), 'load_error'),
   });
 
 // The lists depend on the areas and on the leads: any change refreshes the whole module.

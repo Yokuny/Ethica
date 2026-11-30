@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { clearable } from './case.schema.js';
+import { BRAZILIAN_STATES } from './court-division.schema.js';
 import { calendarDateSchema } from './date.schema.js';
 import { idSchema } from './id.schema.js';
 import { partyNameKey, SIDES } from './party.schema.js';
@@ -56,18 +57,50 @@ export type UpdateLead = z.infer<typeof updateLeadSchema>;
 export const closeLeadSchema = z.object({ caseId: idSchema, client: z.enum(SIDES) }).strict();
 export type CloseLead = z.infer<typeof closeLeadSchema>;
 
-// The area a person works: a city, a radius around it and the specialties wanted (none = all).
-export const prospectAreaSchema = z
-  .object({
-    ibgeCode: z.number('escolha a cidade').int(),
-    radiusKm: z
-      .number('informe o raio')
-      .int('raio em km inteiros')
-      .min(10, 'raio de 10 a 500 km')
-      .max(500, 'raio de 10 a 500 km'),
-    specialties: z.array(z.enum(SPECIALTIES)).max(SPECIALTIES.length),
-  })
-  .strict();
+// How an area is drawn: a radius around a city, a whole state or a list of cities (those with a district).
+export const AREA_KINDS = ['radius', 'state', 'cities'] as const;
+export type AreaKind = (typeof AREA_KINDS)[number];
+
+export const AREA_CITIES_MAX = 300;
+
+const areaSpecialties = z
+  .array(z.enum(SPECIALTIES))
+  .min(1, 'marque ao menos uma especialidade')
+  .max(SPECIALTIES.length);
+
+// The area a person works, by kind, with the specialties wanted (at least one).
+export const prospectAreaSchema = z.discriminatedUnion('kind', [
+  z
+    .object({
+      kind: z.literal('radius'),
+      ibgeCode: z.number('escolha a cidade').int(),
+      radiusKm: z
+        .number('informe o raio')
+        .int('raio em km inteiros')
+        .min(10, 'raio de 10 a 500 km')
+        .max(500, 'raio de 10 a 500 km'),
+      specialties: areaSpecialties,
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('state'),
+      state: z.enum(BRAZILIAN_STATES, 'escolha o estado'),
+      specialties: areaSpecialties,
+    })
+    .strict(),
+  z
+    .object({
+      kind: z.literal('cities'),
+      state: z.enum(BRAZILIAN_STATES, 'escolha o estado'),
+      ibgeCodes: z
+        .array(z.number().int())
+        .min(1, 'marque ao menos uma cidade')
+        .max(AREA_CITIES_MAX, `até ${AREA_CITIES_MAX} cidades`),
+      specialties: areaSpecialties,
+    })
+    .strict(),
+]);
 export type ProspectAreaInput = z.infer<typeof prospectAreaSchema>;
 
 // Keys a publication may carry for the same expert: full name, and first + last name (middle names are often omitted).

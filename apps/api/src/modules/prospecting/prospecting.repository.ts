@@ -17,15 +17,22 @@ import type {
 
 const PENDING_ORGANS_MAX = 50;
 
-const toDoc = (doc: ProspectAreaDocument): ProspectAreaDoc => ({
-  id: doc._id.toString(),
-  ibgeCode: doc.ibgeCode,
-  state: doc.state,
-  city: doc.city,
-  location: { lat: doc.location.lat, lng: doc.location.lng },
-  radiusKm: doc.radiusKm,
-  specialties: doc.specialties,
-});
+const toDoc = (doc: ProspectAreaDocument): ProspectAreaDoc => {
+  const base = { id: doc._id.toString(), state: doc.state, specialties: doc.specialties };
+  if (doc.kind === 'state') return { ...base, kind: 'state' };
+  if (doc.kind === 'cities') return { ...base, kind: 'cities', ibgeCodes: doc.ibgeCodes ?? [] };
+  return {
+    ...base,
+    kind: 'radius',
+    ibgeCode: doc.ibgeCode as number,
+    city: doc.city as string,
+    location: { lat: doc.location?.lat as number, lng: doc.location?.lng as number },
+    radiusKm: doc.radiusKm as number,
+  };
+};
+
+// Fields of one kind only: changing the kind removes those of the old one.
+const KIND_FIELDS = ['ibgeCode', 'city', 'location', 'radiusKm', 'ibgeCodes'];
 
 const ownedBy = (tenantId: string, userId: string, extra: object = {}) =>
   tenantScoped({ Tenant: tenantId, User: userId, ...extra });
@@ -55,7 +62,10 @@ export const updateArea = async (
   withDbTiming('prospecting.updateArea', async () => {
     const doc = await ProspectArea.findOneAndUpdate(
       ownedBy(tenantId, userId, { _id: id }),
-      { $set: data },
+      {
+        $set: data,
+        $unset: Object.fromEntries(KIND_FIELDS.filter((field) => !(field in data)).map((field) => [field, 1])),
+      },
       { returnDocument: 'after', runValidators: true },
     ).lean();
     return doc ? toDoc(doc) : null;
