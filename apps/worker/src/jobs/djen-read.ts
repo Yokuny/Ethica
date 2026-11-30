@@ -259,6 +259,7 @@ const keep = async (
         lastDay: newest ? day : existing.lastDay,
         ...(newest && {
           court,
+          orgId,
           orgName,
           ...(division && { CourtDivision: division }),
           ...(item.nomeClasse && { className: item.nomeClasse }),

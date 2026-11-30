@@ -12,6 +12,7 @@ export interface ProspectProcessDocument {
   _id: mongoose.Types.ObjectId;
   processNumber: string;
   court: string;
+  orgId: number;
   CourtDivision?: mongoose.Types.ObjectId;
   orgName: string;
   className?: string;
@@ -34,6 +35,7 @@ export interface ProspectProcessDocument {
 const prospectProcessSchema = new Schema<ProspectProcessDocument>({
   processNumber: { type: String, required: true, unique: true },
   court: { type: String, required: true },
+  orgId: { type: Number, required: true },
   CourtDivision: { type: Schema.Types.ObjectId, ref: 'CourtDivision' },
   orgName: { type: String, required: true },
   className: { type: String },
@@ -61,5 +63,7 @@ const prospectProcessSchema = new Schema<ProspectProcessDocument>({
 
 prospectProcessSchema.index({ lastDay: -1 });
 prospectProcessSchema.index({ CourtDivision: 1, lastDay: -1 });
+prospectProcessSchema.index({ court: 1, orgId: 1 });
+prospectProcessSchema.index({ 'experts.keys': 1 });
 
 export const ProspectProcess = mongoose.model<ProspectProcessDocument>('ProspectProcess', prospectProcessSchema);

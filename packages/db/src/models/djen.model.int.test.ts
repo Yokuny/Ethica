@@ -4,6 +4,7 @@ import { useTestDb } from '../../tests/helpers/db.helper.js';
 import { CourtDivision } from './court-division.model.js';
 import { DjenPublication } from './djen-publication.model.js';
 import { DjenReadDay } from './djen-read-day.model.js';
+import { Lead } from './lead.model.js';
 import { ProspectProcess } from './prospect-process.model.js';
 
 const publication = (djenId: number) => ({
@@ -36,6 +37,7 @@ describe('DJEN models', () => {
     const common = {
       processNumber: '0000001-00.2026.5.02.0001',
       court: 'TRT2',
+      orgId: 1,
       orgName: 'Vara',
       lastDay: '2026-11-30',
     };
@@ -59,6 +61,7 @@ describe('DJEN models', () => {
     const stored = await ProspectProcess.create({
       processNumber: '0000002-00.2026.5.02.0001',
       court: 'TRT2',
+      orgId: 1,
       orgName: 'Vara',
       lastDay: '2026-11-30',
       stages: [
@@ -75,5 +78,43 @@ describe('DJEN models', () => {
     const divisionKeys = (await CourtDivision.listIndexes()).map((index) => index.key);
 
     expect(divisionKeys).toContainEqual({ djenOrgIds: 1 });
+  });
+
+  it('requires the organ id on a prospect process', async () => {
+    await expect(
+      ProspectProcess.create({
+        processNumber: '0000003-00.2026.5.02.0001',
+        court: 'TRT2',
+        orgName: 'Vara',
+        lastDay: '2026-11-30',
+      }),
+    ).rejects.toThrow();
+  });
+
+  it('refuses two leads of the same process in the same office, but not in another', async () => {
+    await Lead.init();
+    const tenant = new mongoose.Types.ObjectId();
+    const lead = { Tenant: tenant, processNumber: '0000004-00.2026.5.02.0001' };
+    await Lead.create(lead);
+
+    await expect(Lead.create(lead)).rejects.toThrow();
+    await expect(Lead.create({ ...lead, Tenant: new mongoose.Types.ObjectId() })).resolves.toBeDefined();
+    await expect(Lead.create({ ...lead, processNumber: 'x', followUpOn: '30/11/2026' })).rejects.toThrow();
+  });
+
+  it('indexes the expert keys, the organ and the division city', async () => {
+    await Promise.all([
+      DjenPublication.createIndexes(),
+      ProspectProcess.createIndexes(),
+      CourtDivision.createIndexes(),
+    ]);
+    const keysOf = async (model: { listIndexes(): Promise<{ key: object }[]> }) =>
+      (await model.listIndexes()).map((index) => index.key);
+
+    expect(await keysOf(DjenPublication)).toContainEqual({ 'experts.keys': 1, day: -1 });
+    expect(await keysOf(DjenPublication)).toContainEqual({ court: 1, orgId: 1 });
+    expect(await keysOf(ProspectProcess)).toContainEqual({ 'experts.keys': 1 });
+    expect(await keysOf(ProspectProcess)).toContainEqual({ court: 1, orgId: 1 });
+    expect(await keysOf(CourtDivision)).toContainEqual({ ibgeCode: 1 });
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { distanceKm, findMunicipality } from './municipalities.js';
+import { distanceKm, findMunicipality, municipalitiesWithin } from './municipalities.js';
 
 describe('municipalities', () => {
   it('finds by state and name without accents or case', () => {
@@ -20,5 +20,21 @@ describe('municipalities', () => {
     expect(km).toBeGreaterThan(370);
     expect(km).toBeLessThan(400);
     expect(distanceKm(a, a)).toBe(0);
+  });
+
+  it('lists the municipalities inside a radius', () => {
+    const center = findMunicipality('SC', 'Florianópolis');
+    if (!center) throw new Error('missing municipality');
+    const names = municipalitiesWithin(center, 10).map((municipality) => municipality.name);
+    expect(names).toContain('Florianópolis');
+    expect(names).toContain('São José');
+    expect(names).not.toContain('Joinville');
+  });
+
+  it('crosses a state border', () => {
+    const center = findMunicipality('SC', 'Itapiranga');
+    if (!center) throw new Error('missing municipality');
+    const states = new Set(municipalitiesWithin(center, 60).map((municipality) => municipality.state));
+    expect(states).toEqual(new Set(['SC', 'RS']));
   });
 });

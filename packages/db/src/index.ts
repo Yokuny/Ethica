@@ -33,6 +33,8 @@ export type { InspectionDocument, InspectionMediaDocument } from './models/inspe
 export { Inspection } from './models/inspection.model.js';
 export type { InviteDocument, InviteStatus } from './models/invite.model.js';
 export { hashToken, Invite } from './models/invite.model.js';
+export type { LeadDocument } from './models/lead.model.js';
+export { Lead } from './models/lead.model.js';
 export type { NotificationDocument } from './models/notification.model.js';
 export { Notification } from './models/notification.model.js';
 export type { NotificationDeliveryDocument } from './models/notification-delivery.model.js';
@@ -41,6 +43,8 @@ export type { PartyDocument } from './models/party.model.js';
 export { Party } from './models/party.model.js';
 export type { PasskeyDocument } from './models/passkey.model.js';
 export { Passkey } from './models/passkey.model.js';
+export type { ProspectAreaDocument } from './models/prospect-area.model.js';
+export { ProspectArea } from './models/prospect-area.model.js';
 export type { ProspectProcessDocument } from './models/prospect-process.model.js';
 export { ProspectProcess } from './models/prospect-process.model.js';
 export type { PushSubscriptionDocument } from './models/push-subscription.model.js';
@@ -66,7 +70,7 @@ export { WorkerHeartbeat } from './models/worker-heartbeat.model.js';
 export type { WorkerJobDocument, WorkerJobStatus } from './models/worker-job.model.js';
 export { WORKER_JOB_STATUS, WorkerJob } from './models/worker-job.model.js';
 export type { Municipality } from './municipalities.js';
-export { distanceKm, findMunicipality } from './municipalities.js';
+export { distanceKm, findMunicipality, municipalitiesWithin } from './municipalities.js';
 export { caseIdsDueBetween, nextDueByCases, pendingDueCounts } from './notificationReads.js';
 export { tenantScoped } from './tenantScoped.js';
 export { resolveTestDatabaseUri, TEST_DATABASE_ENV, wipeTestDatabase } from './testDatabase.js';
@@ -121,10 +125,12 @@ import { DjenPublication } from './models/djen-publication.model.js';
 import { DjenReadDay } from './models/djen-read-day.model.js';
 import { Inspection } from './models/inspection.model.js';
 import { Invite } from './models/invite.model.js';
+import { Lead } from './models/lead.model.js';
 import { Notification } from './models/notification.model.js';
 import { NotificationDelivery } from './models/notification-delivery.model.js';
 import { Party } from './models/party.model.js';
 import { Passkey } from './models/passkey.model.js';
+import { ProspectArea } from './models/prospect-area.model.js';
 import { ProspectProcess } from './models/prospect-process.model.js';
 import { PushSubscription } from './models/push-subscription.model.js';
 import { Report } from './models/report.model.js';
@@ -167,6 +173,8 @@ export const syncIndexes = async (): Promise<void> => {
     DjenPublication.createIndexes(),
     ProspectProcess.createIndexes(),
     DjenReadDay.createIndexes(),
+    ProspectArea.createIndexes(),
+    Lead.createIndexes(),
   ]);
 };
 

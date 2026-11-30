@@ -33,3 +33,7 @@ export function distanceKm(a: Point, b: Point): number {
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(h));
 }
+
+export function municipalitiesWithin(center: Point, radiusKm: number): Municipality[] {
+  return (data as Municipality[]).filter((municipality) => distanceKm(center, municipality) <= radiusKm);
+}

@@ -1,6 +1,6 @@
 import type { BrazilianState } from '@ethica/contracts';
 import { describe, expect, it } from 'vitest';
-import { COURT_STATES, cityOfUnit, courtTypeOf } from './court-unit.js';
+import { COURT_STATES, cityOfUnit, courtsOfStates, courtTypeOf } from './court-unit.js';
 
 const CITIES: Record<string, string> = {
   'SP|santo andre': 'Santo André',
@@ -122,5 +122,17 @@ describe('cityOfUnit', () => {
     expect(cityOfUnit('TJSP', 'Vara Única', find)).toBeUndefined();
     expect(cityOfUnit('TJSP', '1ª Vara do Trabalho de Catalão', find)).toBeUndefined();
     expect(cityOfUnit('TJXX', '1ª Vara de Recife', find)).toBeUndefined();
+  });
+});
+
+describe('courtsOfStates', () => {
+  it('lists every court that touches the states', () => {
+    expect(courtsOfStates(['SP'])).toEqual(expect.arrayContaining(['TRT2', 'TRT15', 'TJSP']));
+    expect(courtsOfStates(['SP'])).not.toContain('TRT12');
+  });
+
+  it('joins the courts of both states of a border area', () => {
+    const courts = courtsOfStates(['SC', 'RS']);
+    expect(courts).toEqual(expect.arrayContaining(['TRT12', 'TJSC', 'TRT4', 'TJRS']));
   });
 });

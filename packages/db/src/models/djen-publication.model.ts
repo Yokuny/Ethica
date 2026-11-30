@@ -10,7 +10,11 @@ export const djenLawyerSchema = new Schema(
   { name: String, oab: String, state: String, side: { type: String, enum: SIDES } },
   { _id: false },
 );
-export const djenExpertSchema = new Schema({ name: String, registration: String, reserve: Boolean }, { _id: false });
+// `keys` are the `personNameKeys` of the name (full, and first + last), filled by the writer; the lists find the expert by them.
+export const djenExpertSchema = new Schema(
+  { name: String, registration: String, reserve: Boolean, keys: { type: [String], default: [] } },
+  { _id: false },
+);
 
 export interface DjenPublicationDocument {
   _id: mongoose.Types.ObjectId;
@@ -33,7 +37,7 @@ export interface DjenPublicationDocument {
   lawyers: { name: string; oab: string; state: string; side?: DjenSide }[];
   stages: ProspectStage[];
   specialties: Specialty[];
-  experts: { name: string; registration?: string; reserve: boolean }[];
+  experts: { name: string; registration?: string; reserve: boolean; keys: string[] }[];
   cancelledAt?: Date;
   cancelReason?: string;
 }
@@ -62,5 +66,7 @@ const djenPublicationSchema = new Schema<DjenPublicationDocument>({
 
 djenPublicationSchema.index({ processNumber: 1, day: -1 });
 djenPublicationSchema.index({ court: 1, day: -1 });
+djenPublicationSchema.index({ court: 1, orgId: 1 });
+djenPublicationSchema.index({ 'experts.keys': 1, day: -1 });
 
 export const DjenPublication = mongoose.model<DjenPublicationDocument>('DjenPublication', djenPublicationSchema);

@@ -128,3 +128,8 @@ export function cityOfUnit(
   }
   return undefined;
 }
+
+export const courtsOfStates = (states: BrazilianState[]): string[] =>
+  Object.entries(COURT_STATES)
+    .filter(([, courtStates]) => courtStates.some((state) => states.includes(state)))
+    .map(([court]) => court);
