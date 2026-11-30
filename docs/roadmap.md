@@ -12,7 +12,7 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 | Rotas de vistoria com ponto de partida e serviço de rota próprio | `rotas-vistoria` | AD-150 |
 | CRUD de membros só do admin | `gestao-membros` | AD-148 |
 | Imagem de produção da API e arquivos por perícia no S3 | `producao-api` | AD-146 |
-| Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 3 prontas; próxima: etapa 4, telas da Prospecção, com plano a escrever (`.specs/features/prospeccao-djen/tasks.md`) |
+| Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 4 prontas (produção só após a Hosteg); próxima: etapa 5, pacote completo, com plano a escrever (`.specs/features/prospeccao-djen/tasks.md`) |
 
 Em paralelo: validação do que já existe pela perita, com pequenas correções direto na `main` (AD-143).
 
@@ -106,7 +106,9 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Código que ficou para trás — agente
 
-- [ ] Etapa 4 da Prospecção, parte D: e-mail semanal de termos novos (`.specs/plans/2026-11-30-telas-prospeccao.md`) — `prospeccao-djen`
+- [ ] Etapa 5 da Prospecção: pacote completo (`complete_monthly`/`complete_yearly`), `ensureProspecting` e recursos na tela de planos, com plano a escrever — `prospeccao-djen`
+- [ ] Usuário: definir `TERMS_INBOX` no worker (caixa que recebe o e-mail semanal de termos novos da Prospecção) — `prospeccao-djen`
+- [ ] Usuário/admin: marcar a Prospecção na matriz de quem já tinha permissões gravadas (só quem segue o perfil padrão ganha sozinho) — `prospeccao-djen`
 - [ ] Aviso no sino no dia do retorno de uma oportunidade (`Lead.followUpOn`): exige o módulo `prospecting` nas notificações e um aviso sem serviço — `prospeccao-djen`
 - [ ] Linha clicável de tabela sem acesso por teclado (Tab + Enter): escolha do serviço, prazos e movimentações do serviço eram botões antes da AD-319, e nenhuma listagem tem; decidir com o usuário entre foco na linha ou link na `TableIdentity` — `gestao-escritorio`
 - [ ] Sugestões expiradas legíveis sem o módulo (D2) e evidência da sugestão no diário de bordo — `automacao-datajud`
@@ -137,6 +139,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-11-30 — Prospecção, etapa 4 concluída: e-mail semanal de termos novos e revisão final (registro do perito em qualquer formato, esfera pela API, áreas só de pessoas ativas) — `prospeccao-djen`
 
 - [x] 2026-11-30 — Prospecção, etapa 4 parte C: lista para perito com o nome da pessoa, reserva, possível homônimo e impedimento, e abas por atuação — `prospeccao-djen`
 
