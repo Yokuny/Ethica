@@ -27,4 +27,12 @@ describe('termos novos da Prospecção', () => {
     const many = Array.from({ length: 50 }, (_, i) => `palavra${String.fromCharCode(97 + (i % 26))}${i}`);
     expect(newTermCandidates([pub(`perito ${many.join(' ').slice(0, 100)}`)], []).length).toBeLessThanOrEqual(30);
   });
+
+  it('descarta a última palavra cortada pela janela e alinha o exemplo com acentos', () => {
+    const text = `Ação: nomeio perito ${'a '.repeat(50)}vibraçãoparcial`;
+    const cut = newTermCandidates([pub(text)], []).map((item) => item.term);
+    expect(cut.some((term) => term.includes('vibr'))).toBe(false);
+    const accented = newTermCandidates([pub('Ação ÁÉÍ nomeio perito de ruído constante')], []);
+    expect(accented.find((item) => item.term === 'ruido')?.examples[0]).toContain('perito de ruído');
+  });
 });

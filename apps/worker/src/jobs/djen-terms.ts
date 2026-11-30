@@ -19,16 +19,24 @@ const WINDOW = 120;
 const EXAMPLE_LENGTH = 160;
 const TOP = 30;
 
-const fold = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+// Lowercase without accents, keeping each character's position so matches index the original text.
+const fold = (text: string) =>
+  Array.from(text, (char) => {
+    const folded = char.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    return folded.length === char.length ? folded : char;
+  }).join('');
 
 export const newTermCandidates = (publications: { text: string }[], known: string[]): TermCandidate[] => {
   const counts = new Map<string, { count: number; examples: string[] }>();
   const isKnown = (words: string[]) => words.some((word) => known.some((stem) => word.startsWith(stem)));
-  for (const { text } of publications) {
+  for (const { text: raw } of publications) {
+    const text = raw.normalize('NFC');
     const folded = fold(text);
     const seen = new Set<string>();
     for (const { index } of folded.matchAll(/perit/g)) {
       const words = (folded.slice(index, index + WINDOW).match(/[a-z]+/g) ?? []).slice(1);
+      // A window that ends mid-word leaves a partial last word: drop it.
+      if (/[a-z]/.test(folded[index + WINDOW - 1] ?? '') && /[a-z]/.test(folded[index + WINDOW] ?? '')) words.pop();
       const terms: string[][] = [];
       for (let i = 0; i < words.length; i += 1) {
         const word = words[i] as string;
@@ -59,7 +67,7 @@ export const newTermCandidates = (publications: { text: string }[], known: strin
 export const sendDjenTerms = async (
   deps: { mail: MailProvider; termsInbox?: string },
   now: Date = new Date(),
-): Promise<{ candidates: number; sent?: boolean; skipped?: 'no_inbox' }> => {
+): Promise<{ candidates: number; sent?: boolean; skipped?: 'no_inbox' | 'no_candidates' }> => {
   const from = addDays(dateInDisplayTz(now), -7);
   const publications = await DjenPublication.find(
     { day: { $gte: from }, 'stages.0': { $exists: true }, 'specialties.0': { $exists: false } },
@@ -67,6 +75,7 @@ export const sendDjenTerms = async (
   ).lean();
   const candidates = newTermCandidates(publications, SPECIALTY_WORDS);
   if (!deps.termsInbox) return { candidates: candidates.length, skipped: 'no_inbox' };
+  if (candidates.length === 0) return { candidates: 0, skipped: 'no_candidates' };
   const rows = candidates
     .map(
       ({ term, count, examples }) =>
