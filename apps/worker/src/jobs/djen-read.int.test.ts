@@ -194,7 +194,12 @@ describe('leitura diária do DJEN (prospecção, etapa 3)', () => {
     await pastRun();
     const first = fakeDjen(({ text }) => (text === 'nomeio perito' ? page([NOMINATION]) : page([])));
     await run(first.djen);
-    const cancelled = { ...NOMINATION, status: 'C', data_cancelamento: '2026-11-30', motivo_cancelamento: 'Erro' };
+    const cancelled = {
+      ...NOMINATION,
+      status: 'C',
+      data_cancelamento: '30/11/2026 10:00',
+      motivo_cancelamento: 'Erro',
+    };
     const second = fakeDjen(({ text }) => (text === 'nomeio perito' ? page([cancelled]) : page([])));
     await run(second.djen, new Date('2026-12-01T09:00:00.000Z'));
 

@@ -72,6 +72,12 @@ const closesOn = (stage: ProspectStage, day: string, result: Classification): st
   return addDays(day, DEADLINE_DAYS);
 };
 
+// The cancellation date as the DJEN writes it; one it does not parse (format never seen cancelled) is the run's.
+const cancelledAt = (value: string | null | undefined, now: Date): Date => {
+  const date = value ? new Date(value) : now;
+  return Number.isNaN(date.getTime()) ? now : date;
+};
+
 // Same person, same entry: the new reading fills what the old one did not know (an unknown side keeps the old one).
 const mergeBy = <T extends object>(old: T[], fresh: T[], key: (value: T) => string): T[] => {
   const byKey = new Map(old.map((value) => [key(value), value]));
@@ -196,7 +202,7 @@ export const readDjen = async (
           ...(item.link && { link: item.link }),
           ...(item.hash && { certificateHash: item.hash }),
           ...(cancelled && {
-            cancelledAt: item.data_cancelamento ? new Date(item.data_cancelamento) : now,
+            cancelledAt: cancelledAt(item.data_cancelamento, now),
             ...(item.motivo_cancelamento && { cancelReason: item.motivo_cancelamento }),
           }),
         },
