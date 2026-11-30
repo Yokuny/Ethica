@@ -25,6 +25,11 @@ const firstName = (list: string[]) => (
   </span>
 );
 
+// The column shows where the process runs whenever there is one: the perícia always, the technical assistance once
+// its court is filled (AD-327).
+const showsCourt = (row: CaseListItem): boolean =>
+  !usesContractor(row) || (row.serviceType === 'technical_assistance' && Boolean(row.court));
+
 function PartiesCell({ row }: { row: CaseListItem }) {
   const sides = (['plaintiff', 'defendant'] as const).map((side) => ({ side, list: names(row, side) }));
   const [plaintiffs, defendants] = sides.map(({ list }) => list);
@@ -98,11 +103,11 @@ export const caseColumns: ColumnDef<CaseListItem, unknown>[] = [
     cell: ({ row }) => <TableStack width="fit">{serviceLabel(row.original)}</TableStack>,
   },
   {
-    // Perícia: court and division; the other types: who hired it (AD-176).
+    // Perícia, and the technical assistance with a court (AD-327): court and division; the others: who hired it (AD-176).
     id: 'clientDistrict',
     header: t('client_district'),
     cell: ({ row }) =>
-      usesContractor(row.original) ? (
+      !showsCourt(row.original) ? (
         <TableStack width="text">{row.original.contractor?.name ?? '—'}</TableStack>
       ) : (
         <TableStack width="text" description={row.original.division || row.original.district || undefined}>
@@ -185,9 +190,7 @@ export const caseExportColumns = (canSeeFinance: boolean): TableExportColumn<Cas
   {
     header: t('client_district'),
     value: (row) =>
-      usesContractor(row)
-        ? row.contractor?.name
-        : [row.court, row.division || row.district].filter(Boolean).join(' · '),
+      !showsCourt(row) ? row.contractor?.name : [row.court, row.division || row.district].filter(Boolean).join(' · '),
   },
   {
     header: t('service_phase'),

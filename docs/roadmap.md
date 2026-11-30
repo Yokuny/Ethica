@@ -101,15 +101,13 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Conferir as telas logadas nos temas Escuro e Azul (lista, serviço, agenda, dashboard, Conta/Escritório, celular) — `temas`
 - [ ] Conferir a Logística no navegador e no celular (hub, Mapa com a faixa de dias, Planejamento de rota, Serviços agendados, intervalo de datas, assinaturas e termo em PDF) e confirmar observações internas fora do PDF — `logistica-paginas`
 - [ ] Conferir no navegador a Prospecção: `/prospecting` (abas por atuação, lista para perito com "vi" e "Cadastrar serviço", lista para assistente técnico, funil, atalhos de busca, "Fechar" até o serviço salvo), `/prospecting/areas` (cadastrar, editar e apagar área; confirmar órgão sem cidade) e o nome "Partes e advogados" — `prospeccao-djen`
-- [ ] Produção: apagar as áreas da Prospecção (`prospect_areas`) gravadas antes do tipo da área (sem `kind`), se houver; o usuário de leitura não tem acesso a essa collection — `prospeccao-djen`
-- [ ] Lista de Serviços: a coluna "Cliente/Comarca" da assistência técnica ainda mostra o contratante; decidir se passa a mostrar a comarca do processo (AD-327) — `prospeccao-djen`
 - [ ] Conferir o tour guiado no navegador (menu aberto e recolhido, celular, operador) e revisar os textos — `tour-guiado`
 
 ### Código que ficou para trás — agente
 
+- [ ] Usuário (Atlas): o worker de produção não sobe desde 2026-11-28 (está no ar uma versão anterior): o papel `ethica-worker` do banco não tem permissão nas collections novas. Em Database Access → Custom Roles → `ethica-worker`, acrescentar no banco `ethica`: `courtsyncdays`, `djenpublications`, `prospectprocesses`, `djenreaddays` com find, insert, update, remove e createIndex; `court_divisions` com find, insert e update; `prospect_areas` com find; `leads` com find e remove — `prospeccao-djen`, `painel-automacao`
+- [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker` e os da Prospecção); sozinhos passam — `gestao-membros`
 - [ ] Etapa 5 da Prospecção: pacote completo (`complete_monthly`/`complete_yearly`), `ensureProspecting` e recursos na tela de planos, com plano a escrever — `prospeccao-djen`
-- [ ] Usuário: definir `TERMS_INBOX` no worker (caixa que recebe o e-mail semanal de termos novos da Prospecção) — `prospeccao-djen`
-- [ ] Usuário/admin: marcar a Prospecção na matriz de quem já tinha permissões gravadas (só quem segue o perfil padrão ganha sozinho) — `prospeccao-djen`
 - [ ] Aviso no sino no dia do retorno de uma oportunidade (`Lead.followUpOn`): exige o módulo `prospecting` nas notificações e um aviso sem serviço — `prospeccao-djen`
 - [ ] Linha clicável de tabela sem acesso por teclado (Tab + Enter): escolha do serviço, prazos e movimentações do serviço eram botões antes da AD-319, e nenhuma listagem tem; decidir com o usuário entre foco na linha ou link na `TableIdentity` — `gestao-escritorio`
 - [ ] Sugestões expiradas legíveis sem o módulo (D2) e evidência da sugestão no diário de bordo — `automacao-datajud`
@@ -140,6 +138,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-11-30 — Coluna "Cliente | Comarca" mostra o tribunal e a vara da assistência técnica com processo (AD-327); `TERMS_INBOX` definido no worker de produção e no `.env` local; produção: as duas áreas da Prospecção sem tipo apagadas (cópia em `ethica-backups`) e nenhuma matriz de permissões salva a completar — `prospeccao-djen`
 
 - [x] 2026-11-30 — Assistência técnica mostra processo, vara e partes (AD-327); área da Prospecção por raio, estado inteiro ou cidades com comarca — `prospeccao-djen`
 
