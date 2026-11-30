@@ -31,26 +31,56 @@ export type Classification = {
   deadlineDays?: number;
 };
 
-const SCHEDULED = /pericia (?:sera realizada|designada|agendada) (?:para|no dia)\D{0,20}?(\d{1,2})\/(\d{1,2})\/(\d{4})/;
+// Each pattern captures the date as day, month and year.
+const SCHEDULED = [
+  /\bpericia (?:sera realizada|designada|agendada) (?:para|no dia)\D{0,20}?(\d{1,2})\/(\d{1,2})\/(\d{4})/,
+  /\bdesigno (?:o dia|a data de) (\d{1,2})\/(\d{1,2})\/(\d{4})[^.]{0,80}\bpericia/,
+];
 
+// Every pattern starts at a word boundary ("indefiro" is not "defiro") and the replacement ones need the expert as
+// object: the boilerplate "escusar-se", "sob pena de destituição", "substituição processual" and "Juiz em substituição"
+// shows up in most decisions.
 const STAGE_PATTERNS: [ProspectStage, RegExp[]][] = [
   [
     'nomination',
     [
-      /nomeio (?:(?:como|o|a) )?(?:para atuar como )?perit[oa]/,
-      /perit[oa] nomead[oa]/,
-      /nomeacao de perit/,
-      /designo como perit[oa]/,
+      /\bnomeio (?:(?:como|o|a) )?(?:para atuar como )?perit[oa]/,
+      /\bperit[oa] nomead[oa]/,
+      /\bnomeacao de perit/,
+      /\bdesigno como perit[oa]/,
     ],
   ],
-  ['reserve_list', [/em caso de recusa/, /na hipotese de recusa/, /sucessivamente/]],
+  [
+    'reserve_list',
+    [
+      /\bem caso de recusa/,
+      /\bna hipotese de recusa/,
+      /\bnomeio,? sucessivamente\b/,
+      /\bsucessivamente,? (?:(?:os|as|o|a) )?perit/,
+    ],
+  ],
   [
     'examination_ordered',
-    [/determino a realizacao de (?:prova )?pericia/, /defiro a (?:producao de )?prova pericial/, /designo pericia/],
+    [
+      /\bdetermino a realizacao de (?:prova )?pericia/,
+      /\bdefiro a (?:producao de )?prova pericial/,
+      /\bdesigno pericia/,
+    ],
   ],
-  ['examination_scheduled', [SCHEDULED]],
-  ['report_filed', [/laudo (?:pericial )?(?:juntado|apresentado|anexado)/, /manifest(?:em|ar)-se sobre o laudo/]],
-  ['expert_replaced', [/destitu/, /em substituicao/, /escusa/, /substituicao do perito/]],
+  ['examination_scheduled', SCHEDULED],
+  ['report_filed', [/\blaudo (?:pericial )?(?:juntado|apresentado|anexado)/, /\bmanifest(?:em|ar)-se sobre o laudo/]],
+  [
+    'expert_replaced',
+    [
+      /\b(?:acolho|defiro) a escusa\b/,
+      /\bescusa d[oa] perit/,
+      /\bdestitu(?:o|ido|ida|ir) (?:(?:o|a) )?perit/,
+      /(?<!\bsob pena de )\bdestituicao d[oa] perit/,
+      /\bem substituicao (?:ao|a) perit/,
+      /\bnomeio,? em substituicao\b/,
+      /(?<!\bsob pena de )\bsubstituicao d[oa] perit/,
+    ],
+  ],
 ];
 
 // One entry per specialty: `profession` is read near "perit", `subject` anywhere when no profession matched.
@@ -162,7 +192,7 @@ const SPECIALTY_TERMS: Record<Specialty, { profession: string[]; subject: string
     ],
   },
   dentistry: {
-    profession: ['cirurgia[oa]-dentista', 'cro'],
+    profession: ['cirurgiao?[- ]dentista', 'cro'],
     subject: [
       'prova odontologica',
       'procedimentos odontologicos',
@@ -175,13 +205,13 @@ const SPECIALTY_TERMS: Record<Specialty, { profession: string[]; subject: string
   forensic_it: {
     profession: ['perit[oa] em informatica', 'tecnologia da informacao'],
     subject: [
+      // Only specific terms: the electronic-signature footer ("assinatura eletrônica", "autenticidade e
+      // integridade", biometria, geolocalização) is in almost every decision.
       'forense computacional',
+      'informatica forense',
       'metadados',
-      'hash',
-      'autenticidade e integridade',
-      'biometria facial',
-      'geolocalizacao',
-      'assinatura eletronica',
+      'hash[^.]{0,60}integridade',
+      'integridade[^.]{0,60}hash',
     ],
   },
   physiotherapy: {
@@ -207,7 +237,7 @@ const fold = (text: string) =>
   }).join('');
 
 const specialtiesOf = (folded: string): Specialty[] => {
-  const windows = [...folded.matchAll(/perit/g)].map(({ index }) =>
+  const windows = [...folded.matchAll(/peri[tc]/g)].map(({ index }) =>
     folded.slice(Math.max(0, index - PROFESSION_WINDOW), index + PROFESSION_WINDOW),
   );
   const byProfession = SPECIALTY_PATTERNS.filter(
@@ -223,7 +253,7 @@ export const classify = (text: string): Classification => {
     ([stage]) => stage,
   );
   const result: Classification = { stages, specialties: specialtiesOf(folded) };
-  const date = folded.match(SCHEDULED);
+  const date = SCHEDULED.map((pattern) => folded.match(pattern)).find(Boolean);
   if (date) result.examinationDate = `${date[3]}-${date[2]?.padStart(2, '0')}-${date[1]?.padStart(2, '0')}`;
   const deadline = stages.includes('report_filed') && folded.match(/no prazo (?:comum )?de (\d+)/);
   if (deadline) result.deadlineDays = Number(deadline[1]);
@@ -235,11 +265,13 @@ export const isRelevant = (result: Classification) => result.stages.length > 0;
 export type Expert = { name: string; registration?: string; reserve: boolean };
 
 const NOMINATION_TRIGGERS = [
-  /nomeio (?:(?:como|o|a) )?(?:para atuar como )?perit[oa]/g,
-  /perit[oa] nomead[oa]/g,
-  /designo como perit[oa]/g,
+  /\bnomeio (?:(?:como|o|a) )?(?:para atuar como )?perit[oa]/g,
+  /\bperit[oa] nomead[oa]/g,
+  /\bdesigno como perit[oa]/g,
 ];
-const RESERVE_TRIGGER = /(?:em caso|na hipotese) de recusa/g;
+const RESERVE_TRIGGER = /\b(?:em caso|na hipotese) de recusa/g;
+// Reserve names only count after the experts are named: "peritos", "nomeio sucessivamente".
+const RESERVE_ANCHOR = /\bperit[oa]s?\b|\bnomeio,? sucessivamente\b/;
 const COUNCILS = ['CRM', 'CREA', 'CRC', 'CRO', 'CRP', 'CRECI', 'CAU', 'CRESS', 'CREFITO', 'CORECON'];
 // A run of capitalized words, optionally after a title (Dr., Sra.) and joined by "da", "de", "dos"…
 const NAME =
@@ -261,12 +293,62 @@ const LEADING = new Set([
   'peritas',
   'sucessivamente',
 ]);
-const NOT_A_NAME = new Set(['vara', 'juizo', 'tribunal', 'comarca', 'justica', 'instituto', 'ministerio']);
+const NOT_A_NAME = new Set([
+  'vara',
+  'juizo',
+  'tribunal',
+  'comarca',
+  'justica',
+  'instituto',
+  'ministerio',
+  'conselho',
+  'banco',
+  'secretaria',
+  'cejusc',
+  'uniao',
+  'estado',
+  'municipio',
+  'fazenda',
+  'ltda',
+  's.a.',
+  's/a',
+]);
+// In all-caps text the run goes on into the sentence: it ends at the first of these words.
+const SENTENCE_WORDS = new Set([
+  'para',
+  'que',
+  'a',
+  'o',
+  'os',
+  'as',
+  'no',
+  'na',
+  'nos',
+  'nas',
+  'ao',
+  'aos',
+  'com',
+  'em',
+  'e',
+  'sob',
+  'pericia',
+  'perito',
+  'perita',
+  'nomeado',
+  'nomeada',
+  'devera',
+  'cpf',
+]);
+const CONNECTORS = new Set(['da', 'de', 'do', 'das', 'dos']);
+const MAX_NAME_WORDS = 7;
 
 const cleanName = (run: string) => {
-  const words = run.split(/\s+/);
+  let words = run.split(/\s+/);
   while (words.length && LEADING.has(fold(words[0] ?? ''))) words.shift();
-  while (words.length && COUNCILS.includes(words.at(-1) ?? '')) words.pop();
+  const stop = words.findIndex((word) => SENTENCE_WORDS.has(fold(word)));
+  words = words.slice(0, Math.min(stop < 0 ? words.length : stop, MAX_NAME_WORDS));
+  while (words.length && (COUNCILS.includes(words.at(-1) ?? '') || CONNECTORS.has(fold(words.at(-1) ?? ''))))
+    words.pop();
   if (words.length < 2 || words.some((word) => NOT_A_NAME.has(fold(word)))) return undefined;
   return words.join(' ');
 };
@@ -308,7 +390,11 @@ export const expertNames = (text: string): Expert[] => {
       const start = index + match.length;
       return namesIn(source.slice(start, sentenceEnd(source, start, 160)), false, true);
     });
-  const reserveList = reserves.flatMap(({ start, end }) => namesIn(source.slice(start, end), true, false));
+  const reserveList = reserves.flatMap(({ start, end }) => {
+    const anchor = folded.slice(start, end).match(RESERVE_ANCHOR);
+    if (!anchor) return [];
+    return namesIn(source.slice(start + (anchor.index ?? 0) + anchor[0].length, end), true, false);
+  });
   const seen = new Set<string>();
   return [...nominees, ...reserveList].filter(({ name }) => {
     const key = fold(name);

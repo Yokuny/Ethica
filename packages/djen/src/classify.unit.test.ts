@@ -169,6 +169,78 @@ describe('expertNames', () => {
   });
 });
 
+describe('texto padrão não vira etapa nem especialidade', () => {
+  const negatives: [string, string][] = [
+    ['Aceito o encargo, cabendo ao nomeado escusar-se no prazo legal.', 'expert_replaced'],
+    ['Apresente o laudo em 30 dias, sob pena de destituição do perito.', 'expert_replaced'],
+    ['Trata-se de ação de destituição do poder familiar.', 'expert_replaced'],
+    ['O sindicato atua em substituição processual.', 'expert_replaced'],
+    ['Juíza do Trabalho em substituição.', 'expert_replaced'],
+    ['Manifestem-se as partes, sucessivamente, no prazo de 5 dias.', 'reserve_list'],
+    ['Indefiro a prova pericial requerida.', 'examination_ordered'],
+    ['Indefiro a produção de prova pericial.', 'examination_ordered'],
+  ];
+  for (const [text, stage] of negatives)
+    it(`"${text}" não é ${stage}`, () => expect(classify(text).stages).not.toContain(stage));
+
+  it('a escusa só conta quando é o ato do juiz sobre o perito', () => {
+    expect(classify('Acolho a escusa do perito.').stages).toContain('expert_replaced');
+    expect(classify('Defiro a escusa apresentada.').stages).toContain('expert_replaced');
+    expect(classify('Em substituição ao perito anterior, intime-se.').stages).toContain('expert_replaced');
+  });
+
+  it('a lista de reserva pede nomeação sucessiva ou perito', () => {
+    expect(classify('Nomeio sucessivamente Bruno Teles Moura.').stages).toContain('reserve_list');
+  });
+
+  it('o rodapé da assinatura eletrônica não é informática forense', () => {
+    const text =
+      'Nomeio o perito Carlos Mendes Prado. Documento assinado eletronicamente; assinatura eletrônica com ' +
+      'biometria facial e geolocalização. A autenticidade e integridade podem ser conferidas no site.';
+    expect(classify(text).specialties).toEqual([]);
+    expect(classify('Nomeio o perito Carlos Mendes Prado para examinar os metadados.').specialties).toEqual([
+      'forensic_it',
+    ]);
+    expect(
+      classify('Nomeio o perito Carlos Mendes Prado para conferir o hash e a integridade do arquivo.').specialties,
+    ).toEqual(['forensic_it']);
+  });
+
+  it('cirurgiã-dentista e a forma sem hífen', () => {
+    expect(classify('Nomeio a perita Ana Paula Ribeiro, cirurgiã-dentista.').specialties).toEqual(['dentistry']);
+    expect(classify('Nomeio o perito Carlos Mendes Prado, cirurgião dentista.').specialties).toEqual(['dentistry']);
+  });
+
+  it('a profissão perto de "perícia" também conta', () => {
+    expect(classify('Determino a realização de perícia médica.').specialties).toEqual(['medical']);
+  });
+
+  it('perícia marcada por "designo o dia" e "designo a data de"', () => {
+    const byDay = classify('Designo o dia 10/12/2026, às 9h, para a realização da perícia.');
+    expect(byDay.stages).toContain('examination_scheduled');
+    expect(byDay.examinationDate).toBe('2026-12-10');
+    expect(classify('Designo a data de 05/01/2027 para a perícia no local.').examinationDate).toBe('2027-01-05');
+    expect(classify('Designo o dia 10/12/2026 para a audiência.').stages).not.toContain('examination_scheduled');
+  });
+
+  it('a reserva só lê nomes depois de "peritos" ou "nomeio sucessivamente"', () => {
+    const text =
+      'Em caso de recusa, oficie-se ao Conselho Regional de Medicina e ao Banco do Brasil e nomeio ' +
+      'sucessivamente Bruno Teles Moura.';
+    expect(expertNames(text)).toEqual([{ name: 'Bruno Teles Moura', reserve: true }]);
+    expect(expertNames('Em caso de recusa, intime-se a Fazenda Pública Estadual.')).toEqual([]);
+  });
+
+  it('nome em maiúsculas para nas palavras de ligação da frase', () => {
+    expect(expertNames('NOMEIO COMO PERITO CARLOS MENDES PRADO PARA REALIZAR A PERÍCIA NO LOCAL.')).toEqual([
+      { name: 'CARLOS MENDES PRADO', reserve: false },
+    ]);
+    expect(expertNames('NOMEIO O PERITO ANA PAULA DA SILVA RIBEIRO.')).toEqual([
+      { name: 'ANA PAULA DA SILVA RIBEIRO', reserve: false },
+    ]);
+  });
+});
+
 describe('lawyerSides', () => {
   const item = (polos: string[], lawyers: [string, string][]): DjenItem => ({
     id: 1,
