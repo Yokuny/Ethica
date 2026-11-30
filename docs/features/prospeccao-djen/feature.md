@@ -50,6 +50,7 @@ A definir.
 - 2026-11-30 — Design aprovado depois de uma conversa de desenho (brainstorming) com a perita respondendo por escrito: duas listas por atuação (perito: o próprio nome antes da intimação, nomeação autorizada e lista de reserva; assistente técnico: perícia determinada com os advogados de cada lado), área por cidade base e raio, varas compartilhadas com votos (AD-321), atuação obrigatória da pessoa (AD-322), leitura única sem tenant com regras de texto (AD-323), tudo na Hosteg (AD-324), plano anual de R$ 1.224 e plano de R$ 80 mantido sem a Prospecção. Divergências da spec listadas no design. Planos das etapas 1 e 2 em `.specs/plans/`.
 - 2026-11-30 — Etapa 1 (varas compartilhadas, AD-321) implementada; falta a fusão em produção (`contatos-varas`, Pendências).
 - 2026-11-30 — Etapa 2 concluída: atuação obrigatória da pessoa (AD-322), tópico 2 em /account, no cartão de /users; produção com todos em "ambos". Próxima: etapa 3 (leitura do DJEN), que depende da hospedagem no Brasil (AD-324).
+- 2026-11-30 — Conferido na Railway (projeto em produção): Ethica API e worker rodam em US East (Virgínia, `us-east4`, IPs do Google Cloud) e o DJEN responde 403 aos dois; a Railway só oferece US East, US West, EU West e Southeast Asia, sem região no Brasil. Confirma a AD-324: a leitura do DJEN só roda em produção depois da migração para a Hosteg. O front não está na Railway.
 
 ## Referências
 
