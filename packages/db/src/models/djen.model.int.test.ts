@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { describe, expect, it } from 'vitest';
 import { useTestDb } from '../../tests/helpers/db.helper.js';
+import { CourtDivision } from './court-division.model.js';
 import { DjenPublication } from './djen-publication.model.js';
 import { DjenReadDay } from './djen-read-day.model.js';
 import { ProspectProcess } from './prospect-process.model.js';
@@ -66,5 +67,16 @@ describe('DJEN models', () => {
     });
 
     expect(stored.stages[0].stage).toBe('nomination');
+  });
+
+  it('indexes the organ id of a division and the day of a publication', async () => {
+    await CourtDivision.createIndexes();
+    await DjenPublication.createIndexes();
+
+    const divisionKeys = (await CourtDivision.listIndexes()).map((index) => index.key);
+    const publicationKeys = (await DjenPublication.listIndexes()).map((index) => index.key);
+
+    expect(divisionKeys).toContainEqual({ djenOrgIds: 1 });
+    expect(publicationKeys).toContainEqual({ day: 1 });
   });
 });

@@ -43,5 +43,7 @@ const courtDivisionSchema = new Schema<CourtDivisionDocument>(
 
 // The same division in the same city is registered once for everybody (spreadsheet import skips it).
 courtDivisionSchema.index({ state: 1, city: 1, name: 1 }, { unique: true, collation: COURT_DIVISION_COLLATION });
+// Resolves the organ id of a DJEN publication to its division.
+courtDivisionSchema.index({ djenOrgIds: 1 });
 
 export const CourtDivision = mongoose.model<CourtDivisionDocument>('CourtDivision', courtDivisionSchema);

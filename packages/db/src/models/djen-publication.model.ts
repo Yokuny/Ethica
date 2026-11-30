@@ -62,5 +62,7 @@ const djenPublicationSchema = new Schema<DjenPublicationDocument>({
 
 djenPublicationSchema.index({ processNumber: 1, day: -1 });
 djenPublicationSchema.index({ court: 1, day: -1 });
+// The purge of old publications goes by day.
+djenPublicationSchema.index({ day: 1 });
 
 export const DjenPublication = mongoose.model<DjenPublicationDocument>('DjenPublication', djenPublicationSchema);
