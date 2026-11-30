@@ -16,12 +16,18 @@ function fold(text: string): string {
 }
 
 const byStateAndName = new Map<string, Municipality>();
+const byCode = new Map<number, Municipality>();
 for (const municipality of data as Municipality[]) {
   byStateAndName.set(`${municipality.state}|${fold(municipality.name)}`, municipality);
+  byCode.set(municipality.ibgeCode, municipality);
 }
 
 export function findMunicipality(state: BrazilianState, name: string): Municipality | undefined {
   return byStateAndName.get(`${state}|${fold(name)}`);
+}
+
+export function municipalityByCode(ibgeCode: number): Municipality | undefined {
+  return byCode.get(ibgeCode);
 }
 
 type Point = { lat: number; lng: number };

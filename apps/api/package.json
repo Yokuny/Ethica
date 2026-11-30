@@ -17,6 +17,7 @@
     "@ethica/contracts": "workspace:*",
     "@ethica/datajud": "workspace:*",
     "@ethica/db": "workspace:*",
+    "@ethica/djen": "workspace:*",
     "@ethica/mail": "workspace:*",
     "@simplewebauthn/server": "14.0.3",
     "cookie": "2.0.1",

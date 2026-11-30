@@ -1,0 +1,30 @@
+import { respObj } from '@ethica/contracts';
+import type { Request, Response } from 'express';
+import * as prospectingService from './prospecting.service.js';
+
+const tenantOf = (req: Request): string => req.tenantUser.tenant as string;
+const userOf = (req: Request): string => req.tenantUser.user as string;
+const id = (req: Request): string => req.params.id as string;
+
+export const listAreas = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await prospectingService.listAreas(tenantOf(req), userOf(req)) }));
+};
+
+export const createArea = async (req: Request, res: Response): Promise<void> => {
+  const data = await prospectingService.createArea(tenantOf(req), userOf(req), req.body);
+  res.status(201).json(respObj({ data, message: 'created_successfully' }));
+};
+
+export const updateArea = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await prospectingService.updateArea(tenantOf(req), userOf(req), id(req), req.body) }));
+};
+
+export const deleteArea = async (req: Request, res: Response): Promise<void> => {
+  await prospectingService.deleteArea(tenantOf(req), userOf(req), id(req));
+  res.status(204).end();
+};
+
+export const linkOrgan = async (req: Request, res: Response): Promise<void> => {
+  await prospectingService.linkOrgan(req.body);
+  res.status(204).end();
+};

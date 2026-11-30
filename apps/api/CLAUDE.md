@@ -28,6 +28,7 @@ apps/api/src/
     ├── case/                       # Case (perícia) + Party (AD-117) + CourtDivision (vara, AD-151) + importação PDF/CSV (AD-114, AD-118) — núcleo, só usa a cota de arquivos de `identity`
     ├── agenda/                     # Appointment — vistoria, audiência, reunião; feed iCal, registro de vistoria (Inspection) e mídias (AD-130), aviso às partes e geocodificação (AD-131)
     ├── automation/                 # Automação Datajud (premium): processos acompanhados e linha do tempo no tribunal; lê CourtProcess e CaseCourtSync, que o worker grava (AD-277), e busca o processo pelo número na hora (`@ethica/datajud`, AD-304)
+    ├── prospecting/                # Prospecção: áreas da pessoa e cidade do órgão das publicações do DJEN (o worker lê, AD-323); liga o órgão à vara pelo `case`
     ├── notifications/              # Notification — prazo, alerta, sugestão e aviso (AD-263); Central e prazo do laudo por `case:created` (AD-264)
     ├── finance/                    # Transaction — honorários (com installments, AD-111) e despesas; resumo, fluxo, categorias
     ├── contact/                    # mensagem da página Contato por e-mail à caixa do Ethica (AD-249), sem model, ninguém depende dele
@@ -77,7 +78,7 @@ Enriquecimento cross-módulo (número do processo, nome do usuário) é **uma co
 
 Service expõe **funções** que delegam ao repository (`export const x = (a, b) => repository.x(a, b)`), nunca alias (`export const x = repository.x`): o alias é avaliado no import e quebra o `vi.mock` do repository nos testes.
 
-Grafo atual: `agenda`, `finance`, `notifications` e `automation` → `case`; `notifications` → `finance` (aprovar sugestões, AD-268, AD-279); `automation` → `notifications` (sugestões no painel da Automação, `painel-automacao`); `automation` e `notifications` → `identity` (o módulo pago do escritório, `billingService.ensureAutomation`); `agenda` e `documents` → `notifications` (feed iCal, entrega do laudo); os lembretes e o e-mail diário são do `apps/worker` (AD-267), que não importa nada daqui; `agenda` → `identity` (dono do link do feed e destinatários do aviso); `finance` → `identity` (meta do ano, AD-258); `documents` → todos os outros (lê; ao concluir um laudo, protocola o prazo e lança a movimentação pelos services de `case`; ninguém depende dele, e a exclusão da perícia chega por `case:deleted`); `case` → `identity` só pela cota de arquivos (`officeService.reserveFile/returnFile`); `identity` não depende de ninguém (AD-106, AD-109, AD-119).
+Grafo atual: `agenda`, `finance`, `notifications`, `automation` e `prospecting` → `case`; `notifications` → `finance` (aprovar sugestões, AD-268, AD-279); `automation` → `notifications` (sugestões no painel da Automação, `painel-automacao`); `automation` e `notifications` → `identity` (o módulo pago do escritório, `billingService.ensureAutomation`); `agenda` e `documents` → `notifications` (feed iCal, entrega do laudo); os lembretes e o e-mail diário são do `apps/worker` (AD-267), que não importa nada daqui; `agenda` → `identity` (dono do link do feed e destinatários do aviso); `finance` → `identity` (meta do ano, AD-258); `documents` → todos os outros (lê; ao concluir um laudo, protocola o prazo e lança a movimentação pelos services de `case`; ninguém depende dele, e a exclusão da perícia chega por `case:deleted`); `case` → `identity` só pela cota de arquivos (`officeService.reserveFile/returnFile`); `identity` não depende de ninguém (AD-106, AD-109, AD-119).
 
 ### Ownership do `@ethica/db` (quem importa o quê)
 
@@ -89,6 +90,7 @@ Grafo atual: `agenda`, `finance`, `notifications` e `automation` → `case`; `no
 | `finance` | `Transaction` |
 | `documents` | `Report Template` (AD-126) `Signatory` (responsável técnico, AD-162) |
 | `automation` | `CourtProcess CaseCourtSync CourtSyncDay` (o `apps/worker` grava, AD-277, e o dia do acompanhamento, `painel-automacao`; a busca pelo número grava só a cópia do `CourtProcess`, AD-304) |
+| `prospecting` | `ProspectArea Lead` (área e oportunidade de cada pessoa) `DjenPublication ProspectProcess` (o `apps/worker` grava a leitura do DJEN, AD-323; a API liga o órgão à vara) |
 | `notifications` | `Notification` (AD-263); o `case` lê o próximo prazo e os números da faixa pelas funções de leitura do `@ethica/db` (`notificationReads.ts`, AD-265) |
 
 Helpers sem dono (`tenantScoped`, `hashToken`, datas, tipos) podem ser importados por qualquer módulo — a tabela só restringe **models e transições de negócio**. A tabela vive de verdade em `tests/structural/module-boundary.structural.test.ts`(`DB_OWNERSHIP`) — atualizar os dois lugares (aqui e lá) ao mudar o dono de algo.

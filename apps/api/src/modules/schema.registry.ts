@@ -66,6 +66,7 @@ import {
   notificationIdParamSchema,
   rejectSuggestionSchema,
 } from './notifications/notification.schema.js';
+import { linkOrganSchema, prospectAreaIdParamSchema } from './prospecting/prospecting.schema.js';
 
 // Local Zod schemas of the modules (router params/query, in
 // `<entity>.schema.ts`). Same shape as the @ethica/contracts schemaRegistry,
@@ -128,4 +129,6 @@ export const apiSchemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }>
   { name: 'flowQuerySchema', schema: flowQuerySchema },
   { name: 'revenueGoalQuerySchema', schema: revenueGoalQuerySchema },
   { name: 'categoriesQuerySchema', schema: categoriesQuerySchema },
+  { name: 'prospectAreaIdParamSchema', schema: prospectAreaIdParamSchema },
+  { name: 'linkOrganSchema', schema: linkOrganSchema },
 ];

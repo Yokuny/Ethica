@@ -6,9 +6,11 @@ import {
   type CourtDivisionCsvColumn,
   type CourtDivisionSuggestionField,
   CSV_IMPORT_MAX_ROWS,
+  courtDivisionName,
   courtDivisionNoteSchema,
   createCourtDivisionSchema,
 } from '@ethica/contracts';
+import { courtTypeOf } from '@ethica/djen';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as courtDivisionRepository from './court-division.repository.js';
 import type {
@@ -17,6 +19,7 @@ import type {
   CourtDivisionSuggestionItem,
   CourtDivisionSuggestionRecord,
   CreateCourtDivision,
+  DjenOrgan,
   ListCourtDivisionsQuery,
   UpdateCourtDivision,
 } from './court-division.schema.js';
@@ -40,6 +43,42 @@ export const listCourtDivisions = (tenantId: string, query: ListCourtDivisionsQu
   courtDivisionRepository.list(tenantId, query);
 
 export const listCities = (states: string[]) => courtDivisionRepository.cities(states);
+
+export const countInMunicipalities = (ibgeCodes: number[]) => courtDivisionRepository.countInMunicipalities(ibgeCodes);
+
+// The division of a DJEN organ, like the daily reading: the one already linked to the organ; else the one of the same
+// name and city in the same court (or registered by hand without a court), which gets the organ; else a new one. The
+// same name and city in another court is refused: the registry keeps one division per name and city.
+export const linkDjenOrgan = async (organ: DjenOrgan): Promise<string> => {
+  const linked = await courtDivisionRepository.findIdByDjenOrg(organ.orgId);
+  if (linked) return linked;
+  const name = courtDivisionName(organ.orgName);
+  const courtType = courtTypeOf(organ.court);
+  const same = await courtDivisionRepository.findCourtByKey(organ.state, organ.city, name);
+  if (same && (same.court ? same.court !== organ.court : same.courtType !== courtType)) {
+    throw new CustomError('already_exists', 409);
+  }
+  if (same) {
+    await courtDivisionRepository.addDjenOrg(same.id, organ.orgId);
+    return same.id;
+  }
+  const { court, orgId, state, city, ibgeCode, location } = organ;
+  try {
+    return await courtDivisionRepository.createFromDjen({
+      court,
+      orgId,
+      state,
+      city,
+      ibgeCode,
+      location,
+      name,
+      courtType,
+    });
+  } catch (e) {
+    if (isDuplicateKey(e)) throw new CustomError('already_exists', 409);
+    throw e;
+  }
+};
 
 export const saveNote = async (tenantId: string, id: string, text: string): Promise<void> => {
   if (!(await courtDivisionRepository.exists(id))) throw new CustomError('not_found', 404);

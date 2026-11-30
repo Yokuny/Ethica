@@ -13,6 +13,7 @@ import type {
   CourtDivisionRecord,
   CourtDivisionSuggestionItem,
   CreateCourtDivision,
+  DjenOrgan,
   ListCourtDivisionsQuery,
 } from './court-division.schema.js';
 import { scoreOf } from './court-division.suggestion.js';
@@ -181,4 +182,42 @@ export const addNote = async (tenantId: string, id: string, text: string): Promi
       { $setOnInsert: { text } },
       { upsert: true },
     );
+  });
+
+export const countInMunicipalities = async (ibgeCodes: number[]): Promise<number> =>
+  withDbTiming('courtDivision.countInMunicipalities', () =>
+    CourtDivision.countDocuments({ ibgeCode: { $in: ibgeCodes } }),
+  );
+
+export const findIdByDjenOrg = async (orgId: number): Promise<string | null> =>
+  withDbTiming('courtDivision.findIdByDjenOrg', async () => {
+    const doc = await CourtDivision.findOne({ djenOrgIds: orgId }).select('_id').lean();
+    return doc ? doc._id.toString() : null;
+  });
+
+// Division with this state, city and name (case and accents ignored), with its court to compare.
+export const findCourtByKey = async (
+  state: BrazilianState,
+  city: string,
+  name: string,
+): Promise<Pick<CourtDivisionRecord, 'id' | 'court' | 'courtType'> | null> =>
+  withDbTiming('courtDivision.findCourtByKey', async () => {
+    const doc = await CourtDivision.findOne({ state, city, name })
+      .collation(COURT_DIVISION_COLLATION)
+      .select('_id court courtType')
+      .lean();
+    return doc ? { id: doc._id.toString(), court: doc.court, courtType: doc.courtType } : null;
+  });
+
+export const addDjenOrg = async (id: string, orgId: number): Promise<void> =>
+  withDbTiming('courtDivision.addDjenOrg', async () => {
+    await CourtDivision.updateOne({ _id: id }, { $addToSet: { djenOrgIds: orgId } });
+  });
+
+export const createFromDjen = async (
+  organ: Omit<DjenOrgan, 'orgName'> & Pick<CourtDivisionRecord, 'name' | 'courtType'>,
+): Promise<string> =>
+  withDbTiming('courtDivision.createFromDjen', async () => {
+    const { orgId, ...data } = organ;
+    return (await CourtDivision.create({ ...data, djenOrgIds: [orgId] }))._id.toString();
   });

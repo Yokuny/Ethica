@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { distanceKm, findMunicipality, municipalitiesWithin } from './municipalities.js';
+import { distanceKm, findMunicipality, municipalitiesWithin, municipalityByCode } from './municipalities.js';
 
 describe('municipalities', () => {
   it('finds by state and name without accents or case', () => {
     expect(findMunicipality('SP', 'sao paulo')?.ibgeCode).toBe(3550308);
     expect(findMunicipality('SC', '  Joinville ')?.ibgeCode).toBe(4209102);
     expect(findMunicipality('GO', 'ABADIA DE GOIAS')?.ibgeCode).toBe(5200050);
+  });
+
+  it('finds by IBGE code', () => {
+    expect(municipalityByCode(3550308)?.name).toBe('São Paulo');
+    expect(municipalityByCode(1)).toBeUndefined();
   });
 
   it('does not find a city in the wrong state', () => {

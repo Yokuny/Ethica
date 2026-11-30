@@ -52,6 +52,8 @@ const DB_OWNERSHIP: Record<string, readonly string[]> = {
   notifications: ['Notification'],
   // Read only: the worker writes them (AD-271).
   automation: ['CourtProcess', 'CaseCourtSync', 'CourtSyncDay'],
+  // The worker writes the publications and processes (prospecção, AD-323); the areas and leads are the offices'.
+  prospecting: ['ProspectArea', 'Lead', 'DjenPublication', 'ProspectProcess'],
 };
 const DB_OWNER_BY_NAME = new Map(
   Object.entries(DB_OWNERSHIP).flatMap(([owner, names]) => names.map((name) => [name, owner] as const)),

@@ -8,6 +8,7 @@ export const ACTIVITY_LOG_MODULES = [
   'expert_cases',
   'parties',
   'court_divisions',
+  'prospecting',
   'agenda',
   'expert_reports',
   'report_templates',

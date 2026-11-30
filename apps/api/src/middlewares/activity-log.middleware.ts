@@ -47,6 +47,7 @@ const moduleOf = (literals: string[]): ActivityLogModule | undefined => {
     notifications: 'expert_cases',
     parties: 'parties',
     'court-divisions': 'court_divisions',
+    prospecting: 'prospecting',
     agenda: 'agenda',
     inspections: 'agenda',
     finance: 'finance',

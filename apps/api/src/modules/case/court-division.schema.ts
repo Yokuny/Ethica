@@ -87,3 +87,14 @@ export type CourtDivisionSuggestionRecord = {
   // The reading office's vote, absent when it has not voted.
   myVote?: boolean;
 };
+
+// An organ of the DJEN publications placed in a city by the person (prospecção): the division it becomes.
+export type DjenOrgan = {
+  court: string;
+  orgId: number;
+  orgName: string;
+  state: BrazilianState;
+  city: string;
+  ibgeCode: number;
+  location: { lat: number; lng: number };
+};

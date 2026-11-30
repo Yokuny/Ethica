@@ -33,6 +33,7 @@ import { createPlatformRouter } from './modules/identity/platform.router.js';
 import { createPreferencesRouter } from './modules/identity/preferences.router.js';
 import { createPushRouter } from './modules/identity/push.router.js';
 import { createNotificationRouter } from './modules/notifications/notification.router.js';
+import { createProspectingRouter } from './modules/prospecting/prospecting.router.js';
 import { type AsaasClient, createAsaasClient } from './providers/asaas-client.js';
 import { createS3FileStorage, type FileStorage } from './providers/file-storage.js';
 import { createNominatimGeocoder, type Geocoder } from './providers/geocoder.js';
@@ -167,6 +168,7 @@ export const buildApp = (
   app.use('/automation', createAutomationRouter({ validToken, datajud }));
   app.use('/parties', createPartyRouter({ validToken }));
   app.use('/court-divisions', createCourtDivisionRouter({ validToken }));
+  app.use('/prospecting', createProspectingRouter({ validToken }));
   app.use('/agenda', createAgendaRouter({ validToken, storage, mail: mailProvider, geocoder }));
   app.use('/inspections', createInspectionRouter({ validToken, storage }));
   app.use('/finance', createFinanceRouter({ validToken }));
