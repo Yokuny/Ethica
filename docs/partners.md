@@ -28,3 +28,4 @@ Descarte domínios de teste (`example`, `evil.com`, `web.test`) e os do próprio
 | Asaas | Pagamentos da assinatura | `apps/api/src/config/env.config.ts` |
 | Resend | Envio de e-mail | `packages/mail/src/resend.mailProvider.ts` |
 | AWS S3 | Guarda dos arquivos | `apps/api/src/providers/file-storage.ts` |
+| IBGE (base `kelvins/municipios-brasileiros`, licença MIT) | Município e coordenadas de cada vara, para filtrar varas por raio | `packages/db/src/municipalities.ts`, `packages/db/src/data/municipalities.json` |

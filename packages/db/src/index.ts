@@ -55,6 +55,8 @@ export type { WorkerHeartbeatDocument } from './models/worker-heartbeat.model.js
 export { WorkerHeartbeat } from './models/worker-heartbeat.model.js';
 export type { WorkerJobDocument, WorkerJobStatus } from './models/worker-job.model.js';
 export { WORKER_JOB_STATUS, WorkerJob } from './models/worker-job.model.js';
+export type { Municipality } from './municipalities.js';
+export { distanceKm, findMunicipality } from './municipalities.js';
 export { caseIdsDueBetween, nextDueByCases, pendingDueCounts } from './notificationReads.js';
 export { tenantScoped } from './tenantScoped.js';
 export { resolveTestDatabaseUri, TEST_DATABASE_ENV, wipeTestDatabase } from './testDatabase.js';

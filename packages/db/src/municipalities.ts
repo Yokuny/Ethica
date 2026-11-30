@@ -1,0 +1,35 @@
+import type { BrazilianState } from '@ethica/contracts';
+import data from './data/municipalities.json' with { type: 'json' };
+
+export type Municipality = {
+  ibgeCode: number;
+  name: string;
+  state: BrazilianState;
+  lat: number;
+  lng: number;
+};
+
+const EARTH_RADIUS_KM = 6371;
+
+function fold(text: string): string {
+  return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim().replace(/\s+/g, ' ');
+}
+
+const byStateAndName = new Map<string, Municipality>();
+for (const municipality of data as Municipality[]) {
+  byStateAndName.set(`${municipality.state}|${fold(municipality.name)}`, municipality);
+}
+
+export function findMunicipality(state: BrazilianState, name: string): Municipality | undefined {
+  return byStateAndName.get(`${state}|${fold(name)}`);
+}
+
+type Point = { lat: number; lng: number };
+
+export function distanceKm(a: Point, b: Point): number {
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad;
+  const dLng = (b.lng - a.lng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(h));
+}
