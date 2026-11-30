@@ -1,7 +1,7 @@
-import mongoose from 'mongoose';
+import mongoose, { type ConnectOptions } from 'mongoose';
 
-export const connect = async (uri: string): Promise<void> => {
-  await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 });
+export const connect = async (uri: string, options: ConnectOptions = {}): Promise<void> => {
+  await mongoose.connect(uri, { serverSelectionTimeoutMS: 5000, ...options });
 };
 
 export const disconnect = async (): Promise<void> => {
