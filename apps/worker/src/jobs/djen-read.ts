@@ -269,12 +269,16 @@ export const readDjenCourt = async (
 ): Promise<CourtEntry> => {
   const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
   const entry: CourtEntry = { court, status: 'done', read: 0, kept: 0, capped: false, withoutDivision: 0, readAt: now };
-  const recentBlock = await DjenReadDay.exists({
-    courts: { $elemMatch: { status: 'blocked', readAt: { $gt: new Date(now.getTime() - BLOCK_PAUSE_MS) } } },
-  });
-  if (recentBlock) {
-    await recordCourt(day, { ...entry, status: 'blocked' });
-    return { ...entry, status: 'blocked' };
+  const recentBlock = await DjenReadDay.findOne(
+    { courts: { $elemMatch: { status: 'blocked', readAt: { $gt: new Date(now.getTime() - BLOCK_PAUSE_MS) } } } },
+    { 'courts.$': 1 },
+  ).lean();
+  const blockedAt = recentBlock?.courts[0]?.readAt;
+  if (blockedAt) {
+    // A skip keeps the time of the real 403, so it never extends the pause.
+    const skipped = { ...entry, status: 'blocked' as const, readAt: blockedAt };
+    await recordCourt(day, skipped);
+    return skipped;
   }
   const context = { court, day, now, divisionOf: divisionFinder(court) };
   const seen = new Set<number>();

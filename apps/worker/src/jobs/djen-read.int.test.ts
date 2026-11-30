@@ -179,6 +179,20 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
       });
     });
 
+    it('o job que pula pelo bloqueio não renova a pausa: só o 403 real conta', async () => {
+      await read(fakeDjen(() => new DjenBlockedError('DJEN recusou o IP (403)')).djen);
+      const skipped = fakeDjen(onNomination([NOMINATION]));
+      await read(skipped.djen, 'TRT24', DAY, new Date(now.getTime() + 50 * 60_000));
+      expect(skipped.calls).toHaveLength(0);
+
+      // 70 minutes after the real 403 the next job asks again, even with a skip 20 minutes ago.
+      const probe = fakeDjen(onNomination([NOMINATION]));
+      expect(await read(probe.djen, 'TJSC', DAY, new Date(now.getTime() + 70 * 60_000))).toMatchObject({
+        status: 'done',
+      });
+      expect(probe.calls).toHaveLength(DJEN_PHRASES.length);
+    });
+
     it('erro transitório tenta de novo com espera crescente; esgotado, marca falha e devolve o erro para a fila', async () => {
       let flaky = 0;
       const { djen } = fakeDjen(({ text }) => {
