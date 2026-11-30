@@ -234,6 +234,42 @@ describe('billing routes (AD-230)', () => {
 
     await webhook(app, payment, 'PAYMENT_REFUNDED');
     expect((await saved())?.automationUntil).toEqual(dayStart('2026-11-18'));
+    // A plan without the Prospecção never writes its date, not even on the refund.
+    expect((await saved())?.prospectingUntil).toBeUndefined();
+  });
+
+  it('pacote completo (AD-329): com acesso e Automação já em dia, ainda estende a Prospecção; estorno tira os três', async () => {
+    const { tenant, cookie } = await seed();
+    const asaas = fakeAsaas();
+    const app = buildTestApp(asaas);
+    const pay = (plan: string) =>
+      request(app).post('/billing/pay').set('Cookie', cookie).set('User-Agent', DEVICE).send({ plan });
+    const saved = async () => Tenant.findById(tenant._id).lean();
+    await Tenant.updateOne(
+      { _id: tenant._id },
+      { accessUntil: dayStart('2027-01-10'), automationUntil: dayStart('2027-01-10') },
+    );
+
+    await pay('complete_monthly');
+    expect((await saved())?.billing?.subscriptionPlan).toBe('complete_monthly');
+    expect(asaas.createSubscription).toHaveBeenCalledWith(expect.objectContaining({ valueCents: 12000 }));
+
+    const payment = { id: 'pay_c', subscription: 'sub_1', dueDate: '2026-11-18' };
+    await webhook(app, payment);
+    expect(await saved()).toMatchObject({
+      accessUntil: dayStart('2027-01-10'),
+      automationUntil: dayStart('2027-01-10'),
+      prospectingUntil: dayStart('2026-12-23'),
+    });
+    const session = await request(app).get('/session-check').set('Cookie', cookie).set('User-Agent', DEVICE);
+    expect(session.body.tenant.prospectingUntil).toBe(dayStart('2026-12-23').toISOString());
+
+    await webhook(app, payment, 'PAYMENT_REFUNDED');
+    expect(await saved()).toMatchObject({
+      accessUntil: dayStart('2026-11-18'),
+      automationUntil: dayStart('2026-11-18'),
+      prospectingUntil: dayStart('2026-11-18'),
+    });
   });
 
   it('single month by boleto/PIX counts from the payment day plus 5 days', async () => {

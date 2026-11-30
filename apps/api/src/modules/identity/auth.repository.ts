@@ -45,11 +45,13 @@ export const findTenantView = async (tenantId: string): Promise<TenantView | nul
     const tenant = await Tenant.findById(tenantId).lean();
     if (!tenant) return null;
     const automationUntil = tenant.automationUntil?.toISOString();
+    const prospectingUntil = tenant.prospectingUntil?.toISOString();
     return {
       id: tenant._id.toString(),
       name: tenant.name,
       status: tenant.status,
       ...(automationUntil ? { automationUntil } : {}),
+      ...(prospectingUntil ? { prospectingUntil } : {}),
     };
   });
 

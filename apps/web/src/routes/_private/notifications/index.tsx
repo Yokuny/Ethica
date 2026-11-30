@@ -5,13 +5,13 @@ import { Tabs, TabsList, TabsTrigger } from '@ethica/ui/components/tabs';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
 import { useState } from 'react';
-import { AutomationOffer } from '@/components/automation-offer.js';
 import { DataTable, periodSummary, type TableFilterItem } from '@/components/data-table.js';
 import { DatePicker } from '@/components/date-picker.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { NotificationDialog } from '@/components/notification-dialog.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
+import { PlanOffer } from '@/components/plan-offer.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { type DatedNotificationRecord, notificationsQuery } from '@/query/notification.js';
 import { can, sessionQuery } from '@/query/session.js';
@@ -91,7 +91,7 @@ export function NotificationsPage() {
         </TabsList>
       </Tabs>
       <CardContent className="grid gap-3">
-        <AutomationOffer />
+        <PlanOffer module="automation" />
         <DataTable
           filters={{ items: filters }}
           export={{

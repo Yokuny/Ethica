@@ -55,6 +55,8 @@ const seedSession = async (
         name: `Escritório ${counter}`,
         document: `6666666600${String(counter).padStart(4, '0')}`,
         status: 'active',
+        // The complete package (AD-329) in every test office but the one that checks its absence.
+        prospectingUntil: new Date(Date.now() + 30 * 86_400_000),
       })
     )._id;
   const user = await User.create({
@@ -110,6 +112,15 @@ describe('prospecção: áreas e cidade do órgão', () => {
   });
   afterAll(async () => {
     await disconnect();
+  });
+
+  it('sem o pacote completo toda rota responde 403 prospecting_required (AD-329)', async () => {
+    const admin = await seedSession(['admin']);
+    await Tenant.updateOne({ _id: admin.tenant }, { prospectingUntil: new Date(Date.now() - 1000) });
+    const blocked = await admin.as(request(app).get('/prospecting/areas'));
+    expect([blocked.status, blocked.body.message]).toEqual([403, 'prospecting_required']);
+    const assistance = await admin.as(request(app).get('/prospecting/assistance'));
+    expect(assistance.status).toBe(403);
   });
 
   it('cria, lista com varas, tribunais e órgãos sem vara, edita e apaga a própria área', async () => {

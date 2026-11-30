@@ -2143,6 +2143,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-11-30
 - **Status**: active
 
+### AD-329
+- **Decision**: O pacote completo (`complete_monthly` R$ 120,00 e `complete_yearly` R$ 1.224,00) é uma assinatura de cartão como as outras e entra em `AUTOMATION_PLANS` e na lista nova `PROSPECTING_PLANS`. O pagamento estende `accessUntil`, `automationUntil` e `prospectingUntil` (campo novo do `Tenant`), e o estorno devolve só as datas dos módulos do plano. Toda rota de `/prospecting` exige o pacote (403 `prospecting_required`, `ensureProspecting`), a leitura do DJEN só conta áreas de escritórios com o pacote em dia, e o web mostra a oferta no layout `/prospecting` sem chamar a API. O `/billing?upgrade=` passa a dizer o módulo (`automation` ou `prospecting`), e o `upgrade=true` sai.
+- **Reason**: etapa 5 do design (`.specs/features/prospeccao-djen/design.md`): uma data por módulo, igual à Automação, deixa o plano de R$ 80 à venda sem a Prospecção e permite somar módulos depois (a Automação DJEN) sem um novo tipo de regra.
+- **Trade-off**: em produção nenhum escritório tem o pacote ao subir, então a Prospecção fica fechada para todos até alguém pagar ou ter a data gravada à mão. O aviso de vencimento no sino existe só para a Automação.
+- **Scope**: `packages/contracts/src/schemas/billing.schema.ts`, `packages/db/src/models/tenant.model.ts`, `apps/api/src/modules/identity/billing.*`, `apps/api/src/modules/prospecting/prospecting.{controller,router}.ts`, `apps/worker/src/jobs/djen-read.ts`, `apps/web/src/routes/_public/billing/`, `apps/web/src/routes/_private/prospecting/route.tsx`, `apps/web/src/components/plan-offer.tsx`.
+- **Date**: 2026-11-30
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

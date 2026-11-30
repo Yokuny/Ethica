@@ -1,11 +1,11 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { useQuery } from '@tanstack/react-query';
 import { Gavel } from 'lucide-react';
-import { AutomationOffer } from '@/components/automation-offer.js';
 import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Panel } from '@/components/panel.js';
+import { PlanOffer } from '@/components/plan-offer.js';
 import { trackedCaseDescription, trackedCaseLabel } from '@/components/tracked-case-labels.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
@@ -50,7 +50,7 @@ export function CaseCourt({ caseId, processNumber }: { caseId: string; processNu
       }
     >
       {!active ? (
-        <AutomationOffer />
+        <PlanOffer module="automation" />
       ) : query.isLoading ? (
         <DefaultLoading />
       ) : !courtProcess ? (

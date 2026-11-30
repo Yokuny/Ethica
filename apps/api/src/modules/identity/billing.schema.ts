@@ -53,6 +53,7 @@ export type BillingTenant = {
   document: string;
   accessUntil?: Date;
   automationUntil?: Date;
+  prospectingUntil?: Date;
   billing?: {
     customerId?: string;
     subscriptionId?: string;

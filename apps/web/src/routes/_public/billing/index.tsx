@@ -1,5 +1,4 @@
-import type { BillingPlan } from '@ethica/contracts';
-import { AUTOMATION_PLANS } from '@ethica/contracts';
+import { AUTOMATION_PLANS, type BillingPlan, type PlanModule, PROSPECTING_PLANS } from '@ethica/contracts';
 import { Button } from '@ethica/ui/components/button';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -24,8 +23,8 @@ import { billingQuery, payPlan } from './@query/billing.js';
 
 // Destination of the _private guard when GET /auth/session answers `tenant_suspended`: a new sign-up
 // before its first payment, the paid access over (AD-230) or the office suspended by the platform. With
-// `?upgrade=true` an open office sees only the plans with the Automação Datajud (AD-275) and goes back to the
-// app once the module is on.
+// `?upgrade=automation` or `?upgrade=prospecting` an open office sees only the plans that unlock that module (AD-275,
+// AD-329) and goes back to the app once the module is on.
 // Paying opens the Asaas invoice; the access comes back when Asaas confirms the payment. Signing out
 // does not go through validToken, so it works with the office closed.
 export function BillingPage() {
@@ -38,10 +37,10 @@ export function BillingPage() {
   const [errorMessage, setErrorMessage] = useState<string>();
   const { upgrade } = useSearch({ strict: false }) as BillingSearch;
   const view = billing.data;
-  const until = upgrade ? view?.automationUntil : view?.accessUntil;
+  const until = upgrade ? view?.[UPGRADE[upgrade].until] : view?.accessUntil;
   const open = Boolean(until && new Date(until) > new Date());
   const options = PLAN_OPTIONS.filter((option) =>
-    upgrade ? AUTOMATION_PLANS.includes(option.plan) : option.plan !== 'trial' || view?.trialAvailable,
+    upgrade ? UPGRADE[upgrade].plans.includes(option.plan) : option.plan !== 'trial' || view?.trialAvailable,
   );
   const onPay = view?.canPay
     ? (plan: BillingPlan) => (plan === 'trial' || plan === 'single_month' ? setChoosing(plan) : void pay(plan, 'card'))
@@ -116,13 +115,13 @@ export function BillingPage() {
                 render={<h2 />}
                 className="mx-auto justify-center text-4xl font-medium tracking-tight text-balance lg:text-5xl"
               >
-                {upgrade ? t('automation_offer_title') : view.firstPayment ? t('choose_plan') : t('tenant_suspended')}
+                {upgrade ? t(UPGRADE[upgrade].title) : view.firstPayment ? t('choose_plan') : t('tenant_suspended')}
               </ItemTitle>
               <ItemDescription className="line-clamp-none lg:text-lg">
                 {!view.canPay
                   ? t('billing_admin_only')
                   : upgrade
-                    ? t('automation_offer_description')
+                    ? t(UPGRADE[upgrade].description)
                     : view.firstPayment
                       ? t('billing_first_payment_help')
                       : t('billing_expired_help')}
@@ -153,11 +152,30 @@ export function BillingPage() {
   );
 }
 
-type BillingSearch = { upgrade?: boolean };
+// Per module: the date that opens it, the plans that unlock it and the texts of its offer.
+const UPGRADE: Record<
+  PlanModule,
+  { until: 'automationUntil' | 'prospectingUntil'; plans: readonly BillingPlan[]; title: string; description: string }
+> = {
+  automation: {
+    until: 'automationUntil',
+    plans: AUTOMATION_PLANS,
+    title: 'automation_offer_title',
+    description: 'automation_offer_description',
+  },
+  prospecting: {
+    until: 'prospectingUntil',
+    plans: PROSPECTING_PLANS,
+    title: 'prospecting_offer_title',
+    description: 'prospecting_offer_description',
+  },
+};
+
+type BillingSearch = { upgrade?: PlanModule };
 
 export const Route = createFileRoute('/_public/billing/')({
   component: BillingPage,
   staticData: { title: t('subscription') },
   validateSearch: (search: Record<string, unknown>): BillingSearch =>
-    search.upgrade === true || search.upgrade === 'true' ? { upgrade: true } : {},
+    search.upgrade === 'automation' || search.upgrade === 'prospecting' ? { upgrade: search.upgrade } : {},
 });

@@ -54,6 +54,7 @@ export const API_MESSAGE_KEYS = [
   'invalid_service_type',
   'invalid_notification_status',
   'automation_required',
+  'prospecting_required',
   'suggestion_outdated',
   // Live lookup in court (SGD-06)
   'court_process_not_found',

@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 const getMock = vi.fn();
 const navigateMock = vi.fn();
 const postMock = vi.fn();
+const searchMock = vi.fn(() => ({}));
 vi.mock('@/lib/api/client.api.js', () => ({ get: getMock, post: postMock }));
 
 vi.mock('@tanstack/react-router', async (importOriginal) => {
@@ -15,7 +16,7 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   return {
     ...actual,
     useNavigate: () => navigateMock,
-    useSearch: () => ({}),
+    useSearch: () => searchMock(),
     useLocation: () => ({ pathname: '/billing' }),
     useMatches: () => [],
     useRouter: () => ({ history: { back: vi.fn() } }),
@@ -55,6 +56,8 @@ describe('BillingPage (AD-230)', () => {
     getMock.mockReset();
     postMock.mockReset();
     navigateMock.mockReset();
+    searchMock.mockReset();
+    searchMock.mockReturnValue({});
   });
 
   it('payment confirmed while on the page: enters the app (CHK-05)', async () => {
@@ -64,6 +67,27 @@ describe('BillingPage (AD-230)', () => {
     });
     renderPage();
     await waitFor(() => expect(navigateMock).toHaveBeenCalledWith({ to: '/' }));
+  });
+
+  it('upgrade=prospecting: com a Automação em dia fica na página e mostra só o pacote completo (AD-329)', async () => {
+    searchMock.mockReturnValue({ upgrade: 'prospecting' });
+    getMock.mockResolvedValue({
+      success: true,
+      data: {
+        firstPayment: false,
+        trialAvailable: false,
+        canPay: true,
+        accessUntil: '2999-01-01T03:00:00.000Z',
+        automationUntil: '2999-01-01T03:00:00.000Z',
+      },
+    });
+    renderPage();
+    expect(await screen.findByText('Prospecção de novos serviços')).toBeInTheDocument();
+    expect(
+      screen.getAllByRole('button', { name: /^Pagar / }).map((button) => button.getAttribute('aria-label')),
+    ).toEqual(['Pagar Mensal Completo', 'Pagar Anual Completo']);
+    expect(screen.getAllByText(/R\$\s1\.224,00 cobrados uma vez por ano/).length).toBeGreaterThan(0);
+    expect(navigateMock).not.toHaveBeenCalled();
   });
 
   it('new office: trial, monthly and yearly, the single month inside the monthly; paying opens the Asaas invoice (CHK-04, CHK-07, AD-250)', async () => {
@@ -78,7 +102,15 @@ describe('BillingPage (AD-230)', () => {
     // The comparison columns, one per card.
     expect(
       screen.getAllByRole('button', { name: /^Pagar / }).map((button) => button.getAttribute('aria-label')),
-    ).toEqual(['Pagar Teste', 'Pagar Mensal', 'Pagar Anual', 'Pagar Mensal + Automação', 'Pagar Anual + Automação']);
+    ).toEqual([
+      'Pagar Teste',
+      'Pagar Mensal',
+      'Pagar Anual',
+      'Pagar Mensal + Automação',
+      'Pagar Anual + Automação',
+      'Pagar Mensal Completo',
+      'Pagar Anual Completo',
+    ]);
 
     // Price per month on every card: the trial is the first month (AD-247), the yearly against the monthly.
     expect(screen.getByText(/Economize R\$\s108,00/)).toBeInTheDocument();

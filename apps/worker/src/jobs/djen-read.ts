@@ -14,6 +14,7 @@ import {
   ProspectArea,
   ProspectProcess,
   type ProspectProcessDocument,
+  Tenant,
   User,
   WorkerJob,
 } from '@ethica/db';
@@ -352,11 +353,14 @@ export const readDjenCourt = async (
   return entry;
 };
 
-// The courts to read: those of the states the areas of active people reach (`areaStates`), without repeats.
-// No area, no court.
-const courtsOfAreas = async (): Promise<string[]> => {
-  const active = await User.find({ active: true }).distinct('_id');
-  const areas = await ProspectArea.find({ User: { $in: active } }).lean();
+// The courts to read: those of the states the areas of active people of offices with the complete package (AD-329)
+// reach (`areaStates`), without repeats. No area, no court; an expired package stops counting, its leads stay.
+const courtsOfAreas = async (now: Date): Promise<string[]> => {
+  const [active, paying] = await Promise.all([
+    User.find({ active: true }).distinct('_id'),
+    Tenant.find({ prospectingUntil: { $gt: now } }).distinct('_id'),
+  ]);
+  const areas = await ProspectArea.find({ User: { $in: active }, Tenant: { $in: paying } }).lean();
   return courtsOfStates([...new Set(areas.flatMap(areaStates))]);
 };
 
@@ -370,7 +374,7 @@ export const planDjenRead = async (
   now: Date,
   courts?: string[],
 ): Promise<{ jobs: number; courts: Record<string, number> }> => {
-  const toRead = courts ?? (await courtsOfAreas());
+  const toRead = courts ?? (await courtsOfAreas(now));
   const planDay = dateInDisplayTz(now);
   const yesterday = addDays(planDay, -1);
   const days = Array.from({ length: BACKFILL_DAYS + 1 }, (_, index) => addDays(yesterday, -index));

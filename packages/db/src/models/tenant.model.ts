@@ -29,6 +29,8 @@ export interface TenantDocument {
   accessUntil?: Date;
   // AD-270, AD-275: the Automação Datajud only before this instant; absent = without the module.
   automationUntil?: Date;
+  // AD-329: the Prospecção (complete package) only before this instant; absent = without the module.
+  prospectingUntil?: Date;
   billing?: TenantBilling;
   // Document identity (AD-121): text with markers, replaced when the PDF is generated.
   header?: string;
@@ -72,6 +74,7 @@ const tenantSchema = new Schema<TenantDocument>(
     },
     accessUntil: Date,
     automationUntil: Date,
+    prospectingUntil: Date,
     billing: {
       type: new Schema(
         {

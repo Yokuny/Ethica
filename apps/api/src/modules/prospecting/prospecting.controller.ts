@@ -1,11 +1,18 @@
 import { type BrazilianState, respObj } from '@ethica/contracts';
-import type { Request, Response } from 'express';
+import type { NextFunction, Request, Response } from 'express';
+import * as billingService from '../identity/billing.service.js';
 import type { ListAssistanceQuery, ListExpertQuery } from './prospecting.schema.js';
 import * as prospectingService from './prospecting.service.js';
 
 const tenantOf = (req: Request): string => req.tenantUser.tenant as string;
 const userOf = (req: Request): string => req.tenantUser.user as string;
 const id = (req: Request): string => req.params.id as string;
+
+// The complete package (AD-329): 403 `prospecting_required` without it.
+export const requireProspecting = async (req: Request, _res: Response, next: NextFunction): Promise<void> => {
+  await billingService.ensureProspecting(tenantOf(req));
+  next();
+};
 
 export const listAreas = async (req: Request, res: Response): Promise<void> => {
   res.json(respObj({ data: await prospectingService.listAreas(tenantOf(req), userOf(req)) }));

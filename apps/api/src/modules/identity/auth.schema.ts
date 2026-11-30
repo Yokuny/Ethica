@@ -65,8 +65,15 @@ export type UserForSignin = {
 // `avatar`: versioned photo path (ACC-06), missing without a photo.
 export type UserView = { id: string; name: string; email: string; practice: Practice; avatar?: string };
 
-// `automationUntil`: the Automação Datajud is on until this instant (AD-275); absent = without the module.
-export type TenantView = { id: string; name: string; status: string; automationUntil?: string };
+// `automationUntil` and `prospectingUntil`: the Automação Datajud (AD-275) and the Prospecção (AD-329) are on until
+// this instant; absent = without the module.
+export type TenantView = {
+  id: string;
+  name: string;
+  status: string;
+  automationUntil?: string;
+  prospectingUntil?: string;
+};
 
 export type SessionView = {
   tenant?: TenantView;

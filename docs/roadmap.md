@@ -12,7 +12,7 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 | Rotas de vistoria com ponto de partida e serviço de rota próprio | `rotas-vistoria` | AD-150 |
 | CRUD de membros só do admin | `gestao-membros` | AD-148 |
 | Imagem de produção da API e arquivos por perícia no S3 | `producao-api` | AD-146 |
-| Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 4 prontas (produção só após a Hosteg); próxima: etapa 5, pacote completo, com plano a escrever (`.specs/features/prospeccao-djen/tasks.md`) |
+| Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 5 prontas; leitura em produção pelo computador do usuário até a Hosteg (AD-328) |
 
 Em paralelo: validação do que já existe pela perita, com pequenas correções direto na `main` (AD-143).
 
@@ -107,7 +107,9 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 ### Código que ficou para trás — agente
 
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker` e os da Prospecção); sozinhos passam — `gestao-membros`
-- [ ] Etapa 5 da Prospecção: pacote completo (`complete_monthly`/`complete_yearly`), `ensureProspecting` e recursos na tela de planos, com plano a escrever — `prospeccao-djen`
+- [ ] Conferir no navegador a tela de planos com o pacote completo (sete colunas na comparação, grupo "Módulos") e `/billing?upgrade=prospecting` — `prospeccao-djen`
+- [ ] Usuário: dizer quais escritórios de produção testam a Prospecção antes de pagar, para gravar `prospectingUntil` neles (sem a data, a Prospecção fica fechada) — `prospeccao-djen`
+- [ ] Aviso no sino quando o pacote completo está para vencer, como o da Automação — `prospeccao-djen`
 - [ ] Aviso no sino no dia do retorno de uma oportunidade (`Lead.followUpOn`): exige o módulo `prospecting` nas notificações e um aviso sem serviço — `prospeccao-djen`
 - [ ] Linha clicável de tabela sem acesso por teclado (Tab + Enter): escolha do serviço, prazos e movimentações do serviço eram botões antes da AD-319, e nenhuma listagem tem; decidir com o usuário entre foco na linha ou link na `TableIdentity` — `gestao-escritorio`
 - [ ] Sugestões expiradas legíveis sem o módulo (D2) e evidência da sugestão no diário de bordo — `automacao-datajud`
@@ -138,6 +140,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-11-30 — Prospecção, etapa 5: pacote completo Mensal (R$ 120,00) e Anual (R$ 1.224,00), bloqueio da Prospecção sem o pacote e comparação por módulo na tela de planos (AD-329) — `prospeccao-djen`
 
 - [x] 2026-11-30 — Leitura do DJEN em produção pelo computador do usuário (AD-328): `WORKER_DJEN=skip` no worker da Railway e container `docker-compose.djen.yml` com `WORKER_DJEN=only` — `prospeccao-djen`
 

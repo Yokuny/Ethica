@@ -74,6 +74,7 @@ Termos de domínio usados no código, na interface e nos documentos. A coluna **
 | Assinatura | `Tenant.billing` (`identity`, rotas `/billing`) | Pagamento do escritório ao Ethica no Asaas: assinatura no cartão ou mensalidade avulsa (AD-230). |
 | Acesso pago | `Tenant.accessUntil` | Até quando o escritório usa o Ethica; cada pagamento confirmado estende. Sem a data, sem controle (AD-230). |
 | Plano | `plan` (`BILLING_PLANS`) | Teste, mensal, anual ou mensalidade avulsa, escolhido em "Pagar" (AD-230). |
+| Pacote completo | `complete_monthly` / `complete_yearly` | Plano com o acesso, a Automação processual e a Prospecção; libera o módulo até `prospectingUntil` (AD-329). |
 | Fatura | `invoiceUrl` (Asaas) | Página de pagamento hospedada pelo Asaas, aberta em "Pagar" (AD-230). |
 | Cobrança | `payment` (Asaas) | Cada valor a pagar criado no Asaas; o teste e a avulsa servem PIX, boleto e cartão (AD-251). |
 | Forma de pagamento | `method` (`pix`, `boleto`, `card`) | PIX e boleto na tela do Ethica; cartão de crédito ou débito na fatura do Asaas (AD-251). |

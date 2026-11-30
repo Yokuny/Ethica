@@ -9,6 +9,7 @@ import {
   ProspectArea,
   ProspectProcess,
   syncWorkerIndexes,
+  Tenant,
   User,
   WorkerJob,
 } from '@ethica/db';
@@ -18,6 +19,10 @@ import { DJEN_PHRASES, planDjenRead, readDjenCourt } from './djen-read.js';
 
 // 09:00 UTC = 06:00 in Brasília: the plan of 2026-11-30 reads 2026-11-29.
 const now = new Date('2026-11-30T09:00:00.000Z');
+
+// An office with the complete package until the given instant (AD-329).
+const office = async (prospectingUntil = new Date('2026-12-31T03:00:00.000Z')) =>
+  (await Tenant.create({ name: 'Escritório', document: '11222333000181', status: 'active', prospectingUntil }))._id;
 const DAY = '2026-11-29';
 const NUMBER = '0000101-11.2026.5.12.0001';
 const ORG = 'Vara do Trabalho de Blumenau';
@@ -71,8 +76,8 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
   afterEach(async () => {
     sleeps.length = 0;
     await Promise.all(
-      [CourtDivision, DjenPublication, DjenReadDay, Lead, ProspectArea, ProspectProcess, User, WorkerJob].map((model) =>
-        (model as typeof DjenReadDay).deleteMany({}),
+      [CourtDivision, DjenPublication, DjenReadDay, Lead, ProspectArea, ProspectProcess, Tenant, User, WorkerJob].map(
+        (model) => (model as typeof DjenReadDay).deleteMany({}),
       ),
     );
   });
@@ -367,6 +372,7 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
 
     it('sem área não enfileira nada; com uma área em Florianópolis de 50 km, só TRT12 e TJSC', async () => {
       expect((await planDjenRead(now)).jobs).toBe(0);
+      const tenant = await office();
       const area = (
         User: ReturnType<typeof newObjectId>,
         ibgeCode: number,
@@ -376,7 +382,7 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
         lng: number,
       ) =>
         ProspectArea.create({
-          Tenant: newObjectId(),
+          Tenant: tenant,
           User,
           kind: 'radius',
           ibgeCode,
@@ -386,7 +392,6 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
           radiusKm: 50,
           specialties: ['medical'],
         });
-      const tenant = newObjectId();
       const person = (active: boolean) =>
         User.create({
           name: 'Perita',
@@ -404,7 +409,7 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
     });
 
     it('uma área do estado inteiro lê os tribunais do estado', async () => {
-      const tenant = newObjectId();
+      const tenant = await office();
       const user = await User.create({
         name: 'Perita',
         email: 'djen-state@x.com',
@@ -422,6 +427,26 @@ describe('leitura do DJEN (prospecção, etapa 3)', () => {
       });
       await planDjenRead(now);
       expect(new Set((await planned()).map((key) => key.split(':')[0]))).toEqual(new Set(['TRT12', 'TJSC']));
+    });
+
+    it('área de escritório com o pacote vencido não conta (AD-329)', async () => {
+      const tenant = await office(new Date('2026-11-29T03:00:00.000Z'));
+      const user = await User.create({
+        name: 'Perita',
+        email: 'djen-expired@x.com',
+        Tenant: tenant,
+        role: ['admin'],
+        practice: 'court_expert',
+        active: true,
+      });
+      await ProspectArea.create({
+        Tenant: tenant,
+        User: user._id,
+        kind: 'state',
+        state: 'SC',
+        specialties: ['medical'],
+      });
+      expect((await planDjenRead(now)).jobs).toBe(0);
     });
 
     it('a retenção guarda o processo com oportunidade aberta e leva o sem oportunidade', async () => {

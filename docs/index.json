@@ -23,7 +23,8 @@
         "AD-324",
         "AD-326",
         "AD-327",
-        "AD-328"
+        "AD-328",
+        "AD-329"
       ],
       "spec": [
         ".specs/features/prospeccao-djen"
@@ -33,6 +34,7 @@
         ".specs/features/prospeccao-djen/plans/2026-11-30-atuacao-pessoa.md",
         ".specs/features/prospeccao-djen/plans/2026-11-30-leitor-djen-local.md",
         ".specs/features/prospeccao-djen/plans/2026-11-30-leitura-djen.md",
+        ".specs/features/prospeccao-djen/plans/2026-11-30-pacote-completo.md",
         ".specs/features/prospeccao-djen/plans/2026-11-30-telas-prospeccao.md",
         ".specs/features/prospeccao-djen/plans/2026-11-30-varas-compartilhadas.md"
       ],
@@ -2964,6 +2966,12 @@
     {
       "id": "AD-328",
       "decisao": "Até a Hosteg (AD-324), a leitura do DJEN dos tribunais (`djen_read_court`) roda num computador da equipe com IP do Brasil, num container Doc",
+      "data": "2026-11-30",
+      "status": "active"
+    },
+    {
+      "id": "AD-329",
+      "decisao": "O pacote completo (`complete_monthly` R$ 120,00 e `complete_yearly` R$ 1.224,00) é uma assinatura de cartão como as outras e entra em `AUTOM",
       "data": "2026-11-30",
       "status": "active"
     }

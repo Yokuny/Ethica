@@ -5,7 +5,7 @@ descricao: Módulo pago que encontra todo dia, no DJEN, oportunidades de assist�
 data: 2026-11-30
 status: parcial
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db, packages/djen]
-decisoes: [AD-320, AD-321, AD-322, AD-323, AD-324, AD-326, AD-327, AD-328]
+decisoes: [AD-320, AD-321, AD-322, AD-323, AD-324, AD-326, AD-327, AD-328, AD-329]
 spec: [.specs/features/prospeccao-djen]
 ---
 
@@ -43,7 +43,7 @@ spec: [.specs/features/prospeccao-djen]
 - Etapa 4, parte D: `apps/worker/src/jobs/djen-terms.ts` toda segunda a partir das 08:00 conta as palavras e pares que aparecem depois de "perit" nas publicações da semana sem especialidade, tira os termos já conhecidos (`SPECIALTY_WORDS` de `packages/djen`) e manda os 30 mais frequentes, com exemplos, para `TERMS_INBOX` (sem a variável, só registra no log; sem candidato, não manda).
 - Áreas de três tipos (`ProspectArea.kind`): raio em volta de uma cidade, estado inteiro ou lista de cidades com comarca (as cidades das varas da base compartilhada no estado, `GET /prospecting/district-cities`); os tribunais de cada área saem de `areaStates` (`packages/db/src/municipalities.ts`), a mesma regra na API e no worker; especialidades começam desmarcadas, com "Selecionar todas · Limpar seleção", e pelo menos uma é obrigatória.
 - Assistência técnica mostra processo, tribunal, vara, comarca e partes, além do contratante (AD-327), no cadastro e no detalhe.
-- Etapa 5 (pacote completo) a fazer.
+- Etapa 5 (pacote completo, AD-329): planos Mensal Completo (R$ 120,00) e Anual Completo (R$ 1.224,00) na tela de planos, com a comparação por módulo; sem o pacote, a Prospecção mostra a oferta e a API recusa.
 
 ## Por que
 
@@ -113,6 +113,7 @@ enquanto o computador está desligado.
 - 2026-11-30 — Pedidos do usuário e da perita depois da etapa 4: área também pelo estado inteiro ou por cidades com comarca escolhidas; especialidades desmarcadas por padrão com "Selecionar todas · Limpar seleção" (o mesmo texto passou a valer nas outras seleções, antes "Marcar todas · Desmarcar todas"); assistência técnica com processo e partes (AD-327). Decisões: a lista de cidades com comarca vem das varas da base compartilhada, então cresce com a base e pode vir curta na produção de hoje; a área de cidades aceita qualquer município do estado vindo da API; distância só para área de raio. Plano: `.specs/features/prospeccao-djen/plans/2026-11-30-areas-e-assistencia.md`.
 - 2026-11-30 — Lista de Serviços: a coluna "Cliente | Comarca" mostra o tribunal e a vara da assistência técnica quando ela tem tribunal (AD-327), na tela e na exportação. Produção: `TERMS_INBOX` definido no worker; as duas áreas sem tipo apagadas com cópia; nenhuma pessoa com matriz de permissões salva. Descoberto: o worker de produção não sobe desde 2026-11-28 porque o papel `ethica-worker` do Atlas não tem permissão nas collections novas (`courtsyncdays` e as da Prospecção); o usuário ampliou o papel no mesmo dia e o worker novo subiu (deploy `12c8e9b7`).
 - 2026-11-30 — Leitura do DJEN em produção pelo computador do usuário até a Hosteg (AD-328): variável `WORKER_DJEN` no worker (`skip` na Railway, `only` no container local de `docker-compose.djen.yml`), que filtra os jobs pegos da fila; no modo `only` o agendador não roda. Uma rodada por dia basta: o plano das 04:00 enfileira e o container pega quando o computador acorda. Plano: `.specs/features/prospeccao-djen/plans/2026-11-30-leitor-djen-local.md`. O container roda com `NODE_ENV=development`, porque em `production` o worker exige um provedor de e-mail de verdade e este não manda e-mail. Conferido em produção: Railway com `djen="skip"` (deploy `a3813aac`); o container local leu TRT12 de 27/11 (803 lidas, 193 guardadas, 105 processos, em 41 s). Produção ainda sem área cadastrada, então o plano das 04:00 não enfileira nada até alguém cadastrar uma.
+- 2026-11-30 — Etapa 5 concluída: pacote completo (AD-329). Decisões da implementação: uma data por módulo (`prospectingUntil` ao lado do `automationUntil`); o estorno só mexe nas datas dos módulos do plano; o bloqueio fica num layout `apps/web/src/routes/_private/prospecting/route.tsx`, que cobre as listas e as áreas; o `AutomationOffer` virou `PlanOffer` com o módulo; `/billing?upgrade=automation|prospecting`. Nenhum escritório de produção tem o pacote ao subir. Tela de planos com sete colunas não conferida no navegador. Plano: `.specs/features/prospeccao-djen/plans/2026-11-30-pacote-completo.md`.
 
 ## Referências
 

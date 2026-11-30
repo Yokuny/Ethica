@@ -9,6 +9,8 @@ import {
   type BillingPlan,
   type BillingView,
   hasAutomation,
+  hasProspecting,
+  PROSPECTING_PLANS,
   SUBSCRIPTION_PLANS,
   type SubscriptionPlan,
   type TenantUser,
@@ -21,8 +23,8 @@ import * as authRepository from './auth.repository.js';
 import * as billingRepository from './billing.repository.js';
 import { type AsaasPaymentData, asaasPaymentSchema, asaasWebhookSchema, type BillingTenant } from './billing.schema.js';
 
-// AD-230: the office pays in Asaas; each confirmed payment extends `Tenant.accessUntil` and, on an automation
-// plan, `Tenant.automationUntil` too (AD-275).
+// AD-230: the office pays in Asaas; each confirmed payment extends `Tenant.accessUntil` and the dates of the
+// modules of the plan: `automationUntil` (AD-275) and, on the complete package, `prospectingUntil` (AD-329).
 
 const shiftDate = (date: string, { months = 0, days = 0 }) => {
   const [year, month, day] = date.split('-').map(Number) as [number, number, number];
@@ -93,8 +95,14 @@ export const getBillingView = async (deps: { asaas?: AsaasClient }, tenantUser: 
     canPay: tenantUser.role.includes('admin'),
     accessUntil: tenant.accessUntil?.toISOString(),
     automationUntil: tenant.automationUntil?.toISOString(),
+    prospectingUntil: tenant.prospectingUntil?.toISOString(),
   };
 };
+
+const modulesOf = (plan: BillingPlan): billingRepository.PlanModules => ({
+  automation: AUTOMATION_PLANS.includes(plan),
+  prospecting: PROSPECTING_PLANS.includes(plan),
+});
 
 const customerOf = async (asaas: AsaasClient, tenant: BillingTenant, userId: string): Promise<string> => {
   if (tenant.billing?.customerId) return tenant.billing.customerId;
@@ -276,13 +284,14 @@ const grant = async (tenant: BillingTenant, payment: AsaasPaymentData): Promise<
   if (typeof period === 'string') return period;
   if (!period.from) return 'no_payment_date';
   const accessUntil = accessUntilFor(period.plan, period.from);
-  const automation = AUTOMATION_PLANS.includes(period.plan);
+  const modules = modulesOf(period.plan);
+  const covers = (until?: Date) => Boolean(until && accessUntil <= until);
   const applied =
-    tenant.accessUntil &&
-    accessUntil <= tenant.accessUntil &&
-    (!automation || (tenant.automationUntil && accessUntil <= tenant.automationUntil));
+    covers(tenant.accessUntil) &&
+    (!modules.automation || covers(tenant.automationUntil)) &&
+    (!modules.prospecting || covers(tenant.prospectingUntil));
   if (applied) return 'already_applied';
-  await billingRepository.extendAccess(tenant.id, accessUntil, automation);
+  await billingRepository.extendAccess(tenant.id, accessUntil, modules);
   return undefined;
 };
 
@@ -306,17 +315,20 @@ export const receiveWebhook = async (body: unknown): Promise<void> => {
   if (typeof period === 'string') return ignore(period, body);
   if (!period.from) return ignore('no_payment_date', body);
   // Back to the start of the period this payment paid; a won chargeback dispute is paid again.
-  await billingRepository.revokeAccess(
-    tenant.id,
-    wallClockToUtc(period.from, '00:00'),
-    AUTOMATION_PLANS.includes(period.plan),
-  );
+  await billingRepository.revokeAccess(tenant.id, wallClockToUtc(period.from, '00:00'), modulesOf(period.plan));
 };
 
 // The module rule for the other modules (automation and the suggestions, AD-276): the same `hasAutomation` the
 // session uses; 403 `automation_required` for an office without the module.
 export const ensureAutomation = async (tenantId: string, now = new Date()): Promise<void> => {
-  if (!hasAutomation({ automationUntil: await billingRepository.findAutomationUntil(tenantId) }, now)) {
+  if (!hasAutomation(await billingRepository.findModulesUntil(tenantId), now)) {
     throw new CustomError('automation_required', 403);
+  }
+};
+
+// The Prospecção (AD-329), the same way: 403 `prospecting_required` for an office without the complete package.
+export const ensureProspecting = async (tenantId: string, now = new Date()): Promise<void> => {
+  if (!hasProspecting(await billingRepository.findModulesUntil(tenantId), now)) {
+    throw new CustomError('prospecting_required', 403);
   }
 };

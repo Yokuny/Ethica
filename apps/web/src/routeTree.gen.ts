@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root';
 import { Route as PublicRouteRouteImport } from './routes/_public/route';
 import { Route as PrivateRouteRouteImport } from './routes/_private/route';
 import { Route as PrivateIndexRouteImport } from './routes/_private/index';
+import { Route as PrivateProspectingRouteRouteImport } from './routes/_private/prospecting/route';
 import { Route as PrivateAdminRouteRouteImport } from './routes/_private/_admin/route';
 import { Route as PublicTermsIndexRouteImport } from './routes/_public/terms/index';
 import { Route as PublicSupportIndexRouteImport } from './routes/_public/support/index';
@@ -69,6 +70,11 @@ const PrivateRouteRoute = PrivateRouteRouteImport.update({
 const PrivateIndexRoute = PrivateIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => PrivateRouteRoute,
+} as any);
+const PrivateProspectingRouteRoute = PrivateProspectingRouteRouteImport.update({
+  id: '/prospecting',
+  path: '/prospecting',
   getParentRoute: () => PrivateRouteRoute,
 } as any);
 const PrivateAdminRouteRoute = PrivateAdminRouteRouteImport.update({
@@ -131,9 +137,9 @@ const PrivateReportsIndexRoute = PrivateReportsIndexRouteImport.update({
   getParentRoute: () => PrivateRouteRoute,
 } as any);
 const PrivateProspectingIndexRoute = PrivateProspectingIndexRouteImport.update({
-  id: '/prospecting/',
-  path: '/prospecting/',
-  getParentRoute: () => PrivateRouteRoute,
+  id: '/',
+  path: '/',
+  getParentRoute: () => PrivateProspectingRouteRoute,
 } as any);
 const PrivatePartiesIndexRoute = PrivatePartiesIndexRouteImport.update({
   id: '/parties/',
@@ -195,9 +201,9 @@ const PrivateAccountIndexRoute = PrivateAccountIndexRouteImport.update({
 } as any);
 const PrivateProspectingAreasIndexRoute =
   PrivateProspectingAreasIndexRouteImport.update({
-    id: '/prospecting/areas/',
-    path: '/prospecting/areas/',
-    getParentRoute: () => PrivateRouteRoute,
+    id: '/areas/',
+    path: '/areas/',
+    getParentRoute: () => PrivateProspectingRouteRoute,
   } as any);
 const PrivatePartiesDetailsIndexRoute =
   PrivatePartiesDetailsIndexRouteImport.update({
@@ -318,6 +324,7 @@ const PrivateAdminUsersAddIndexRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof PrivateIndexRoute;
+  '/prospecting': typeof PrivateProspectingRouteRouteWithChildren;
   '/account/': typeof PrivateAccountIndexRoute;
   '/agenda/': typeof PrivateAgendaIndexRoute;
   '/automation/': typeof PrivateAutomationIndexRoute;
@@ -415,6 +422,7 @@ export interface FileRoutesById {
   '/_private': typeof PrivateRouteRouteWithChildren;
   '/_public': typeof PublicRouteRouteWithChildren;
   '/_private/_admin': typeof PrivateAdminRouteRouteWithChildren;
+  '/_private/prospecting': typeof PrivateProspectingRouteRouteWithChildren;
   '/_private/': typeof PrivateIndexRoute;
   '/_private/account/': typeof PrivateAccountIndexRoute;
   '/_private/agenda/': typeof PrivateAgendaIndexRoute;
@@ -465,6 +473,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
     | '/'
+    | '/prospecting'
     | '/account/'
     | '/agenda/'
     | '/automation/'
@@ -561,6 +570,7 @@ export interface FileRouteTypes {
     | '/_private'
     | '/_public'
     | '/_private/_admin'
+    | '/_private/prospecting'
     | '/_private/'
     | '/_private/account/'
     | '/_private/agenda/'
@@ -634,6 +644,13 @@ declare module '@tanstack/react-router' {
       path: '/';
       fullPath: '/';
       preLoaderRoute: typeof PrivateIndexRouteImport;
+      parentRoute: typeof PrivateRouteRoute;
+    };
+    '/_private/prospecting': {
+      id: '/_private/prospecting';
+      path: '/prospecting';
+      fullPath: '/prospecting';
+      preLoaderRoute: typeof PrivateProspectingRouteRouteImport;
       parentRoute: typeof PrivateRouteRoute;
     };
     '/_private/_admin': {
@@ -722,10 +739,10 @@ declare module '@tanstack/react-router' {
     };
     '/_private/prospecting/': {
       id: '/_private/prospecting/';
-      path: '/prospecting';
+      path: '/';
       fullPath: '/prospecting/';
       preLoaderRoute: typeof PrivateProspectingIndexRouteImport;
-      parentRoute: typeof PrivateRouteRoute;
+      parentRoute: typeof PrivateProspectingRouteRoute;
     };
     '/_private/parties/': {
       id: '/_private/parties/';
@@ -806,10 +823,10 @@ declare module '@tanstack/react-router' {
     };
     '/_private/prospecting/areas/': {
       id: '/_private/prospecting/areas/';
-      path: '/prospecting/areas';
+      path: '/areas';
       fullPath: '/prospecting/areas/';
       preLoaderRoute: typeof PrivateProspectingAreasIndexRouteImport;
-      parentRoute: typeof PrivateRouteRoute;
+      parentRoute: typeof PrivateProspectingRouteRoute;
     };
     '/_private/parties/details/': {
       id: '/_private/parties/details/';
@@ -971,8 +988,25 @@ const PrivateAdminRouteRouteChildren: PrivateAdminRouteRouteChildren = {
 const PrivateAdminRouteRouteWithChildren =
   PrivateAdminRouteRoute._addFileChildren(PrivateAdminRouteRouteChildren);
 
+interface PrivateProspectingRouteRouteChildren {
+  PrivateProspectingIndexRoute: typeof PrivateProspectingIndexRoute;
+  PrivateProspectingAreasIndexRoute: typeof PrivateProspectingAreasIndexRoute;
+}
+
+const PrivateProspectingRouteRouteChildren: PrivateProspectingRouteRouteChildren =
+  {
+    PrivateProspectingIndexRoute: PrivateProspectingIndexRoute,
+    PrivateProspectingAreasIndexRoute: PrivateProspectingAreasIndexRoute,
+  };
+
+const PrivateProspectingRouteRouteWithChildren =
+  PrivateProspectingRouteRoute._addFileChildren(
+    PrivateProspectingRouteRouteChildren,
+  );
+
 interface PrivateRouteRouteChildren {
   PrivateAdminRouteRoute: typeof PrivateAdminRouteRouteWithChildren;
+  PrivateProspectingRouteRoute: typeof PrivateProspectingRouteRouteWithChildren;
   PrivateIndexRoute: typeof PrivateIndexRoute;
   PrivateAccountIndexRoute: typeof PrivateAccountIndexRoute;
   PrivateAgendaIndexRoute: typeof PrivateAgendaIndexRoute;
@@ -985,7 +1019,6 @@ interface PrivateRouteRouteChildren {
   PrivateFinanceIndexRoute: typeof PrivateFinanceIndexRoute;
   PrivateNotificationsIndexRoute: typeof PrivateNotificationsIndexRoute;
   PrivatePartiesIndexRoute: typeof PrivatePartiesIndexRoute;
-  PrivateProspectingIndexRoute: typeof PrivateProspectingIndexRoute;
   PrivateReportsIndexRoute: typeof PrivateReportsIndexRoute;
   PrivateAutomationRulesIndexRoute: typeof PrivateAutomationRulesIndexRoute;
   PrivateExpertCasesAddIndexRoute: typeof PrivateExpertCasesAddIndexRoute;
@@ -1000,13 +1033,13 @@ interface PrivateRouteRouteChildren {
   PrivateFieldRouteIndexRoute: typeof PrivateFieldRouteIndexRoute;
   PrivateFinanceDetailsIndexRoute: typeof PrivateFinanceDetailsIndexRoute;
   PrivatePartiesDetailsIndexRoute: typeof PrivatePartiesDetailsIndexRoute;
-  PrivateProspectingAreasIndexRoute: typeof PrivateProspectingAreasIndexRoute;
   PrivateExpertReportsTemplatesDetailsIndexRoute: typeof PrivateExpertReportsTemplatesDetailsIndexRoute;
   PrivateFieldInspectionsDetailsIndexRoute: typeof PrivateFieldInspectionsDetailsIndexRoute;
 }
 
 const PrivateRouteRouteChildren: PrivateRouteRouteChildren = {
   PrivateAdminRouteRoute: PrivateAdminRouteRouteWithChildren,
+  PrivateProspectingRouteRoute: PrivateProspectingRouteRouteWithChildren,
   PrivateIndexRoute: PrivateIndexRoute,
   PrivateAccountIndexRoute: PrivateAccountIndexRoute,
   PrivateAgendaIndexRoute: PrivateAgendaIndexRoute,
@@ -1019,7 +1052,6 @@ const PrivateRouteRouteChildren: PrivateRouteRouteChildren = {
   PrivateFinanceIndexRoute: PrivateFinanceIndexRoute,
   PrivateNotificationsIndexRoute: PrivateNotificationsIndexRoute,
   PrivatePartiesIndexRoute: PrivatePartiesIndexRoute,
-  PrivateProspectingIndexRoute: PrivateProspectingIndexRoute,
   PrivateReportsIndexRoute: PrivateReportsIndexRoute,
   PrivateAutomationRulesIndexRoute: PrivateAutomationRulesIndexRoute,
   PrivateExpertCasesAddIndexRoute: PrivateExpertCasesAddIndexRoute,
@@ -1035,7 +1067,6 @@ const PrivateRouteRouteChildren: PrivateRouteRouteChildren = {
   PrivateFieldRouteIndexRoute: PrivateFieldRouteIndexRoute,
   PrivateFinanceDetailsIndexRoute: PrivateFinanceDetailsIndexRoute,
   PrivatePartiesDetailsIndexRoute: PrivatePartiesDetailsIndexRoute,
-  PrivateProspectingAreasIndexRoute: PrivateProspectingAreasIndexRoute,
   PrivateExpertReportsTemplatesDetailsIndexRoute:
     PrivateExpertReportsTemplatesDetailsIndexRoute,
   PrivateFieldInspectionsDetailsIndexRoute:

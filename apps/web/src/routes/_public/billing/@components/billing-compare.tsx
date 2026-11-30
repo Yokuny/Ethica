@@ -1,12 +1,12 @@
-import type { BillingPlan } from '@ethica/contracts';
+import { AUTOMATION_PLANS, type BillingPlan, PROSPECTING_PLANS } from '@ethica/contracts';
 import { Button } from '@ethica/ui/components/button';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { cn } from 'cn';
-import { BriefcaseBusinessIcon, CheckIcon, UsersIcon, WalletIcon } from 'lucide-react';
+import { BriefcaseBusinessIcon, CheckIcon, PuzzleIcon, UsersIcon, WalletIcon } from 'lucide-react';
 import { Fragment } from 'react';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
-import { CORE_FEATURES, type PlanOption } from '../@consts/plans.js';
+import { AUTOMATION_FEATURES, CORE_FEATURES, type PlanOption, PROSPECTING_FEATURES } from '../@consts/plans.js';
 
 type BillingCompareProps = {
   options: PlanOption[];
@@ -15,7 +15,7 @@ type BillingCompareProps = {
 };
 
 // Comparison in the Vercel model: the plan names stay on top while the groups scroll by; each group
-// says what it covers. A cell without value is a check: every plan has it.
+// says what it covers. A cell without value is a check; `null` is a dash: the plan does not have it.
 export function BillingCompare({ options, paying, onPay }: BillingCompareProps) {
   const groups = [
     {
@@ -40,6 +40,18 @@ export function BillingCompare({ options, paying, onPay }: BillingCompareProps) 
       title: t('billing_group_routine'),
       description: t('billing_group_routine_help'),
       rows: CORE_FEATURES.map((feature) => ({ label: feature.text, value: (_: PlanOption) => undefined })),
+    },
+    {
+      icon: PuzzleIcon,
+      title: t('billing_group_modules'),
+      description: t('billing_group_modules_help'),
+      rows: [
+        ...AUTOMATION_FEATURES.map((feature) => ({ feature, plans: AUTOMATION_PLANS })),
+        ...PROSPECTING_FEATURES.map((feature) => ({ feature, plans: PROSPECTING_PLANS })),
+      ].map(({ feature, plans }) => ({
+        label: feature.text,
+        value: (option: PlanOption) => (plans.includes(option.plan) ? undefined : null),
+      })),
     },
   ];
   const column = (option: PlanOption) => cn('border-l border-border/50', option.plan === 'monthly' && 'bg-muted/30');
@@ -107,7 +119,9 @@ export function BillingCompare({ options, paying, onPay }: BillingCompareProps) 
                       const value = row.value(option);
                       return (
                         <td key={option.plan} className={cn('border-b border-border/40 px-4 py-3.5', column(option))}>
-                          {value ? (
+                          {value === null ? (
+                            <ItemDescription aria-label={t('no')}>—</ItemDescription>
+                          ) : value ? (
                             <ItemDescription className="line-clamp-none text-foreground">{value}</ItemDescription>
                           ) : (
                             <CheckIcon className="size-5 text-primary" aria-label={t('yes')} />

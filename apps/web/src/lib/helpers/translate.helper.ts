@@ -45,6 +45,7 @@ const translations: Record<string, string> = {
   received_amount: 'Valor recebido',
   payoff_date: 'Data da quitação',
   automation_required: 'Recurso do plano com Automação processual.',
+  prospecting_required: 'Recurso do plano Completo.',
   court_process_not_found: 'Processo não encontrado no tribunal ou em segredo de justiça.',
   court_unavailable: 'O tribunal não respondeu agora. Depois de salvar, a automação busca e traz como sugestão.',
   invalid_notification_status:
@@ -249,6 +250,19 @@ const translations: Record<string, string> = {
   automation_offer_title: 'Automação processual',
   automation_offer_description:
     'Acompanhe os processos no tribunal e receba sugestões de status, fase e recebimento para aprovar. Disponível no plano com Automação.',
+  prospecting_offer_title: 'Prospecção de novos serviços',
+  prospecting_offer_description:
+    'Encontre todo dia processos com perícia na sua região e saiba quando o seu nome aparece numa nomeação. Disponível no plano Completo.',
+  billing_complete_monthly: 'Mensal Completo',
+  billing_complete_yearly: 'Anual Completo',
+  billing_complete_monthly_tagline: 'O Mensal com a Automação processual e a Prospecção de novos serviços',
+  billing_complete_yearly_tagline: 'O Completo pelo menor preço por mês',
+  billing_complete_monthly_cta: 'Assinar o Mensal Completo',
+  billing_complete_yearly_cta: 'Assinar o Anual Completo',
+  billing_benefit_prospecting_region: 'Processos com perícia na sua região, encontrados todo dia',
+  billing_benefit_prospecting_nomination: 'Aviso quando o seu nome aparece numa nomeação',
+  billing_group_modules: 'Módulos',
+  billing_group_modules_help: 'O que cada plano acrescenta à rotina.',
   see_plans: 'Ver planos',
   court_process: 'No tribunal',
   approve: 'Aprovar',

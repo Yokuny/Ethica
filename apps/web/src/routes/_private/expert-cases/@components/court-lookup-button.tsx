@@ -6,7 +6,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { LoaderCircle, Search } from 'lucide-react';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { toast } from 'sonner';
-import { AutomationOffer } from '@/components/automation-offer.js';
+import { PlanOffer } from '@/components/plan-offer.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { lookupCourtProcess } from '@/query/automation.js';
 import { hasAutomationSession, sessionQuery } from '@/query/session.js';
@@ -34,7 +34,7 @@ export function CourtLookupButton() {
           }
         />
         <PopoverContent align="start" className="w-96 max-w-[calc(100vw-2rem)]">
-          <AutomationOffer />
+          <PlanOffer module="automation" />
         </PopoverContent>
       </Popover>
     );

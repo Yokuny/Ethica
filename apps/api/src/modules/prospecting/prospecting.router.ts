@@ -16,10 +16,11 @@ import {
   updateLeadSchema,
 } from './prospecting.schema.js';
 
-// Prospecção: the signed-in person's areas, the city of the organs the reading could not place and the lists.
+// Prospecção: the signed-in person's areas, the city of the organs the reading could not place and the lists. Every
+// route needs the complete package (AD-329).
 export const createProspectingRouter = (deps: ProspectingRouterDeps): Router => {
   const router = Router();
-  const guard = [deps.validToken, tenantAssignmentCheck];
+  const guard = [deps.validToken, tenantAssignmentCheck, prospectingController.requireProspecting];
   const byId = validParams(prospectAreaIdParamSchema);
   const byProcess = validParams(leadParamSchema);
 

@@ -16,7 +16,6 @@ import {
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { AutomationOffer } from '@/components/automation-offer.js';
 import { CompositionDonut, NEUTRAL_COLOR } from '@/components/composition-donut.js';
 import { DataTable } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
@@ -24,6 +23,7 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { MonthDetails } from '@/components/month-details.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { PageMenu } from '@/components/page-menu.js';
+import { PlanOffer } from '@/components/plan-offer.js';
 import { TRACKED_CASE_VARIANT, trackedCaseLabel } from '@/components/tracked-case-labels.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { PERIOD_LABEL, PERIOD_SCOPE, PERIODS } from '@/lib/helpers/period.helper.js';
@@ -131,7 +131,7 @@ export function AutomationPage() {
       {active && dashboard.data && <AutomationKpis dashboard={dashboard.data} complete={complete} months={months} />}
       <CardContent className="gap-10 pb-16">
         {!active ? (
-          <AutomationOffer />
+          <PlanOffer module="automation" />
         ) : (
           <>
             {dashboard.isLoading ? (

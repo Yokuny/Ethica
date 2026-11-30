@@ -9,6 +9,8 @@ export const BILLING_PLANS = [
   'single_month',
   'automation_monthly',
   'automation_yearly',
+  'complete_monthly',
+  'complete_yearly',
 ] as const;
 export type BillingPlan = (typeof BILLING_PLANS)[number];
 
@@ -20,18 +22,37 @@ export const BILLING_PLAN_CENTS: Record<BillingPlan, number> = {
   single_month: 6000,
   automation_monthly: 8000,
   automation_yearly: 81600,
+  complete_monthly: 12000,
+  complete_yearly: 122400,
 };
 
 // Card subscriptions: one live per office (CHK-08). The automation plans are the base plan plus the Automação
-// Datajud (AD-275): paying one extends the access and the module together.
-export const SUBSCRIPTION_PLANS = ['monthly', 'yearly', 'automation_monthly', 'automation_yearly'] as const;
+// Datajud (AD-275); the complete package adds the Prospecção to them (AD-329): paying one extends the access and its
+// modules together.
+export const SUBSCRIPTION_PLANS = [
+  'monthly',
+  'yearly',
+  'automation_monthly',
+  'automation_yearly',
+  'complete_monthly',
+  'complete_yearly',
+] as const;
 export type SubscriptionPlan = (typeof SUBSCRIPTION_PLANS)[number];
-export const AUTOMATION_PLANS: readonly BillingPlan[] = ['automation_monthly', 'automation_yearly'];
-export const YEARLY_PLANS: readonly BillingPlan[] = ['yearly', 'automation_yearly'];
+export const PROSPECTING_PLANS: readonly BillingPlan[] = ['complete_monthly', 'complete_yearly'];
+export const AUTOMATION_PLANS: readonly BillingPlan[] = [
+  'automation_monthly',
+  'automation_yearly',
+  ...PROSPECTING_PLANS,
+];
+export const YEARLY_PLANS: readonly BillingPlan[] = ['yearly', 'automation_yearly', 'complete_yearly'];
 
-// The module is on while `automationUntil` is ahead (AD-270, AD-275).
+// The paid modules (AD-270, AD-329): each one is on while its date is ahead.
+export type PlanModule = 'automation' | 'prospecting';
+const moduleOn = (until: Date | string | undefined, now: Date): boolean => Boolean(until && new Date(until) > now);
 export const hasAutomation = (tenant: { automationUntil?: Date | string }, now = new Date()): boolean =>
-  Boolean(tenant.automationUntil && new Date(tenant.automationUntil) > now);
+  moduleOn(tenant.automationUntil, now);
+export const hasProspecting = (tenant: { prospectingUntil?: Date | string }, now = new Date()): boolean =>
+  moduleOn(tenant.prospectingUntil, now);
 
 // Days of access after the paid period of every plan, the trial included (AD-231).
 export const BILLING_GRACE_DAYS = 5;
@@ -63,4 +84,5 @@ export type BillingView = {
   canPay: boolean;
   accessUntil?: string;
   automationUntil?: string;
+  prospectingUntil?: string;
 };
