@@ -10,6 +10,7 @@ import { AccountCalendarFeed } from './@components/account-calendar-feed.js';
 import { AccountDevices } from './@components/account-devices.js';
 import { AccountNotifications } from './@components/account-notifications.js';
 import { AccountPhoto } from './@components/account-photo.js';
+import { AccountPracticeForm } from './@components/account-practice-form.js';
 import { AccountProfileForm } from './@components/account-profile-form.js';
 
 // ACC-01: the signed-in person's account, in steps like the office page (AD-224). Each step saves on its own; the session
@@ -25,6 +26,13 @@ export function AccountPage() {
         <StepList title={t('you_in_every_routine')} description={t('account_description')}>
           <StepItem title={t('photo')} description={t('photo_description')}>
             <AccountPhoto name={name} avatar={avatar} />
+          </StepItem>
+          <StepItem title={t('practice')} description={t('practice_description')}>
+            {profile.data ? (
+              <AccountPracticeForm key={profile.dataUpdatedAt} profile={profile.data} />
+            ) : (
+              <DefaultLoading />
+            )}
           </StepItem>
           <StepItem title={t('profile')} description={t('profile_description')}>
             {profile.data ? (

@@ -8,20 +8,20 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 const api = vi.hoisted(() => ({ patch: vi.fn() }));
 vi.mock('@/lib/api/client.api.js', () => api);
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
-const { AccountProfileForm } = await import('./account-profile-form.js');
+const { AccountPracticeForm } = await import('./account-practice-form.js');
 
 afterEach(() => {
   cleanup();
   vi.resetAllMocks();
 });
 
-describe('AccountProfileForm', () => {
+describe('AccountPracticeForm', () => {
   it('shows the current practice and saves the chosen one', async () => {
     api.patch.mockResolvedValue({ success: true, data: { name: 'Ana', practice: 'none' } });
     const user = userEvent.setup();
     render(
       <QueryClientProvider client={new QueryClient()}>
-        <AccountProfileForm profile={{ name: 'Ana', practice: 'court_expert' }} />
+        <AccountPracticeForm profile={{ name: 'Ana', practice: 'court_expert' }} />
       </QueryClientProvider>,
     );
 

@@ -26,13 +26,13 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Planos não arquivados (`.specs/plans/`)
 
-- [Atuação da pessoa — Implementation Plan](../.specs/plans/2026-11-30-atuacao-pessoa.md)
+_Nenhum._
 
 ## Features (52)
 
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Prospecção pelo DJEN (premium)](features/prospeccao-djen/feature.md) | Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos | planejado | 2026-11-29 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/prospeccao-djen) | 1 |
+| [Prospecção pelo DJEN (premium)](features/prospeccao-djen/feature.md) | Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos | planejado | 2026-11-29 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/prospeccao-djen) | 2 |
 | [Filtros das listas](features/filtros-lista/feature.md) | Botão "Filtros" das listas com opções marcáveis, várias por filtro, e exportação da lista em CSV, Excel ou PDF | concluido | 2026-11-28 | `apps/api` `apps/web` `packages/contracts` | [spec](../.specs/features/filtros-lista) | — |
 | [Grupo recolhível único e edição do lançamento na página](features/grupo-recolhivel/feature.md) | Blocos recolhíveis numa moldura só com cabeçalho fino e acinzentado, e lançamento editado na própria página de detalhe | concluido | 2026-11-28 | `apps/web` | [spec](../.specs/features/grupo-recolhivel) | 1 |
 | [Logística em páginas por intenção e termo de vistoria assinado](features/logistica-paginas/feature.md) | Logística em hub com Mapa, Planejamento de rota e Serviços agendados, intervalo de datas, e termo da vistoria em PDF com as assinaturas | parcial | 2026-11-28 | `apps/api` `apps/web` | [spec](../.specs/features/logistica-paginas) | 2 |

@@ -1128,6 +1128,7 @@ const translations: Record<string, string> = {
   office_library: 'Biblioteca do escritório',
   practice_area: 'Área de atuação',
   practice: 'Atuação',
+  practice_description: 'Como você trabalha nos processos: perito, assistente técnico ou os dois.',
   practice_court_expert: 'Perito',
   practice_both: 'Perito e assistente técnico',
   practice_none: 'Não atua como técnico',

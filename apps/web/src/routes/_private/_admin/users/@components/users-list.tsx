@@ -62,9 +62,13 @@ function UserCard({ user, featured }: { user: UserDirectoryEntry; featured: bool
   const [ajustando, setAjustando] = useState(false);
   return (
     <div className="group min-w-0" data-testid={featured ? 'featured-user' : undefined}>
-      <ItemDescription className="line-clamp-1 pb-3 text-xs font-medium tracking-wide opacity-50 uppercase">
+      <ItemDescription className="line-clamp-1 pb-1 text-xs font-medium tracking-wide opacity-50 uppercase">
         {[...user.role.map((role) => t(role)), ...(user.active ? [] : [t('inactive')])].join(' · ')}
       </ItemDescription>
+      <div className="grid min-w-0 grid-cols-1 pb-3">
+        <ItemDescription className="text-xs">{t('practice')}</ItemDescription>
+        <ItemTitle className="line-clamp-1">{practiceLabel(user.practice)}</ItemTitle>
+      </div>
       <div className="bg-muted flex aspect-square items-center justify-center overflow-hidden transition-all duration-200 [clip-path:inset(0_0_0_0_round_12px)] group-hover:[clip-path:inset(0_0_4px_0_round_16px)]">
         {user.avatar ? (
           <img src={apiUrl(user.avatar)} alt={user.name} className="size-full object-cover" />
@@ -81,9 +85,6 @@ function UserCard({ user, featured }: { user: UserDirectoryEntry; featured: bool
           </Button>
         )}
         <ItemTitle>{user.name}</ItemTitle>
-        <ItemDescription>
-          {t('practice')}: {practiceLabel(user.practice)}
-        </ItemDescription>
         <div className="flex w-full min-w-0 max-w-full items-center justify-between gap-2 overflow-hidden">
           <ItemDescription
             className="line-clamp-none block min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap"

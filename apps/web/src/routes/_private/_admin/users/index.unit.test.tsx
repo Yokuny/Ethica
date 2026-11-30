@@ -65,7 +65,7 @@ describe('UsersPage', () => {
     });
     mount(<UsersPage />);
     expect(await screen.findByText('Operador · Admin · Inativo')).toBeVisible();
-    expect(screen.getByText('Atuação: Perito e assistente técnico')).toBeVisible();
+    expect(screen.getByText('Perito e assistente técnico')).toBeVisible();
     expect(screen.getByText('AS')).toBeVisible();
     expect(screen.getByText('Ana Maria Souza')).toBeVisible();
     expect(screen.getByText('ana@empresa.com')).toBeVisible();
