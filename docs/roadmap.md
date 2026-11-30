@@ -94,7 +94,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Revisar os textos das fases (`fase-servico`) e os textos-base do laudo e da biblioteca NR-15/NR-16 (`laudo-montagem`, `laudos`, `novo-laudo`)
 - [ ] Testar a leitura com atas e processos reais de outros tribunais — `importacao-processos`, `laudo-montagem`
 - [ ] Assinar o feed num Google Agenda de verdade — `prazos-recebimentos`
-- [ ] Usuário: rodar em produção o script de fusão das varas (`apps/api/scripts/once/2026-12-court-divisions-shared.ts`: dry-run, conferir, parar a API antiga, `--apply`, depois o deploy); o código novo não sobe antes do `--apply`, e o `--apply` recusa enquanto houver grupo com esfera diferente (corrigir à mão ou rodar com `--accept-court-type-conflicts`) — `contatos-varas`
 - [ ] Conferir no navegador `/court-divisions` (criar, sugerir, votar, nota do escritório) — `contatos-varas`
 - [ ] Voto concorrente em sugestão de vara pode se perder e a gravação sugestão + vencedor não é atômica (baixo risco) — `contatos-varas`
 - [ ] Conferir no navegador a lista e o detalhe de Serviços após a AD-238 (linha da OS, tabela em uma linha, "Não preenchido") — `servicos`

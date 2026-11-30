@@ -41,7 +41,6 @@ export default defineConfig({
             'packages/db/src/**/*.int.test.ts',
             'apps/api/src/**/*.int.test.ts',
             'apps/api/tests/**/*.int.test.ts',
-            'apps/api/scripts/**/*.int.test.ts',
             'apps/worker/src/**/*.int.test.ts',
           ],
           passWithNoTests: true,

@@ -57,7 +57,6 @@ pnpm run check && (cd apps/web && pnpm run build)
 ## Pendências
 
 - [ ] Membro com matriz de permissões já salva antes desta feature não vê "Varas" até o admin liberar em Usuários → Permissões (o seed de demonstração já vem com o acesso).
-- [ ] Usuário: rodar a fusão em produção pela sequência do cabeçalho de `apps/api/scripts/once/2026-12-court-divisions-shared.ts` (dry-run, conferir, parar a API antiga, `--apply`, só então o deploy). O `--apply` recusa enquanto houver grupo com esfera diferente: corrigir à mão ou rodar com `--accept-court-type-conflicts` (fica a esfera da mais antiga). O usuário comum de produção não lê `court_divisions` e a conexão de admin precisa da permissão dele. O código novo **não** pode subir antes do `--apply`: o índice único novo falha com duplicatas.
 - [ ] Usuário: conferência visual de `/court-divisions` no navegador (criar, sugerir, votar, nota); não feita (o login local pede o código do e-mail do log da API).
 - [ ] Voto concorrente pode se perder (lê e regrava a lista de votos) e a gravação da sugestão e do vencedor não é atômica; adiado, risco baixo.
 - [ ] Base inicial de varas: vem da carga dos órgãos pelo DJEN (`prospeccao-djen`, etapa 3), no lugar da planilha dos TRTs.
@@ -65,6 +64,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-11-30 — Sem script de fusão: o sistema não foi lançado e a produção tem contas de teste, então os dados de produção são ajustados direto (decisão do usuário).
 - 2026-11-30 — Revisão final da etapa 1: matriz de permissões gravada com módulo que não existe mais perde o módulo em vez de derrubar a sessão (`effectivePermissions`, `packages/contracts/src/schemas/permission.schema.ts`); um escritório apoia um valor por campo (AD-325), então sugerir um valor tira o voto "correto" dele dos outros valores do campo (voltar ao valor anterior volta de fato); a planilha grava a `observacoes` de vara já cadastrada como nota de quem importou se ele ainda não tem nota lá; a fusão recusa o `--apply` com grupos de esfera diferente sem `--accept-court-type-conflicts`; o contato da vara no detalhe do serviço filtra também pela esfera, porque o serviço não tem UF.
 
 - 2026-11-30 — Etapa 1 da `prospeccao-djen` concluída no código: municípios do IBGE com coordenadas (`packages/db`), vara e nota compartilhadas, sugestões com votos, tela e script de fusão das varas dos escritórios (dry-run por padrão, `--apply`). A permissão passa a ter ações por módulo (vara sem excluir). Falta rodar a fusão em produção (Pendências). Plano arquivado em `.specs/features/prospeccao-djen/plans/2026-11-30-varas-compartilhadas.md`.

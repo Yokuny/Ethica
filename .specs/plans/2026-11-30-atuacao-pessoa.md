@@ -8,7 +8,7 @@ escolhida no cadastro e no convite, editável em /account e visível em /users.
 
 **Architecture:** Campo `practice` obrigatório no `User` (`packages/db`), enum em `packages/contracts`, gravado pelo
 `identity` da API no cadastro do escritório, no aceite do convite e no perfil; o web pede nos três formulários e
-mostra na lista de usuários. Sem migração gradual: os usuários de produção são preenchidos por script.
+mostra na lista de usuários. Sem migração gradual: os usuários de produção são preenchidos direto no banco, sem script.
 
 **Tech Stack:** Express 5, Mongoose, Zod 4, React 19 + TanStack Query, Vitest 4.
 
@@ -76,12 +76,12 @@ mostra na lista de usuários. Sem migração gradual: os usuários de produção
 ### Task 3: Usuários de produção
 
 **Files:**
-- Create: `scripts/once/2026-12-user-practice.mjs` (`--dry-run` padrão, `--apply` com um arquivo `email → practice`)
+Sem script: o controller grava `practice` direto no banco de produção, depois de perguntar ao usuário o valor de cada pessoa.
 
-- [ ] **Step 1:** `--dry-run` lista os usuários de produção sem `practice` (nome, escritório, papel). **Mostrar ao
+- [ ] **Step 1:** Listar os usuários de produção sem `practice` (nome, escritório, papel). **Mostrar ao
   usuário e pedir o valor de cada pessoa** (o sistema não sabe quem é perito). Normalizar no mesmo passo o que o
   usuário apontar (nomes, registro profissional).
-- [ ] **Step 2:** Rodar `--apply` com as respostas; `--dry-run` de novo: zero pendentes.
+- [ ] **Step 2:** Gravar `practice` direto no banco com as respostas; listar de novo: zero pendentes.
 - [ ] **Step 3:** Commit `chore(gestao-membros): atuação dos usuários de produção`.
 
 ### Task 4: Registro
