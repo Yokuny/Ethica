@@ -353,3 +353,12 @@ export const saveLead = async (
     ).lean();
     return toLead(doc as LeadDocument);
   });
+
+// A member deleted from the office (AD-333): their areas and the leads assigned to them leave too.
+export const deleteByUser = async (tenantId: string, userId: string): Promise<void> =>
+  withDbTiming('prospecting.deleteByUser', async () => {
+    await Promise.all([
+      ProspectArea.deleteMany(tenantScoped({ Tenant: tenantId, User: userId })),
+      Lead.deleteMany(tenantScoped({ Tenant: tenantId, User: userId })),
+    ]);
+  });

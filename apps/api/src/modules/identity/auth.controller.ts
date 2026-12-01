@@ -63,9 +63,19 @@ export const listUserDirectory = async (req: Request, res: Response): Promise<vo
   res.json(respObj({ data }));
 };
 
-export const updatePermissions = async (req: Request, res: Response): Promise<void> => {
-  await authService.updatePermissions(req.tenantUser.tenant as string, req.params.id as string, req.body);
-  res.json(respObj({}));
+export const updateMember = async (req: Request, res: Response): Promise<void> => {
+  const data = await authService.updateMember(req.tenantUser.tenant as string, req.params.id as string, req.body);
+  res.json(respObj({ data }));
+};
+
+export const setMemberActive = async (req: Request, res: Response): Promise<void> => {
+  const data = await authService.setMemberActive(req.tenantUser.tenant as string, req.params.id as string, req.body);
+  res.json(respObj({ data }));
+};
+
+export const deleteMember = async (req: Request, res: Response): Promise<void> => {
+  const data = await authService.deleteMember(req.tenantUser.tenant as string, req.params.id as string);
+  res.json(respObj({ data }));
 };
 
 export const getUserAvatar = async (req: Request, res: Response): Promise<void> => {

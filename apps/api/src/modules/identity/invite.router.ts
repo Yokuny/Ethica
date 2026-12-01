@@ -8,6 +8,7 @@ import {
   acceptInviteSchema,
   createInviteSchema,
   type InviteRouterDeps,
+  inviteIdParamSchema,
   inviteTokenParamSchema,
 } from './invite.schema.js';
 
@@ -35,6 +36,16 @@ export const createTeamInviteRouter = (deps: InviteRouterDeps): Router => {
     inviteRateLimit,
     validBody(createInviteSchema),
     inviteController.inviteTeamMember(deps),
+  );
+  // MEM-03: pending invites, to resend or cancel.
+  router.get('/invites', deps.validToken, tenantAssignmentCheck, isAdmin, inviteController.listPendingInvites);
+  router.delete(
+    '/invites/:id',
+    deps.validToken,
+    tenantAssignmentCheck,
+    isAdmin,
+    validParams(inviteIdParamSchema),
+    inviteController.cancelInvite,
   );
   return router;
 };

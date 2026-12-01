@@ -134,3 +134,12 @@ const issueInvite = async (
 
   return { id: invite.id, sent };
 };
+
+// MEM-03: the resend is the invite again (FND-13 revokes the pending one and issues another).
+export const listPendingInvites = (tenantId: string) => inviteRepository.listPending(tenantId);
+
+export const cancelInvite = async (tenantId: string, id: string) => {
+  const invite = await inviteRepository.revokeInvite(tenantId, id);
+  if (!invite) throw new CustomError('not_found', 404);
+  return invite;
+};

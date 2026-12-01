@@ -13,10 +13,11 @@ import {
   accessKeyRequestSchema,
   accessKeyVerifySchema,
   listUsersQuerySchema,
+  memberActiveSchema,
   passkeyRegisterOptionsSchema,
   passkeyResponseSchema,
   signupSchema,
-  updatePermissionsSchema,
+  updateMemberSchema,
   userDirectoryQuerySchema,
   userIdParamSchema,
 } from './auth.schema.js';
@@ -68,16 +69,11 @@ export const createAuthRouter = (deps: AuthRouterDeps): Router => {
     validParsedQuery(userDirectoryQuerySchema),
     authController.listUserDirectory,
   );
-  // AD-137: member permission matrix, only the admin adjusts it.
-  router.patch(
-    '/users/:id/permissions',
-    deps.validToken,
-    tenantAssignmentCheck,
-    isAdmin,
-    validParams(userIdParamSchema),
-    validBody(updatePermissionsSchema),
-    authController.updatePermissions,
-  );
+  // Member management, only the admin (AD-137, AD-148, AD-333).
+  const admin = [deps.validToken, tenantAssignmentCheck, isAdmin, validParams(userIdParamSchema)];
+  router.patch('/users/:id', ...admin, validBody(updateMemberSchema), authController.updateMember);
+  router.patch('/users/:id/active', ...admin, validBody(memberActiveSchema), authController.setMemberActive);
+  router.delete('/users/:id', ...admin, authController.deleteMember);
   // ACC-06: the photo shows up where the assignee shows up, so it follows the same role as /users.
   router.get(
     '/users/:id/avatar',

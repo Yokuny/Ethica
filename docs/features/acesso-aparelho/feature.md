@@ -45,10 +45,10 @@ A entrada pelo e-mail (AD-155) passa a valer só no aparelho em que a pessoa cri
 ## Pendências
 
 - [ ] Conferir a ativação e a entrada com a digital/PIN de verdade num computador e num celular (os testes automáticos simulam o autenticador).
-- [ ] Desativar membro (feature `gestao-membros`, ainda não feita) deve apagar as passkeys dele. Hoje membro inativo já não entra: a API recusa a passkey de quem está inativo.
 
 ## Histórico
 
+- 2026-12-01 — Desativar um membro apaga as passkeys dele; ao ser reativado, a pessoa cadastra o aparelho de novo pela chave de acesso do e-mail (`gestao-membros`, AD-333).
 - 2026-11-22 — A moldura da vitrine da tela de acesso (`auth-showcase.tsx`) passa a `<div>`: era um `Item` (`<li>`) com os `Item`s das peças dentro, e o React avisava `<li>` dentro de `<li>`.
 - 2026-11-12 — Feature planejada: passkey obrigatória após o e-mail, um computador + um celular, passkey sincronizada aceita, cadastro de teste com senha sai, tela nova com vitrine do produto (AD-220).
 - 2026-11-12 — Implementada. Divergências do design da spec: o desafio do WebAuthn volta no corpo da resposta (`challengeToken`, JWT de 10 min) em vez de cookie; o `rpID` sai de `CORS_ORIGIN`, sem variável `WEBAUTHN_RP_ID`; o tipo do aparelho (computador ou celular) é decidido só pelo servidor, pelo navegador da requisição, sem vir da tela; o registro da passkey troca o `passkeyToken` pelo `challengeToken` e não precisa reenviá-lo. O mapa da vitrine é desenho próprio (SVG), sem Leaflet nem mapa da internet.

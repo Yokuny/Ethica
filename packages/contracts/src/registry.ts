@@ -65,7 +65,7 @@ import {
   phoneSchema,
   updatePartySchema,
 } from './schemas/party.schema.js';
-import { permissionsSchema, updatePermissionsSchema } from './schemas/permission.schema.js';
+import { memberActiveSchema, permissionsSchema, updateMemberSchema } from './schemas/permission.schema.js';
 import { closeLeadSchema, prospectAreaSchema, updateLeadSchema } from './schemas/prospecting.schema.js';
 import { provisionTenantSchema } from './schemas/provisionTenant.schema.js';
 import {
@@ -178,6 +178,7 @@ export const schemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }> = 
   { name: 'saveInspectionSchema', schema: saveInspectionSchema },
   { name: 'updateMediaSchema', schema: updateMediaSchema },
   { name: 'permissionsSchema', schema: permissionsSchema },
-  { name: 'updatePermissionsSchema', schema: updatePermissionsSchema },
+  { name: 'updateMemberSchema', schema: updateMemberSchema },
+  { name: 'memberActiveSchema', schema: memberActiveSchema },
   { name: 'listActivityLogQuerySchema', schema: listActivityLogQuerySchema },
 ];

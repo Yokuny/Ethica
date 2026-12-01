@@ -58,6 +58,7 @@ import {
 import { passkeyIdParamSchema } from './identity/account.schema.js';
 import { listUsersQuerySchema, userDirectoryQuerySchema, userIdParamSchema } from './identity/auth.schema.js';
 import { asaasPaymentSchema, asaasWebhookSchema, billingPaymentParamsSchema } from './identity/billing.schema.js';
+import { inviteIdParamSchema } from './identity/invite.schema.js';
 import { tenantIdParamSchema } from './identity/platform.schema.js';
 import { updatePreferencesSchema } from './identity/preferences.schema.js';
 import {
@@ -84,6 +85,7 @@ export const apiSchemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }>
   { name: 'listUsersQuerySchema', schema: listUsersQuerySchema },
   { name: 'userDirectoryQuerySchema', schema: userDirectoryQuerySchema },
   { name: 'userIdParamSchema', schema: userIdParamSchema },
+  { name: 'inviteIdParamSchema', schema: inviteIdParamSchema },
   { name: 'passkeyIdParamSchema', schema: passkeyIdParamSchema },
   { name: 'asaasPaymentSchema', schema: asaasPaymentSchema },
   { name: 'asaasWebhookSchema', schema: asaasWebhookSchema },

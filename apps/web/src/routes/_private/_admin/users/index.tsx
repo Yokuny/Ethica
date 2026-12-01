@@ -6,11 +6,12 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { PageMenu } from '@/components/page-menu.js';
 import { t } from '@/lib/helpers/translate.helper.js';
+import { PendingInvites } from './@components/pending-invites.js';
 import { UsersList } from './@components/users-list.js';
 
 import { useUsersPage } from './@hooks/use-users-page.js';
 export function UsersPage() {
-  const { query } = useUsersPage();
+  const { query, invites } = useUsersPage();
   const navigate = useNavigate();
   return (
     <Card asPage>
@@ -30,10 +31,15 @@ export function UsersPage() {
             title={t('load_error')}
             action={<Button onClick={() => query.refetch()}>{t('try_again')}</Button>}
           />
-        ) : query.data.length === 0 ? (
-          <DefaultEmptyData description={t('invite_people_to_start')} />
         ) : (
-          <UsersList users={query.data} />
+          <>
+            {query.data.length === 0 ? (
+              <DefaultEmptyData description={t('invite_people_to_start')} />
+            ) : (
+              <UsersList users={query.data} />
+            )}
+            <PendingInvites invites={invites} />
+          </>
         )}
       </CardContent>
     </Card>

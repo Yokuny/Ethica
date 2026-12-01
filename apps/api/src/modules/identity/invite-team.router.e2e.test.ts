@@ -266,4 +266,36 @@ describe('EQP — convites do admin do tenant', () => {
     expect((await Invite.findOne({ email: 'secretaria@example.com' }).lean())?.permissions).toEqual(permissions);
     expect((await Invite.findOne({ email: 'socio@example.com' }).lean())?.permissions).toBeUndefined();
   });
+
+  it('MEM-03: lista os convites pendentes do escritório, cancela e o link deixa de valer; membro 403', async () => {
+    const { user, tenant } = await seedUser('66666666000911', ['admin']);
+    const { user: operator } = await seedUser('66666666000912');
+    const app = buildTestApp();
+    const cookie = await cookieFor(user.id);
+    const permissions = PROFILE_PERMISSIONS.operator;
+    await request(app)
+      .post('/tenant/invites')
+      .set('Cookie', cookie)
+      .set('User-Agent', DEVICE)
+      .send({ email: 'pendente@example.com', role: 'operator', permissions })
+      .expect(201);
+
+    const listed = await request(app).get('/tenant/invites').set('Cookie', cookie).set('User-Agent', DEVICE);
+    expect(listed.status).toBe(200);
+    expect(listed.body.data).toMatchObject([{ email: 'pendente@example.com', role: 'operator', permissions }]);
+    const forbidden = await request(app)
+      .get('/tenant/invites')
+      .set('Cookie', await cookieFor(operator.id))
+      .set('User-Agent', DEVICE);
+    expect(forbidden.status).toBe(403);
+
+    const id = listed.body.data[0].id;
+    const canceled = await request(app).delete(`/tenant/invites/${id}`).set('Cookie', cookie).set('User-Agent', DEVICE);
+    expect(canceled.status).toBe(200);
+    expect(canceled.body.data).toEqual({ email: 'pendente@example.com' });
+    expect((await Invite.findById(id).lean())?.status).toBe('revoked');
+    expect(await Invite.countDocuments({ Tenant: tenant.id, status: 'pending' })).toBe(0);
+    const again = await request(app).delete(`/tenant/invites/${id}`).set('Cookie', cookie).set('User-Agent', DEVICE);
+    expect(again.status).toBe(404);
+  });
 });

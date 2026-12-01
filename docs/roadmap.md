@@ -10,7 +10,6 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 | --- | --- | --- |
 | Fotos e anotações da vistoria no laudo; editar e excluir laudo | `laudo-vistoria` | AD-149 |
 | Rotas de vistoria com ponto de partida e serviço de rota próprio | `rotas-vistoria` | AD-150 |
-| CRUD de membros só do admin | `gestao-membros` | AD-148 |
 | Imagem de produção da API e arquivos por perícia no S3 | `producao-api` | AD-146 |
 | Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 5 prontas; leitura em produção pelo computador do usuário até a Hosteg (AD-328) |
 
@@ -87,7 +86,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Conferir no navegador a meta do ano: etapa em Escritório, painel no Dashboard (com e sem meta, admin e gestor) e a linha em Serviços ligada pelo menu "…" (o login local exige passkey, não conferido pelo agente) — `meta-receita`
 
 - [ ] Dashboard: passar o mouse (e focar pelo teclado) no ícone de ajuda de cada categoria em "De onde vem o dinheiro" e conferir o texto do tooltip — `dashboard`
-- [ ] Confirmar as perguntas em aberto das specs: `central-notificacoes`, `automacao-datajud`, `gestao-membros`, `laudo-vistoria`, `rotas-vistoria`, `producao-api`
+- [ ] Confirmar as perguntas em aberto das specs: `central-notificacoes`, `automacao-datajud`, `laudo-vistoria`, `rotas-vistoria`, `producao-api`
 - [ ] Ativar e entrar com digital/PIN de verdade num computador e num celular — `acesso-aparelho`
 - [ ] Conferir as telas no navegador: `agenda-eventos`, `anexar-laudo`, `fase-assistencia`, `novo-laudo`, `partes-servico`, `preencher-pdfs`, `rotina-servico`, `servicos`, listas em tabela no celular (Início, serviço aberto, parte, modelos, Automação e regras — AD-319); ainda não renderizados pelo agente: apoio no trajeto (busca de lugares), aviso de despesa de deslocamento repetida e movimentações com dados; UAT geral com o seed — `fundacao-ethica`
 - [ ] Conferir no celular: gráfico de serviços (`dashboard`), telas e exportação das listas (`filtros-lista`)
@@ -106,9 +105,10 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Código que ficou para trás — agente
 
+- [ ] Conferir /users no navegador: menu do membro, diálogo Editar, confirmações e Convites pendentes (o login local exige passkey) — `gestao-membros`
 - [ ] `case:deleted` sem assinante em `automation` (o `CaseCourtSync` do serviço excluído fica no banco, sem efeito porque o worker lista a partir dos serviços) e em `prospecting` (a oportunidade fechada guarda o `caseId` do serviço excluído) — `automacao-datajud`, `prospeccao-djen`
 - [ ] Avaliar com a perita trocar a chamada direta de "Registrar a entrega" do laudo (`fileDelivery` em `apps/api/src/modules/documents/report.service.ts`) por um evento `report:delivered`: a resposta não usa o resultado, mas a falha passaria a ficar só no log e a fase pode aparecer atrasada — `laudos`
-- [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker` e os da Prospecção); sozinhos passam — `gestao-membros`
+- [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker`, o cadastro de serviço e os da Prospecção); sozinhos passam — `gestao-membros`
 - [ ] Conferir a tela de planos no celular (a emulação de celular do navegador do agente troca o aparelho e derruba a sessão local; precisa de um aparelho de verdade) — `prospeccao-djen`
 - [ ] Aviso no sino quando o pacote completo está para vencer, como o da Automação — `prospeccao-djen`
 - [ ] Aviso no sino no dia do retorno de uma oportunidade (`Lead.followUpOn`): exige o módulo `prospecting` nas notificações e um aviso sem serviço — `prospeccao-djen`
@@ -121,7 +121,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Índice `{ status, dueDate }` em `Transaction` para a leitura de lançamentos a vencer de todos os escritórios (hoje `COLLSCAN`, de hora em hora) — `central-notificacoes`
 - [ ] Resumo do dia de hora em hora (AD-147) pular de uma vez quem já recebeu no dia, em vez de tentar a trava pessoa a pessoa (decisão nova supersede a AD-147) — `central-notificacoes`
 - [ ] Pedir o motivo ao rejeitar uma sugestão (a API já guarda) — `automacao-datajud`
-- [ ] Desativar membro apaga as passkeys dele (junto com `gestao-membros`) — `acesso-aparelho`
 - [ ] Estorno de um pagamento fecha o acesso mesmo com outro pagamento valendo (AD-232) — `cadastro-checkout`
 - [ ] Excluir o laudo anexado reabrir o prazo "Entrega do laudo" — `anexar-laudo`
 - [ ] Assinatura apagada deixa o presente sem arquivo — `campo-vistorias`
@@ -141,6 +140,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-12-01 — Gestão de membros: editar, desativar (encerra sessões, passkeys e push), reativar, excluir (com `user:deleted` na prospecção) e convites pendentes (AD-333) — `gestao-membros`, `acesso-aparelho`
 
 - [x] 2026-12-01 — Excluir o serviço remove do bucket os arquivos dos laudos dele e devolve a cota (AD-332) — `laudos`
 

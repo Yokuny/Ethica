@@ -20,7 +20,6 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 - [`producao-api`](features/producao-api/feature.md) — **parcial** — API na Railway (Dockerfile com Chromium) e web na Vercel com deploy pela main; falta o storage S3 em pastas por escritório e perícia
 - [`rotina-servico`](features/rotina-servico/feature.md) — **parcial** — Status único do serviço, partes do último despacho no PDF, planilha de qualquer modelo e nomes das seções; falta a base de varas dos TRTs
 - [`avisos-notificacoes`](features/avisos-notificacoes/feature.md) — **planejado** — Varredura agendada dos avisos sem perda nem duplicidade, aviso de vencimento financeiro e notificação push no aparelho
-- [`gestao-membros`](features/gestao-membros/feature.md) — **planejado** — Admin edita nome e perfil, desativa e reativa membros e gerencia convites pendentes, sem mexer no banco
 - [`laudo-vistoria`](features/laudo-vistoria/feature.md) — **planejado** — Relatório fotográfico e anotações da vistoria no laudo, reabrir laudo concluído e excluir com confirmação explícita
 - [`rotas-vistoria`](features/rotas-vistoria/feature.md) — **planejado** — Mapa do dia saindo de um endereço escolhido (localização, escritório ou digitado) com a rota calculada por serviço de rota próprio
 
@@ -79,7 +78,7 @@ _Nenhum._
 | [Base de documentos](features/documentos-pdf/feature.md) | Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` `packages/db` `infra` | [spec](../.specs/features/documentos-pdf) | — |
 | [Nomes de código em inglês](features/english-naming/feature.md) | Todo nome definido no código (campo, model, collection, módulo, arquivo, parâmetro, evento, comentário) em inglês, com um termo por conceito | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` `packages/db` `tests` `docs` | [spec](../.specs/features/english-naming) | — |
 | [Gestão do escritório](features/gestao-escritorio/feature.md) | Matriz de permissões por membro, diário de bordo, fase e situação da perícia, honorário do assistente técnico e início configurável | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` `packages/db` `harness` | [spec](../.specs/features/gestao-escritorio) | 2 |
-| [Gestão de membros pelo admin](features/gestao-membros/feature.md) | Admin edita nome e perfil, desativa e reativa membros e gerencia convites pendentes, sem mexer no banco | planejado | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` | [spec](../.specs/features/gestao-membros) | — |
+| [Gestão de membros pelo admin](features/gestao-membros/feature.md) | Admin edita nome, perfil e permissões, desativa, reativa e exclui membros e gerencia convites pendentes, sem mexer no banco | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` | [spec](../.specs/features/gestao-membros) | — |
 | [Importação de processos](features/importacao-processos/feature.md) | Cadastro de perícia a partir do PDF da ata, importação em lote por CSV, partes e advogados reutilizáveis e dados trabalhistas | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/importacao-processos) | — |
 | [Montagem do laudo](features/laudo-montagem/feature.md) | Seções e modelo editáveis no rascunho, modelo trabalhista completo, pré-preenchimento pelo processo, pré-visualização e fotos 2x3 nos anexos | concluido | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` | [spec](../.specs/features/laudo-montagem) | — |
 | [Vistoria no laudo e revisão do laudo](features/laudo-vistoria/feature.md) | Relatório fotográfico e anotações da vistoria no laudo, reabrir laudo concluído e excluir com confirmação explícita | planejado | 2026-11-01 | `apps/api` `apps/web` `packages/contracts` | [spec](../.specs/features/laudo-vistoria) | — |
@@ -104,6 +103,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-333** (2026-12-01, active) — Membros do escritório ganham, além de desativar e reativar, a exclusão definitiva: `DELETE /auth/users/:id` apaga o `User` com as sessões, p
 - **AD-332** (2026-12-01, active) — O evento `case:deleted` leva, opcional, o `storage` da requisição que excluiu o serviço. O assinante de `documents` passa a apagar os laudos
 - **AD-331** (2026-12-01, active) — Cada vara tem a página `/court-divisions/details?id=`, aberta pela linha da lista, no lugar das janelas de sugestões, de "Sugerir alteração"
 - **AD-330** (2026-12-01, active) — Cada processo da Prospecção tem a página `/prospecting/details?processNumber=`, aberta pela linha das duas listas, no lugar do diálogo do fu
@@ -113,7 +113,6 @@ _Nenhum._
 - **AD-326** (2026-11-30, active) — A base do DJEN (sem tenant, AD-323) guarda um processo até 90 dias depois da última etapa lida; ele sai junto com as publicações dele, e pub
 - **AD-325** (2026-11-30, active) — Nas sugestões da vara (AD-321), um escritório apoia um valor por campo: ao sugerir um valor ou votar "correto" nele pela lista, os votos "co
 - **AD-324** (2026-11-30, active) — Toda a hospedagem (API, web, worker) migra para a Hosteg, no Brasil, em vez de um servidor à parte só para o DJEN.
-- **AD-323** (2026-11-30, active) — A leitura do DJEN é uma só para todos os escritórios: o worker lê às 04:00 o dia anterior dos tribunais que tocam a área de alguém, grava pu
 
 ## Outros documentos
 

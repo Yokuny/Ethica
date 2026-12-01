@@ -1,7 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { userDirectoryQuery } from '../@query/user-directory.js';
+import { pendingInvitesQuery, userDirectoryQuery } from '../@query/user-directory.js';
 
 export function useUsersPage() {
   const query = useQuery(userDirectoryQuery);
-  return { query };
+  const invites = useQuery(pendingInvitesQuery);
+  return { query, invites: invites.data ?? [] };
 }

@@ -1,12 +1,13 @@
 import crypto from 'node:crypto';
 import { ALL_PERMISSIONS, PROFILE_PERMISSIONS, type Role } from '@ethica/contracts';
-import { AccessKey, connect, disconnect, hashToken, Passkey, Session, Tenant, User } from '@ethica/db';
+import { AccessKey, connect, disconnect, hashToken, Lead, Passkey, Session, Tenant, User } from '@ethica/db';
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import * as jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { env } from '../../config/env.config.js';
+import { registerAllSubscribers } from '../../events/index.js';
 import type { AuthDeps } from '../../middlewares/authentication.middleware.js';
 import { createAuthMiddleware } from '../../middlewares/authentication.middleware.js';
 import { errorHandler } from '../../middlewares/error-handler.middleware.js';
@@ -644,68 +645,130 @@ describe('auth routes', () => {
 
   const randomId = (): string => crypto.randomBytes(12).toString('hex');
 
-  // AD-137: per-member matrix, only the admin adjusts it; applies on the next request.
-  describe('PATCH /auth/users/:id/permissoes', () => {
-    it('grava a matriz do membro e a sessão dele passa a refleti-la', async () => {
-      const { tenant, user: admin } = await seedUser({ role: ['admin'] });
-      const member = await User.create({
+  // Member management by the admin (AD-137, AD-148, AD-333).
+  describe('membros do escritório', () => {
+    const seedMember = async (tenantId: string, role: Role[] = ['operator']) =>
+      User.create({
         practice: 'court_expert',
         name: 'Secretária',
         email: `sec-${randomId()}@empresa.com`,
-        Tenant: tenant._id,
-        role: ['operator'],
+        Tenant: tenantId,
+        role,
       });
+
+    it('MEM-01: grava nome, perfil e matriz, e a sessão do membro passa a refleti-los', async () => {
+      const { tenant, user: admin } = await seedUser({ role: ['admin'] });
+      const member = await seedMember(tenant.id);
       const app = buildTestApp();
-      const adminCookie = await issueSessionCookie(admin.id);
       const permissions = { agenda: ['view', 'create'], finance: ['view'] };
 
       const res = await request(app)
-        .patch(`/auth/users/${member.id}/permissions`)
-        .set('Cookie', adminCookie)
+        .patch(`/auth/users/${member.id}`)
+        .set('Cookie', await issueSessionCookie(admin.id))
         .set('User-Agent', DEVICE)
-        .send({ permissions });
+        .send({ name: 'Secretária Ana', role: 'manager', permissions });
       expect(res.status).toBe(200);
+      expect(res.body.data).toMatchObject({ id: member.id, name: 'Secretária Ana', email: member.email });
 
       const session = await request(app)
         .get('/auth/session')
         .set('Cookie', await issueSessionCookie(member.id))
         .set('User-Agent', DEVICE);
       expect(session.body.data.permissions).toEqual(permissions);
+      expect((await User.findById(member.id).lean())?.role).toEqual(['manager']);
     });
 
-    it('recusa ajustar o admin (422), quem não é admin (403) e ação sem ver (400)', async () => {
+    it('recusa mexer no admin (422), quem não é admin (403), perfil admin e ação sem ver (400)', async () => {
       const { tenant, user: admin } = await seedUser({ role: ['admin'] });
-      const manager = await User.create({
-        practice: 'court_expert',
-        name: 'Gestor',
-        email: `g-${randomId()}@empresa.com`,
-        Tenant: tenant._id,
-        role: ['manager'],
+      const manager = await seedMember(tenant.id, ['manager']);
+      const app = buildTestApp();
+      const adminCookie = await issueSessionCookie(admin.id);
+      const body = { name: 'Alguém', role: 'operator', permissions: {} };
+      const send = (method: 'patch' | 'delete', path: string, cookie: string, data?: object) =>
+        request(app)[method](path).set('Cookie', cookie).set('User-Agent', DEVICE).send(data);
+
+      expect((await send('patch', `/auth/users/${admin.id}`, adminCookie, body)).status).toBe(422);
+      expect((await send('patch', `/auth/users/${admin.id}/active`, adminCookie, { active: false })).status).toBe(422);
+      expect((await send('delete', `/auth/users/${admin.id}`, adminCookie)).status).toBe(422);
+      const managerCookie = await issueSessionCookie(manager.id);
+      expect((await send('patch', `/auth/users/${manager.id}`, managerCookie, body)).status).toBe(403);
+      expect((await send('delete', `/auth/users/${manager.id}`, managerCookie)).status).toBe(403);
+      expect((await send('patch', `/auth/users/${manager.id}`, adminCookie, { ...body, role: 'admin' })).status).toBe(
+        400,
+      );
+      const invalid = await send('patch', `/auth/users/${manager.id}`, adminCookie, {
+        ...body,
+        permissions: { expert_cases: ['delete'] },
+      });
+      expect(invalid.status).toBe(400);
+      expect((await User.findById(manager.id).lean())?.permissions).toBeUndefined();
+      expect((await send('delete', `/auth/users/${randomId()}`, adminCookie)).status).toBe(404);
+    });
+
+    it('MEM-02: desativar encerra as sessões e recusa a antiga; reativar devolve o acesso com a mesma matriz', async () => {
+      const { tenant, user: admin } = await seedUser({ role: ['admin'] });
+      const member = await seedMember(tenant.id);
+      await User.updateOne({ _id: member._id }, { $set: { permissions: { agenda: ['view'] } } });
+      await Passkey.create({
+        user: member._id,
+        credentialId: `cred-${randomId()}`,
+        publicKey: Buffer.from([1, 2, 3]),
+        kind: 'desktop',
+        label: 'Mac',
       });
       const app = buildTestApp();
       const adminCookie = await issueSessionCookie(admin.id);
+      const memberCookie = await issueSessionCookie(member.id);
 
-      const self = await request(app)
-        .patch(`/auth/users/${admin.id}/permissions`)
+      const off = await request(app)
+        .patch(`/auth/users/${member.id}/active`)
         .set('Cookie', adminCookie)
         .set('User-Agent', DEVICE)
-        .send({ permissions: {} });
-      expect(self.status).toBe(422);
+        .send({ active: false });
+      expect(off.status).toBe(200);
+      expect(await Session.countDocuments({ user: member._id })).toBe(0);
+      expect(await Passkey.countDocuments({ user: member._id })).toBe(0);
+      const refused = await request(app).get('/auth/session').set('Cookie', memberCookie).set('User-Agent', DEVICE);
+      expect(refused.status).toBe(401);
 
-      const byManager = await request(app)
-        .patch(`/auth/users/${manager.id}/permissions`)
-        .set('Cookie', await issueSessionCookie(manager.id))
-        .set('User-Agent', DEVICE)
-        .send({ permissions: {} });
-      expect(byManager.status).toBe(403);
-
-      const invalid = await request(app)
-        .patch(`/auth/users/${manager.id}/permissions`)
+      await request(app)
+        .patch(`/auth/users/${member.id}/active`)
         .set('Cookie', adminCookie)
         .set('User-Agent', DEVICE)
-        .send({ permissions: { expert_cases: ['delete'] } });
-      expect(invalid.status).toBe(400);
-      expect((await User.findById(manager.id).lean())?.permissions).toBeUndefined();
+        .send({ active: true })
+        .expect(200);
+      const back = await request(app)
+        .get('/auth/session')
+        .set('Cookie', await issueSessionCookie(member.id))
+        .set('User-Agent', DEVICE);
+      expect(back.status).toBe(200);
+      expect(back.body.data.permissions).toEqual({ agenda: ['view'] });
+    });
+
+    it('MEM-04: excluir apaga a pessoa, o acesso e, por user:deleted, as oportunidades e áreas dela', async () => {
+      registerAllSubscribers();
+      const { tenant, user: admin } = await seedUser({ role: ['admin'] });
+      const member = await seedMember(tenant.id);
+      await issueSessionCookie(member.id);
+      await Passkey.create({
+        user: member._id,
+        credentialId: `cred-${randomId()}`,
+        publicKey: Buffer.from([1, 2, 3]),
+        kind: 'desktop',
+        label: 'Mac',
+      });
+      await Lead.create({ Tenant: tenant._id, processNumber: '0000001-00.2026.5.02.0001', User: member._id });
+
+      const res = await request(buildTestApp())
+        .delete(`/auth/users/${member.id}`)
+        .set('Cookie', await issueSessionCookie(admin.id))
+        .set('User-Agent', DEVICE);
+      expect(res.status).toBe(200);
+      expect(res.body.data).toMatchObject({ name: 'Secretária', email: member.email });
+      expect(await User.exists({ _id: member._id })).toBeNull();
+      expect(await Session.countDocuments({ user: member._id })).toBe(0);
+      expect(await Passkey.countDocuments({ user: member._id })).toBe(0);
+      await expect.poll(() => Lead.countDocuments({ User: member._id })).toBe(0);
     });
   });
 });

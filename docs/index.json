@@ -1253,9 +1253,9 @@
     {
       "slug": "gestao-membros",
       "feature": "Gestão de membros pelo admin",
-      "descricao": "Admin edita nome e perfil, desativa e reativa membros e gerencia convites pendentes, sem mexer no banco",
+      "descricao": "Admin edita nome, perfil e permissões, desativa, reativa e exclui membros e gerencia convites pendentes, sem mexer no banco",
       "data": "2026-11-01",
-      "status": "planejado",
+      "status": "concluido",
       "areas": [
         "apps/api",
         "apps/web",
@@ -1264,7 +1264,8 @@
       "decisoes": [
         "AD-134",
         "AD-137",
-        "AD-148"
+        "AD-148",
+        "AD-333"
       ],
       "spec": [
         ".specs/features/gestao-membros"
@@ -1807,7 +1808,7 @@
       "id": "AD-134",
       "decisao": "Diário de bordo é a collection `Atividade` do módulo `identity` (dono, junto do tenant e dos usuários): quem (id e nome gravado), quando, mó",
       "data": "2026-11-01",
-      "status": "active"
+      "status": "active (o membro nunca apagado e a pergunta ao trocar o perfil superseded by AD-333)"
     },
     {
       "id": "AD-135",
@@ -1891,7 +1892,7 @@
       "id": "AD-148",
       "decisao": "Membros do escritório têm CRUD só do admin: convidar (já existe), editar nome e perfil, desativar e reativar, e cancelar ou reenviar convite",
       "data": "2026-11-01",
-      "status": "active"
+      "status": "active (o membro nunca apagado e a pergunta ao trocar o perfil superseded by AD-333)"
     },
     {
       "id": "AD-149",
@@ -2994,6 +2995,12 @@
     {
       "id": "AD-332",
       "decisao": "O evento `case:deleted` leva, opcional, o `storage` da requisição que excluiu o serviço. O assinante de `documents` passa a apagar os laudos",
+      "data": "2026-12-01",
+      "status": "active"
+    },
+    {
+      "id": "AD-333",
+      "decisao": "Membros do escritório ganham, além de desativar e reativar, a exclusão definitiva: `DELETE /auth/users/:id` apaga o `User` com as sessões, p",
       "data": "2026-12-01",
       "status": "active"
     }

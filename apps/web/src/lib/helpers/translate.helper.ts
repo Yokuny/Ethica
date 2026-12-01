@@ -1799,6 +1799,18 @@ const translations: Record<string, string> = {
   slightly_below_pace: 'Um pouco abaixo do ritmo',
   goal_reached: 'Meta atingida',
   goal_data: 'Dados da meta',
+  // Member management (AD-148, AD-333)
+  delete: 'Excluir',
+  deactivate: 'Desativar',
+  resend: 'Reenviar',
+  pending_invites: 'Convites pendentes',
+  deactivate_person_question: 'Desativar esta pessoa?',
+  deactivate_person_description: 'O acesso termina na hora. O histórico continua e dá para reativar depois.',
+  delete_person_question: 'Excluir esta pessoa?',
+  delete_person_description:
+    'Não dá para desfazer. O acesso termina, o e-mail fica livre para um convite novo e as oportunidades e áreas de prospecção dela são apagadas.',
+  cancel_invite_question: 'Cancelar o convite?',
+  cancel_invite_description: 'O link enviado deixa de valer.',
 };
 
 // Languages supported by the app — today only pt-BR (the default). A new language

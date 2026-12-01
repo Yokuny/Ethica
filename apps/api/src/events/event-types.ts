@@ -43,11 +43,18 @@ export interface AgendaEntriesSyncedPayload {
   inspection?: { title: string; date: string; time: string; location?: string };
 }
 
+// A member deleted from the office (AD-333): whatever is only theirs in other modules leaves too.
+export interface UserDeletedPayload {
+  tenantId: string;
+  userId: string;
+}
+
 export type DomainEventMap = {
   'agenda:entries_synced': AgendaEntriesSyncedPayload;
   'case:created': CaseCreatedPayload;
   'case:fixed_fees': CaseFixedFeesPayload;
   'case:deleted': CaseDeletedPayload;
+  'user:deleted': UserDeletedPayload;
 };
 
 export type DomainEventName = keyof DomainEventMap;

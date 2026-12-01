@@ -5,8 +5,14 @@ import { cleanup, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const api = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn() }));
-vi.mock('@/lib/api/client.api.js', () => api);
+const api = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn(), invites: vi.fn() }));
+// Pending invites (MEM-03) have their own mock; the tests drive the directory through `api.get`.
+vi.mock('@/lib/api/client.api.js', () => ({
+  get: (path: string) =>
+    path === '/tenant/invites' ? (api.invites() ?? Promise.resolve({ success: true, data: [] })) : api.get(path),
+  post: api.post,
+  apiUrl: (path: string) => path,
+}));
 vi.mock('@tanstack/react-router', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@tanstack/react-router')>()),
   useLocation: () => ({ pathname: '/users' }),
@@ -118,5 +124,25 @@ describe('UsersPage', () => {
     expect(screen.queryByText('Envie um convite para adicionar uma pessoa à equipe.')).not.toBeInTheDocument();
     finish({ success: true, data: [] });
     expect(await screen.findByText('Envie um convite para adicionar uma pessoa à equipe.')).toBeVisible();
+  });
+  it('lists the pending invites under the team, with resend and cancel (MEM-03)', async () => {
+    api.get.mockResolvedValue({ success: true, data: [] });
+    api.invites.mockResolvedValue({
+      success: true,
+      data: [
+        {
+          id: 'i1',
+          email: 'nova@empresa.com',
+          role: 'operator',
+          createdAt: '2026-12-01T12:00:00.000Z',
+          expiresAt: '2026-12-08T12:00:00.000Z',
+        },
+      ],
+    });
+    mount(<UsersPage />);
+    expect(await screen.findByText('Convites pendentes')).toBeVisible();
+    expect(screen.getByText('nova@empresa.com')).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Reenviar' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Cancelar' })).toBeVisible();
   });
 });

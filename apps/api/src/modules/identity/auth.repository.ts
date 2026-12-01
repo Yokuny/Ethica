@@ -1,8 +1,9 @@
 import { effectivePermissions, type Practice } from '@ethica/contracts';
-import { AccessKey, Passkey, Session, Tenant, tenantScoped, User } from '@ethica/db';
+import { AccessKey, Passkey, PushSubscription, Session, Tenant, tenantScoped, User } from '@ethica/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type {
   DeviceKind,
+  MemberLabel,
   MemberPractice,
   Permissions,
   TenantUser,
@@ -126,9 +127,59 @@ export const findUserRole = async (tenantId: string, userId: string): Promise<Te
     return user?.role ?? null;
   });
 
-export const updatePermissions = async (tenantId: string, userId: string, permissions: Permissions): Promise<void> =>
-  withDbTiming('auth.updatePermissions', async () => {
-    await User.updateOne(tenantScoped({ Tenant: tenantId, _id: userId }), { $set: { permissions } });
+// MEM-01: name, profile and matrix of a member; null when it is not a member of the tenant.
+export const updateMember = async (
+  tenantId: string,
+  userId: string,
+  data: { name: string; role: 'manager' | 'operator'; permissions: Permissions },
+): Promise<MemberLabel | null> =>
+  withDbTiming('auth.updateMember', async () => {
+    const user = await User.findOneAndUpdate(
+      tenantScoped({ Tenant: tenantId, _id: userId }),
+      { $set: { name: data.name, role: [data.role], permissions: data.permissions } },
+      { new: true },
+    )
+      .select('name email')
+      .lean();
+    return user ? { id: user._id.toString(), name: user.name, email: user.email } : null;
+  });
+
+// MEM-02: deactivating also ends the sessions, the device passkeys (acesso-aparelho) and the push
+// subscriptions of the person; reactivated, they register the device again through the e-mail key.
+export const setActive = async (tenantId: string, userId: string, active: boolean): Promise<MemberLabel | null> =>
+  withDbTiming('auth.setActive', async () => {
+    const user = await User.findOneAndUpdate(
+      tenantScoped({ Tenant: tenantId, _id: userId }),
+      { $set: { active } },
+      { new: true },
+    )
+      .select('name email')
+      .lean();
+    if (!user) return null;
+    if (!active) {
+      await Promise.all([
+        Session.deleteMany({ user: userId }),
+        Passkey.deleteMany({ user: userId }),
+        PushSubscription.deleteMany({ User: userId }),
+      ]);
+    }
+    return { id: user._id.toString(), name: user.name, email: user.email };
+  });
+
+// MEM-04 (AD-333): the person leaves for good, with everything that only grants their access.
+export const deleteUser = async (tenantId: string, userId: string): Promise<MemberLabel | null> =>
+  withDbTiming('auth.deleteUser', async () => {
+    const user = await User.findOneAndDelete(tenantScoped({ Tenant: tenantId, _id: userId }))
+      .select('name email')
+      .lean();
+    if (!user) return null;
+    await Promise.all([
+      Session.deleteMany({ user: userId }),
+      Passkey.deleteMany({ user: userId }),
+      PushSubscription.deleteMany({ User: userId }),
+      AccessKey.deleteMany({ email: user.email }),
+    ]);
+    return { id: user._id.toString(), name: user.name, email: user.email };
   });
 
 // ACC-06: the photo itself, only from someone in the same tenant (AD-010).

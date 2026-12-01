@@ -1,18 +1,26 @@
 import { Button } from '@ethica/ui/components/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@ethica/ui/components/dropdown-menu';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Check, Copy, Pencil } from 'lucide-react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { Check, Copy, Ellipsis } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { practiceLabel } from '@/components/practice-field.js';
 import { apiUrl } from '@/lib/api/client.api.js';
 import { initials } from '@/lib/helpers/initials.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
-import type { UserDirectoryEntry } from '../@query/user-directory.js';
-import { PermissionsDialog } from './permissions-dialog.js';
+import { deleteMemberMutation, memberActiveMutation, type UserDirectoryEntry } from '../@query/user-directory.js';
+import { MemberDialog } from './member-dialog.js';
 
 // REG-08: the team as a portrait grid (editorial team page). A single grid, managers first; each
 // person has the 3:4 portrait (account photo in grayscale or initials, ACC-09), the name, the role
-// in small caps with a pencil to edit the permissions and, under a rule, the details: practice
+// in small caps with the member menu (edit, deactivate or reactivate, delete) and, under a rule, the details: practice
 // (AD-322) and e-mail with a copy button.
 // With no user detail screen, the blocks are static.
 // Click feedback: the icon switches from Copy to Check (scale + opacity +
@@ -59,8 +67,82 @@ function CopyEmailButton({ email }: { email: string }) {
   );
 }
 
+type MemberAction = 'edit' | 'deactivate' | 'delete';
+
+// MEM-01/02/04: the member's actions; reactivating needs no confirmation (nothing is lost).
+function MemberMenu({ user, onAction }: { user: UserDirectoryEntry; onAction: (action: MemberAction) => void }) {
+  const queryClient = useQueryClient();
+  const reactivate = useMutation({
+    ...memberActiveMutation(queryClient),
+    onSuccess: () => toast.success(t('saved_successfully')),
+    onError: (error) => toast.error(error.message),
+  });
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button type="button" size="sm" variant="outline" className="shrink-0" aria-label={t('more_actions')} />
+        }
+      >
+        <Ellipsis aria-hidden="true" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={() => onAction('edit')}>{t('edit')}</DropdownMenuItem>
+        {user.active ? (
+          <DropdownMenuItem onClick={() => onAction('deactivate')}>{t('deactivate')}</DropdownMenuItem>
+        ) : (
+          <DropdownMenuItem
+            disabled={reactivate.isPending}
+            onClick={() => reactivate.mutate({ userId: user.id, active: true })}
+          >
+            {t('reactivate')}
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuItem variant="destructive" onClick={() => onAction('delete')}>
+          {t('delete')}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+// Deactivating keeps the history and can be undone; deleting cannot (AD-333).
+function MemberConfirm({
+  user,
+  action,
+  onClose,
+}: {
+  user: UserDirectoryEntry;
+  action: 'deactivate' | 'delete';
+  onClose: () => void;
+}) {
+  const queryClient = useQueryClient();
+  const options = {
+    onSuccess: () => {
+      toast.success(t('saved_successfully'));
+      onClose();
+    },
+  };
+  const deactivate = useMutation({ ...memberActiveMutation(queryClient), ...options });
+  const remove = useMutation({ ...deleteMemberMutation(queryClient), ...options });
+  const mutation = action === 'delete' ? remove : deactivate;
+  return (
+    <ConfirmDialog
+      title={t(action === 'delete' ? 'delete_person_question' : 'deactivate_person_question')}
+      description={`${user.name} — ${t(action === 'delete' ? 'delete_person_description' : 'deactivate_person_description')}`}
+      confirmLabel={t(action)}
+      pending={mutation.isPending}
+      errorMessage={mutation.error?.message}
+      onConfirm={() =>
+        action === 'delete' ? remove.mutate(user.id) : deactivate.mutate({ userId: user.id, active: false })
+      }
+      onClose={onClose}
+    />
+  );
+}
+
 function UserCard({ user, featured }: { user: UserDirectoryEntry; featured: boolean }) {
-  const [ajustando, setAjustando] = useState(false);
+  const [action, setAction] = useState<MemberAction | null>(null);
   const roles = [...user.role.map((role) => t(role)), ...(user.active ? [] : [t('inactive')])].join(' · ');
   return (
     <li className="group min-w-0" data-testid={featured ? 'featured-user' : undefined}>
@@ -80,19 +162,8 @@ function UserCard({ user, featured }: { user: UserDirectoryEntry; featured: bool
         <ItemDescription className="line-clamp-1 font-mono text-[11px] tracking-wider uppercase">
           {roles}
         </ItemDescription>
-        {/* Admin has everything and has no matrix (AD-137). */}
-        {!user.role.includes('admin') && (
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            className="shrink-0 transition-transform duration-150 active:scale-90 motion-reduce:transition-none"
-            aria-label={t('edit_permissions')}
-            onClick={() => setAjustando(true)}
-          >
-            <Pencil aria-hidden="true" />
-          </Button>
-        )}
+        {/* The office admin is not edited, deactivated nor deleted here (AD-148). */}
+        {!user.role.includes('admin') && <MemberMenu user={user} onAction={setAction} />}
       </div>
       <dl className="mt-3 grid gap-1.5 border-t pt-3 text-xs">
         <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
@@ -118,7 +189,10 @@ function UserCard({ user, featured }: { user: UserDirectoryEntry; featured: bool
           </dd>
         </div>
       </dl>
-      {ajustando && <PermissionsDialog user={user} onClose={() => setAjustando(false)} />}
+      {action === 'edit' && <MemberDialog user={user} onClose={() => setAction(null)} />}
+      {(action === 'deactivate' || action === 'delete') && (
+        <MemberConfirm user={user} action={action} onClose={() => setAction(null)} />
+      )}
     </li>
   );
 }

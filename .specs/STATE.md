@@ -589,7 +589,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: o rótulo depende do que a resposta devolve (exclusão fica só com o id); ação nova com caminho fora do padrão precisa de uma linha no mapa do middleware.
 - **Scope**: `packages/db/src/models/atividade.model.ts`, `apps/api/src/middlewares/diario.middleware.ts`, `apps/api/src/modules/identity/diario.*`, `apps/api/src/modules/identity/office.*`, `apps/web/src/routes/_private/_admin/diario/`.
 - **Date**: 2026-11-01
-- **Status**: active
+- **Status**: active (o membro nunca apagado e a pergunta ao trocar o perfil superseded by AD-333)
 
 ### AD-135
 - **Decision**: Na perícia em que o escritório é **assistente técnico** (`papel: technical_assistant`), o **contratante** é uma das partes ou advogados já ligados à perícia (marca `contratante` na entrada de `partes`, no máximo uma) e o campo de honorário definido (`honorariosFixadosCents`) passa a ser o **honorário contratado**. O evento `pericia:honorarios_fixados` leva a categoria: `fixed_fees` (fixado pelo juízo) ou `contracted_fees` (contratado, categoria nova de receita); o financeiro lança ou atualiza a receita com as regras da AD-111. Listagem do financeiro e relatório financeiro mostram o contratante (lido pelo `periciaService.findResumosByIds`). Operador vê o contratante na perícia, sem valores (AD-107/AD-137).
@@ -701,7 +701,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: e-mail de membro desativado continua ocupado (não dá para convidar o mesmo e-mail como membro novo; reativa-se o antigo).
 - **Scope**: `apps/api/src/modules/identity/`, `apps/web/src/routes/_private/_admin/users/`, `packages/contracts`.
 - **Date**: 2026-11-01
-- **Status**: active
+- **Status**: active (o membro nunca apagado e a pergunta ao trocar o perfil superseded by AD-333)
 
 ### AD-149
 - **Decision**: Laudo concluído pode ser **reaberto** ("Editar laudo") por quem tem `expert_reports` `update`: volta a rascunho sem desfazer prazo protocolado, movimentação de entrega nem etapa da perícia. Laudo (rascunho ou concluído) pode ser **excluído** por quem tem `expert_reports` `delete`, só depois de digitar o número do processo no diálogo de confirmação. Detalhe em `.specs/features/laudo-vistoria/spec.md`.
@@ -2172,6 +2172,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Reason**: levantamento de processos por evento (2026-12-01): `deleteByCase` só apagava os documentos no banco, deixando os arquivos no bucket e a cota do escritório ocupada para sempre. O `registerAllSubscribers()` é idempotente e o primeiro `buildApp()` fixaria o storage do processo; no payload vai o storage de quem de fato excluiu.
 - **Trade-off**: o payload deixa de ser só dado e carrega um provider, aceitável só porque o bus é interno ao processo (AD-039, AD-002). Falha ao remover do bucket é ignorada e a cota volta assim mesmo, como no `deleteReport`. Compromissos e mídias da vistoria do serviço excluído continuam (perdem só o vínculo).
 - **Scope**: `apps/api/src/events/event-types.ts`, `apps/api/src/events/subscribers/documents.subscriber.ts`, `apps/api/src/modules/case/case.service.ts`, `apps/api/src/modules/documents/report.{service,repository}.ts`.
+- **Date**: 2026-12-01
+- **Status**: active
+
+### AD-333
+- **Decision**: Membros do escritório ganham, além de desativar e reativar, a **exclusão definitiva**: `DELETE /auth/users/:id` apaga o `User` com as sessões, passkeys, assinaturas de push e chaves de acesso, e emite `user:deleted`, cujo assinante em `prospecting` apaga as oportunidades e as áreas da pessoa. Desativar (`PATCH /auth/users/:id/active`) encerra as sessões, as passkeys e as assinaturas de push e mantém o resto; reativada, a pessoa cadastra o aparelho de novo pela chave de acesso. Editar (`PATCH /auth/users/:id`) grava nome, perfil e matriz de uma vez e substitui `PATCH /auth/users/:id/permissions`. Convites pendentes: `GET` e `DELETE /tenant/invites/:id`; reenviar é o próprio convite (FND-13). Nenhuma dessas rotas mexe no admin do escritório (`422 admin_has_all_permissions`).
+- **Reason**: pedido do usuário (2026-12-01): "crie junto o processo de desativar ou excluir usuário do escritório", com exclusão de verdade, oportunidades e áreas apagadas na exclusão e todo o resto da spec de `gestao-membros`. Evento porque a resposta da exclusão não usa o que a prospecção apaga e `identity` não depende de ninguém (AD-039).
+- **Trade-off**: depois da exclusão, o diário de bordo, o autor do laudo, quem leu ou decidiu uma notificação e o aviso às partes guardam um id sem pessoa e mostram o registro sem nome (referência ausente vira campo ausente). Falha do assinante deixa as oportunidades no banco, só com log. Supersede, na AD-148, "o membro nunca é apagado" e a pergunta ao trocar o perfil (o diálogo põe o preset do perfil novo na matriz e o admin ajusta antes de salvar).
+- **Scope**: `packages/contracts/src/schemas/permission.schema.ts`, `apps/api/src/modules/identity/{auth,invite}.*`, `apps/api/src/modules/prospecting/prospecting.{service,repository}.ts`, `apps/api/src/events/`, `apps/web/src/routes/_private/_admin/users/`.
 - **Date**: 2026-12-01
 - **Status**: active
 

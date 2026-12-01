@@ -1,7 +1,7 @@
 import type { Practice } from '@ethica/contracts';
 import { Invite, transitionTenantStatus, User } from '@ethica/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
-import type { CreateInviteInput, InviteWithTenant, Permissions, Role } from './invite.schema.js';
+import type { CreateInviteInput, InviteWithTenant, PendingInvite, Permissions, Role } from './invite.schema.js';
 
 // Minimal populated shape — avoids importing `mongoose` in this app (only
 // packages/db may, see T25/AD-010).
@@ -112,4 +112,30 @@ export const findUserByEmail = async (email: string): Promise<{ id: string } | n
   withDbTiming('invite.findUserByEmail', async () => {
     const user = await User.findOne({ email }).lean();
     return user ? { id: user._id.toString() } : null;
+  });
+
+// MEM-03: invites not yet accepted nor expired, newest first.
+export const listPending = async (tenantId: string): Promise<PendingInvite[]> =>
+  withDbTiming('invite.listPending', async () => {
+    const invites = await Invite.find({ Tenant: tenantId, status: 'pending', expiresAt: { $gt: new Date() } })
+      .sort({ createdAt: -1 })
+      .lean();
+    return invites.map((invite) => ({
+      id: invite._id.toString(),
+      email: invite.email,
+      role: invite.role,
+      ...(invite.permissions ? { permissions: invite.permissions } : {}),
+      createdAt: invite.createdAt.toISOString(),
+      expiresAt: invite.expiresAt.toISOString(),
+    }));
+  });
+
+// MEM-03: the link stops working; null when there is no pending invite with this id in the tenant.
+export const revokeInvite = async (tenantId: string, id: string): Promise<{ email: string } | null> =>
+  withDbTiming('invite.revokeInvite', async () => {
+    const invite = await Invite.findOneAndUpdate(
+      { _id: id, Tenant: tenantId, status: 'pending' },
+      { $set: { status: 'revoked' } },
+    ).lean();
+    return invite ? { email: invite.email } : null;
   });

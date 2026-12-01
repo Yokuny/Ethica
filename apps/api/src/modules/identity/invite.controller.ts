@@ -48,3 +48,12 @@ export const inviteTeamMember =
       .status(result.sent ? 201 : 202)
       .json(respObj({ data: { id: result.id }, message: result.sent ? undefined : 'invite_email_failed' }));
   };
+
+export const listPendingInvites = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await inviteService.listPendingInvites(req.tenantUser.tenant as string) }));
+};
+
+export const cancelInvite = async (req: Request, res: Response): Promise<void> => {
+  const data = await inviteService.cancelInvite(req.tenantUser.tenant as string, req.params.id as string);
+  res.json(respObj({ data }));
+};

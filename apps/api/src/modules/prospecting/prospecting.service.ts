@@ -564,3 +564,6 @@ export const prefillLead = async (tenantId: string, processNumber: string): Prom
     parties,
   };
 };
+
+// `user:deleted` (AD-333): the areas and leads of a member deleted from the office.
+export const deleteByUser = (tenantId: string, userId: string) => prospectingRepository.deleteByUser(tenantId, userId);

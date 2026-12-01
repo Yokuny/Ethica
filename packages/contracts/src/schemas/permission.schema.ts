@@ -50,8 +50,19 @@ export const permissionsSchema = z
   )
   .strict();
 
-export const updatePermissionsSchema = z.object({ permissions: permissionsSchema }).strict();
-export type UpdatePermissions = z.infer<typeof updatePermissionsSchema>;
+// Member edit by the admin (MEM-01): name, profile and matrix at once; the admin is not edited here.
+export const updateMemberSchema = z
+  .object({
+    name: z.string().trim().min(3, 'nome muito curto').max(80, 'nome muito longo'),
+    role: z.enum(['manager', 'operator']),
+    permissions: permissionsSchema,
+  })
+  .strict();
+export type UpdateMember = z.infer<typeof updateMemberSchema>;
+
+// Deactivate or reactivate a member (MEM-02).
+export const memberActiveSchema = z.object({ active: z.boolean() }).strict();
+export type MemberActive = z.infer<typeof memberActiveSchema>;
 
 const TUDO: PermissionAction[] = ['view', 'create', 'update', 'delete'];
 const WITHOUT_DELETE: PermissionAction[] = ['view', 'create', 'update'];

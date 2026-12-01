@@ -1,21 +1,23 @@
 import type {
   AccessKeyVerify,
   DeviceKind,
+  MemberActive,
   PasskeyResponse,
   Permissions,
   Practice,
   Signup,
   TenantUser,
-  UpdatePermissions,
+  UpdateMember,
 } from '@ethica/contracts';
 import {
   accessKeyRequestSchema,
   accessKeyVerifySchema,
   idSchema,
+  memberActiveSchema,
   passkeyRegisterOptionsSchema,
   passkeyResponseSchema,
   signupSchema,
-  updatePermissionsSchema,
+  updateMemberSchema,
 } from '@ethica/contracts';
 import type { MailProvider } from '@ethica/mail';
 import type { RequestHandler } from 'express';
@@ -24,21 +26,23 @@ import { z } from 'zod';
 export type {
   AccessKeyVerify,
   DeviceKind,
+  MemberActive,
   PasskeyResponse,
   Permissions,
   Practice,
   Signup,
   TenantUser,
-  UpdatePermissions,
+  UpdateMember,
 };
 // MOD-08: input schemas and module types in a single place.
 export {
   accessKeyRequestSchema,
   accessKeyVerifySchema,
+  memberActiveSchema,
   passkeyRegisterOptionsSchema,
   passkeyResponseSchema,
   signupSchema,
-  updatePermissionsSchema,
+  updateMemberSchema,
 };
 
 // Tenant directory. `active=true` returns only who can get new work
@@ -87,6 +91,9 @@ export type SessionView = {
 // to resolve a user name (e.g. who approved/rejected an Order) without a
 // segunda consulta por item.
 export type UserNameSummary = { id: string; name: string };
+
+// The member an admin action touched; name and e-mail label the activity log line (AD-134).
+export type MemberLabel = { id: string; name: string; email: string };
 
 // Directory for selectors and to find the assignee photo on the front (ACC-06).
 export type UserSummary = UserNameSummary & { avatar?: string };

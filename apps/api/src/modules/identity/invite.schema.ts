@@ -1,7 +1,8 @@
 import type { AcceptInvite, CreateInvite, Permissions, Role } from '@ethica/contracts';
-import { acceptInviteSchema, createInviteSchema, inviteTokenParamSchema } from '@ethica/contracts';
+import { acceptInviteSchema, createInviteSchema, idSchema, inviteTokenParamSchema } from '@ethica/contracts';
 import type { MailProvider } from '@ethica/mail';
 import type { RequestHandler } from 'express';
+import { z } from 'zod';
 
 export type { AcceptInvite, CreateInvite, Permissions, Role };
 // MOD-08: input schemas and module types in a single place.
@@ -33,4 +34,16 @@ export type InviteWithTenant = {
   permissions?: Permissions;
   status: 'pending' | 'accepted' | 'revoked';
   expiresAt: Date;
+};
+
+// MEM-03: a pending invite of the office, with what the resend needs (profile and matrix).
+export const inviteIdParamSchema = z.object({ id: idSchema }).strict();
+
+export type PendingInvite = {
+  id: string;
+  email: string;
+  role: Role;
+  permissions?: Permissions;
+  createdAt: string;
+  expiresAt: string;
 };

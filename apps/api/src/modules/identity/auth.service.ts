@@ -11,17 +11,20 @@ import {
 } from '@simplewebauthn/server';
 import jwt from 'jsonwebtoken';
 import { env } from '../../config/env.config.js';
+import { domainEventBus } from '../../events/event-bus.js';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as activityLogService from './activity-log.service.js';
 import * as authRepository from './auth.repository.js';
 import type {
   AccessKeyVerify,
   DeviceKind,
+  MemberActive,
+  MemberLabel,
   PasskeyResponse,
   SessionView,
   Signup,
   TenantUser,
-  UpdatePermissions,
+  UpdateMember,
 } from './auth.schema.js';
 
 // AD-155: no password — the person's mailbox proves who they are.
@@ -315,11 +318,37 @@ export const listUsers = (tenantId: string, options: { activeOnly?: boolean } = 
 export const listMemberPractices = (tenantId: string) => authRepository.listMemberPractices(tenantId);
 
 // AD-137: the admin adjusts a member's matrix; admin has everything and has no matrix.
-export const updatePermissions = async (tenantId: string, userId: string, data: UpdatePermissions) => {
+// Member management (AD-148, AD-333): only a manager or operator; the office admin is not edited,
+// deactivated nor deleted here, which also keeps the admin from doing it to themselves.
+const memberOnly = async (tenantId: string, userId: string): Promise<void> => {
   const target = await authRepository.findUserRole(tenantId, userId);
   if (!target) throw new CustomError('not_found', 404);
   if (target.includes('admin')) throw new CustomError('admin_has_all_permissions', 422);
-  await authRepository.updatePermissions(tenantId, userId, data.permissions);
+};
+
+const found = (member: MemberLabel | null): MemberLabel => {
+  if (!member) throw new CustomError('not_found', 404);
+  return member;
+};
+
+// MEM-01: name, profile and matrix; applies on the member's next request (AD-137).
+export const updateMember = async (tenantId: string, userId: string, data: UpdateMember) => {
+  await memberOnly(tenantId, userId);
+  return found(await authRepository.updateMember(tenantId, userId, data));
+};
+
+// MEM-02: deactivating ends the access right away; reactivating gives back the same profile and matrix.
+export const setMemberActive = async (tenantId: string, userId: string, { active }: MemberActive) => {
+  await memberOnly(tenantId, userId);
+  return found(await authRepository.setActive(tenantId, userId, active));
+};
+
+// MEM-04 (AD-333): whatever is the person's own in other modules leaves by `user:deleted`.
+export const deleteMember = async (tenantId: string, userId: string) => {
+  await memberOnly(tenantId, userId);
+  const member = found(await authRepository.deleteUser(tenantId, userId));
+  domainEventBus.emit('user:deleted', { tenantId, userId });
+  return member;
 };
 
 // REG-07 (AD-071): full directory for the users screen (admin only).
