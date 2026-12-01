@@ -86,6 +86,14 @@ Código em inglês, texto do usuário em pt-BR. Vale para back-end, front-end, c
 - **Chave de tradução: consulte antes de criar.** Busque no dicionário (`apps/web/src/lib/helpers/translate.helper.ts`) pelo texto e pelo conceito e reaproveite. Chave nova é **genérica e ampla**, nomeia o texto e não a tela (`create_error`, `details`, `not_found`), para servir a vários lugares; evite chave que só serve a um contexto. Regras completas: `.agents/skills/ethica-web-standards/references/i18n-dates.md`.
 - **Erro da API é chave de tradução**: `message` de toda resposta é uma chave de `API_MESSAGE_KEYS` (`packages/contracts/src/response/messages.ts`), nunca texto pronto; o detalhe técnico vai só no log. O front traduz uma vez, no `apps/web/src/lib/api/client.api.ts`, e a tela mostra `error.message` já em pt-BR. Chave nova de erro = entrada em `API_MESSAGE_KEYS` + no dicionário (o teste `translate.helper.unit.test.ts` trava a falta).
 
+## Acesso à produção (temporário: MVP em validação)
+
+Autorizado pelo usuário em 2026-12-01 enquanto o sistema está em validação e MVP; quando deixar de valer, o usuário apaga esta seção.
+
+- As chaves ficam em `.env.prod.local` (nunca commitado): Mongo de produção (`PROD_MONGODB_URI`, `PROD_ADMIN_MONGODB_URI`) e S3 (`S3_REGION`, `S3_BUCKET`, `S3_ROLE_ARN`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`). O arquivo não é carregável por `source`; leia as variáveis sem imprimir os valores.
+- Leitura e conferência (consultas, listagem do bucket pelo papel por escritório, AD-202) são livres. Gravar, apagar ou alterar algo em produção pede o OK do usuário na hora, e os dados da Tamires ficam fora de qualquer teste.
+- Nunca copie valor dessas chaves para código, docs, commit, log ou mensagem.
+
 ## Regras gerais
 
 - **O Ethica é gestor de serviços, não de perícias** (AD-308). Texto de tela, filtro, atalho, filtro pronto, e-mail e documentação falam de **serviço**, termo que inclui perícia, assistência técnica e os tipos próprios do escritório. Nada de recurso ou rótulo que só sirva a um tipo de serviço ou de usuário (ex.: "Perícias em andamento") quando a mesma ideia vale para todos ("Serviços em andamento"); o tipo específico só aparece onde a regra é de fato só dele (esfera só na perícia, fases de cada tipo).
