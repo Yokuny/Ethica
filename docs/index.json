@@ -708,7 +708,8 @@
         "AD-127",
         "AD-181",
         "AD-192",
-        "AD-193"
+        "AD-193",
+        "AD-332"
       ],
       "spec": [
         ".specs/features/laudos"
@@ -2987,6 +2988,12 @@
     {
       "id": "AD-331",
       "decisao": "Cada vara tem a página `/court-divisions/details?id=`, aberta pela linha da lista, no lugar das janelas de sugestões, de \"Sugerir alteração\"",
+      "data": "2026-12-01",
+      "status": "active"
+    },
+    {
+      "id": "AD-332",
+      "decisao": "O evento `case:deleted` leva, opcional, o `storage` da requisição que excluiu o serviço. O assinante de `documents` passa a apagar os laudos",
       "data": "2026-12-01",
       "status": "active"
     }

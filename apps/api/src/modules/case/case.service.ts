@@ -242,7 +242,7 @@ export const deleteCase = async (tenantId: string, id: string, storage?: FileSto
   const { deletedCount } = await caseRepository.deleteCase(tenantId, id);
   if (deletedCount === 0) throw new CustomError('not_found', 404);
   await Promise.all(attachments.map((attachment) => releaseAttachment(storage, tenantId, attachment)));
-  domainEventBus.emit('case:deleted', { tenantId, caseId: id });
+  domainEventBus.emit('case:deleted', { tenantId, caseId: id, storage });
 };
 
 // The file leaves the storage and its space goes back to the tenant quota (AD-120).

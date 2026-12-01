@@ -5,14 +5,14 @@ descricao: Modelos de laudo por seções sim/não com variáveis do processo, pa
 data: 2026-11-09
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
-decisoes: [AD-103, AD-107, AD-113, AD-119, AD-121, AD-123, AD-124, AD-125, AD-126, AD-127, AD-181, AD-192, AD-193]
+decisoes: [AD-103, AD-107, AD-113, AD-119, AD-121, AD-123, AD-124, AD-125, AD-126, AD-127, AD-181, AD-192, AD-193, AD-332]
 spec: [.specs/features/laudos]
 branches: [feat/laudos]
 ---
 
 # Laudo automatizado
 
-**Status**: concluido · **Atualizado**: 2026-11-25 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
+**Status**: concluido · **Atualizado**: 2026-12-01 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Onde divergir de `spec.md`/`design.md` (congelados), o código é a fonte da
 > verdade. Correlação com o git: `git log --oneline -i --grep='laudos'`.
@@ -75,6 +75,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-01 — Excluir o serviço agora remove do bucket o PDF anexado e as fotos dos laudos dele e devolve a cota do escritório; antes só os documentos saíam do banco (AD-332).
 - 2026-11-25 — Abas com a contagem ao lado (Todos e cada situação): `GET /expert-reports` devolve `counts` por situação no mesmo `aggregate` da lista. O número é um `Badge` no tamanho padrão, com a cor da situação (`REPORT_STATUS_VARIANT`; Todos em `info`).
 - 2026-11-22 — Caminhos de prazo atualizados para `Notification` (`central-notificacoes`, AD-263).
 - 2026-11-09 — O modelo padrão de impugnação sai da biblioteca (AD-207, `biblioteca-modelos`).

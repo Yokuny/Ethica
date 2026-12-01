@@ -328,6 +328,15 @@ export const remove = async (tenantId: string, id: string): Promise<{ deletedCou
     return { deletedCount: result.deletedCount ?? 0 };
   });
 
+// Storage keys and sizes of every file of the case's reports (attached PDF and photos), in one query.
+export const filesByCase = async (tenantId: string, caseId: string): Promise<{ key: string; bytes: number }[]> =>
+  withDbTiming('report.filesByCase', async () => {
+    const docs = await Report.find(tenantScoped({ Tenant: tenantId, Case: caseId }), { media: 1, file: 1 }).lean();
+    return docs.flatMap(({ media, file }) =>
+      [...(media ?? []), ...(file ? [file] : [])].map(({ key, bytes }) => ({ key, bytes })),
+    );
+  });
+
 export const deleteByCase = async (tenantId: string, caseId: string): Promise<void> =>
   withDbTiming('report.deleteByCase', async () => {
     await Report.deleteMany(tenantScoped({ Tenant: tenantId, Case: caseId }));

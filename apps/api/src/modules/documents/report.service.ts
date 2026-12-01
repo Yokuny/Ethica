@@ -628,7 +628,16 @@ const readPhoto = (providers: Pick<Providers, 'storage'>, tenantId: string, src:
     : inspectionService.readReportPhoto(providers.storage, tenantId, src);
 };
 
-export const deleteByCase = (tenantId: string, caseId: string) => reportRepository.deleteByCase(tenantId, caseId);
+// Deleting the case takes its reports, completed ones too (AD-126): the PDFs and photos leave the storage and
+// give the quota back, like deleteReport.
+export const deleteByCase = async (storage: FileStorage | undefined, tenantId: string, caseId: string) => {
+  const files = await reportRepository.filesByCase(tenantId, caseId);
+  await reportRepository.deleteByCase(tenantId, caseId);
+  for (const item of files) {
+    await storage?.remove(item.key).catch(() => undefined);
+    await officeService.returnFile(tenantId, item.bytes);
+  }
+};
 
 // Export (LAU-03.2): same variables resolved again, without saving; pending → 422, except in the
 // preview (LMO-04), where the marker stays in the text for the expert to see.

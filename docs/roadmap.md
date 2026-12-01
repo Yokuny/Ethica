@@ -106,6 +106,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Código que ficou para trás — agente
 
+- [ ] `case:deleted` sem assinante em `automation` (o `CaseCourtSync` do serviço excluído fica no banco, sem efeito porque o worker lista a partir dos serviços) e em `prospecting` (a oportunidade fechada guarda o `caseId` do serviço excluído) — `automacao-datajud`, `prospeccao-djen`
+- [ ] Avaliar com a perita trocar a chamada direta de "Registrar a entrega" do laudo (`fileDelivery` em `apps/api/src/modules/documents/report.service.ts`) por um evento `report:delivered`: a resposta não usa o resultado, mas a falha passaria a ficar só no log e a fase pode aparecer atrasada — `laudos`
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker` e os da Prospecção); sozinhos passam — `gestao-membros`
 - [ ] Conferir a tela de planos no celular (a emulação de celular do navegador do agente troca o aparelho e derruba a sessão local; precisa de um aparelho de verdade) — `prospeccao-djen`
 - [ ] Aviso no sino quando o pacote completo está para vencer, como o da Automação — `prospeccao-djen`
@@ -139,6 +141,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-12-01 — Excluir o serviço remove do bucket os arquivos dos laudos dele e devolve a cota (AD-332) — `laudos`
 
 - [x] 2026-12-01 — Ações do diálogo da notificação num grupo de botões; os 8 serviços de teste restantes ("QA 16:10" e "Teste Datajud") apagados do banco local — `central-notificacoes`
 

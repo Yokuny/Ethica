@@ -489,6 +489,17 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     expect(opinion.status).toBe(201);
     const assisted = await admin.as(request(app).get(`/expert-cases/${assistance.body.data.id}`));
     expect(assisted.body.data.phase).toBe('technical_opinion_delivered');
+    // Deleting the case takes the attached PDF out of the storage and gives its quota back (AD-332).
+    const reportFiles = () =>
+      [...objects.keys()].filter((item) => item.startsWith(`tenants/${tenant._id}/reports/files/`)).length;
+    expect(reportFiles()).toBe(2);
+    const usedBefore = (await Tenant.findById(tenant._id).lean())?.storageBytes ?? 0;
+    await admin.as(request(app).delete(`/expert-cases/${assistance.body.data.id}`)).expect(200);
+    await expect.poll(() => Report.countDocuments({ Case: assistance.body.data.id })).toBe(0);
+    await expect
+      .poll(async () => (await Tenant.findById(tenant._id).lean())?.storageBytes)
+      .toBe(usedBefore - file.length);
+    expect(reportFiles()).toBe(1);
     const listed = await admin.as(request(app).get(`/expert-reports?caseId=${caseId}`));
     expect(listed.body.data.items[0].file).toEqual({ name: 'Laudo final.pdf', bytes: file.length });
 

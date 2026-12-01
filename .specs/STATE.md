@@ -2167,6 +2167,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-01
 - **Status**: active
 
+### AD-332
+- **Decision**: O evento `case:deleted` leva, opcional, o `storage` da requisição que excluiu o serviço. O assinante de `documents` passa a apagar os laudos do serviço como a exclusão de um laudo avulso: lê numa consulta os arquivos (PDF anexado e fotos), apaga os laudos, remove cada arquivo do bucket e devolve os bytes à cota do escritório, inclusive os laudos concluídos (AD-126).
+- **Reason**: levantamento de processos por evento (2026-12-01): `deleteByCase` só apagava os documentos no banco, deixando os arquivos no bucket e a cota do escritório ocupada para sempre. O `registerAllSubscribers()` é idempotente e o primeiro `buildApp()` fixaria o storage do processo; no payload vai o storage de quem de fato excluiu.
+- **Trade-off**: o payload deixa de ser só dado e carrega um provider, aceitável só porque o bus é interno ao processo (AD-039, AD-002). Falha ao remover do bucket é ignorada e a cota volta assim mesmo, como no `deleteReport`. Compromissos e mídias da vistoria do serviço excluído continuam (perdem só o vínculo).
+- **Scope**: `apps/api/src/events/event-types.ts`, `apps/api/src/events/subscribers/documents.subscriber.ts`, `apps/api/src/modules/case/case.service.ts`, `apps/api/src/modules/documents/report.{service,repository}.ts`.
+- **Date**: 2026-12-01
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

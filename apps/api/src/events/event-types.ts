@@ -1,4 +1,5 @@
 import type { CalendarEntryInput, CalendarEntrySource } from '@ethica/contracts';
+import type { FileStorage } from '../providers/file-storage.js';
 
 // AD-039: in-process domain events. Only side effects whose result the
 // HTTP response does not use become events — fire-and-forget.
@@ -22,10 +23,12 @@ export interface CaseCreatedPayload {
   delivery?: { title: string; dueDate: string; notes?: string };
 }
 
-// Case deleted: whoever keeps data linked to it (reports, AD-126) deletes its own.
+// Case deleted: whoever keeps data linked to it (reports, AD-126) deletes its own. The storage of the request
+// that deleted it goes along, so the files of that data leave too (AD-332).
 export interface CaseDeletedPayload {
   tenantId: string;
   caseId: string;
+  storage?: FileStorage;
 }
 
 // Agenda by events (AD-169): an origin (notification, transaction, case) sends all its agenda entries on every
