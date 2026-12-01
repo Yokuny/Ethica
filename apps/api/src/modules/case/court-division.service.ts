@@ -56,6 +56,13 @@ export const listByIds = (ids: string[]) => courtDivisionRepository.listByIds(id
 
 export const findCourtDivision = (tenantId: string, id: string) => courtDivisionRepository.findById(tenantId, id);
 
+// The division page, with the office's note; an unknown id is a 404.
+export const getCourtDivision = async (tenantId: string, id: string) => {
+  const division = await courtDivisionRepository.findById(tenantId, id);
+  if (!division) throw new CustomError('not_found', 404);
+  return division;
+};
+
 // The division of a DJEN organ, like the daily reading: the one already linked to the organ; else the one of the same
 // name and city in the same court (or registered by hand without a court), which gets the organ; else a new one. The
 // same name and city in another court is refused: the registry keeps one division per name and city.

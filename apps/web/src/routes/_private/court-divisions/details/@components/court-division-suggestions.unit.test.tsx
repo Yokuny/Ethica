@@ -20,11 +20,12 @@ const renderSuggestions = (canVote = true) => {
   queryClient.setQueryData(courtDivisionSuggestionsQuery('d1').queryKey, suggestions);
   render(
     <QueryClientProvider client={queryClient}>
-      <CourtDivisionSuggestions divisionId="d1" canVote={canVote} onClose={() => {}} />
+      <CourtDivisionSuggestions divisionId="d1" canVote={canVote} />
     </QueryClientProvider>,
   );
 };
 
+// The block starts collapsed (AD-312): its buttons are queried with `hidden`.
 describe('CourtDivisionSuggestions (AD-321)', () => {
   afterEach(() => {
     cleanup();
@@ -42,7 +43,7 @@ describe('CourtDivisionSuggestions (AD-321)', () => {
     api.put.mockResolvedValue({ success: true, data: {} });
     renderSuggestions();
     const row = screen.getByText('(19) 3111-1111').closest('tr') as HTMLElement;
-    fireEvent.click(within(row).getByRole('button', { name: 'Errado' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Errado', hidden: true }));
     await waitFor(() =>
       expect(api.put).toHaveBeenCalledWith('/court-divisions/d1/suggestions/s2/vote', { correct: false }),
     );
@@ -52,7 +53,7 @@ describe('CourtDivisionSuggestions (AD-321)', () => {
     api.put.mockResolvedValue({ success: true, data: {} });
     renderSuggestions();
     const row = screen.getByText('(19) 3111-1111').closest('tr') as HTMLElement;
-    fireEvent.click(within(row).getByRole('button', { name: 'Correto' }));
+    fireEvent.click(within(row).getByRole('button', { name: 'Correto', hidden: true }));
     await waitFor(() =>
       expect(api.put).toHaveBeenCalledWith('/court-divisions/d1/suggestions/s2/vote', { correct: true }),
     );
@@ -60,6 +61,6 @@ describe('CourtDivisionSuggestions (AD-321)', () => {
 
   it('sem permissão de atualizar não mostra os botões de voto', () => {
     renderSuggestions(false);
-    expect(screen.queryByRole('button', { name: 'Correto' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Correto', hidden: true })).toBeNull();
   });
 });

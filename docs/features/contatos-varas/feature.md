@@ -5,13 +5,13 @@ descricao: Base de varas compartilhada por todos os escritórios, com nota próp
 data: 2026-11-01
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
-decisoes: [AD-054, AD-118, AD-134, AD-137, AD-151, AD-193, AD-321, AD-325]
+decisoes: [AD-054, AD-118, AD-134, AD-137, AD-151, AD-193, AD-321, AD-325, AD-331]
 spec: [.specs/features/contatos-varas]
 ---
 
 # Contatos das varas
 
-**Status**: concluido · **Atualizado**: 2026-11-30 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
+**Status**: concluido · **Atualizado**: 2026-12-01 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Onde divergir de `spec.md`/`design.md` (congelados), o código é a fonte da verdade.
 > Correlação com o git: `git log --oneline -i --grep='contatos-varas'`.
@@ -19,7 +19,7 @@ spec: [.specs/features/contatos-varas]
 ## O que foi feito
 
 - **Varas** (menu Trabalho, `/court-divisions`): base única das varas do trabalho, cíveis e federais, compartilhada por todos os escritórios (cidade e coordenadas pelo IBGE), com filtro por UF, cidade e justiça e busca pelo nome. Telefone, e-mail e balcão virtual abrem direto.
-- Cadastro e edição em diálogo (ninguém exclui vara; a observação é a nota própria do escritório, que só ele vê) e **importação de planilha** (modelo para baixar; vara já cadastrada na mesma cidade é ignorada, mas a observação vira a nota de quem importou se ele ainda não tem nota nela; linha inválida é recusada com a coluna).
+- Cadastro em diálogo e edição na página da vara, `/court-divisions/details` (AD-331; ninguém exclui vara; a observação é a nota própria do escritório, que só ele vê) e **importação de planilha** (modelo para baixar; vara já cadastrada na mesma cidade é ignorada, mas a observação vira a nota de quem importou se ele ainda não tem nota nela; linha inválida é recusada com a coluna).
 - **Contato da vara no detalhe da perícia** quando a comarca é uma cidade cadastrada da mesma esfera do serviço e o nome da vara cadastrada contém a vara da perícia.
 - Permissão própria na matriz (`court_divisions`): admin e gestor editam, operador consulta.
 
@@ -78,3 +78,5 @@ pnpm run check && (cd apps/web && pnpm run build)
 - 2026-11-01 — Spec criada (`.specs/features/contatos-varas/spec.md`).
 
 - 2026-11-30 — Conferência no navegador (local, celular): lista, sugerir alteração (o telefone mudou na hora), lista de sugestões com "Confirmado por N", voto "Correto" no valor antigo devolvendo o telefone anterior, nota do escritório salva, esfera e UF travadas na edição.
+- 2026-12-01 — Página da vara (AD-331): a linha abre `/court-divisions/details`, com os contatos na faixa de dados, o bloco Sugestões e o formulário embaixo (sugestão do que mudou e nota do escritório, um Salvar só); saíram `court-division-note-dialog.tsx` e o menu da linha, e as sugestões viraram bloco da página (`apps/web/src/routes/_private/court-divisions/details/@components/court-division-suggestions.tsx`). API: `GET /court-divisions/:id`. Cadastro e importação continuam em janela.
+

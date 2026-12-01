@@ -2159,6 +2159,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-01
 - **Status**: active
 
+### AD-331
+- **Decision**: Cada vara tem a página `/court-divisions/details?id=`, aberta pela linha da lista, no lugar das janelas de sugestões, de "Sugerir alteração" e da nota do escritório. A página traz a vara na faixa de dados (tribunal, cidade, telefones, e-mail, balcão virtual, endereço e a nota do escritório; preenchidos primeiro e vazios esmaecidos, AD-238), o bloco Sugestões com os votos e, para quem tem `court_divisions.update`, o formulário sempre aberto embaixo: os campos compartilhados vão como sugestão só do que mudou (AD-321) e a nota é salva à parte, ambos pelo Salvar do cabeçalho e do rodapé (AD-312). O cadastro de vara nova e a importação seguem em janela. A API ganha `GET /court-divisions/:id` (`court_divisions.view`), com a nota do escritório. Na mesma linha, a página da parte troca o bloco de contato pela faixa de dados, como a página do serviço, e a linha do Mapa da Logística abre o registro da vistoria.
+- **Reason**: pedido do usuário (2026-12-01): o mesmo padrão da página do lançamento e do processo da Prospecção (AD-330) para os cadastros, sem janelas.
+- **Trade-off**: a lista de varas perdeu o menu da linha; votar ou sugerir pede abrir a página da vara.
+- **Scope**: `apps/api/src/modules/case/court-division.{controller,router,service}.ts`, `apps/web/src/query/court-division.ts`, `apps/web/src/routes/_private/court-divisions/`, `apps/web/src/routes/_private/parties/details/index.tsx`, `apps/web/src/routes/_private/field/map/index.tsx`.
+- **Date**: 2026-12-01
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

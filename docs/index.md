@@ -104,6 +104,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-331** (2026-12-01, active) — Cada vara tem a página `/court-divisions/details?id=`, aberta pela linha da lista, no lugar das janelas de sugestões, de "Sugerir alteração"
 - **AD-330** (2026-12-01, active) — Cada processo da Prospecção tem a página `/prospecting/details?processNumber=`, aberta pela linha das duas listas, no lugar do diálogo do fu
 - **AD-329** (2026-11-30, active) — O pacote completo (`complete_monthly` R$ 120,00 e `complete_yearly` R$ 1.224,00) é uma assinatura de cartão como as outras e entra em `AUTOM
 - **AD-328** (2026-11-30, active) — Até a Hosteg (AD-324), a leitura do DJEN dos tribunais (`djen_read_court`) roda num computador da equipe com IP do Brasil, num container Doc
@@ -113,7 +114,6 @@ _Nenhum._
 - **AD-324** (2026-11-30, active) — Toda a hospedagem (API, web, worker) migra para a Hosteg, no Brasil, em vez de um servidor à parte só para o DJEN.
 - **AD-323** (2026-11-30, active) — A leitura do DJEN é uma só para todos os escritórios: o worker lê às 04:00 o dia anterior dos tribunais que tocam a área de alguém, grava pu
 - **AD-322** (2026-11-30, active) — Toda pessoa tem uma atuação obrigatória: perito, assistente técnico, ambos ou não atua como técnico. É escolhida no cadastro do escritório e
-- **AD-321** (2026-11-30, active (supersedes AD-151)) — Varas e comarcas viram uma base única compartilhada, sem `Tenant`: cidade e coordenadas pelo IBGE, órgãos novos vindos da leitura do DJEN, a
 
 ## Outros documentos
 

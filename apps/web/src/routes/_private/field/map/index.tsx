@@ -2,7 +2,7 @@ import { caseLabel } from '@ethica/contracts';
 import { Button } from '@ethica/ui/components/button';
 import { ItemTitle } from '@ethica/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { Crosshair } from 'lucide-react';
 import { APPOINTMENT_TYPE_VARIANT } from '@/components/appointment-labels.js';
 import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
@@ -25,8 +25,10 @@ import type { Point } from '../@utils/itinerary.js';
 const NO_ROUTE: Point[] = [];
 
 // Map of the range (AD-239, LOG-03), with the days side by side above it (AD-242): the stops numbered in date and time order and, below, the table of what is on the
-// map. It opens on `focus` ("Ver no mapa"), otherwise on the next scheduled stop, otherwise on the first one.
+// map. It opens on `focus` ("Ver no mapa"), otherwise on the next scheduled stop, otherwise on the first one. The row
+// opens the inspection record of the commitment.
 export function FieldMapPage() {
+  const navigate = useNavigate();
   const { from, to, focus, update, query, items: all } = useFieldRange();
   const items = all.filter((item) => item.appointment.status !== 'canceled');
   const withDate = from !== to;
@@ -87,7 +89,12 @@ export function FieldMapPage() {
                     const { appointment } = item;
                     const status = appointment.reason ?? appointment.status;
                     return (
-                      <TableRow key={appointment.id} data-state={appointment.id === focus ? 'selected' : undefined}>
+                      <TableRow
+                        key={appointment.id}
+                        data-state={appointment.id === focus ? 'selected' : undefined}
+                        className="cursor-pointer"
+                        onClick={() => navigate({ to: '/field/inspections/details', search: { id: appointment.id } })}
+                      >
                         <TableCell>
                           <ItemTitle className="font-semibold tabular-nums">{index + 1}</ItemTitle>
                         </TableCell>
@@ -120,7 +127,11 @@ export function FieldMapPage() {
                             <div className="flex justify-end">
                               <Button
                                 variant={appointment.id === focus ? 'secondary' : 'ghost'}
-                                onClick={() => update({ focus: appointment.id })}
+                                onClick={(event) => {
+                                  // Centers the map without opening the record.
+                                  event.stopPropagation();
+                                  update({ focus: appointment.id });
+                                }}
                               >
                                 <Crosshair />
                                 {t('show_on_map')}

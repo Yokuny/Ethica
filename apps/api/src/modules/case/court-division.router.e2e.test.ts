@@ -168,6 +168,19 @@ describe('contatos das varas (VAR-01, VAR-02, AD-151)', () => {
     expect((await a.as(request(app).get('/court-divisions?state=SP'))).body.data[0]).not.toHaveProperty('note');
   });
 
+  it('abre a vara pelo id com a nota do escritório; inexistente é 404', async () => {
+    const a = await seedSession(['admin']);
+    const created = await a.as(request(app).post('/court-divisions')).send(DIVISION).expect(201);
+    const id = created.body.data.id;
+    await a
+      .as(request(app).put(`/court-divisions/${id}/note`))
+      .send({ text: 'balcão às 13h' })
+      .expect(204);
+    const { body } = await a.as(request(app).get(`/court-divisions/${id}`)).expect(200);
+    expect(body.data).toMatchObject({ id, name: DIVISION.name, note: 'balcão às 13h' });
+    await a.as(request(app).get('/court-divisions/64b000000000000000000000')).expect(404);
+  });
+
   it('nota de vara inexistente devolve 404', async () => {
     const a = await seedSession(['admin']);
     await a.as(request(app).put('/court-divisions/64b000000000000000000000/note')).send({ text: 'x' }).expect(404);

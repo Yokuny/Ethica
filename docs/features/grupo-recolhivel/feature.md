@@ -53,6 +53,7 @@ pnpm --filter web exec vitest run src/components/panel src/routes/_private/exper
 
 - 2026-11-28 — Grupo recolhível único e edição do lançamento na página (AD-312, `.specs/features/grupo-recolhivel/plans/2026-11-28-grupo-recolhivel-edicao-lancamento.md`).
 - 2026-12-01 — Pedido do usuário: o contato da parte (`apps/web/src/routes/_private/parties/details/index.tsx`) saiu do `PanelGroup` e virou uma seção aberta, como a lista de serviços logo abaixo; com um bloco só, recolher não ajudava.
+- 2026-12-01 — No mesmo dia, a página da parte trocou a seção de contato pela faixa de dados (CPF/CNPJ ou OAB, telefone e e-mail; vazios esmaecidos), como a página do serviço (AD-331).
 
 ## Referências
 

@@ -8,3 +8,6 @@ export const courtDivisionsSearchSchema = z.object({
   q: z.string().optional().default(''),
 });
 export type CourtDivisionsSearch = z.infer<typeof courtDivisionsSearchSchema>;
+
+export const courtDivisionDetailsSearchSchema = z.object({ id: z.string().catch('') });
+export type CourtDivisionDetailsSearch = z.infer<typeof courtDivisionDetailsSearchSchema>;

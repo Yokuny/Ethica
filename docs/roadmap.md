@@ -140,6 +140,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-01 — Página da vara no lugar das janelas, faixa de dados na página da parte e linha do Mapa abrindo a vistoria (AD-331) — `contatos-varas`, `grupo-recolhivel`, `logistica-paginas`
+
 - [x] 2026-12-01 — Contato da parte em seção aberta, sem o bloco recolhível — `grupo-recolhivel`
 
 - [x] 2026-12-01 — Prospecção: página do processo no lugar do diálogo do funil, com partes, advogados, peritos, etapas, publicações e o formulário da oportunidade; colunas Partes, Advogados e Perito judicial fora das listas (AD-330) — `prospeccao-djen`

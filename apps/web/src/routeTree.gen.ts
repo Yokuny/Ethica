@@ -51,6 +51,7 @@ import { Route as PrivateExpertReportsAddIndexRouteImport } from './routes/_priv
 import { Route as PrivateExpertCasesImportIndexRouteImport } from './routes/_private/expert-cases/import/index';
 import { Route as PrivateExpertCasesDetailsIndexRouteImport } from './routes/_private/expert-cases/details/index';
 import { Route as PrivateExpertCasesAddIndexRouteImport } from './routes/_private/expert-cases/add/index';
+import { Route as PrivateCourtDivisionsDetailsIndexRouteImport } from './routes/_private/court-divisions/details/index';
 import { Route as PrivateAutomationRulesIndexRouteImport } from './routes/_private/automation/rules/index';
 import { Route as PrivateAdminUsersIndexRouteImport } from './routes/_private/_admin/users/index';
 import { Route as PrivateAdminOfficeIndexRouteImport } from './routes/_private/_admin/office/index';
@@ -282,6 +283,12 @@ const PrivateExpertCasesAddIndexRoute =
     path: '/expert-cases/add/',
     getParentRoute: () => PrivateRouteRoute,
   } as any);
+const PrivateCourtDivisionsDetailsIndexRoute =
+  PrivateCourtDivisionsDetailsIndexRouteImport.update({
+    id: '/court-divisions/details/',
+    path: '/court-divisions/details/',
+    getParentRoute: () => PrivateRouteRoute,
+  } as any);
 const PrivateAutomationRulesIndexRoute =
   PrivateAutomationRulesIndexRouteImport.update({
     id: '/automation/rules/',
@@ -359,6 +366,7 @@ export interface FileRoutesByFullPath {
   '/office/': typeof PrivateAdminOfficeIndexRoute;
   '/users/': typeof PrivateAdminUsersIndexRoute;
   '/automation/rules/': typeof PrivateAutomationRulesIndexRoute;
+  '/court-divisions/details/': typeof PrivateCourtDivisionsDetailsIndexRoute;
   '/expert-cases/add/': typeof PrivateExpertCasesAddIndexRoute;
   '/expert-cases/details/': typeof PrivateExpertCasesDetailsIndexRoute;
   '/expert-cases/import/': typeof PrivateExpertCasesImportIndexRoute;
@@ -407,6 +415,7 @@ export interface FileRoutesByTo {
   '/office': typeof PrivateAdminOfficeIndexRoute;
   '/users': typeof PrivateAdminUsersIndexRoute;
   '/automation/rules': typeof PrivateAutomationRulesIndexRoute;
+  '/court-divisions/details': typeof PrivateCourtDivisionsDetailsIndexRoute;
   '/expert-cases/add': typeof PrivateExpertCasesAddIndexRoute;
   '/expert-cases/details': typeof PrivateExpertCasesDetailsIndexRoute;
   '/expert-cases/import': typeof PrivateExpertCasesImportIndexRoute;
@@ -460,6 +469,7 @@ export interface FileRoutesById {
   '/_private/_admin/office/': typeof PrivateAdminOfficeIndexRoute;
   '/_private/_admin/users/': typeof PrivateAdminUsersIndexRoute;
   '/_private/automation/rules/': typeof PrivateAutomationRulesIndexRoute;
+  '/_private/court-divisions/details/': typeof PrivateCourtDivisionsDetailsIndexRoute;
   '/_private/expert-cases/add/': typeof PrivateExpertCasesAddIndexRoute;
   '/_private/expert-cases/details/': typeof PrivateExpertCasesDetailsIndexRoute;
   '/_private/expert-cases/import/': typeof PrivateExpertCasesImportIndexRoute;
@@ -511,6 +521,7 @@ export interface FileRouteTypes {
     | '/office/'
     | '/users/'
     | '/automation/rules/'
+    | '/court-divisions/details/'
     | '/expert-cases/add/'
     | '/expert-cases/details/'
     | '/expert-cases/import/'
@@ -559,6 +570,7 @@ export interface FileRouteTypes {
     | '/office'
     | '/users'
     | '/automation/rules'
+    | '/court-divisions/details'
     | '/expert-cases/add'
     | '/expert-cases/details'
     | '/expert-cases/import'
@@ -611,6 +623,7 @@ export interface FileRouteTypes {
     | '/_private/_admin/office/'
     | '/_private/_admin/users/'
     | '/_private/automation/rules/'
+    | '/_private/court-divisions/details/'
     | '/_private/expert-cases/add/'
     | '/_private/expert-cases/details/'
     | '/_private/expert-cases/import/'
@@ -932,6 +945,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateExpertCasesAddIndexRouteImport;
       parentRoute: typeof PrivateRouteRoute;
     };
+    '/_private/court-divisions/details/': {
+      id: '/_private/court-divisions/details/';
+      path: '/court-divisions/details';
+      fullPath: '/court-divisions/details/';
+      preLoaderRoute: typeof PrivateCourtDivisionsDetailsIndexRouteImport;
+      parentRoute: typeof PrivateRouteRoute;
+    };
     '/_private/automation/rules/': {
       id: '/_private/automation/rules/';
       path: '/automation/rules';
@@ -1043,6 +1063,7 @@ interface PrivateRouteRouteChildren {
   PrivatePartiesIndexRoute: typeof PrivatePartiesIndexRoute;
   PrivateReportsIndexRoute: typeof PrivateReportsIndexRoute;
   PrivateAutomationRulesIndexRoute: typeof PrivateAutomationRulesIndexRoute;
+  PrivateCourtDivisionsDetailsIndexRoute: typeof PrivateCourtDivisionsDetailsIndexRoute;
   PrivateExpertCasesAddIndexRoute: typeof PrivateExpertCasesAddIndexRoute;
   PrivateExpertCasesDetailsIndexRoute: typeof PrivateExpertCasesDetailsIndexRoute;
   PrivateExpertCasesImportIndexRoute: typeof PrivateExpertCasesImportIndexRoute;
@@ -1076,6 +1097,8 @@ const PrivateRouteRouteChildren: PrivateRouteRouteChildren = {
   PrivatePartiesIndexRoute: PrivatePartiesIndexRoute,
   PrivateReportsIndexRoute: PrivateReportsIndexRoute,
   PrivateAutomationRulesIndexRoute: PrivateAutomationRulesIndexRoute,
+  PrivateCourtDivisionsDetailsIndexRoute:
+    PrivateCourtDivisionsDetailsIndexRoute,
   PrivateExpertCasesAddIndexRoute: PrivateExpertCasesAddIndexRoute,
   PrivateExpertCasesDetailsIndexRoute: PrivateExpertCasesDetailsIndexRoute,
   PrivateExpertCasesImportIndexRoute: PrivateExpertCasesImportIndexRoute,

@@ -51,6 +51,7 @@ export const createCourtDivisionRouter = (deps: CaseRouterDeps): Router => {
     fileBody('text/csv', CSV_IMPORT_MAX_BYTES),
     courtDivisionController.importCsv,
   );
+  router.get('/:id', ...guard, can('court_divisions', 'view'), byId, courtDivisionController.getCourtDivision);
   router.patch(
     '/:id',
     ...guard,

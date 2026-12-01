@@ -1144,7 +1144,8 @@
         "AD-151",
         "AD-193",
         "AD-321",
-        "AD-325"
+        "AD-325",
+        "AD-331"
       ],
       "spec": [
         ".specs/features/contatos-varas"
@@ -2980,6 +2981,12 @@
     {
       "id": "AD-330",
       "decisao": "Cada processo da Prospecção tem a página `/prospecting/details?processNumber=`, aberta pela linha das duas listas, no lugar do diálogo do fu",
+      "data": "2026-12-01",
+      "status": "active"
+    },
+    {
+      "id": "AD-331",
+      "decisao": "Cada vara tem a página `/court-divisions/details?id=`, aberta pela linha da lista, no lugar das janelas de sugestões, de \"Sugerir alteração\"",
       "data": "2026-12-01",
       "status": "active"
     }

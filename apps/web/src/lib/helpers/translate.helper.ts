@@ -1732,6 +1732,7 @@ const translations: Record<string, string> = {
   no_technical_responsible_yet: 'Nenhum responsável técnico cadastrado além da dona da conta.',
   not_informed: 'Não informado',
   not_filled: 'Não preenchido',
+  open: 'Abrir',
   not_saved: 'Não salvo',
   office_has_service_order_question: 'O escritório já tem número de controle de OS?',
   yes_i_have_service_order: 'Sim, já tenho',

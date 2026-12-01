@@ -16,6 +16,10 @@ export const listCities = async (req: Request, res: Response): Promise<void> => 
   res.json(respObj({ data: await courtDivisionService.listCities(states) }));
 };
 
+export const getCourtDivision = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await courtDivisionService.getCourtDivision(tenantOf(req), id(req)) }));
+};
+
 export const createCourtDivision = async (req: Request, res: Response): Promise<void> => {
   const data = await courtDivisionService.createCourtDivision(req.body);
   res.status(201).json(respObj({ data, message: 'created_successfully' }));

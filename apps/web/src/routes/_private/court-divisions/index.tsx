@@ -9,11 +9,9 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { PageMenu } from '@/components/page-menu.js';
 import { t } from '@/lib/helpers/translate.helper.js';
-import { type CourtDivisionRecord, courtDivisionsQuery } from '@/query/court-division.js';
+import { courtDivisionsQuery } from '@/query/court-division.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { CourtDivisionForm } from './@components/court-division-form.js';
-import { CourtDivisionNoteDialog } from './@components/court-division-note-dialog.js';
-import { CourtDivisionSuggestions } from './@components/court-division-suggestions.js';
 import { CourtDivisionsImportDialog } from './@components/court-divisions-import-dialog.js';
 import { CourtDivisionsTable } from './@components/court-divisions-table.js';
 import { useCourtDivisionsFilters } from './@hooks/use-court-divisions-filters.js';
@@ -27,12 +25,10 @@ const normalize = (text: string) =>
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase();
 
-type Dialog =
-  | { kind: 'form'; division?: CourtDivisionRecord }
-  | { kind: 'suggestions' | 'note'; division: CourtDivisionRecord }
-  | { kind: 'import' };
+type Dialog = 'form' | 'import';
 
-// Contact book of court divisions (VAR-01): filter state and city and see the contacts.
+// Contact book of court divisions (VAR-01): filter state and city and see the contacts; the row opens the division
+// page (AD-331), registering and importing stay in dialogs.
 export function CourtDivisionsPage() {
   const search = useSearch({ strict: false }) as CourtDivisionsSearch;
   const navigate = useNavigate({ from: '/court-divisions/' });
@@ -40,7 +36,6 @@ export function CourtDivisionsPage() {
   const query = useQuery(courtDivisionsQuery({ state: search.state, city: search.city, courtType: search.courtType }));
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const canCreate = Boolean(session && can(session, 'court_divisions', 'create'));
-  const canUpdate = Boolean(session && can(session, 'court_divisions', 'update'));
   const filtering = [search.q, search.state, search.city, search.courtType].some(Boolean);
   const items = (query.data ?? []).filter((item) => !search.q || normalize(item.name).includes(normalize(search.q)));
 
@@ -55,11 +50,9 @@ export function CourtDivisionsPage() {
       <CardHeader title={t('court_divisions')} description={t('court_divisions_page_description')}>
         {canCreate && (
           <CardAction>
-            <Button onClick={() => setDialog({ kind: 'form' })}>{t('add')}</Button>
+            <Button onClick={() => setDialog('form')}>{t('add')}</Button>
             <PageMenu>
-              <DropdownMenuItem onClick={() => setDialog({ kind: 'import' })}>
-                {t('import_spreadsheet')}
-              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setDialog('import')}>{t('import_spreadsheet')}</DropdownMenuItem>
             </PageMenu>
           </CardAction>
         )}
@@ -84,23 +77,12 @@ export function CourtDivisionsPage() {
               description={filtering ? undefined : t('no_court_divisions_yet_description')}
             />
           ) : (
-            <CourtDivisionsTable
-              data={items}
-              onSuggestions={(division) => setDialog({ kind: 'suggestions', division })}
-              onEdit={canUpdate ? (division) => setDialog({ kind: 'form', division }) : undefined}
-              onNote={canUpdate ? (division) => setDialog({ kind: 'note', division }) : undefined}
-            />
+            <CourtDivisionsTable data={items} />
           )}
         </DataTable>
       </CardContent>
-      {dialog?.kind === 'form' && <CourtDivisionForm division={dialog.division} onClose={() => setDialog(null)} />}
-      {dialog?.kind === 'suggestions' && (
-        <CourtDivisionSuggestions divisionId={dialog.division.id} canVote={canUpdate} onClose={() => setDialog(null)} />
-      )}
-      {dialog?.kind === 'note' && (
-        <CourtDivisionNoteDialog division={dialog.division} onClose={() => setDialog(null)} />
-      )}
-      {dialog?.kind === 'import' && <CourtDivisionsImportDialog onClose={() => setDialog(null)} />}
+      {dialog === 'form' && <CourtDivisionForm onClose={() => setDialog(null)} />}
+      {dialog === 'import' && <CourtDivisionsImportDialog onClose={() => setDialog(null)} />}
     </Card>
   );
 }

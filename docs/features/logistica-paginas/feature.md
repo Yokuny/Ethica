@@ -12,7 +12,7 @@ branches: [main]
 
 # Logística em páginas por intenção e termo de vistoria assinado
 
-**Status**: parcial · **Atualizado**: 2026-11-25 · **Áreas**: `apps/api`, `apps/web`
+**Status**: parcial · **Atualizado**: 2026-12-01 · **Áreas**: `apps/api`, `apps/web`
 
 > Documento vivo. Onde divergir de `spec.md`/`design.md` (congelados), o código é a fonte da verdade.
 > Correlação com o git: `git log --oneline -i --grep='logistica-paginas'`.
@@ -74,3 +74,5 @@ pnpm run check && (cd apps/web && pnpm run build)
 - 2026-11-20 — Mapa troca o `RangeNav` pela faixa de dias na horizontal ocupando toda a largura, 21 dias, intervalo como faixa contínua colorida e mapa com canto arredondado e borda, "Localizar endereços" flutuando sobre o mapa, sem contagem, com spinner e dica (AD-242); o bloco `mini-calendar` do shadcnblocks não está no registry, a faixa usa o `Button` do projeto.
 - 2026-11-20 — Primeiro passo do breadcrumb usa o nome do módulo da Home ("Logística", não "Campo") em `apps/web/src/components/page-card.tsx`; testes de `RangeNav` e `SignaturesPanel`.
 - 2026-11-20 — Implementado LOG-01 a LOG-07 (AD-239). Divergência do design: o parâmetro da rota do PDF reaproveita o `inspectionParamSchema` da agenda em vez de um schema novo; `navigation-icons`, `itinerary` e `route-places` ficam no nível de `field/` porque o mapa compartilhado e duas páginas os usam.
+- 2026-12-01 — Pedido do usuário: a linha da tabela do Mapa abre o registro da vistoria (`/field/inspections/details?id=`); o "Ver no mapa" só centraliza, sem abrir (AD-331).
+

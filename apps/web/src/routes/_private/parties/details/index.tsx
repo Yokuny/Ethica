@@ -1,5 +1,4 @@
 import { Button } from '@ethica/ui/components/button';
-import { ItemTitle } from '@ethica/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
 import { Briefcase, User } from 'lucide-react';
@@ -8,8 +7,7 @@ import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { partyIdentification } from '@/components/party-labels.js';
-import { ProductSpecs } from '@/components/product-specs.js';
-import { RecordHeader, RecordHeading } from '@/components/record.js';
+import { RecordHeader, RecordHeading, RecordStat, RecordStats } from '@/components/record.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { partyQuery } from '@/query/party.js';
 import { PartyForm } from '../@components/party-form.js';
@@ -21,6 +19,14 @@ export function PartyDetailsPage() {
   const query = useQuery({ ...partyQuery(search.id), retry: false });
   const party = query.data;
   const [editing, setEditing] = useState(false);
+  // The main data in the strip, as on the service page: filled ones first, the empty ones dimmed (AD-238).
+  const stats = party
+    ? [
+        { label: party.type === 'lawyer' ? 'OAB' : t('cpf_cnpj'), value: partyIdentification(party) },
+        { label: t('email'), value: party.email },
+        { label: t('phone'), value: party.phone },
+      ]
+    : [];
 
   return (
     <Card asPage>
@@ -42,7 +48,7 @@ export function PartyDetailsPage() {
           <DefaultEmptyData title={t('not_found')} />
         </CardContent>
       ) : (
-        <CardContent className="gap-10">
+        <CardContent className="gap-6">
           <RecordHeader>
             <RecordHeading
               icon={party.type === 'lawyer' ? <Briefcase /> : <User />}
@@ -51,21 +57,21 @@ export function PartyDetailsPage() {
               description={partyIdentification(party)}
             />
           </RecordHeader>
-          <section className="flex w-full min-w-0 flex-col gap-2">
-            <ItemTitle role="heading" aria-level={2} className="text-xs uppercase">
-              {t('contact')}
-            </ItemTitle>
-            <ProductSpecs
-              specs={[
-                {
-                  label: party.type === 'lawyer' ? 'OAB' : t('cpf_cnpj'),
-                  value: partyIdentification(party) ?? '-',
-                },
-                { label: t('email'), value: party.email || '-' },
-                { label: t('phone'), value: party.phone || '-' },
-              ]}
-            />
-          </section>
+          <RecordStats>
+            {[...stats.filter((stat) => stat.value), ...stats.filter((stat) => !stat.value)].map((stat) =>
+              stat.value ? (
+                <RecordStat key={stat.label} label={stat.label} value={stat.value} />
+              ) : (
+                <RecordStat
+                  key={stat.label}
+                  label={stat.label}
+                  value="—"
+                  hint={t('not_filled')}
+                  className="opacity-60"
+                />
+              ),
+            )}
+          </RecordStats>
           <PartyCases partyId={party.id} />
         </CardContent>
       )}

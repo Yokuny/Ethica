@@ -52,6 +52,7 @@ export const courtDivisionKeys = {
   all: ['courtDivision'] as const,
   lists: () => [...courtDivisionKeys.all, 'list'] as const,
   list: (params: CourtDivisionsQueryParams) => [...courtDivisionKeys.lists(), params] as const,
+  detail: (id: string) => [...courtDivisionKeys.all, 'detail', id] as const,
   suggestions: (id: string) => [...courtDivisionKeys.all, 'suggestions', id] as const,
   cities: (states: BrazilianState[]) => [...courtDivisionKeys.all, 'cities', states] as const,
 };
@@ -82,6 +83,13 @@ export const courtDivisionCitiesQuery = (states: BrazilianState[]) =>
         await get<string[]>(`/court-divisions/cities?${new URLSearchParams(states.map((state) => ['state', state]))}`),
         'load_error',
       ),
+  });
+
+// The division page, with the office's note.
+export const courtDivisionQuery = (id: string) =>
+  queryOptions({
+    queryKey: courtDivisionKeys.detail(id),
+    queryFn: async () => unwrap(await get<CourtDivisionRecord>(`/court-divisions/${id}`), 'load_error'),
   });
 
 export const courtDivisionSuggestionsQuery = (id: string) =>
