@@ -671,6 +671,7 @@ const translations: Record<string, string> = {
   no_expert_cases_yet: 'Nenhum serviço cadastrado',
   no_permission: 'Você não tem permissão para realizar esta ação.',
   admin_has_all_permissions: 'O administrador já tem todas as permissões.',
+  own_account_locked: 'Você não pode desativar nem excluir a própria conta.',
   invalid_contracting_party: 'O contratante é uma só parte e não existe na perícia judicial.',
   no_records_match_filters: 'Nenhum registro corresponde a estes filtros.',
   not_found: 'Nenhum registro encontrado.',
@@ -1805,7 +1806,8 @@ const translations: Record<string, string> = {
   resend: 'Reenviar',
   pending_invites: 'Convites pendentes',
   deactivate_person_question: 'Desativar esta pessoa?',
-  deactivate_person_description: 'O acesso termina na hora. O histórico continua e dá para reativar depois.',
+  deactivate_person_description:
+    'O acesso termina na hora e os aparelhos saem do sistema. O histórico continua; reativada, a pessoa entra de novo pela chave do e-mail.',
   delete_person_question: 'Excluir esta pessoa?',
   delete_person_description:
     'Não dá para desfazer. O acesso termina, o e-mail fica livre para um convite novo e as oportunidades e áreas de prospecção dela são apagadas.',

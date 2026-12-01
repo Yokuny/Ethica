@@ -69,12 +69,14 @@ export const updateMember = async (req: Request, res: Response): Promise<void> =
 };
 
 export const setMemberActive = async (req: Request, res: Response): Promise<void> => {
-  const data = await authService.setMemberActive(req.tenantUser.tenant as string, req.params.id as string, req.body);
+  const { tenant, user } = req.tenantUser;
+  const data = await authService.setMemberActive(tenant as string, user, req.params.id as string, req.body);
   res.json(respObj({ data }));
 };
 
 export const deleteMember = async (req: Request, res: Response): Promise<void> => {
-  const data = await authService.deleteMember(req.tenantUser.tenant as string, req.params.id as string);
+  const { tenant, user } = req.tenantUser;
+  const data = await authService.deleteMember(tenant as string, user, req.params.id as string);
   res.json(respObj({ data }));
 };
 

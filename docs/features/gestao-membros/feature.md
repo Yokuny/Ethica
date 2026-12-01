@@ -18,9 +18,9 @@ spec: [.specs/features/gestao-membros]
 
 ## O que foi feito
 
-- Em /users, cada membro (gestor ou operador) tem o menu "…": **Editar** (nome, perfil e matriz num diálogo só; trocar o perfil põe o preset dele na matriz), **Desativar** ou **Reativar**, e **Excluir**. O admin do escritório não tem o menu.
+- Em /users, cada pessoa tem o menu "…", menos quem está usando (ninguém desativa nem exclui a si mesmo, `own_account_locked`): **Editar** (só gestor e operador: nome, perfil e matriz num diálogo só; trocar o perfil põe o preset dele na matriz), **Desativar** ou **Reativar**, e **Excluir**. Outro admin (um sócio que saiu) pode ser desativado e excluído.
 - **Desativar** encerra as sessões, as passkeys dos aparelhos e as assinaturas de push na hora e mantém o resto; **Reativar** devolve o acesso com o perfil e a matriz de antes.
-- **Excluir** é definitivo (AD-333): apaga a pessoa, as sessões, as passkeys, as assinaturas de push e as chaves de acesso; o e-mail fica livre. O evento `user:deleted` leva a prospecção a apagar as oportunidades e as áreas da pessoa.
+- **Excluir** é definitivo (AD-333): apaga a pessoa, as sessões, as passkeys, as assinaturas de push e as chaves de acesso; o e-mail fica livre. Reenviar avisa quando o convite foi salvo mas o e-mail não saiu. O evento `user:deleted` leva a prospecção a apagar as oportunidades e as áreas da pessoa.
 - **Convites pendentes** aparecem abaixo da equipe, com Reenviar (o próprio convite de novo) e Cancelar (o link deixa de valer).
 
 ## Por que
@@ -45,6 +45,7 @@ Trocar o perfil ou tirar o acesso de um membro só se fazia direto no banco. A A
 
 ## Histórico
 
+- 2026-12-01 — A regra do admin segue a AD-148 (ninguém mexe em si mesmo), não a do `design.md`: outro admin pode ser desativado e excluído, só não editado; o menu some apenas do próprio cartão. Reenviar mostra o aviso quando o e-mail falha. O texto de Desativar avisa que os aparelhos saem do sistema.
 - 2026-12-01 — Gestão de membros feita (AD-333): editar nome, perfil e matriz, desativar, reativar, excluir de vez com `user:deleted` apagando oportunidades e áreas da prospecção, e convites pendentes com Reenviar e Cancelar. Diverge da spec em dois pontos, pelas respostas do usuário (`context.md`): a exclusão existe, e trocar o perfil não pergunta, põe o preset na matriz do diálogo. `PATCH /auth/users/:id/permissions` e `permissions-dialog.tsx` saíram.
 - 2026-11-01 — Spec criada (`.specs/features/gestao-membros/spec.md`).
 - 2026-11-30 — Atuação da pessoa (`practice`, AD-322) obrigatória no model, no cadastro, no aceite de convite e no perfil; sessão, perfil e diretório de usuários devolvem o campo (a tela vem na etapa seguinte).

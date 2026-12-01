@@ -318,12 +318,17 @@ export const listUsers = (tenantId: string, options: { activeOnly?: boolean } = 
 export const listMemberPractices = (tenantId: string) => authRepository.listMemberPractices(tenantId);
 
 // AD-137: the admin adjusts a member's matrix; admin has everything and has no matrix.
-// Member management (AD-148, AD-333): only a manager or operator; the office admin is not edited,
-// deactivated nor deleted here, which also keeps the admin from doing it to themselves.
-const memberOnly = async (tenantId: string, userId: string): Promise<void> => {
-  const target = await authRepository.findUserRole(tenantId, userId);
-  if (!target) throw new CustomError('not_found', 404);
-  if (target.includes('admin')) throw new CustomError('admin_has_all_permissions', 422);
+// Member management (AD-148, AD-333). The matrix and the profile are only a member's (manager or operator):
+// another admin already has everything. Deactivating or deleting reaches any other person of the office,
+// never the admin who acts, so the office always keeps an admin.
+const roleOf = async (tenantId: string, userId: string) => {
+  const role = await authRepository.findUserRole(tenantId, userId);
+  if (!role) throw new CustomError('not_found', 404);
+  return role;
+};
+
+const notSelf = (actorId: string, userId: string): void => {
+  if (actorId === userId) throw new CustomError('own_account_locked', 422);
 };
 
 const found = (member: MemberLabel | null): MemberLabel => {
@@ -333,19 +338,20 @@ const found = (member: MemberLabel | null): MemberLabel => {
 
 // MEM-01: name, profile and matrix; applies on the member's next request (AD-137).
 export const updateMember = async (tenantId: string, userId: string, data: UpdateMember) => {
-  await memberOnly(tenantId, userId);
+  if ((await roleOf(tenantId, userId)).includes('admin')) throw new CustomError('admin_has_all_permissions', 422);
   return found(await authRepository.updateMember(tenantId, userId, data));
 };
 
 // MEM-02: deactivating ends the access right away; reactivating gives back the same profile and matrix.
-export const setMemberActive = async (tenantId: string, userId: string, { active }: MemberActive) => {
-  await memberOnly(tenantId, userId);
+export const setMemberActive = async (tenantId: string, actorId: string, userId: string, { active }: MemberActive) => {
+  notSelf(actorId, userId);
+  await roleOf(tenantId, userId);
   return found(await authRepository.setActive(tenantId, userId, active));
 };
 
 // MEM-04 (AD-333): whatever is the person's own in other modules leaves by `user:deleted`.
-export const deleteMember = async (tenantId: string, userId: string) => {
-  await memberOnly(tenantId, userId);
+export const deleteMember = async (tenantId: string, actorId: string, userId: string) => {
+  notSelf(actorId, userId);
   const member = found(await authRepository.deleteUser(tenantId, userId));
   domainEventBus.emit('user:deleted', { tenantId, userId });
   return member;

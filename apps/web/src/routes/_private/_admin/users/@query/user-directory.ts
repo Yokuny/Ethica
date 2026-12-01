@@ -74,9 +74,13 @@ export const deleteMemberMutation = (queryClient: QueryClient) => ({
 });
 
 // The resend is the invite again: the API revokes the pending one and issues another (FND-13).
+// A message back means the invite was saved but the e-mail did not go out (202, FND-12).
 export const resendInviteMutation = (queryClient: QueryClient) => ({
-  mutationFn: async ({ email, role, permissions }: PendingInvite) =>
-    done(await post('/tenant/invites', { email, role, permissions })),
+  mutationFn: async ({ email, role, permissions }: PendingInvite): Promise<string | undefined> => {
+    const res = await post('/tenant/invites', { email, role, permissions });
+    done(res);
+    return res.message;
+  },
   ...refresh(queryClient),
 });
 

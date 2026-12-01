@@ -38,7 +38,7 @@ Tipos compartilhados: `Role` e `TenantUser` em `packages/contracts/src/types.ts`
 - **Admin da plataforma**: só por script (`apps/api/scripts/seed-platform-admin.ts`), nunca por rota.
 - **Primeiro admin do tenant**: `POST /platform/tenants` cria o tenant; `POST /platform/tenants/:id/invites` emite convite com `role: 'admin'` forçado no service (`apps/api/src/modules/identity/platform.service.ts`, `inviteToTenant`).
 - **Equipe**: admin do tenant chama `POST /tenant/invites` escolhendo o papel (`inviteTeamMember`). O convidado aceita em `POST /invites/:token/accept` (público) e `invite.repository.ts` cria o `User` com `role: [invite.role]`.
-- **Matriz**: `PATCH /auth/users/:id/permissions` (admin; alvo admin = 422 `admin_has_all_permissions`), tela de Usuários → "Permissões". Vale na requisição seguinte do membro.
+- **Matriz**: `PATCH /auth/users/:id` grava nome, perfil e matriz do membro (admin; alvo admin = 422 `admin_has_all_permissions`), tela de Usuários → "…" → Editar. Vale na requisição seguinte do membro. Desativar (`PATCH /auth/users/:id/active`) e excluir (`DELETE /auth/users/:id`) valem para qualquer pessoa do escritório menos quem age (422 `own_account_locked`, AD-333).
 - **Não existe rota para trocar papel nem desativar usuário.** Hoje isso só muda direto no banco.
 
 ## 2. Transporte back → front

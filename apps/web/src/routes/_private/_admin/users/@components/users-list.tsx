@@ -6,7 +6,7 @@ import {
   DropdownMenuTrigger,
 } from '@ethica/ui/components/dropdown-menu';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, Copy, Ellipsis } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
@@ -15,6 +15,7 @@ import { practiceLabel } from '@/components/practice-field.js';
 import { apiUrl } from '@/lib/api/client.api.js';
 import { initials } from '@/lib/helpers/initials.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
+import { sessionQuery } from '@/query/session.js';
 import { deleteMemberMutation, memberActiveMutation, type UserDirectoryEntry } from '../@query/user-directory.js';
 import { MemberDialog } from './member-dialog.js';
 
@@ -87,7 +88,10 @@ function MemberMenu({ user, onAction }: { user: UserDirectoryEntry; onAction: (a
         <Ellipsis aria-hidden="true" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => onAction('edit')}>{t('edit')}</DropdownMenuItem>
+        {/* Profile and matrix are a member's; another admin already has everything (AD-137). */}
+        {!user.role.includes('admin') && (
+          <DropdownMenuItem onClick={() => onAction('edit')}>{t('edit')}</DropdownMenuItem>
+        )}
         {user.active ? (
           <DropdownMenuItem onClick={() => onAction('deactivate')}>{t('deactivate')}</DropdownMenuItem>
         ) : (
@@ -141,7 +145,7 @@ function MemberConfirm({
   );
 }
 
-function UserCard({ user, featured }: { user: UserDirectoryEntry; featured: boolean }) {
+function UserCard({ user, featured, self }: { user: UserDirectoryEntry; featured: boolean; self: boolean }) {
   const [action, setAction] = useState<MemberAction | null>(null);
   const roles = [...user.role.map((role) => t(role)), ...(user.active ? [] : [t('inactive')])].join(' · ');
   return (
@@ -162,8 +166,8 @@ function UserCard({ user, featured }: { user: UserDirectoryEntry; featured: bool
         <ItemDescription className="line-clamp-1 font-mono text-[11px] tracking-wider uppercase">
           {roles}
         </ItemDescription>
-        {/* The office admin is not edited, deactivated nor deleted here (AD-148). */}
-        {!user.role.includes('admin') && <MemberMenu user={user} onAction={setAction} />}
+        {/* Nobody deactivates or deletes themselves (AD-148, AD-333). */}
+        {!self && <MemberMenu user={user} onAction={setAction} />}
       </div>
       <dl className="mt-3 grid gap-1.5 border-t pt-3 text-xs">
         <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
@@ -198,12 +202,13 @@ function UserCard({ user, featured }: { user: UserDirectoryEntry; featured: bool
 }
 
 export function UsersList({ users }: { users: UserDirectoryEntry[] }) {
+  const selfId = useQuery(sessionQuery).data?.user.id;
   const isManager = (user: UserDirectoryEntry) => user.role.includes('manager');
   const sorted = [...users.filter(isManager), ...users.filter((user) => !isManager(user))];
   return (
     <ul className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4">
       {sorted.map((user) => (
-        <UserCard key={user.id} user={user} featured={isManager(user)} />
+        <UserCard key={user.id} user={user} featured={isManager(user)} self={user.id === selfId} />
       ))}
     </ul>
   );

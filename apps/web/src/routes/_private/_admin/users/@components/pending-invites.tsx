@@ -14,7 +14,7 @@ function InviteRow({ invite }: { invite: PendingInvite }) {
   const [canceling, setCanceling] = useState(false);
   const resend = useMutation({
     ...resendInviteMutation(queryClient),
-    onSuccess: () => toast.success(t('saved_successfully')),
+    onSuccess: (message) => (message ? toast.warning(message) : toast.success(t('invitation_sent'))),
     onError: (error) => toast.error(error.message),
   });
   const cancel = useMutation({

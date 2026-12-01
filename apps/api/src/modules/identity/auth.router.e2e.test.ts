@@ -688,8 +688,17 @@ describe('auth routes', () => {
         request(app)[method](path).set('Cookie', cookie).set('User-Agent', DEVICE).send(data);
 
       expect((await send('patch', `/auth/users/${admin.id}`, adminCookie, body)).status).toBe(422);
-      expect((await send('patch', `/auth/users/${admin.id}/active`, adminCookie, { active: false })).status).toBe(422);
+      const ownActive = await send('patch', `/auth/users/${admin.id}/active`, adminCookie, { active: false });
+      expect(ownActive.status).toBe(422);
+      expect(ownActive.body.message).toBe('own_account_locked');
       expect((await send('delete', `/auth/users/${admin.id}`, adminCookie)).status).toBe(422);
+      // Another admin (a partner who left) can be deactivated and deleted, never edited.
+      const partner = await seedMember(tenant.id, ['admin']);
+      expect((await send('patch', `/auth/users/${partner.id}`, adminCookie, body)).status).toBe(422);
+      expect((await send('patch', `/auth/users/${partner.id}/active`, adminCookie, { active: false })).status).toBe(
+        200,
+      );
+      expect((await send('delete', `/auth/users/${partner.id}`, adminCookie)).status).toBe(200);
       const managerCookie = await issueSessionCookie(manager.id);
       expect((await send('patch', `/auth/users/${manager.id}`, managerCookie, body)).status).toBe(403);
       expect((await send('delete', `/auth/users/${manager.id}`, managerCookie)).status).toBe(403);

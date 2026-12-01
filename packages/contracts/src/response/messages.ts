@@ -27,6 +27,7 @@ export const API_MESSAGE_KEYS = [
   'company_link_required',
   'tenant_suspended',
   'admin_has_all_permissions',
+  'own_account_locked',
   'signed_in_successfully',
   'signed_out_successfully',
   'access_key_sent',
