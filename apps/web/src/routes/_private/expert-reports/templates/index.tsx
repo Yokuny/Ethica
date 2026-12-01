@@ -19,12 +19,15 @@ import { TemplateCreateForm } from './@components/template-create-form.js';
 import { TemplateImportForm } from './@components/template-import-form.js';
 import { TEMPLATE_LIBRARIES, type TemplatesSearch, templatesSearchSchema } from './@interface/templates.interface.js';
 
-// Office templates by area (AD-204), in the order of `TEMPLATE_AREAS`, then no area.
+// Office templates by area (AD-204), in the order of `TEMPLATE_AREAS`, then no area. An area outside the list (old
+// free text saved before AD-204) counts as no area, so it joins that table instead of opening a nameless one.
+const areaOf = ({ area }: TemplateSummary): TemplateArea | undefined =>
+  area && TEMPLATE_AREAS.includes(area) ? area : undefined;
 const areaRank = (area?: TemplateArea): number => (area ? TEMPLATE_AREAS.indexOf(area) : TEMPLATE_AREAS.length);
 const byArea = (templates: TemplateSummary[]): Array<[TemplateArea | undefined, TemplateSummary[]]> =>
-  [...new Set(templates.map((template) => template.area))]
+  [...new Set(templates.map(areaOf))]
     .sort((a, b) => areaRank(a) - areaRank(b))
-    .map((area) => [area, templates.filter((template) => template.area === area)]);
+    .map((area) => [area, templates.filter((template) => areaOf(template) === area)]);
 
 function TemplateList({
   templates,

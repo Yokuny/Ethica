@@ -140,6 +140,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-01 — Ajustes de leitura: parte sem CPF repetido e sem título duplicado, assunto do serviço à direita do status, notificação sem bloco recolhível, faixa da vara em duas linhas, modelos de área antiga na tabela "Sem área"; os 2 serviços "Teste XSS" do banco local apagados — `grupo-recolhivel`, `contatos-varas`, `biblioteca-modelos`
+
 - [x] 2026-12-01 — Página da vara no lugar das janelas, faixa de dados na página da parte e linha do Mapa abrindo a vistoria (AD-331) — `contatos-varas`, `grupo-recolhivel`, `logistica-paginas`
 
 - [x] 2026-12-01 — Contato da parte em seção aberta, sem o bloco recolhível — `grupo-recolhivel`

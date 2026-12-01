@@ -1,5 +1,4 @@
 import { caseLabel } from '@ethica/contracts';
-import { ItemTitle } from '@ethica/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
@@ -16,10 +15,7 @@ export function PartyCases({ partyId }: { partyId: string }) {
   const navigate = useNavigate();
   const query = useQuery(partyProcessesQuery(partyId));
   return (
-    <section className="flex w-full min-w-0 flex-col gap-2">
-      <ItemTitle role="heading" aria-level={2} className="text-xs uppercase">
-        {t('expert_cases')}
-      </ItemTitle>
+    <section className="flex w-full min-w-0 flex-col gap-2" aria-label={t('expert_cases')}>
       {query.isLoading ? (
         <DefaultLoading />
       ) : !query.data?.length ? (

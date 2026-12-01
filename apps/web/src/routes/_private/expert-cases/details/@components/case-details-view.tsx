@@ -224,34 +224,35 @@ export function CaseDetailsView({
   return (
     <>
       <RecordHeader>
-        <RecordHeading
-          icon={<Scale />}
-          label={serviceLabel(legalCase)}
-          title={title}
-          description={legalCase.subject !== title ? legalCase.subject : undefined}
-        />
-        <div className="flex flex-wrap items-center gap-3">
-          {reveal && status.length ? (
-            status.map((item) =>
-              item.proposal?.target === 'case_status' ? (
-                <SuggestionPreview key={item.id} suggestion={item} current={caseStatusLabel(legalCase.status)}>
-                  <RecordStatus
-                    variant={CASE_STATUS_VARIANT[item.proposal.value]}
-                    label={caseStatusLabel(item.proposal.value)}
-                    pulse={false}
-                  />
-                </SuggestionPreview>
-              ) : null,
-            )
-          ) : (
-            <>
-              <RecordStatus
-                variant={CASE_STATUS_VARIANT[legalCase.status]}
-                label={caseStatusLabel(legalCase.status)}
-                pulse={legalCase.status === 'active' && !isCaseClosed(legalCase)}
-              />
-              <SuggestionButton suggestions={status} onClick={() => onReveal('case_status')} />
-            </>
+        <RecordHeading icon={<Scale />} label={serviceLabel(legalCase)} title={title} />
+        {/* The subject stands on the right under the status, as data of its own (not a pair with the status). */}
+        <div className="flex flex-col gap-3 sm:items-end">
+          <div className="flex flex-wrap items-center gap-3">
+            {reveal && status.length ? (
+              status.map((item) =>
+                item.proposal?.target === 'case_status' ? (
+                  <SuggestionPreview key={item.id} suggestion={item} current={caseStatusLabel(legalCase.status)}>
+                    <RecordStatus
+                      variant={CASE_STATUS_VARIANT[item.proposal.value]}
+                      label={caseStatusLabel(item.proposal.value)}
+                      pulse={false}
+                    />
+                  </SuggestionPreview>
+                ) : null,
+              )
+            ) : (
+              <>
+                <RecordStatus
+                  variant={CASE_STATUS_VARIANT[legalCase.status]}
+                  label={caseStatusLabel(legalCase.status)}
+                  pulse={legalCase.status === 'active' && !isCaseClosed(legalCase)}
+                />
+                <SuggestionButton suggestions={status} onClick={() => onReveal('case_status')} />
+              </>
+            )}
+          </div>
+          {legalCase.subject !== title && (
+            <ItemDescription className="line-clamp-none max-w-sm sm:text-right">{legalCase.subject}</ItemDescription>
           )}
         </div>
       </RecordHeader>

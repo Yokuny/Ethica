@@ -21,7 +21,7 @@ import {
 import { COURT_DIVISION_FORM_ID, CourtDivisionEditForm } from './@components/court-division-edit-form.js';
 import { CourtDivisionSuggestions } from './@components/court-division-suggestions.js';
 
-// The division page (AD-331): its contacts in the strip, filled ones first and the empty ones dimmed (AD-238), the
+// The division page (AD-331): court and city in the header, its contacts in the strip (at most two rows), filled ones first and the empty ones dimmed (AD-238), the
 // suggestions of the offices and, for who edits the divisions, the form under it saved from the header and the
 // footer (AD-312).
 export function CourtDivisionDetailsPage() {
@@ -37,8 +37,6 @@ export function CourtDivisionDetailsPage() {
   );
   const stats: { label: string; value?: ReactNode }[] = division
     ? [
-        { label: t('court'), value: division.court },
-        { label: t('city'), value: `${division.city}/${division.state}` },
         { label: t('phones'), value: division.phones },
         { label: t('email'), value: division.email },
         {

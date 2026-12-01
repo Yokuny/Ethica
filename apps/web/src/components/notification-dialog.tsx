@@ -9,7 +9,6 @@ import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { DatePicker } from '@/components/date-picker.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { ALERT_VARIANT, DEADLINE_STATUS_VARIANT, deadlineAlert } from '@/components/notification-labels.js';
-import { Panel, PanelGroup } from '@/components/panel.js';
 import { ProductSpecs } from '@/components/product-specs.js';
 import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
@@ -71,27 +70,24 @@ export function NotificationDialog({ deadline, onClose, onEdit, children }: Noti
           </Badge>
         )}
       </div>
-      <PanelGroup>
-        <Panel title={t(deadline.kind)}>
-          <ProductSpecs
-            specs={[
-              { label: t('due_date'), value: day(deadline.dueDate) },
-              ...(isAlert ? [] : [{ label: t('filed_on'), value: day(deadline.filedDate) }]),
-              {
-                label: t('expert_case'),
-                value: deadline.caseNumber ? (
-                  <AppLink to="/expert-cases/details" search={{ id: deadline.caseId }}>
-                    {deadline.caseNumber}
-                  </AppLink>
-                ) : (
-                  '-'
-                ),
-              },
-              { label: t('notes'), value: deadline.notes || '-' },
-            ]}
-          />
-        </Panel>
-      </PanelGroup>
+      {/* Open rows, like the party contact: the dialog has a single block, nothing to collapse. */}
+      <ProductSpecs
+        specs={[
+          { label: t('due_date'), value: day(deadline.dueDate) },
+          ...(isAlert ? [] : [{ label: t('filed_on'), value: day(deadline.filedDate) }]),
+          {
+            label: t('expert_case'),
+            value: deadline.caseNumber ? (
+              <AppLink to="/expert-cases/details" search={{ id: deadline.caseId }}>
+                {deadline.caseNumber}
+              </AppLink>
+            ) : (
+              '-'
+            ),
+          },
+          { label: t('notes'), value: deadline.notes || '-' },
+        ]}
+      />
       {children}
       {deadline.status === 'pending' && !isAlert && (
         <div className="grid gap-2">

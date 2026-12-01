@@ -54,7 +54,6 @@ export function PartyDetailsPage() {
               icon={party.type === 'lawyer' ? <Briefcase /> : <User />}
               label={t(party.type)}
               title={party.name}
-              description={partyIdentification(party)}
             />
           </RecordHeader>
           <RecordStats>

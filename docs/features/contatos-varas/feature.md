@@ -79,4 +79,4 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 - 2026-11-30 — Conferência no navegador (local, celular): lista, sugerir alteração (o telefone mudou na hora), lista de sugestões com "Confirmado por N", voto "Correto" no valor antigo devolvendo o telefone anterior, nota do escritório salva, esfera e UF travadas na edição.
 - 2026-12-01 — Página da vara (AD-331): a linha abre `/court-divisions/details`, com os contatos na faixa de dados, o bloco Sugestões e o formulário embaixo (sugestão do que mudou e nota do escritório, um Salvar só); saíram `court-division-note-dialog.tsx` e o menu da linha, e as sugestões viraram bloco da página (`apps/web/src/routes/_private/court-divisions/details/@components/court-division-suggestions.tsx`). API: `GET /court-divisions/:id`. Cadastro e importação continuam em janela.
-
+- 2026-12-01 — Faixa da página da vara em no máximo duas linhas: tribunal e cidade ficam só no cabeçalho, e a faixa traz telefones, e-mail, balcão virtual, endereço e a nota do escritório.

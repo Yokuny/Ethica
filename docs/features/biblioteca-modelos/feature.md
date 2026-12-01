@@ -12,7 +12,7 @@ branches: [main]
 
 # Biblioteca de modelos
 
-**Status**: concluido · **Atualizado**: 2026-11-21 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
+**Status**: concluido · **Atualizado**: 2026-12-01 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Onde divergir de `spec.md`/`design.md` (congelados), **o código é a fonte da verdade**.
 > Correlação com o git: `git log --oneline -i --grep='biblioteca-modelos'`.
@@ -80,3 +80,4 @@ pnpm run check && (cd apps/web && pnpm run build)
 - 2026-11-09 — Sai da Biblioteca padrão o modelo de impugnação de laudo pericial trabalhista; "Visualizar PDF" no modelo aberto (AD-207, `GET /expert-reports/templates/:id/pdf`, `report.service.templatePdf`).
 - 2026-11-09 — Cabeçalho e rodapé do laudo no desenho da perita com os dados de quem assina e a logo do escritório, quando não personalizados em Escritório (AD-206).
 - 2026-11-09 — Implementado BIB-01 a BIB-06 (AD-203 a AD-205); conferido na tela local (abas, importar Word com sumário, PDF do laudo padrão).
+- 2026-12-01 — Biblioteca do escritório: modelo com área fora da lista (texto livre gravado antes da AD-204, como "Consultoria" ou "Parceria") abria uma tabela própria sem título no topo; agora entra na tabela "Sem área" (`apps/web/src/routes/_private/expert-reports/templates/index.tsx`).
