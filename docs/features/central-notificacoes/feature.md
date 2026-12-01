@@ -11,7 +11,7 @@ spec: [.specs/features/central-notificacoes]
 
 # Central de notificações
 
-**Status**: concluido · **Atualizado**: 2026-11-25 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`, `packages/mail`, `docs`
+**Status**: concluido · **Atualizado**: 2026-12-01 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`, `packages/mail`, `docs`
 
 > Documento vivo. Onde divergir de `spec.md`/`design.md` (congelados), **o código é a fonte da verdade**.
 > Correlação com o git: `git log --oneline -i --grep='central-notificacoes'`.
@@ -83,6 +83,7 @@ pnpm vitest run apps/api/src/modules/notifications apps/worker apps/web/src/comp
 - 2026-11-22 — Fase 2: worker, `packages/mail`, e-mail do dia por pessoa com prazos e financeiro, avisos `finance_due`, sino, aba Avisos e preferências por tipo × canal (AD-273). Worker conferido rodando local e na imagem Docker (`/health` 200, e-mail só no log).
 - 2026-11-22 — Fase 1: `Notification` no lugar de `Deadline` num commit só, sem shim; `rg -n "Deadline\b|deadlineService" apps packages` vazio. Divergências do design em AD-272 (permissões de criar e excluir continuam `expert_cases` `update`; o serviço lê `?caseId=`). Sem migração de dados (D8, a confirmar com o usuário).
 - 2026-11-22 — Fase 0: documentação, ADs e glossário. Absorve `avisos-notificacoes` e substitui a entidade de `prazos-alertas`.
+- 2026-12-01 — Pedido do usuário: no diálogo da notificação, Adiar, Marcar como cancelado, Marcar como perdido, Reabrir e Editar ficam num `ButtonGroup`, como na lista de vistorias da Logística; o "Concluir" do alerta é o botão principal e fica fora do grupo (`apps/web/src/components/notification-dialog.tsx`).
 
 ## Referências
 

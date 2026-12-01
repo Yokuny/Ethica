@@ -1,5 +1,6 @@
 import { Badge, BadgeIndicator } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
+import { ButtonGroup } from '@ethica/ui/components/button-group';
 import { ItemDescription } from '@ethica/ui/components/item';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
@@ -131,34 +132,39 @@ export function NotificationDialog({ deadline, onClose, onEdit, children }: Noti
         <Button variant="destructive" disabled={isPending} onClick={() => setIsConfirmingDelete(true)}>
           {t('remove')}
         </Button>
+        {/* The outline actions in one group, as in the field list; the alert's "Concluir" is the primary one, apart. */}
         <div className="flex flex-wrap gap-2">
-          {canPostpone && !isPostponing && (
-            <Button variant="outline" disabled={isPending} onClick={() => setIsPostponing(true)}>
-              {t('postpone')}
-            </Button>
-          )}
-          {/* Canceled: the case ended (agreement, dismissal) or it no longer applies (AD-263). */}
-          {deadline.status === 'pending' && (
-            <Button variant="outline" disabled={isPending} onClick={() => setStatus({ status: 'canceled' })}>
-              {t('mark_as_canceled')}
-            </Button>
-          )}
-          {deadline.status === 'pending' && isAlert ? (
+          <ButtonGroup>
+            {canPostpone && !isPostponing && (
+              <Button variant="outline" disabled={isPending} onClick={() => setIsPostponing(true)}>
+                {t('postpone')}
+              </Button>
+            )}
+            {/* Canceled: the case ended (agreement, dismissal) or it no longer applies (AD-263). */}
+            {deadline.status === 'pending' && (
+              <Button variant="outline" disabled={isPending} onClick={() => setStatus({ status: 'canceled' })}>
+                {t('mark_as_canceled')}
+              </Button>
+            )}
+            {deadline.status === 'pending' && !isAlert && (
+              <Button variant="outline" disabled={isPending} onClick={() => setStatus({ status: 'missed' })}>
+                {t('mark_as_missed')}
+              </Button>
+            )}
+            {deadline.status !== 'pending' && (
+              <Button variant="outline" disabled={isPending} onClick={() => setStatus({ status: 'pending' })}>
+                {t('reopen')}
+              </Button>
+            )}
+            {onEdit && (
+              <Button variant="outline" disabled={isPending} onClick={onEdit}>
+                {t('edit')}
+              </Button>
+            )}
+          </ButtonGroup>
+          {deadline.status === 'pending' && isAlert && (
             <Button disabled={isPending} onClick={() => setStatus({ status: 'done' })}>
               {t('mark_as_done')}
-            </Button>
-          ) : deadline.status === 'pending' ? (
-            <Button variant="outline" disabled={isPending} onClick={() => setStatus({ status: 'missed' })}>
-              {t('mark_as_missed')}
-            </Button>
-          ) : (
-            <Button variant="outline" disabled={isPending} onClick={() => setStatus({ status: 'pending' })}>
-              {t('reopen')}
-            </Button>
-          )}
-          {onEdit && (
-            <Button variant="outline" disabled={isPending} onClick={onEdit}>
-              {t('edit')}
             </Button>
           )}
         </div>
