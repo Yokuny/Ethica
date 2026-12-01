@@ -2,7 +2,7 @@
 feature: Grupo recolhível único e edição do lançamento na página
 slug: grupo-recolhivel
 descricao: Blocos recolhíveis numa moldura só com cabeçalho fino e acinzentado, e lançamento editado na própria página de detalhe
-data: 2026-11-28
+data: 2026-12-01
 status: concluido
 areas: [apps/web]
 decisoes: [AD-312, AD-238, AD-172]
@@ -11,7 +11,7 @@ spec: [.specs/features/grupo-recolhivel]
 
 # Grupo recolhível único e edição do lançamento na página
 
-**Status**: concluido · **Atualizado**: 2026-11-28 · **Áreas**: `apps/web`
+**Status**: concluido · **Atualizado**: 2026-12-01 · **Áreas**: `apps/web`
 
 > Documento vivo. Onde divergir do plano congelado, **o código é a fonte da verdade**.
 > Correlação com o git: `git log --oneline -i --grep='grupo-recolhivel'`.
@@ -52,6 +52,7 @@ pnpm --filter web exec vitest run src/components/panel src/routes/_private/exper
 ## Histórico
 
 - 2026-11-28 — Grupo recolhível único e edição do lançamento na página (AD-312, `.specs/features/grupo-recolhivel/plans/2026-11-28-grupo-recolhivel-edicao-lancamento.md`).
+- 2026-12-01 — Pedido do usuário: o contato da parte (`apps/web/src/routes/_private/parties/details/index.tsx`) saiu do `PanelGroup` e virou uma seção aberta, como a lista de serviços logo abaixo; com um bloco só, recolher não ajudava.
 
 ## Referências
 

@@ -1,12 +1,12 @@
 import { Button } from '@ethica/ui/components/button';
+import { ItemTitle } from '@ethica/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
-import { Briefcase, Contact, User } from 'lucide-react';
+import { Briefcase, User } from 'lucide-react';
 import { useState } from 'react';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
-import { Panel, PanelGroup } from '@/components/panel.js';
 import { partyIdentification } from '@/components/party-labels.js';
 import { ProductSpecs } from '@/components/product-specs.js';
 import { RecordHeader, RecordHeading } from '@/components/record.js';
@@ -51,20 +51,21 @@ export function PartyDetailsPage() {
               description={partyIdentification(party)}
             />
           </RecordHeader>
-          <PanelGroup>
-            <Panel title={t('contact')} icon={<Contact />}>
-              <ProductSpecs
-                specs={[
-                  {
-                    label: party.type === 'lawyer' ? 'OAB' : t('cpf_cnpj'),
-                    value: partyIdentification(party) ?? '-',
-                  },
-                  { label: t('email'), value: party.email || '-' },
-                  { label: t('phone'), value: party.phone || '-' },
-                ]}
-              />
-            </Panel>
-          </PanelGroup>
+          <section className="flex w-full min-w-0 flex-col gap-2">
+            <ItemTitle role="heading" aria-level={2} className="text-xs uppercase">
+              {t('contact')}
+            </ItemTitle>
+            <ProductSpecs
+              specs={[
+                {
+                  label: party.type === 'lawyer' ? 'OAB' : t('cpf_cnpj'),
+                  value: partyIdentification(party) ?? '-',
+                },
+                { label: t('email'), value: party.email || '-' },
+                { label: t('phone'), value: party.phone || '-' },
+              ]}
+            />
+          </section>
           <PartyCases partyId={party.id} />
         </CardContent>
       )}

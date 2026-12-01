@@ -2,6 +2,28 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "grupo-recolhivel",
+      "feature": "Grupo recolhível único e edição do lançamento na página",
+      "descricao": "Blocos recolhíveis numa moldura só com cabeçalho fino e acinzentado, e lançamento editado na própria página de detalhe",
+      "data": "2026-12-01",
+      "status": "concluido",
+      "areas": [
+        "apps/web"
+      ],
+      "decisoes": [
+        "AD-312",
+        "AD-238",
+        "AD-172"
+      ],
+      "spec": [
+        ".specs/features/grupo-recolhivel"
+      ],
+      "planos": [
+        ".specs/features/grupo-recolhivel/plans/2026-11-28-grupo-recolhivel-edicao-lancamento.md"
+      ],
+      "doc": "features/grupo-recolhivel/feature.md"
+    },
+    {
       "slug": "prospeccao-djen",
       "feature": "Prospecção pelo DJEN (premium)",
       "descricao": "Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos",
@@ -66,28 +88,6 @@
       ],
       "planos": [],
       "doc": "features/filtros-lista/feature.md"
-    },
-    {
-      "slug": "grupo-recolhivel",
-      "feature": "Grupo recolhível único e edição do lançamento na página",
-      "descricao": "Blocos recolhíveis numa moldura só com cabeçalho fino e acinzentado, e lançamento editado na própria página de detalhe",
-      "data": "2026-11-28",
-      "status": "concluido",
-      "areas": [
-        "apps/web"
-      ],
-      "decisoes": [
-        "AD-312",
-        "AD-238",
-        "AD-172"
-      ],
-      "spec": [
-        ".specs/features/grupo-recolhivel"
-      ],
-      "planos": [
-        ".specs/features/grupo-recolhivel/plans/2026-11-28-grupo-recolhivel-edicao-lancamento.md"
-      ],
-      "doc": "features/grupo-recolhivel/feature.md"
     },
     {
       "slug": "logistica-paginas",
