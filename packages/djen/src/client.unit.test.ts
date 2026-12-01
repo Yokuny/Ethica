@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { cleanText, createDjenClient, DjenBlockedError, DjenRetryableError } from './client.js';
+import { cleanText, createDjenClient, DjenBlockedError, DjenRetryableError, fixUpperCase } from './client.js';
 
 // Synthetic answer in the shape of the Comunica PJe: packages/djen/src/fixtures/.
 const sample = JSON.parse(readFileSync(join(import.meta.dirname, 'fixtures', 'page-sample.json'), 'utf8'));
@@ -39,6 +39,16 @@ describe('createDjenClient.search', () => {
       itensPorPagina: '50',
     });
     expect(new URL(String(fetch.mock.calls[2]?.[0])).searchParams.get('pagina')).toBe('3');
+  });
+
+  it('a classe chega com as letras acentuadas em maiúscula', async () => {
+    const fetch = vi
+      .fn<typeof globalThis.fetch>()
+      .mockResolvedValueOnce(
+        answer(1, [{ ...sample.items[0], id: 1, nomeClasse: 'AçãO TRABALHISTA - RITO ORDINáRIO' }]),
+      );
+    const { value } = await client(fetch).search(search).next();
+    expect(value?.items[0]?.nomeClasse).toBe('AÇÃO TRABALHISTA - RITO ORDINÁRIO');
   });
 
   it('sem resultado devolve uma página vazia e não pede outra', async () => {
@@ -122,5 +132,14 @@ describe('cleanText', () => {
 
   it('não reintroduz tag ao decodificar entidades', () => {
     expect(cleanText('&lt;script&gt;x&lt;/script&gt;texto')).toBe('<script>x</script>texto');
+  });
+});
+
+describe('fixUpperCase', () => {
+  it('sobe as letras acentuadas das palavras em maiúscula e mantém os nomes em caixa mista', () => {
+    expect(fixUpperCase('CARTA PRECATóRIA CíVEL')).toBe('CARTA PRECATÓRIA CÍVEL');
+    expect(fixUpperCase('Cumprimento de Sentença de Ações Coletivas')).toBe(
+      'Cumprimento de Sentença de Ações Coletivas',
+    );
   });
 });

@@ -48,7 +48,7 @@ export function ExpertList() {
         <AreaInvitation action={<Button render={<Link to="/prospecting/areas" />}>{t('new_area')}</Button>} />
       ) : !items.length ? (
         <DefaultEmptyData
-          title={t('no_publications_with_name')}
+          title={t(search.scope === 'office' ? 'no_publications_with_office_names' : 'no_publications_with_name')}
           description={t('no_publications_with_name_description')}
         />
       ) : (

@@ -50,7 +50,7 @@ function PartiesCell({ item }: { item: AssistanceItem }) {
       {sides.map(({ side, names }) => (
         <div key={side}>
           <ItemDescription className="text-xs">{sideLabel(side, item.courtType)}</ItemDescription>
-          <ItemTitle className="font-normal">{names.join(', ')}</ItemTitle>
+          <ItemTitle className="block font-normal text-pretty">{names.join(', ')}</ItemTitle>
         </div>
       ))}
     </div>
@@ -63,7 +63,7 @@ function LawyersCell({ item }: { item: AssistanceItem }) {
     <div className="flex min-w-56 max-w-72 flex-col gap-3">
       {item.lawyers.map((lawyer) => (
         <div key={`${lawyer.name}-${lawyer.state}-${lawyer.oab}`} className="flex flex-col gap-1">
-          <ItemTitle className="font-normal">{lawyer.name}</ItemTitle>
+          <ItemTitle className="block font-normal text-pretty">{lawyer.name}</ItemTitle>
           <ItemDescription className="text-xs line-clamp-none">
             {[lawyer.oab && `OAB/${lawyer.state} ${lawyer.oab}`, lawyer.side && sideLabel(lawyer.side, item.courtType)]
               .filter(Boolean)

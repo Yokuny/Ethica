@@ -1600,6 +1600,7 @@ const translations: Record<string, string> = {
   open_publication: 'Abrir publicação',
   register_service: 'Cadastrar serviço',
   no_publications_with_name: 'Nenhuma publicação com o seu nome',
+  no_publications_with_office_names: 'Nenhuma publicação com o nome dos peritos do escritório',
   no_publications_with_name_description:
     'As nomeações e as listas de reserva dos tribunais das suas áreas aparecem aqui assim que as publicações forem lidas.',
   activity_log: 'Histórico de auditoria',

@@ -83,7 +83,9 @@ export const createDjenClient = (
           count = answer.count ?? count;
           if (!answer.items?.length) throw new DjenRetryableError(`página ${page} vazia no DJEN (${court}, ${day})`);
         }
-        const items = answer.items ?? [];
+        const items = (answer.items ?? []).map((item) =>
+          item.nomeClasse ? { ...item, nomeClasse: fixUpperCase(item.nomeClasse) } : item,
+        );
         yield { items, count };
         seen += items.length;
         if (seen >= count || items.length === 0) return;
@@ -91,6 +93,11 @@ export const createDjenClient = (
     },
   };
 };
+
+// The class name arrives upper case with the accented letters left lower case ("AçãO TRABALHISTA"): a word with no
+// plain lower-case letter is upper case, so its accented letters go up too. Mixed-case names stay as they come.
+export const fixUpperCase = (text: string): string =>
+  text.replace(/\p{L}+/gu, (word) => (/[a-z]/.test(word) ? word : word.toUpperCase()));
 
 const NAMED: Record<string, string> = {
   amp: '&',

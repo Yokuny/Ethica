@@ -23,7 +23,7 @@ function LawyersCell({ item }: { item: ExpertItem }) {
     <div className="flex min-w-56 max-w-72 flex-col gap-3">
       {item.lawyers.map((lawyer) => (
         <div key={`${lawyer.name}-${lawyer.state}-${lawyer.oab}`} className="flex flex-col gap-1">
-          <ItemTitle className="font-normal">{lawyer.name}</ItemTitle>
+          <ItemTitle className="block font-normal text-pretty">{lawyer.name}</ItemTitle>
           <ItemDescription className="text-xs line-clamp-none">
             {[lawyer.oab && `OAB/${lawyer.state} ${lawyer.oab}`, lawyer.side && sideLabel(lawyer.side, item.courtType)]
               .filter(Boolean)
@@ -50,7 +50,7 @@ export const expertColumns: ColumnDef<ExpertItem, unknown>[] = [
       <div className="flex min-w-44 max-w-56 flex-col gap-2">
         {row.original.matches.map((match) => (
           <div key={match.userId} className="flex flex-col items-start gap-1">
-            <ItemTitle className="font-normal">{match.name}</ItemTitle>
+            <ItemTitle className="block font-normal text-pretty">{match.name}</ItemTitle>
             <div className="flex flex-wrap gap-2">
               <TableStatus variant={match.role === 'nominated' ? 'success' : 'info'}>
                 {t(ROLE_LABEL[match.role])}
