@@ -101,7 +101,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Conferir no navegador a lista e o detalhe de Serviços após a AD-238 (linha da OS, tabela em uma linha, "Não preenchido") — `servicos`
 - [ ] Conferir as telas logadas nos temas Escuro e Azul (lista, serviço, agenda, dashboard, Conta/Escritório, celular) — `temas`
 - [ ] Conferir a Logística no navegador e no celular (hub, Mapa com a faixa de dias, Planejamento de rota, Serviços agendados, intervalo de datas, assinaturas e termo em PDF) e confirmar observações internas fora do PDF — `logistica-paginas`
-- [ ] Conferir no navegador a Prospecção: `/prospecting` (abas por atuação, lista para perito com "vi" e "Cadastrar serviço", lista para assistente técnico, funil, atalhos de busca, "Fechar" até o serviço salvo), `/prospecting/areas` (cadastrar, editar e apagar área; confirmar órgão sem cidade) e o nome "Partes e advogados" — `prospeccao-djen`
+- [ ] Conferir no navegador a aba "Para perito" com resultado de verdade ("vi", "Cadastrar serviço" e a linha abrindo a página do processo) e o "Fechar" da página do processo até o serviço salvo — `prospeccao-djen`
 - [ ] Conferir o tour guiado no navegador (menu aberto e recolhido, celular, operador) e revisar os textos — `tour-guiado`
 
 ### Código que ficou para trás — agente
@@ -139,6 +139,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-12-01 — Prospecção: página do processo no lugar do diálogo do funil, com partes, advogados, peritos, etapas, publicações e o formulário da oportunidade; colunas Partes e Advogados fora das listas (AD-330) — `prospeccao-djen`
 
 - [x] 2026-11-30 — Telas da Prospecção conferidas no navegador; classe do processo em maiúsculas corretas, nomes quebrando dentro da coluna e texto vazio próprio para os peritos do escritório — `prospeccao-djen`
 - [x] 2026-11-30 — Tela de planos conferida no navegador (desktop): comparação completa com o grupo "Módulos" e `/billing?upgrade=prospecting`; os cartões do upgrade ficavam deslocados à direita e agora ficam juntos no centro — `prospeccao-djen`

@@ -2,16 +2,16 @@
 feature: Prospecção pelo DJEN (premium)
 slug: prospeccao-djen
 descricao: Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos
-data: 2026-11-30
+data: 2026-12-01
 status: parcial
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db, packages/djen]
-decisoes: [AD-320, AD-321, AD-322, AD-323, AD-324, AD-326, AD-327, AD-328, AD-329]
+decisoes: [AD-320, AD-321, AD-322, AD-323, AD-324, AD-326, AD-327, AD-328, AD-329, AD-330]
 spec: [.specs/features/prospeccao-djen]
 ---
 
 # Prospecção pelo DJEN (premium)
 
-**Status**: parcial · **Atualizado**: 2026-11-30 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`, `packages/djen`
+**Status**: parcial · **Atualizado**: 2026-12-01 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`, `packages/djen`
 
 > Documento vivo. A intenção está em `.specs/features/prospeccao-djen/spec.md`.
 > Correlação com o git: `git log --oneline -i --grep='prospeccao-djen'`.
@@ -36,7 +36,7 @@ spec: [.specs/features/prospeccao-djen]
 - Etapa 4, parte B (assistente técnico):
   - `GET /prospecting/assistance`: processos com etapa aberta nas varas dentro do raio das áreas (minhas ou do escritório; quem não atua como técnico vê o escritório), especialidade das áreas ou "a confirmar", ordenados pelo retorno vencido e depois pelo prazo mais curto; sai o processo em que um perito ativo do escritório aparece com nome e registro; só o nome dá "possível impedimento"; cada advogado com "já trabalhamos juntos (N)" pela OAB.
   - Funil (`Lead`): `PUT /prospecting/leads/:processNumber` (situação, responsável, anotações, proposta, retorno, especialidade e etapa do escritório), `discard` (`delete`), `close` (`create`, liga o serviço de assistência técnica) e `prefill` (o serviço pronto para o formulário, dentro dos limites do cadastro).
-  - Web: a lista na página `/prospecting`, atalhos de busca do advogado (Google, Instagram e LinkedIn em nova aba), diálogo do funil e "Fechar", que abre `/expert-cases/add` preenchido e fecha a oportunidade ao salvar.
+  - Web: a lista na página `/prospecting`, "Fechar", que abre `/expert-cases/add` preenchido e fecha a oportunidade ao salvar. Desde a AD-330 o funil, as partes e os advogados (com os atalhos de busca do Google, Instagram e LinkedIn) ficam na página do processo, `/prospecting/details`.
 - Etapa 4, parte C (perito):
   - `GET /prospecting/expert`: publicações dos últimos 15 dias, nos tribunais das áreas, em que aparece o nome de um perito do escritório (sem acento e sem caixa, nome completo ou primeiro e último), uma linha por publicação com quem casou, "nomeado(a)" ou "na reserva", "possível homônimo" quando o registro não aparece ou não bate (ou a pessoa não tem registro), trecho em volta do nome e "impedimento" quando o escritório tem assistência técnica no mesmo processo.
   - Web: abas "Para assistente técnico" e "Para perito" pela atuação da pessoa; "Vi" no navegador; "Cadastrar serviço" abre a perícia com processo, tribunal, esfera e data da nomeação.
@@ -117,6 +117,7 @@ enquanto o computador está desligado.
 - 2026-11-30 — Prospecção liberada para teste no escritório ETHICA, gravando `prospectingUntil` (31/12/2027) direto no banco de produção.
 - 2026-11-30 — Tela de planos conferida no desktop. No upgrade de módulo (até três cartões) o carrossel centralizava o cartão Mensal, que não existe ali, e os cartões ficavam à direita com um vão à esquerda; agora, quando todos cabem, ficam juntos no centro (`apps/web/src/routes/_public/billing/@components/billing-plans.tsx`). Celular não conferido.
 - 2026-11-30 — Telas da Prospecção conferidas no navegador (oferta sem o pacote, listas, área, detalhe e gravação). Corrigido: a classe do processo chega do tribunal com as letras acentuadas em minúscula ("AçãO"), agora acertada no client (`fixUpperCase` em `packages/djen/src/client.ts`) e nos dados já gravados, locais e de produção; nomes de partes, advogados e peritos quebram dentro da coluna em vez de passar por cima da seguinte; a aba de perito em "Peritos do escritório" diz "Nenhuma publicação com o nome dos peritos do escritório". Processos lidos antes das chaves de nome do perito quebravam a lista (só no banco local; produção já tinha as chaves).
+- 2026-12-01 — Página do processo (AD-330): `/prospecting/details?processNumber=` abre pela linha das duas listas, com a leitura do processo, blocos de partes, advogados, peritos, etapas e publicações, e o formulário da oportunidade embaixo, salvo pelo cabeçalho e pelo rodapé; o diálogo do funil saiu. As listas perderam as colunas Partes e Advogados, e a API delas deixou de mandar partes e advogados e de contar os serviços em comum (isso passou para `GET /prospecting/leads/:processNumber`). Na página, vara e etapa aberta podem faltar: processo de órgão ainda sem cidade mostra o órgão, e prazo vencido mostra traço. Conferido no navegador com processo com e sem oportunidade, sem vara e com prazo vencido; a aba "Para perito" não tem resultado no banco local, então o clique na linha dela foi conferido só no teste. Plano: `.specs/features/prospeccao-djen/plans/2026-12-01-prospeccao-detalhes.md`.
 
 ## Referências
 

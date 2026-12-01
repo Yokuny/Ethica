@@ -46,21 +46,35 @@ export type AssistanceItem = {
   stage: { stage: ProspectStage; day: string; closesOn: string };
   // Empty = "especialidade a confirmar".
   specialties: Specialty[];
-  parties: { name: string; side: Side }[];
-  lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
   experts: { name: string; registration?: string; reserve: boolean }[];
   impediment?: 'possible';
-  lead?: {
-    status: LeadStatus;
-    user?: { id: string; name: string };
-    followUpOn?: string;
-    notes?: string;
-    proposalCents?: number;
-    specialty?: Specialty;
-    stage?: ProspectStage;
-    client?: Side;
-    caseId?: string;
-  };
+  lead?: LeadView;
+};
+
+// The office's lead of a process, as the funnel form reads it.
+export type LeadView = {
+  status: LeadStatus;
+  user?: { id: string; name: string };
+  followUpOn?: string;
+  notes?: string;
+  proposalCents?: number;
+  specialty?: Specialty;
+  stage?: ProspectStage;
+  client?: Side;
+  caseId?: string;
+};
+
+// Mirrors ProcessDetail of apps/api/src/modules/prospecting/prospecting.schema.ts: the details page of a process.
+// The division (organ not yet placed) and the open stage (every deadline passed) may be missing.
+export type ProcessDetail = Omit<AssistanceItem, 'division' | 'stage'> & {
+  orgName: string;
+  division?: { id: string; name: string; city: string; state: BrazilianState };
+  stage?: AssistanceItem['stage'];
+  stages: { stage: ProspectStage; day: string; closesOn?: string; cancelled: boolean }[];
+  parties: { name: string; side: Side }[];
+  // `workedWith`: services of the office with a lawyer of the same OAB.
+  lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
+  publications: { id: string; day: string; link?: string; text: string; cancelled: boolean }[];
 };
 
 export type AssistanceResult = { items: AssistanceItem[]; total: number; needsArea?: true };
@@ -88,7 +102,6 @@ export type ExpertItem = {
   excerpt: string;
   matches: { userId: string; name: string; role: 'nominated' | 'reserve'; possibleHomonym: boolean }[];
   impediment: boolean;
-  lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
 };
 
 export type ExpertResult = { items: ExpertItem[]; total: number; needsArea?: true };
@@ -100,6 +113,7 @@ export const prospectingKeys = {
   areas: () => [...prospectingKeys.all, 'areas'] as const,
   assistance: (params: AssistanceParams) => [...prospectingKeys.all, 'assistance', params] as const,
   expert: (params: ExpertParams) => [...prospectingKeys.all, 'expert', params] as const,
+  process: (processNumber: string) => [...prospectingKeys.all, 'process', processNumber] as const,
   prefill: (processNumber: string) => [...prospectingKeys.all, 'prefill', processNumber] as const,
   municipalities: (state: BrazilianState) => [...prospectingKeys.all, 'municipalities', state] as const,
   districtCities: (state: BrazilianState) => [...prospectingKeys.all, 'district-cities', state] as const,
@@ -187,6 +201,13 @@ export const expertQuery = ({ page, limit, scope }: ExpertParams) =>
   });
 
 const leadPath = (processNumber: string) => `/prospecting/leads/${encodeURIComponent(processNumber)}`;
+
+// The details page of a process, with the office's lead.
+export const processQuery = (processNumber: string) =>
+  queryOptions({
+    queryKey: prospectingKeys.process(processNumber),
+    queryFn: async () => unwrap(await get<ProcessDetail>(leadPath(processNumber)), 'load_error'),
+  });
 
 // The service form filled with the process (Fechar).
 export const leadPrefillQuery = (processNumber: string) =>

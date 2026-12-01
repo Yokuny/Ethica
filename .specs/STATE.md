@@ -2151,6 +2151,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-11-30
 - **Status**: active
 
+### AD-330
+- **Decision**: Cada processo da Prospecção tem a página `/prospecting/details?processNumber=`, aberta pela linha das duas listas, no lugar do diálogo do funil. Ela traz a leitura do processo (tribunal, vara ou órgão, etapa aberta e prazo, especialidade, responsável) e, em blocos recolhíveis, partes, advogados (OAB, lado, atalhos de busca e "já trabalhamos juntos"), peritos, etapas e até 20 publicações; embaixo, para quem tem `prospecting.update`, o formulário da oportunidade sempre aberto, salvo pelo Salvar do cabeçalho e do rodapé, com Descartar (volta à lista) e Fechar. A API ganha `GET /prospecting/leads/:processNumber` (`prospecting.view`, pacote exigido), em que vara e etapa aberta são opcionais. As listas perdem as colunas Partes e Advogados e deixam de mandar partes e advogados e de contar os serviços em comum. Estende ao funil da Prospecção a edição na página de detalhe que a AD-312 deu ao lançamento.
+- **Reason**: pedido do usuário (2026-12-01): as colunas de partes e advogados deixavam a lista larga e confusa, e o padrão do lançamento (ler e editar na mesma página) se lê melhor que um diálogo.
+- **Trade-off**: abrir um processo troca de página em vez de abrir por cima da lista; a lista volta pelo breadcrumb ou pelo voltar do navegador, com os filtros na URL.
+- **Scope**: `apps/api/src/modules/prospecting/`, `apps/web/src/query/prospecting.ts`, `apps/web/src/routes/_private/prospecting/`.
+- **Date**: 2026-12-01
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

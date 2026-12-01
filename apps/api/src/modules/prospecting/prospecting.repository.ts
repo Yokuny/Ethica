@@ -10,6 +10,7 @@ import type {
   LeadDoc,
   NamedExpertsDoc,
   PendingOrgan,
+  ProcessPublication,
   ProspectAreaData,
   ProspectAreaDoc,
   ProspectProcessDoc,
@@ -245,7 +246,7 @@ export const listExpert = async ({
     };
     const [docs, total] = await Promise.all([
       DjenPublication.find(filter)
-        .select('processNumber court orgName CourtDivision className day text link lawyers experts')
+        .select('processNumber court orgName CourtDivision className day text link experts')
         .sort({ day: -1, _id: -1 })
         .skip((page - 1) * limit)
         .limit(limit)
@@ -262,7 +263,6 @@ export const listExpert = async ({
       day: doc.day,
       text: doc.text,
       ...(doc.link ? { link: doc.link } : {}),
-      lawyers: doc.lawyers.map(({ name, oab, state, side }) => ({ name, oab, state, ...(side ? { side } : {}) })),
       experts: doc.experts.map(({ name, registration, reserve, keys }) => ({
         name,
         ...(registration ? { registration } : {}),
@@ -276,7 +276,7 @@ export const listExpert = async ({
 export const findProcess = async (processNumber: string): Promise<ProspectProcessDoc | null> =>
   withDbTiming('prospecting.findProcess', async () => {
     const doc = await ProspectProcess.findOne({ processNumber })
-      .select('processNumber court orgName className CourtDivision parties lawyers')
+      .select('processNumber court orgName className CourtDivision specialties stages parties lawyers experts')
       .lean();
     if (!doc) return null;
     return {
@@ -285,9 +285,39 @@ export const findProcess = async (processNumber: string): Promise<ProspectProces
       orgName: doc.orgName,
       ...(doc.className ? { className: doc.className } : {}),
       ...(doc.CourtDivision ? { CourtDivision: doc.CourtDivision.toString() } : {}),
+      specialties: doc.specialties,
+      stages: doc.stages.map(({ stage, day, closesOn, cancelled }) => ({
+        stage,
+        day,
+        ...(closesOn ? { closesOn } : {}),
+        cancelled: Boolean(cancelled),
+      })),
       parties: doc.parties.map(({ name, side }) => ({ name, side })),
       lawyers: doc.lawyers.map(({ name, oab, state, side }) => ({ name, oab, state, ...(side ? { side } : {}) })),
+      experts: doc.experts.map(({ name, registration, reserve, keys }) => ({
+        name,
+        ...(registration ? { registration } : {}),
+        reserve: Boolean(reserve),
+        keys,
+      })),
     };
+  });
+
+// The latest publications of the process, cancelled ones included (marked).
+export const listProcessPublications = async (processNumber: string, limit: number): Promise<ProcessPublication[]> =>
+  withDbTiming('prospecting.listProcessPublications', async () => {
+    const docs = await DjenPublication.find({ processNumber })
+      .select('day link text cancelledAt')
+      .sort({ day: -1, _id: -1 })
+      .limit(limit)
+      .lean();
+    return docs.map((doc) => ({
+      id: doc._id.toString(),
+      day: doc.day,
+      ...(doc.link ? { link: doc.link } : {}),
+      text: doc.text,
+      cancelled: Boolean(doc.cancelledAt),
+    }));
   });
 
 export const processExists = async (processNumber: string): Promise<boolean> =>

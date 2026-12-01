@@ -113,8 +113,6 @@ export type AssistanceDoc = {
   className?: string;
   specialties: Specialty[];
   stages: { stage: ProspectStage; day: string; closesOn?: string; cancelled: boolean }[];
-  parties: { name: string; side: Side }[];
-  lawyers: { name: string; oab: string; state: string; side?: Side }[];
   experts: { name: string; registration?: string; reserve: boolean; keys: string[] }[];
   // The earliest deadline of an open stage.
   openUntil: string;
@@ -136,9 +134,6 @@ export type AssistanceItem = {
   stage: { stage: ProspectStage; day: string; closesOn: string };
   // The office's specialty of the lead, else the ones read; empty = "a confirmar".
   specialties: Specialty[];
-  parties: { name: string; side: Side }[];
-  // `workedWith`: services of the office with a lawyer of the same OAB.
-  lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
   experts: { name: string; registration?: string; reserve: boolean }[];
   // An expert of the office is named with this name but the registration does not confirm it.
   impediment?: 'possible';
@@ -175,7 +170,6 @@ export type ExpertDoc = {
   day: string;
   text: string;
   link?: string;
-  lawyers: { name: string; oab: string; state: string; side?: Side }[];
   experts: { name: string; registration?: string; reserve: boolean; keys: string[] }[];
 };
 
@@ -198,7 +192,6 @@ export type ExpertItem = {
   matches: { userId: string; name: string; role: 'nominated' | 'reserve'; possibleHomonym: boolean }[];
   // The office has a technical assistance service of this process.
   impediment: boolean;
-  lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
 };
 
 export type ExpertResult = { items: ExpertItem[]; total: number; needsArea?: true };
@@ -229,13 +222,32 @@ export type LeadChanges = { set: Record<string, unknown>; unset: string[] };
 
 export type LeadRecord = Omit<LeadDoc, 'User' | 'Case'> & { userId?: string; caseId?: string };
 
-// The DJEN copy of a process the prefill reads.
+// The DJEN copy of a process, read by the details page and the prefill.
 export type ProspectProcessDoc = {
   processNumber: string;
   court: string;
   orgName: string;
   className?: string;
   CourtDivision?: string;
+  specialties: Specialty[];
+  stages: { stage: ProspectStage; day: string; closesOn?: string; cancelled: boolean }[];
   parties: { name: string; side: Side }[];
   lawyers: { name: string; oab: string; state: string; side?: Side }[];
+  experts: { name: string; registration?: string; reserve: boolean; keys: string[] }[];
+};
+
+// A publication of the process, the newest first.
+export type ProcessPublication = { id: string; day: string; link?: string; text: string; cancelled: boolean };
+
+// The details page of a process: what the reading knows and the office's lead. Unlike a row of the lists, the
+// division (an organ not yet placed) and the open stage (every deadline passed) may be missing.
+export type ProcessDetail = Omit<AssistanceItem, 'division' | 'stage'> & {
+  orgName: string;
+  division?: { id: string; name: string; city: string; state: BrazilianState };
+  stage?: AssistanceItem['stage'];
+  stages: ProspectProcessDoc['stages'];
+  parties: { name: string; side: Side }[];
+  // `workedWith`: services of the office with a lawyer of the same OAB.
+  lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
+  publications: ProcessPublication[];
 };

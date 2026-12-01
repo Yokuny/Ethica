@@ -41,10 +41,6 @@ const ITEM: ExpertItem = {
     { userId: 'u2', name: 'Ana Lima', role: 'reserve', possibleHomonym: true },
   ],
   impediment: true,
-  lawyers: [
-    { name: 'Rui Alves', oab: '654321', state: 'SP', side: 'defendant', workedWith: 3 },
-    { name: 'Lia Reis', oab: '111', state: 'SP', workedWith: 0 },
-  ],
 };
 
 const session = (caseActions: string[]): SessionView => ({
@@ -71,7 +67,7 @@ describe('ExpertList', () => {
     localStorage.clear();
   });
 
-  it('mostra as pessoas, os selos, o trecho e o histórico dos advogados', async () => {
+  it('mostra as pessoas, os selos e o trecho; partes e advogados ficam no detalhe', async () => {
     renderList({ items: [ITEM], total: 1 });
     expect(await screen.findByText(ITEM.processNumber)).toBeInTheDocument();
     expect(api.get).toHaveBeenCalledWith('/prospecting/expert?page=1&limit=20&scope=office');
@@ -81,9 +77,18 @@ describe('ExpertList', () => {
     expect(screen.getByText('Impedimento')).toBeInTheDocument();
     expect(screen.getByText('TRT15 · 1ª Vara do Trabalho')).toBeInTheDocument();
     expect(screen.getByText(ITEM.excerpt)).toBeInTheDocument();
-    expect(screen.getByText('Já trabalhamos juntos (3)')).toBeInTheDocument();
-    expect(screen.queryAllByText(/Já trabalhamos juntos/)).toHaveLength(1);
-    expect(screen.queryByRole('link', { name: 'Google' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('columnheader', { name: 'Advogados' })).not.toBeInTheDocument();
+  });
+
+  it('a linha abre o detalhe do processo; "Vi" não abre', async () => {
+    renderList({ items: [ITEM], total: 1 });
+    fireEvent.click(await screen.findByRole('button', { name: 'Vi' }));
+    expect(router.navigate).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText(ITEM.excerpt));
+    expect(router.navigate).toHaveBeenCalledWith({
+      to: '/prospecting/details',
+      search: { processNumber: ITEM.processNumber },
+    });
   });
 
   it('sem vara ligada mostra o órgão como veio; sem área, o convite', async () => {

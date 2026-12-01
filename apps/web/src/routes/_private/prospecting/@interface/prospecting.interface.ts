@@ -15,3 +15,7 @@ export const prospectingSearchSchema = z.object({
   status: z.enum(LEAD_STATUSES).optional().catch(undefined),
 });
 export type ProspectingSearch = z.infer<typeof prospectingSearchSchema>;
+
+// The details page of a process, addressed by its CNJ number (the key of the lead endpoints).
+export const prospectingDetailsSearchSchema = z.object({ processNumber: z.string().catch('') });
+export type ProspectingDetailsSearch = z.infer<typeof prospectingDetailsSearchSchema>;

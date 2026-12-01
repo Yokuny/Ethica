@@ -1,4 +1,5 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { useNavigate } from '@tanstack/react-router';
 import type { OnChangeFn, PaginationState } from '@tanstack/react-table';
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
 import { useState } from 'react';
@@ -26,7 +27,7 @@ function readSeen(id: string) {
   }
 }
 
-// Server-driven table; a publication marked "Vi" fades.
+// Server-driven table; the row opens the process page, a publication marked "Vi" fades.
 export function ExpertTable({
   data,
   pageCount,
@@ -35,6 +36,7 @@ export function ExpertTable({
   onPaginationChange,
   onRegister,
 }: ExpertTableProps) {
+  const navigate = useNavigate();
   const [seen, setSeen] = useState<Record<string, boolean>>({});
   const isSeen = (id: string) => seen[id] ?? readSeen(id);
 
@@ -79,7 +81,10 @@ export function ExpertTable({
             <TableRow
               key={row.id}
               data-seen={isSeen(row.original.id) || undefined}
-              className="align-top data-seen:opacity-50"
+              onClick={() =>
+                navigate({ to: '/prospecting/details', search: { processNumber: row.original.processNumber } })
+              }
+              className="cursor-pointer align-top data-seen:opacity-50"
             >
               {row.getVisibleCells().map((cell) => (
                 <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>

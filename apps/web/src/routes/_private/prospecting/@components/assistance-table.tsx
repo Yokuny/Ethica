@@ -1,4 +1,5 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { useNavigate } from '@tanstack/react-router';
 import type { OnChangeFn, PaginationState } from '@tanstack/react-table';
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
 import { TablePagination } from '@/components/table-pagination.js';
@@ -11,18 +12,11 @@ type AssistanceTableProps = {
   pageIndex: number;
   pageSize: number;
   onPaginationChange: OnChangeFn<PaginationState>;
-  onRowClick: (row: AssistanceItem) => void;
 };
 
-// Server-driven table (pagination and filters from the URL); the row opens the funnel of the process.
-export function AssistanceTable({
-  data,
-  pageCount,
-  pageIndex,
-  pageSize,
-  onPaginationChange,
-  onRowClick,
-}: AssistanceTableProps) {
+// Server-driven table (pagination and filters from the URL); the row opens the process page.
+export function AssistanceTable({ data, pageCount, pageIndex, pageSize, onPaginationChange }: AssistanceTableProps) {
+  const navigate = useNavigate();
   const table = useReactTable({
     data,
     columns: assistanceColumns,
@@ -49,7 +43,13 @@ export function AssistanceTable({
         </TableHeader>
         <TableBody>
           {table.getRowModel().rows.map((row) => (
-            <TableRow key={row.id} onClick={() => onRowClick(row.original)} className="cursor-pointer align-top">
+            <TableRow
+              key={row.id}
+              onClick={() =>
+                navigate({ to: '/prospecting/details', search: { processNumber: row.original.processNumber } })
+              }
+              className="cursor-pointer align-top"
+            >
               {row.getVisibleCells().map((cell) => (
                 <TableCell key={cell.id}>{flexRender(cell.column.columnDef.cell, cell.getContext())}</TableCell>
               ))}

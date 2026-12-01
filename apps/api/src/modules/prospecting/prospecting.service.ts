@@ -41,6 +41,7 @@ import type {
   ListAssistanceQuery,
   ListExpertQuery,
   MunicipalityOption,
+  ProcessDetail,
   ProspectAreaData,
   ProspectAreaDoc,
   ProspectAreaInput,
@@ -190,6 +191,30 @@ const areasOf = (
 
 const lawyerOab = ({ oab, state }: { oab: string; state: string }): string => (oab ? normalizeOab(state + oab) : '');
 
+// The office's lead as the funnel form reads it; the responsible goes by name when still a member.
+const leadOfView = (
+  lead: NonNullable<AssistanceDoc['lead']>,
+  nameById: Map<string, string>,
+): NonNullable<AssistanceItem['lead']> => ({
+  status: lead.status,
+  ...(lead.User && nameById.has(lead.User) ? { user: { id: lead.User, name: nameById.get(lead.User) as string } } : {}),
+  ...(lead.followUpOn ? { followUpOn: lead.followUpOn } : {}),
+  ...(lead.notes ? { notes: lead.notes } : {}),
+  ...(lead.proposalCents !== undefined ? { proposalCents: lead.proposalCents } : {}),
+  ...(lead.specialty ? { specialty: lead.specialty } : {}),
+  ...(lead.stage ? { stage: lead.stage } : {}),
+  ...(lead.client ? { client: lead.client } : {}),
+  ...(lead.Case ? { caseId: lead.Case } : {}),
+});
+
+// The name keys of the office's active experts: a process naming one of them may be an impediment.
+const officeExpertKeys = (members: { name: string; active: boolean; practice: string }[]): Set<string> =>
+  new Set(
+    members
+      .filter(({ active, practice }) => active && EXPERT_PRACTICES.includes(practice))
+      .flatMap(({ name }) => personNameKeys(name)),
+  );
+
 // For a technical assistant: the processes with an open stage in the divisions of the areas (the person's, or the
 // whole office's), without the ones where an expert of the office is the court's expert.
 export const listAssistance = async (
@@ -211,7 +236,7 @@ export const listAssistance = async (
       keys: personNameKeys(name),
       registration: professionalRegistration ?? '',
     }));
-  const expertKeys = new Set(experts.flatMap(({ keys }) => keys));
+  const expertKeys = officeExpertKeys(members);
   const divisionIds = divisions.map(({ id }) => id);
   // A process where an expert of the office is named with the same registration is the office's own nomination.
   const registered = experts.filter(({ registration }) => registration);
@@ -244,10 +269,6 @@ export const listAssistance = async (
     limit: query.limit,
   });
 
-  const workedWith = await partyService.countCasesByLawyerOab(
-    tenantId,
-    items.flatMap(({ lawyers }) => lawyers.map(lawyerOab)).filter(Boolean),
-  );
   const divisionById = new Map(divisions.map((division) => [division.id, division]));
   // The distance to the nearest center of a radius area holding the division's municipality; none outside every radius.
   const radiusAreas = areas.flatMap((area) =>
@@ -273,7 +294,6 @@ export const listAssistance = async (
     const distance = place && distanceTo(ibgeCode, place);
     const stage = doc.stages.find(({ closesOn, cancelled }) => closesOn === doc.openUntil && !cancelled);
     if (!stage) return [];
-    const lead = doc.lead;
     const item: AssistanceItem = {
       processNumber: doc.processNumber,
       court: doc.court,
@@ -288,37 +308,13 @@ export const listAssistance = async (
       },
       stage: { stage: stage.stage, day: stage.day, closesOn: doc.openUntil },
       specialties: doc.specialties,
-      parties: doc.parties.map(({ name, side }) => ({ name, side })),
-      lawyers: doc.lawyers.map((lawyer) => ({
-        name: lawyer.name,
-        oab: lawyer.oab,
-        state: lawyer.state,
-        ...(lawyer.side ? { side: lawyer.side } : {}),
-        workedWith: workedWith[lawyerOab(lawyer)] ?? 0,
-      })),
       experts: doc.experts.map(({ name, registration, reserve }) => ({
         name,
         ...(registration ? { registration } : {}),
         reserve: Boolean(reserve),
       })),
       ...(doc.experts.some(({ keys }) => keys.some((key) => expertKeys.has(key))) ? { impediment: 'possible' } : {}),
-      ...(lead
-        ? {
-            lead: {
-              status: lead.status,
-              ...(lead.User && nameById.has(lead.User)
-                ? { user: { id: lead.User, name: nameById.get(lead.User) as string } }
-                : {}),
-              ...(lead.followUpOn ? { followUpOn: lead.followUpOn } : {}),
-              ...(lead.notes ? { notes: lead.notes } : {}),
-              ...(lead.proposalCents !== undefined ? { proposalCents: lead.proposalCents } : {}),
-              ...(lead.specialty ? { specialty: lead.specialty } : {}),
-              ...(lead.stage ? { stage: lead.stage } : {}),
-              ...(lead.client ? { client: lead.client } : {}),
-              ...(lead.Case ? { caseId: lead.Case } : {}),
-            },
-          }
-        : {}),
+      ...(doc.lead ? { lead: leadOfView(doc.lead, nameById) } : {}),
     };
     return [item];
   };
@@ -385,13 +381,9 @@ export const listExpert = async (tenantId: string, userId: string, query: ListEx
     limit: query.limit,
   });
 
-  const [impeded, divisions, workedWith] = await Promise.all([
+  const [impeded, divisions] = await Promise.all([
     caseService.technicalAssistanceNumbers(tenantId, [...new Set(items.map(({ processNumber }) => processNumber))]),
     courtDivisionService.listByIds([...new Set(items.flatMap(({ CourtDivision }) => CourtDivision ?? []))]),
-    partyService.countCasesByLawyerOab(
-      tenantId,
-      items.flatMap(({ lawyers }) => lawyers.map(lawyerOab)).filter(Boolean),
-    ),
   ]);
   const impededNumbers = new Set(impeded);
   const divisionById = new Map(divisions.map((division) => [division.id, division]));
@@ -423,16 +415,54 @@ export const listExpert = async (tenantId: string, userId: string, query: ListEx
           !sameRegistration(person.professionalRegistration, expert.registration),
       })),
       impediment: impededNumbers.has(doc.processNumber),
-      lawyers: doc.lawyers.map((lawyer) => ({
-        name: lawyer.name,
-        oab: lawyer.oab,
-        state: lawyer.state,
-        ...(lawyer.side ? { side: lawyer.side } : {}),
-        workedWith: workedWith[lawyerOab(lawyer)] ?? 0,
-      })),
     };
   };
   return { items: items.map(toItem), total };
+};
+
+const PROCESS_PUBLICATIONS = 20;
+
+// The details page of a process the reading knows: the open stage with the earliest deadline (none when every
+// deadline passed), the division when the organ is placed and the office's lead; else a 404.
+export const getProcess = async (tenantId: string, processNumber: string): Promise<ProcessDetail> => {
+  const process = await prospectingRepository.findProcess(processNumber);
+  if (!process) throw new CustomError('not_found', 404);
+  const [members, lead, divisions, publications, workedWith] = await Promise.all([
+    authService.listMemberPractices(tenantId),
+    prospectingRepository.findLead(tenantId, processNumber),
+    process.CourtDivision ? courtDivisionService.listByIds([process.CourtDivision]) : Promise.resolve([]),
+    prospectingRepository.listProcessPublications(processNumber, PROCESS_PUBLICATIONS),
+    partyService.countCasesByLawyerOab(tenantId, process.lawyers.map(lawyerOab).filter(Boolean)),
+  ]);
+  const today = dateInDisplayTz(new Date());
+  const open = process.stages
+    .filter(({ closesOn, cancelled }) => closesOn && closesOn >= today && !cancelled)
+    .sort((a, b) => (a.closesOn as string).localeCompare(b.closesOn as string))[0];
+  const division = divisions[0];
+  const expertKeys = officeExpertKeys(members);
+  return {
+    processNumber: process.processNumber,
+    court: process.court,
+    courtType: courtTypeOf(process.court),
+    ...(process.className ? { className: process.className } : {}),
+    orgName: process.orgName,
+    ...(division
+      ? { division: { id: division.id, name: division.name, city: division.city, state: division.state } }
+      : {}),
+    ...(open ? { stage: { stage: open.stage, day: open.day, closesOn: open.closesOn as string } } : {}),
+    stages: [...process.stages].sort((a, b) => b.day.localeCompare(a.day)),
+    specialties: lead?.specialty ? [lead.specialty] : process.specialties,
+    parties: process.parties,
+    lawyers: process.lawyers.map((lawyer) => ({ ...lawyer, workedWith: workedWith[lawyerOab(lawyer)] ?? 0 })),
+    experts: process.experts.map(({ name, registration, reserve }) => ({
+      name,
+      ...(registration ? { registration } : {}),
+      reserve,
+    })),
+    ...(process.experts.some(({ keys }) => keys.some((key) => expertKeys.has(key))) ? { impediment: 'possible' } : {}),
+    publications,
+    ...(lead ? { lead: leadOfView(lead, new Map(members.map(({ id, name }) => [id, name]))) } : {}),
+  };
 };
 
 const toLeadRecord = ({ User, Case, ...lead }: LeadDoc): LeadRecord => ({

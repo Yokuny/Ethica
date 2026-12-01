@@ -37,6 +37,7 @@ import { Route as PrivateCourtDivisionsIndexRouteImport } from './routes/_privat
 import { Route as PrivateAutomationIndexRouteImport } from './routes/_private/automation/index';
 import { Route as PrivateAgendaIndexRouteImport } from './routes/_private/agenda/index';
 import { Route as PrivateAccountIndexRouteImport } from './routes/_private/account/index';
+import { Route as PrivateProspectingDetailsIndexRouteImport } from './routes/_private/prospecting/details/index';
 import { Route as PrivateProspectingAreasIndexRouteImport } from './routes/_private/prospecting/areas/index';
 import { Route as PrivatePartiesDetailsIndexRouteImport } from './routes/_private/parties/details/index';
 import { Route as PrivateFinanceDetailsIndexRouteImport } from './routes/_private/finance/details/index';
@@ -199,6 +200,12 @@ const PrivateAccountIndexRoute = PrivateAccountIndexRouteImport.update({
   path: '/account/',
   getParentRoute: () => PrivateRouteRoute,
 } as any);
+const PrivateProspectingDetailsIndexRoute =
+  PrivateProspectingDetailsIndexRouteImport.update({
+    id: '/details/',
+    path: '/details/',
+    getParentRoute: () => PrivateProspectingRouteRoute,
+  } as any);
 const PrivateProspectingAreasIndexRoute =
   PrivateProspectingAreasIndexRouteImport.update({
     id: '/areas/',
@@ -365,6 +372,7 @@ export interface FileRoutesByFullPath {
   '/finance/details/': typeof PrivateFinanceDetailsIndexRoute;
   '/parties/details/': typeof PrivatePartiesDetailsIndexRoute;
   '/prospecting/areas/': typeof PrivateProspectingAreasIndexRoute;
+  '/prospecting/details/': typeof PrivateProspectingDetailsIndexRoute;
   '/users/add/': typeof PrivateAdminUsersAddIndexRoute;
   '/expert-reports/templates/details/': typeof PrivateExpertReportsTemplatesDetailsIndexRoute;
   '/field/inspections/details/': typeof PrivateFieldInspectionsDetailsIndexRoute;
@@ -412,6 +420,7 @@ export interface FileRoutesByTo {
   '/finance/details': typeof PrivateFinanceDetailsIndexRoute;
   '/parties/details': typeof PrivatePartiesDetailsIndexRoute;
   '/prospecting/areas': typeof PrivateProspectingAreasIndexRoute;
+  '/prospecting/details': typeof PrivateProspectingDetailsIndexRoute;
   '/users/add': typeof PrivateAdminUsersAddIndexRoute;
   '/expert-reports/templates/details': typeof PrivateExpertReportsTemplatesDetailsIndexRoute;
   '/field/inspections/details': typeof PrivateFieldInspectionsDetailsIndexRoute;
@@ -464,6 +473,7 @@ export interface FileRoutesById {
   '/_private/finance/details/': typeof PrivateFinanceDetailsIndexRoute;
   '/_private/parties/details/': typeof PrivatePartiesDetailsIndexRoute;
   '/_private/prospecting/areas/': typeof PrivateProspectingAreasIndexRoute;
+  '/_private/prospecting/details/': typeof PrivateProspectingDetailsIndexRoute;
   '/_private/_admin/users/add/': typeof PrivateAdminUsersAddIndexRoute;
   '/_private/expert-reports/templates/details/': typeof PrivateExpertReportsTemplatesDetailsIndexRoute;
   '/_private/field/inspections/details/': typeof PrivateFieldInspectionsDetailsIndexRoute;
@@ -514,6 +524,7 @@ export interface FileRouteTypes {
     | '/finance/details/'
     | '/parties/details/'
     | '/prospecting/areas/'
+    | '/prospecting/details/'
     | '/users/add/'
     | '/expert-reports/templates/details/'
     | '/field/inspections/details/'
@@ -561,6 +572,7 @@ export interface FileRouteTypes {
     | '/finance/details'
     | '/parties/details'
     | '/prospecting/areas'
+    | '/prospecting/details'
     | '/users/add'
     | '/expert-reports/templates/details'
     | '/field/inspections/details'
@@ -612,6 +624,7 @@ export interface FileRouteTypes {
     | '/_private/finance/details/'
     | '/_private/parties/details/'
     | '/_private/prospecting/areas/'
+    | '/_private/prospecting/details/'
     | '/_private/_admin/users/add/'
     | '/_private/expert-reports/templates/details/'
     | '/_private/field/inspections/details/'
@@ -821,6 +834,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateAccountIndexRouteImport;
       parentRoute: typeof PrivateRouteRoute;
     };
+    '/_private/prospecting/details/': {
+      id: '/_private/prospecting/details/';
+      path: '/details';
+      fullPath: '/prospecting/details/';
+      preLoaderRoute: typeof PrivateProspectingDetailsIndexRouteImport;
+      parentRoute: typeof PrivateProspectingRouteRoute;
+    };
     '/_private/prospecting/areas/': {
       id: '/_private/prospecting/areas/';
       path: '/areas';
@@ -991,12 +1011,14 @@ const PrivateAdminRouteRouteWithChildren =
 interface PrivateProspectingRouteRouteChildren {
   PrivateProspectingIndexRoute: typeof PrivateProspectingIndexRoute;
   PrivateProspectingAreasIndexRoute: typeof PrivateProspectingAreasIndexRoute;
+  PrivateProspectingDetailsIndexRoute: typeof PrivateProspectingDetailsIndexRoute;
 }
 
 const PrivateProspectingRouteRouteChildren: PrivateProspectingRouteRouteChildren =
   {
     PrivateProspectingIndexRoute: PrivateProspectingIndexRoute,
     PrivateProspectingAreasIndexRoute: PrivateProspectingAreasIndexRoute,
+    PrivateProspectingDetailsIndexRoute: PrivateProspectingDetailsIndexRoute,
   };
 
 const PrivateProspectingRouteRouteWithChildren =

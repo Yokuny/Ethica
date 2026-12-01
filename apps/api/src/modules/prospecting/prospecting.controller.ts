@@ -57,6 +57,10 @@ export const listExpert = async (req: Request, res: Response): Promise<void> => 
 
 const processNumberOf = (req: Request): string => req.params.processNumber as string;
 
+export const getProcess = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await prospectingService.getProcess(tenantOf(req), processNumberOf(req)) }));
+};
+
 export const updateLead = async (req: Request, res: Response): Promise<void> => {
   res.json(respObj({ data: await prospectingService.updateLead(tenantOf(req), processNumberOf(req), req.body) }));
 };

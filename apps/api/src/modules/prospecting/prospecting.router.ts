@@ -76,6 +76,13 @@ export const createProspectingRouter = (deps: ProspectingRouterDeps): Router => 
     validBody(linkOrganSchema),
     prospectingController.linkOrgan,
   );
+  router.get(
+    '/leads/:processNumber',
+    ...guard,
+    can('prospecting', 'view'),
+    byProcess,
+    prospectingController.getProcess,
+  );
   router.put(
     '/leads/:processNumber',
     ...guard,

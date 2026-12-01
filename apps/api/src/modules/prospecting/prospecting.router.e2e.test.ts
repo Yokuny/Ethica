@@ -412,6 +412,7 @@ describe('prospecção: lista para assistente técnico', () => {
     await Promise.all([
       ProspectArea.deleteMany({}),
       ProspectProcess.deleteMany({}),
+      DjenPublication.deleteMany({}),
       CourtDivision.deleteMany({}),
       Lead.deleteMany({}),
       Party.deleteMany({}),
@@ -547,6 +548,13 @@ describe('prospecção: lista para assistente técnico', () => {
       division: { id: near.id, name: '1ª Vara Cível de Guarulhos', city: 'Guarulhos', state: 'SP' },
       stage: { stage: 'nomination', closesOn: day(10) },
       specialties: ['medical'],
+      experts: [],
+    });
+    // The parties and lawyers are on the details page, with the office's services in common (not another office's).
+    expect(third.parties).toBeUndefined();
+    expect(third.lawyers).toBeUndefined();
+    const details = await assistant.as(request(app).get(`/prospecting/leads/${p1.processNumber}`)).expect(200);
+    expect(details.body.data).toMatchObject({
       parties: [
         { name: 'João', side: 'plaintiff' },
         { name: 'Empresa', side: 'defendant' },
@@ -555,7 +563,6 @@ describe('prospecção: lista para assistente técnico', () => {
         { name: 'Dr. Fulano', oab: '123.456', state: 'SP', side: 'plaintiff', workedWith: 2 },
         { name: 'Dra. Sem OAB', oab: '', state: 'SP', side: 'defendant', workedWith: 0 },
       ],
-      experts: [],
     });
     expect(third.lead).toBeUndefined();
     expect(third.impediment).toBeUndefined();
@@ -902,6 +909,76 @@ describe('prospecção: funil da oportunidade', () => {
     await operator.as(request(app).get(`${lead(processNumber)}/prefill`)).expect(403);
   });
 
+  it('abre o processo com a oportunidade, sem vara e sem etapa aberta; desconhecido é 404, sem o pacote 403', async () => {
+    const owner = await seedSession(['operator'], undefined, undefined, { name: 'Ana Souza' });
+    const division = await CourtDivision.create({
+      courtType: 'civil',
+      name: '3ª Vara Cível de São Paulo',
+      court: 'TJSP',
+      state: 'SP',
+      city: 'São Paulo',
+      ibgeCode: SAO_PAULO,
+    });
+    const { processNumber } = await prospectProcess(division._id, [{ closesOn: day(9) }, { closesOn: day(4) }], {
+      className: 'Procedimento Comum Cível',
+      parties: [{ name: 'Maria', side: 'plaintiff' }],
+      lawyers: [{ name: 'Dr. Lima', oab: '123456', state: 'SP', side: 'defendant' }],
+      experts: [{ name: 'Ana Souza', reserve: false, keys: personNameKeys('Ana Souza') }],
+    });
+    await DjenPublication.create({
+      djenId: 9001,
+      court: 'TJSP',
+      orgId: 1,
+      orgName: 'Vara',
+      processNumber,
+      day: day(-1),
+      kind: 'Intimação',
+      text: 'Nomeio como perita Ana Souza',
+      link: 'https://exemplo/1',
+    });
+    await Lead.create({
+      Tenant: owner.tenant,
+      processNumber,
+      status: 'contacted',
+      User: owner.user._id,
+      notes: 'ligar',
+    });
+
+    const { body } = await owner.as(request(app).get(lead(processNumber))).expect(200);
+    expect(body.data).toMatchObject({
+      processNumber,
+      court: 'TJSP',
+      courtType: 'civil',
+      className: 'Procedimento Comum Cível',
+      orgName: 'Vara',
+      division: { name: '3ª Vara Cível de São Paulo', city: 'São Paulo', state: 'SP' },
+      stage: { stage: 'nomination', closesOn: day(4) },
+      specialties: ['medical'],
+      parties: [{ name: 'Maria', side: 'plaintiff' }],
+      lawyers: [{ name: 'Dr. Lima', oab: '123456', state: 'SP', side: 'defendant', workedWith: 0 }],
+      experts: [{ name: 'Ana Souza', reserve: false }],
+      impediment: 'possible',
+      publications: [
+        { day: day(-1), link: 'https://exemplo/1', text: 'Nomeio como perita Ana Souza', cancelled: false },
+      ],
+      lead: { status: 'contacted', notes: 'ligar', user: { id: owner.user.id, name: 'Ana Souza' } },
+    });
+    expect(body.data.stages).toHaveLength(2);
+
+    // Reached from the expert tab: an organ not yet placed and every deadline passed.
+    const { processNumber: closed } = await prospectProcess(division._id, [{ closesOn: day(-3) }]);
+    await ProspectProcess.updateOne({ processNumber: closed }, { $unset: { CourtDivision: 1 } });
+    const other = await owner.as(request(app).get(lead(closed))).expect(200);
+    expect(other.body.data.division).toBeUndefined();
+    expect(other.body.data.stage).toBeUndefined();
+    expect(other.body.data.lead).toBeUndefined();
+    expect(other.body.data.publications).toEqual([]);
+
+    await owner.as(request(app).get(lead('0009999-00.2026.8.26.0001'))).expect(404);
+    await Tenant.updateOne({ _id: owner.tenant }, { prospectingUntil: new Date(Date.now() - 1000) });
+    await owner.as(request(app).get(lead(processNumber))).expect(403);
+  });
+
   it('preenche o serviço de assistência técnica dentro dos limites do cadastro', async () => {
     const owner = await seedSession(['admin']);
     const longName = `${'Vara Cível '.repeat(14)}de Campinas`; // 165 characters
@@ -1096,11 +1173,8 @@ describe('prospecção: lista para perito', () => {
       division: { id: division.id, name: '1ª Vara Cível de Guarulhos', city: 'Guarulhos', state: 'SP' },
       matches: [{ userId: me.user.id, name: 'José Antônio da Silva', role: 'nominated', possibleHomonym: false }],
       impediment: true,
-      lawyers: [
-        { name: 'Dr. Fulano', oab: '111.222', state: 'SP', side: 'plaintiff', workedWith: 1 },
-        { name: 'Dra. Nova', oab: '999', state: 'SP', workedWith: 0 },
-      ],
     });
+    expect(first.lawyers).toBeUndefined();
     expect(first.excerpt.length).toBeLessThanOrEqual(400);
     expect(first.excerpt).toContain('JOSE   SILVA');
     expect(second).toMatchObject({

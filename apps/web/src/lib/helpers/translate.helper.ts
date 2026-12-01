@@ -1599,6 +1599,11 @@ const translations: Record<string, string> = {
   seen: 'Vi',
   open_publication: 'Abrir publicação',
   register_service: 'Cadastrar serviço',
+  publications: 'Publicações',
+  stages: 'Etapas',
+  experts: 'Peritos',
+  edit_lead: 'Editar oportunidade',
+  web_search: 'Pesquisar',
   no_publications_with_name: 'Nenhuma publicação com o seu nome',
   no_publications_with_office_names: 'Nenhuma publicação com o nome dos peritos do escritório',
   no_publications_with_name_description:

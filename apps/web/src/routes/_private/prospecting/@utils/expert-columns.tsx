@@ -3,7 +3,6 @@ import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import type { ColumnDef } from '@tanstack/react-table';
 import { Check, FileText } from 'lucide-react';
 import { TableIdentity, TableRowAction, TableRowActions, TableStack, TableStatus } from '@/components/data-table.js';
-import { sideLabel } from '@/components/party-labels.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { ExpertItem } from '@/query/prospecting.js';
@@ -16,29 +15,6 @@ export type ExpertRowActions = {
   // Without `expert_cases:create` there is no "Cadastrar serviço".
   onRegister?: (item: ExpertItem) => void;
 };
-
-function LawyersCell({ item }: { item: ExpertItem }) {
-  if (!item.lawyers.length) return <TableStack tone="muted">—</TableStack>;
-  return (
-    <div className="flex min-w-56 max-w-72 flex-col gap-3">
-      {item.lawyers.map((lawyer) => (
-        <div key={`${lawyer.name}-${lawyer.state}-${lawyer.oab}`} className="flex flex-col gap-1">
-          <ItemTitle className="block font-normal text-pretty">{lawyer.name}</ItemTitle>
-          <ItemDescription className="text-xs line-clamp-none">
-            {[lawyer.oab && `OAB/${lawyer.state} ${lawyer.oab}`, lawyer.side && sideLabel(lawyer.side, item.courtType)]
-              .filter(Boolean)
-              .join(' · ')}
-          </ItemDescription>
-          {lawyer.workedWith > 0 && (
-            <ItemDescription className="text-xs line-clamp-none">
-              {`${t('worked_together_before')} (${lawyer.workedWith})`}
-            </ItemDescription>
-          )}
-        </div>
-      ))}
-    </div>
-  );
-}
 
 // Columns of the "Para perito" list (newest publication first, the server's order). The row actions come from the
 // table's `meta`: the cells are kept between renders, so a closure here would keep the first "Vi".
@@ -93,7 +69,6 @@ export const expertColumns: ColumnDef<ExpertItem, unknown>[] = [
       </ItemDescription>
     ),
   },
-  { id: 'lawyers', header: t('lawyers'), cell: ({ row }) => <LawyersCell item={row.original} /> },
   {
     id: 'actions',
     header: () => <span className="sr-only">{t('actions')}</span>,
@@ -101,8 +76,11 @@ export const expertColumns: ColumnDef<ExpertItem, unknown>[] = [
       const { isSeen, toggleSeen, onRegister } = table.options.meta as ExpertRowActions;
       const item = row.original;
       const seen = isSeen(item.id);
+      // The row opens the process; the buttons here act without opening it.
       return (
-        <div className="flex items-center justify-end gap-1">
+        // biome-ignore lint/a11y/noStaticElementInteractions: only stops the row's click, the controls inside are buttons.
+        // biome-ignore lint/a11y/useKeyWithClickEvents: same.
+        <div className="flex items-center justify-end gap-1" onClick={(event) => event.stopPropagation()}>
           <Button
             type="button"
             size="sm"
@@ -116,10 +94,7 @@ export const expertColumns: ColumnDef<ExpertItem, unknown>[] = [
           {(item.link || onRegister) && (
             <TableRowActions label={t('actions')}>
               {item.link && (
-                <TableRowAction
-                  // biome-ignore lint/a11y/useAnchorContent: the text comes from the menu item's children.
-                  render={<a href={item.link} target="_blank" rel="noopener noreferrer" />}
-                >
+                <TableRowAction render={<a href={item.link} target="_blank" rel="noopener noreferrer" />}>
                   {t('open_publication')}
                 </TableRowAction>
               )}

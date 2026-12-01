@@ -5,18 +5,19 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { t } from '@/lib/helpers/translate.helper.js';
-import { type AssistanceItem, discardLeadMutation, updateLeadMutation } from '@/query/prospecting.js';
+import { discardLeadMutation, type ProcessDetail, updateLeadMutation } from '@/query/prospecting.js';
 
 type OpenStatus = (typeof OPEN_LEAD_STATUSES)[number];
 const isOpen = (status: string): status is OpenStatus => (OPEN_LEAD_STATUSES as readonly string[]).includes(status);
 
 // The funnel of one process. A closed lead only takes notes; a discarded one reopens with the status chosen
 // (the API refuses a discarded lead without an open status). A field left empty is sent as `null`, which clears it.
-export function useLeadForm(item: AssistanceItem, onDone: () => void) {
+// Saving stays on the page; discarding calls `onDiscarded` (the process leaves the list).
+export function useLeadForm(process: ProcessDetail, onDiscarded: () => void) {
   const queryClient = useQueryClient();
   const update = useMutation(updateLeadMutation(queryClient));
   const discard = useMutation(discardLeadMutation(queryClient));
-  const lead = item.lead;
+  const lead = process.lead;
   const closed = lead?.status === 'closed';
   const form = useForm<UpdateLead>({
     resolver: zodResolver(updateLeadSchema),
@@ -48,12 +49,9 @@ export function useLeadForm(item: AssistanceItem, onDone: () => void) {
           stage: values.stage ?? null,
         };
     update.mutate(
-      { processNumber: item.processNumber, data },
+      { processNumber: process.processNumber, data },
       {
-        onSuccess: () => {
-          toast.success(t('saved_successfully'));
-          onDone();
-        },
+        onSuccess: () => toast.success(t('saved_successfully')),
         onError: (error) => setErrorMessage(error.message),
       },
     );
@@ -62,7 +60,10 @@ export function useLeadForm(item: AssistanceItem, onDone: () => void) {
   function onDiscard() {
     if (isPending) return;
     setErrorMessage(null);
-    discard.mutate(item.processNumber, { onSuccess: onDone, onError: (error) => setErrorMessage(error.message) });
+    discard.mutate(process.processNumber, {
+      onSuccess: onDiscarded,
+      onError: (error) => setErrorMessage(error.message),
+    });
   }
 
   return { form, onSubmit: form.handleSubmit(onSubmit), onDiscard, isPending, errorMessage, closed };
