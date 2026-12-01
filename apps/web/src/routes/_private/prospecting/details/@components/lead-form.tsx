@@ -3,7 +3,7 @@ import { Button } from '@ethica/ui/components/button';
 import { Form } from '@ethica/ui/components/form';
 import { ItemDescription } from '@ethica/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
-import { useNavigate } from '@tanstack/react-router';
+import { useCanGoBack, useNavigate, useRouter } from '@tanstack/react-router';
 import { useState } from 'react';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { DateField, MoneyField, SelectField, TextareaField } from '@/components/form-fields.js';
@@ -27,11 +27,14 @@ export type LeadPermissions = { close: boolean; delete: boolean };
 
 // The funnel of the process under its reading (AD-312, AD-330): situação, responsável, proposta, retorno,
 // especialidade, etapa e anotações, saved by the "Salvar" of the page header and footer. "Descartar" with `delete`
-// goes back to the list; "Fechar" asks the client's side and opens the service registration.
+// goes back to the list as it was (tab and filters), or to the list when the page was opened directly; "Fechar"
+// asks the client's side and opens the service registration.
 export function LeadForm({ process, can }: { process: ProcessDetail; can: LeadPermissions }) {
   const navigate = useNavigate();
+  const router = useRouter();
+  const canGoBack = useCanGoBack();
   const { form, onSubmit, onDiscard, isPending, errorMessage, closed } = useLeadForm(process, () =>
-    navigate({ to: '/prospecting' }),
+    canGoBack ? router.history.back() : navigate({ to: '/prospecting' }),
   );
   const users = useQuery(activeUsersQuery);
   const [closing, setClosing] = useState(false);

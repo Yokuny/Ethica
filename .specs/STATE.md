@@ -2154,7 +2154,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 ### AD-330
 - **Decision**: Cada processo da Prospecção tem a página `/prospecting/details?processNumber=`, aberta pela linha das duas listas, no lugar do diálogo do funil. Ela traz a leitura do processo (tribunal, vara ou órgão, etapa aberta e prazo, especialidade, responsável) e, em blocos recolhíveis, partes, advogados (OAB, lado, atalhos de busca e "já trabalhamos juntos"), peritos, etapas e até 20 publicações; embaixo, para quem tem `prospecting.update`, o formulário da oportunidade sempre aberto, salvo pelo Salvar do cabeçalho e do rodapé, com Descartar (volta à lista) e Fechar. A API ganha `GET /prospecting/leads/:processNumber` (`prospecting.view`, pacote exigido), em que vara e etapa aberta são opcionais. As listas perdem as colunas Partes e Advogados e deixam de mandar partes e advogados e de contar os serviços em comum. Estende ao funil da Prospecção a edição na página de detalhe que a AD-312 deu ao lançamento.
 - **Reason**: pedido do usuário (2026-12-01): as colunas de partes e advogados deixavam a lista larga e confusa, e o padrão do lançamento (ler e editar na mesma página) se lê melhor que um diálogo.
-- **Trade-off**: abrir um processo troca de página em vez de abrir por cima da lista; a lista volta pelo breadcrumb ou pelo voltar do navegador, com os filtros na URL.
+- **Trade-off**: abrir um processo troca de página em vez de abrir por cima da lista. O voltar do navegador e o Descartar devolvem a lista como estava (aba e filtros, pelo histórico); o breadcrumb volta à lista sem os filtros.
 - **Scope**: `apps/api/src/modules/prospecting/`, `apps/web/src/query/prospecting.ts`, `apps/web/src/routes/_private/prospecting/`.
 - **Date**: 2026-12-01
 - **Status**: active

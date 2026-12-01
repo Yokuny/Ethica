@@ -14,13 +14,15 @@ const api = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn(), put: vi.fn(), del: 
 vi.mock('@/lib/api/client.api.js', () => ({ ...api }));
 
 const PROCESS_NUMBER = '0001234-56.2025.5.15.0001';
-const router = vi.hoisted(() => ({ navigate: vi.fn() }));
+const router = vi.hoisted(() => ({ navigate: vi.fn(), back: vi.fn(), canGoBack: false }));
 vi.mock('@tanstack/react-router', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@tanstack/react-router')>();
   return {
     ...actual,
     useSearch: () => ({ processNumber: '0001234-56.2025.5.15.0001' }),
     useNavigate: () => router.navigate,
+    useRouter: () => ({ history: { back: router.back } }),
+    useCanGoBack: () => router.canGoBack,
     useLocation: () => ({ pathname: '/prospecting/details' }),
     useMatches: () => [],
     Link: ({ to, children }: { to: string; children?: ReactNode }) => <a href={to}>{children}</a>,
@@ -137,7 +139,7 @@ describe('ProspectingDetailsPage', () => {
     expect(api.put.mock.calls[0]?.[1]).toMatchObject({ userId: null, status: 'analyzing' });
   });
 
-  it('Fechar também exige poder cadastrar serviço; Descartar volta para a lista', async () => {
+  it('Fechar também exige poder cadastrar serviço; Descartar abre a lista quando a página foi aberta direto', async () => {
     api.post.mockResolvedValue({ success: true, data: {} });
     renderPage(['view', 'update', 'create', 'delete'], ['view']);
     await screen.findByText(PROCESS_NUMBER);
@@ -145,6 +147,17 @@ describe('ProspectingDetailsPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Descartar' }));
     await waitFor(() => expect(router.navigate).toHaveBeenCalledWith({ to: '/prospecting' }));
     expect(api.post).toHaveBeenCalledWith(`/prospecting/leads/${encodeURIComponent(PROCESS_NUMBER)}/discard`);
+  });
+
+  it('Descartar volta à lista como estava (aba e filtros) quando veio dela', async () => {
+    api.post.mockResolvedValue({ success: true, data: {} });
+    router.canGoBack = true;
+    renderPage(['view', 'update', 'delete']);
+    await screen.findByText(PROCESS_NUMBER);
+    fireEvent.click(screen.getByRole('button', { name: 'Descartar' }));
+    await waitFor(() => expect(router.back).toHaveBeenCalled());
+    expect(router.navigate).not.toHaveBeenCalled();
+    router.canGoBack = false;
   });
 
   it('com create, Fechar pergunta o lado e abre o cadastro do serviço', async () => {

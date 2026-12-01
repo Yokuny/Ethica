@@ -144,5 +144,7 @@ describe('ExpertList', () => {
         },
       }),
     );
+    // The menu sits in the row: choosing an item does not also open the process page.
+    expect(router.navigate).toHaveBeenCalledTimes(1);
   });
 });
