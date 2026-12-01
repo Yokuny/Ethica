@@ -43,14 +43,14 @@ function InviteRow({ invite }: { invite: PendingInvite }) {
           {t('resend')}
         </Button>
         <Button type="button" size="sm" variant="outline" onClick={() => setCanceling(true)}>
-          {t('cancel')}
+          {t('cancel_invite')}
         </Button>
       </div>
       {canceling && (
         <ConfirmDialog
           title={t('cancel_invite_question')}
           description={`${invite.email} — ${t('cancel_invite_description')}`}
-          confirmLabel={t('cancel')}
+          confirmLabel={t('cancel_invite')}
           pending={cancel.isPending}
           errorMessage={cancel.error?.message}
           onConfirm={() => cancel.mutate(invite.id)}

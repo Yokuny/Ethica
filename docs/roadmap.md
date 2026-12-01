@@ -105,7 +105,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Código que ficou para trás — agente
 
-- [ ] Conferir /users no navegador: menu do membro, diálogo Editar, confirmações e Convites pendentes (o login local exige passkey) — `gestao-membros`
 - [ ] `case:deleted` sem assinante em `automation` (o `CaseCourtSync` do serviço excluído fica no banco, sem efeito porque o worker lista a partir dos serviços) e em `prospecting` (a oportunidade fechada guarda o `caseId` do serviço excluído) — `automacao-datajud`, `prospeccao-djen`
 - [ ] Avaliar com a perita trocar a chamada direta de "Registrar a entrega" do laudo (`fileDelivery` em `apps/api/src/modules/documents/report.service.ts`) por um evento `report:delivered`: a resposta não usa o resultado, mas a falha passaria a ficar só no log e a fase pode aparecer atrasada — `laudos`
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker`, o cadastro de serviço e os da Prospecção); sozinhos passam — `gestao-membros`
@@ -140,6 +139,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-12-01 — Conferido no navegador local com S3 (RustFS): editar, desativar, reativar e excluir membro (sessões, passkeys, áreas e oportunidades apagadas), convites pendentes, e excluir serviço removendo do bucket o anexo, o PDF do laudo e a foto do rascunho, com a cota de volta a zero — `gestao-membros`, `laudos`
 
 - [x] 2026-12-01 — Gestão de membros: editar, desativar (encerra sessões, passkeys e push), reativar, excluir (com `user:deleted` na prospecção) e convites pendentes (AD-333) — `gestao-membros`, `acesso-aparelho`
 

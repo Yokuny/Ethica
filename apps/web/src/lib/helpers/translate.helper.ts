@@ -623,7 +623,7 @@ const translations: Record<string, string> = {
   invalid_image: 'Não foi possível usar esta imagem. Escolha outra.',
   invalid_link: 'Link inválido.',
   invalid_session: 'Sessão inválida.',
-  invitation_sent: 'Convite enviado. A pessoa poderá definir a senha pelo link recebido por e-mail.',
+  invitation_sent: 'Convite enviado. A pessoa entra pelo link recebido por e-mail.',
   invite_email_failed: 'Convite criado, mas o envio do e-mail falhou.',
   invite_people_to_start: 'Envie um convite para adicionar uma pessoa à equipe.',
   invite_person: 'Convidar pessoa',
@@ -1811,6 +1811,7 @@ const translations: Record<string, string> = {
   delete_person_question: 'Excluir esta pessoa?',
   delete_person_description:
     'Não dá para desfazer. O acesso termina, o e-mail fica livre para um convite novo e as oportunidades e áreas de prospecção dela são apagadas.',
+  cancel_invite: 'Cancelar convite',
   cancel_invite_question: 'Cancelar o convite?',
   cancel_invite_description: 'O link enviado deixa de valer.',
 };

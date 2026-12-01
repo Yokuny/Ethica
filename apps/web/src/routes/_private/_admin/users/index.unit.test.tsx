@@ -143,6 +143,6 @@ describe('UsersPage', () => {
     expect(await screen.findByText('Convites pendentes')).toBeVisible();
     expect(screen.getByText('nova@empresa.com')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Reenviar' })).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Cancelar' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Cancelar convite' })).toBeVisible();
   });
 });

@@ -4,20 +4,71 @@
     {
       "name": "api",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "api", "run", "dev"],
+      "runtimeArgs": [
+        "--filter",
+        "api",
+        "run",
+        "dev"
+      ],
       "port": 18080
     },
     {
       "name": "web",
       "runtimeExecutable": "pnpm",
-      "runtimeArgs": ["--filter", "web", "run", "dev"],
+      "runtimeArgs": [
+        "--filter",
+        "web",
+        "run",
+        "dev"
+      ],
       "port": 15173
     },
     {
       "name": "worker",
       "runtimeExecutable": "env",
-      "runtimeArgs": ["APP_URL=http://localhost:15173", "pnpm", "--filter", "worker", "run", "dev"],
+      "runtimeArgs": [
+        "APP_URL=http://localhost:15173",
+        "pnpm",
+        "--filter",
+        "worker",
+        "run",
+        "dev"
+      ],
       "port": 18090
+    },
+    {
+      "name": "api-s3",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "API_PORT=18081",
+        "CORS_ORIGIN=http://localhost:15174",
+        "S3_ENDPOINT=http://localhost:19000",
+        "S3_REGION=us-east-1",
+        "S3_BUCKET=ethica",
+        "S3_ACCESS_KEY_ID=ethica",
+        "S3_SECRET_ACCESS_KEY=ethica-dev-secret",
+        "pnpm",
+        "--filter",
+        "api",
+        "run",
+        "dev"
+      ],
+      "port": 18081
+    },
+    {
+      "name": "web-s3",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "VITE_API_URL=http://localhost:18081",
+        "pnpm",
+        "--filter",
+        "web",
+        "exec",
+        "vite",
+        "--port",
+        "15174"
+      ],
+      "port": 15174
     }
   ]
 }

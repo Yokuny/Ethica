@@ -41,10 +41,11 @@ Trocar o perfil ou tirar o acesso de um membro só se fazia direto no banco. A A
 
 ## Pendências
 
-- [ ] Conferência visual de /users no navegador (o login local exige passkey).
+- Nenhuma.
 
 ## Histórico
 
+- 2026-12-01 — Conferido no navegador local (API e web próprias em 18081/15174 com o S3 local, configurações `api-s3` e `web-s3` em `.claude/launch.json`): editar troca o preset e grava, desativar apaga sessões e passkeys, reativar mantém perfil e matriz, excluir apaga pessoa, sessão, passkey, área e oportunidades, diário com rótulo. O botão de cancelar convite vira "Cancelar convite" (a confirmação tinha dois "Cancelar") e o aviso de convite enviado deixa de falar em senha.
 - 2026-12-01 — A regra do admin segue a AD-148 (ninguém mexe em si mesmo), não a do `design.md`: outro admin pode ser desativado e excluído, só não editado; o menu some apenas do próprio cartão. Reenviar mostra o aviso quando o e-mail falha. O texto de Desativar avisa que os aparelhos saem do sistema.
 - 2026-12-01 — Gestão de membros feita (AD-333): editar nome, perfil e matriz, desativar, reativar, excluir de vez com `user:deleted` apagando oportunidades e áreas da prospecção, e convites pendentes com Reenviar e Cancelar. Diverge da spec em dois pontos, pelas respostas do usuário (`context.md`): a exclusão existe, e trocar o perfil não pergunta, põe o preset na matriz do diálogo. `PATCH /auth/users/:id/permissions` e `permissions-dialog.tsx` saíram.
 - 2026-11-01 — Spec criada (`.specs/features/gestao-membros/spec.md`).
