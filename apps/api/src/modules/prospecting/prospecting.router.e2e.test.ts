@@ -548,11 +548,11 @@ describe('prospecção: lista para assistente técnico', () => {
       division: { id: near.id, name: '1ª Vara Cível de Guarulhos', city: 'Guarulhos', state: 'SP' },
       stage: { stage: 'nomination', closesOn: day(10) },
       specialties: ['medical'],
-      experts: [],
     });
-    // The parties and lawyers are on the details page, with the office's services in common (not another office's).
+    // The parties, lawyers and experts are on the details page, with the office's services in common (not another office's).
     expect(third.parties).toBeUndefined();
     expect(third.lawyers).toBeUndefined();
+    expect(third.experts).toBeUndefined();
     const details = await assistant.as(request(app).get(`/prospecting/leads/${p1.processNumber}`)).expect(200);
     expect(details.body.data).toMatchObject({
       parties: [
@@ -568,11 +568,9 @@ describe('prospecção: lista para assistente técnico', () => {
     expect(third.impediment).toBeUndefined();
     expect(third.division.distanceKm).toBeGreaterThan(5);
     expect(third.division.distanceKm).toBeLessThan(30);
-    expect(fourth).toMatchObject({
-      impediment: 'possible',
-      stage: { stage: 'report_filed', closesOn: day(20) },
-      experts: [{ name: 'MARIA APARECIDA SOUZA', registration: '99999', reserve: false }],
-    });
+    expect(fourth).toMatchObject({ impediment: 'possible', stage: { stage: 'report_filed', closesOn: day(20) } });
+    const named = await assistant.as(request(app).get(`/prospecting/leads/${fourth.processNumber}`)).expect(200);
+    expect(named.body.data.experts).toEqual([{ name: 'MARIA APARECIDA SOUZA', registration: '99999', reserve: false }]);
 
     const hidden = await assistant.as(request(app).get('/prospecting/assistance?hideUnconfirmed=true')).expect(200);
     expect(hidden.body.data.total).toBe(3);

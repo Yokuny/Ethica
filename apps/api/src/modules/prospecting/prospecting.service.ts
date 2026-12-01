@@ -308,11 +308,6 @@ export const listAssistance = async (
       },
       stage: { stage: stage.stage, day: stage.day, closesOn: doc.openUntil },
       specialties: doc.specialties,
-      experts: doc.experts.map(({ name, registration, reserve }) => ({
-        name,
-        ...(registration ? { registration } : {}),
-        reserve: Boolean(reserve),
-      })),
       ...(doc.experts.some(({ keys }) => keys.some((key) => expertKeys.has(key))) ? { impediment: 'possible' } : {}),
       ...(doc.lead ? { lead: leadOfView(doc.lead, nameById) } : {}),
     };

@@ -33,7 +33,6 @@ const ITEM: AssistanceItem = {
   division: { id: 'd1', name: '1ª Vara do Trabalho', city: 'Campinas', state: 'SP', distanceKm: 92 },
   stage: { stage: 'examination_ordered', day: '2026-11-25', closesOn: '2026-12-10' },
   specialties: [],
-  experts: [{ name: 'Carlos Perito', reserve: false }],
   impediment: 'possible',
   lead: { status: 'analyzing', user: { id: '6650a1b2c3d4e5f6a7b8c9d0', name: 'Bia' }, followUpOn: today },
 };
@@ -54,14 +53,14 @@ describe('AssistanceList', () => {
     vi.clearAllMocks();
   });
 
-  it('mostra as colunas e os selos; partes e advogados ficam no detalhe', async () => {
+  it('mostra as colunas e os selos; partes, advogados e peritos ficam no detalhe', async () => {
     renderList({ items: [ITEM], total: 1 });
     expect(await screen.findByText(ITEM.processNumber)).toBeInTheDocument();
     expect(api.get).toHaveBeenCalledWith('/prospecting/assistance?page=1&limit=20&scope=mine');
     for (const header of ['Etapa', 'Especialidade', 'Situação']) {
       expect(screen.getByRole('columnheader', { name: header })).toBeInTheDocument();
     }
-    for (const header of ['Partes', 'Advogados']) {
+    for (const header of ['Partes', 'Advogados', 'Perito judicial']) {
       expect(screen.queryByRole('columnheader', { name: header })).not.toBeInTheDocument();
     }
     expect(screen.getByText('Perícia determinada')).toBeInTheDocument();

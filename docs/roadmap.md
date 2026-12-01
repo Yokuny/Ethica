@@ -142,7 +142,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 - [x] 2026-12-01 — Contato da parte em seção aberta, sem o bloco recolhível — `grupo-recolhivel`
 
-- [x] 2026-12-01 — Prospecção: página do processo no lugar do diálogo do funil, com partes, advogados, peritos, etapas, publicações e o formulário da oportunidade; colunas Partes e Advogados fora das listas (AD-330) — `prospeccao-djen`
+- [x] 2026-12-01 — Prospecção: página do processo no lugar do diálogo do funil, com partes, advogados, peritos, etapas, publicações e o formulário da oportunidade; colunas Partes, Advogados e Perito judicial fora das listas (AD-330) — `prospeccao-djen`
 
 - [x] 2026-11-30 — Telas da Prospecção conferidas no navegador; classe do processo em maiúsculas corretas, nomes quebrando dentro da coluna e texto vazio próprio para os peritos do escritório — `prospeccao-djen`
 - [x] 2026-11-30 — Tela de planos conferida no navegador (desktop): comparação completa com o grupo "Módulos" e `/billing?upgrade=prospecting`; os cartões do upgrade ficavam deslocados à direita e agora ficam juntos no centro — `prospeccao-djen`

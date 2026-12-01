@@ -134,7 +134,6 @@ export type AssistanceItem = {
   stage: { stage: ProspectStage; day: string; closesOn: string };
   // The office's specialty of the lead, else the ones read; empty = "a confirmar".
   specialties: Specialty[];
-  experts: { name: string; registration?: string; reserve: boolean }[];
   // An expert of the office is named with this name but the registration does not confirm it.
   impediment?: 'possible';
   // The office's lead with what the funnel form edits.
@@ -249,5 +248,6 @@ export type ProcessDetail = Omit<AssistanceItem, 'division' | 'stage'> & {
   parties: { name: string; side: Side }[];
   // `workedWith`: services of the office with a lawyer of the same OAB.
   lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
+  experts: { name: string; registration?: string; reserve: boolean }[];
   publications: ProcessPublication[];
 };

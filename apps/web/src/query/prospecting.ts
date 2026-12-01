@@ -46,7 +46,6 @@ export type AssistanceItem = {
   stage: { stage: ProspectStage; day: string; closesOn: string };
   // Empty = "especialidade a confirmar".
   specialties: Specialty[];
-  experts: { name: string; registration?: string; reserve: boolean }[];
   impediment?: 'possible';
   lead?: LeadView;
 };
@@ -74,6 +73,7 @@ export type ProcessDetail = Omit<AssistanceItem, 'division' | 'stage'> & {
   parties: { name: string; side: Side }[];
   // `workedWith`: services of the office with a lawyer of the same OAB.
   lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
+  experts: { name: string; registration?: string; reserve: boolean }[];
   publications: { id: string; day: string; link?: string; text: string; cancelled: boolean }[];
 };
 

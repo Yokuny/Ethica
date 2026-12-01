@@ -80,22 +80,6 @@ export const assistanceColumns: ColumnDef<AssistanceItem, unknown>[] = [
     },
   },
   {
-    id: 'expert',
-    header: t('court_expert'),
-    cell: ({ row }) =>
-      row.original.experts.length ? (
-        <div className="flex min-w-44 max-w-56 flex-col gap-1">
-          {row.original.experts.map((expert) => (
-            <TableStack key={expert.name} description={expert.reserve ? t('in_reserve') : expert.registration}>
-              {expert.name}
-            </TableStack>
-          ))}
-        </div>
-      ) : (
-        <TableStack tone="muted">—</TableStack>
-      ),
-  },
-  {
     id: 'status',
     header: t('situation'),
     cell: ({ row }) => {
