@@ -55,6 +55,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
   4. Asaas > Integrações > Webhooks > "Ethica billing": conferir nos logs que as entregas saíram com sucesso e que a fila não está pausada.
   5. Trazer ao agente: QR Code ou "PIX indisponível", quanto tempo levou para entrar e se o estorno fechou o acesso. "PIX indisponível" com chave Pix cadastrada pede criar a cobrança do PIX como `PIX` (pendência do `cadastro-checkout`).
 - [ ] Railway: `S3_BUCKET`, trocar a chave de `ethica-files-api` (apareceu em conversas) e conferir logo e anexo em produção — `producao-api`, `servico-pasta-anexos`
+- [ ] Pôr no `.env.prod.local` uma chave com permissão de CloudFormation e S3 na conta (hoje as `AWS_*` são do `ethica-files-api`, que não altera a stack), ou atualizar a stack `ethica-files` pelo console quando o plano de `arquivos-s3` pedir (versões em 14 dias e CORS) — `arquivos-s3`
 
 ### Validar e confirmar — você (e a perita)
 
@@ -105,6 +106,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Código que ficou para trás — agente
 
+- [ ] Planejar os arquivos direto no S3: links assinados, versões apagadas em 14 dias, limite de clientes por escritório, e os dois itens abaixo; prompt pronto em `.specs/plans/2026-12-01-arquivos-s3-prompt.md` — `arquivos-s3`, `producao-api`
 - [ ] `case:deleted` sem assinante em `automation` (o `CaseCourtSync` do serviço excluído fica no banco, sem efeito porque o worker lista a partir dos serviços) e em `prospecting` (a oportunidade fechada guarda o `caseId` do serviço excluído) — `automacao-datajud`, `prospeccao-djen`
 - [ ] Avaliar com a perita trocar a chamada direta de "Registrar a entrega" do laudo (`fileDelivery` em `apps/api/src/modules/documents/report.service.ts`) por um evento `report:delivered`: a resposta não usa o resultado, mas a falha passaria a ficar só no log e a fase pode aparecer atrasada — `laudos`
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker`, o cadastro de serviço e os da Prospecção); sozinhos passam — `gestao-membros`
@@ -127,7 +129,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Movimentação automática ao protocolar o laudo ou receber parcela (AD-121) — `documentos-pdf`
 - [ ] Rótulo legível no histórico de auditoria (permissões e exclusões) e histórico na exportação ZIP — `gestao-escritorio`
 - [ ] Excluir e mesclar partes duplicadas — `importacao-processos`
-- [ ] Excluir a perícia apagar as fotos do laudo no storage — `laudo-montagem`
 - [ ] Sumário do PDF do laudo com número de página — `laudos`
 - [ ] Cidade do escritório para "Itajaí/SC, …" no laudo — `biblioteca-modelos`, `novo-laudo`
 - [ ] Imagens do Word importado como modelo — `biblioteca-modelos`
@@ -139,6 +140,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-12-01 — Excluir a perícia apagar as fotos do laudo no storage, resolvido pela AD-332 — `laudo-montagem`
 
 - [x] 2026-12-01 — Conferido no navegador local com S3 (RustFS): editar, desativar, reativar e excluir membro (sessões, passkeys, áreas e oportunidades apagadas), convites pendentes, e excluir serviço removendo do bucket o anexo, o PDF do laudo e a foto do rascunho, com a cota de volta a zero — `gestao-membros`, `laudos`
 

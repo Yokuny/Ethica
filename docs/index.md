@@ -25,7 +25,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Planos não arquivados (`.specs/plans/`)
 
-_Nenhum._
+- [Prompt: planejar os arquivos direto no S3 e o ajuste do bucket](../.specs/plans/2026-12-01-arquivos-s3-prompt.md)
 
 ## Features (52)
 

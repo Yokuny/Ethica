@@ -90,7 +90,7 @@ Código em inglês, texto do usuário em pt-BR. Vale para back-end, front-end, c
 
 Autorizado pelo usuário em 2026-12-01 enquanto o sistema está em validação e MVP; quando deixar de valer, o usuário apaga esta seção.
 
-- As chaves ficam em `.env.prod.local` (nunca commitado): Mongo de produção (`PROD_MONGODB_URI`, `PROD_ADMIN_MONGODB_URI`) e S3 (`S3_REGION`, `S3_BUCKET`, `S3_ROLE_ARN`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`). O arquivo não é carregável por `source`; leia as variáveis sem imprimir os valores.
+- As chaves ficam em `.env.prod.local` (nunca commitado): Mongo de produção (`PROD_MONGODB_URI`, `PROD_ADMIN_MONGODB_URI`) e S3 (`S3_REGION`, `S3_BUCKET`, `S3_ROLE_ARN`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`). As chaves `AWS_*`/`S3_*` são do usuário `ethica-files-api` (só assume o papel por escritório, AD-202): não alteram stack, lifecycle nem CORS. O arquivo não é carregável por `source`; leia as variáveis sem imprimir os valores.
 - Leitura e conferência (consultas, listagem do bucket pelo papel por escritório, AD-202) são livres. Gravar, apagar ou alterar algo em produção pede o OK do usuário na hora, e os dados da Tamires ficam fora de qualquer teste.
 - Nunca copie valor dessas chaves para código, docs, commit, log ou mensagem.
 
