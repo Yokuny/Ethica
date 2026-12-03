@@ -97,6 +97,7 @@ Autorizado pelo usuário em 2026-12-01 enquanto o sistema está em validação e
 ## Regras gerais
 
 - **O Ethica é gestor de serviços, não de perícias** (AD-308). Texto de tela, filtro, atalho, filtro pronto, e-mail e documentação falam de **serviço**, termo que inclui perícia, assistência técnica e os tipos próprios do escritório. Nada de recurso ou rótulo que só sirva a um tipo de serviço ou de usuário (ex.: "Perícias em andamento") quando a mesma ideia vale para todos ("Serviços em andamento"); o tipo específico só aparece onde a regra é de fato só dele (esfera só na perícia, fases de cada tipo).
+- **Tudo em São Paulo** (AD-339): todo recurso de nuvem (bucket, banco, servidor, fila) nasce em `sa-east-1` na AWS ou na região de São Paulo do provedor; o modelo da AWS recusa outra região. Exceção só onde o provedor não tem Brasil, registrada numa AD (hoje a Railway, até a Hosteg, AD-324).
 - **Parceiros (temporário, até existir a seção de parceiros no marketing):** serviço ou dado de terceiro (mapa, rota, tribunal, e-mail, pagamento) não ganha crédito em texto de tela; ao adicionar ou encontrar um no código, registre em `docs/partners.md` (lá está o comando de extração).
 - Caminhos em docs sempre a partir da raiz do repo (`apps/web/src/...`), nunca relativos ao arquivo.
 - Docs apontam para o código como fonte da verdade — não copie enums, chaves, permissões ou valores que podem mudar; referencie o arquivo.

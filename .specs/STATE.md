@@ -2223,6 +2223,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-02
 - **Status**: active
 
+### AD-339
+- **Decision**: Toda infraestrutura do Ethica fica em **São Paulo** (`sa-east-1` na AWS e região equivalente em qualquer outro provedor). O bucket de arquivos migra de us-east-2 para uma stack nova, `ethica-files-sa`, em sa-east-1, com o mesmo modelo `infra/aws/file-storage.yml` (bucket `ethica-files-sa-<conta>`, usuário `ethica-files-sa-api`, papel `ethica-files-sa-tenant`: os nomes saem do nome da stack, e os de us-east-2 continuam ocupados até a stack antiga sair). O modelo recusa ser publicado fora de sa-east-1. O Atlas já está em `SA_EAST_1`. Exceção conhecida: API e worker na Railway, que não tem região no Brasil, até a Hosteg (AD-324). A web na Vercel é só arquivo estático com rewrite, sem região.
+- **Reason**: pedido do usuário em 2026-12-03 ("migrar TUDO para sa-east-1", antes de publicar o envio direto). Com a AD-334 o navegador fala direto com o bucket: São Paulo fica perto de quem usa, e os dados dos escritórios ficam no Brasil. Migrar antes do envio direto ir ao ar move menos arquivos.
+- **Trade-off**: supersede da **AD-202** só a região e os nomes (bucket `ethica-files-677296948879`, stack `ethica-files`); o resto da AD-202 vale para a stack nova. O S3 de São Paulo custa mais por GB que Ohio. A stack antiga fica até a nova ser conferida em produção (volta rápida e links de 10 minutos ainda apontando para ela) e sai depois pelo usuário: chave do usuário IAM apagada antes, bucket esvaziado à mão (versões incluídas, `DeletionPolicy: Retain`).
+- **Scope**: `infra/aws/file-storage.yml`, `RUN_BOOK.md`, `AGENTS.md`, variáveis `S3_*` da Railway e do `.env.prod.local`.
+- **Date**: 2026-12-03
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.
