@@ -108,7 +108,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Código que ficou para trás — agente
 
-- [ ] Implementar `arquivos-s3` (T4 a T12 de `.specs/features/arquivos-s3/tasks.md`): links assinados, cota conferida no envio, limite de clientes por escritório — `arquivos-s3`
+- [ ] Implementar `arquivos-s3` (T5 a T12 de `.specs/features/arquivos-s3/tasks.md`): contrato, envio pendente com cota, rotas e web — `arquivos-s3`
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker`, o cadastro de serviço e os da Prospecção); sozinhos passam — `gestao-membros`
 - [ ] Conferir a tela de planos no celular (a emulação de celular do navegador do agente troca o aparelho e derruba a sessão local; precisa de um aparelho de verdade) — `prospeccao-djen`
 - [ ] Aviso no sino quando o pacote completo está para vencer, como o da Automação — `prospeccao-djen`
@@ -141,6 +141,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-03 — Provider de arquivos com links assinados de envio e download, leitura do começo do arquivo e limite de 100 clientes por escritório (T4, AD-336) — `arquivos-s3`
 - [x] 2026-12-02 — `case:deleted` com assinante em `automation` (apaga o `CaseCourtSync`) e em `prospecting` (tira o vínculo da oportunidade), AD-338 — `arquivos-s3`, `automacao-datajud`, `prospeccao-djen`
 
 - [x] 2026-12-02 — Planejados os arquivos direto no S3 (spec, design, tasks, AD-334 a AD-338) e ajustado o modelo do bucket (14 dias, parâmetro `AppOrigins`) — `arquivos-s3`, `producao-api`
