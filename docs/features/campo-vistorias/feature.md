@@ -51,7 +51,7 @@ A vistoria era analógica e o que se colhia em campo era redigitado no laudo (`.
 - `apps/web/src/lib/offline/` — `store.ts` (IndexedDB: rota, rascunhos, fila de mídias e status, sessão), `sync.ts` (envio e estado), `photo.ts` (redução e carimbo).
 - `apps/web/public/{sw.js,manifest.webmanifest,icons/}`, `apps/web/index.html` (viewport, theme-color, manifest), `apps/web/src/main.tsx` (registro do service worker só em produção), `apps/web/src/theme.css` (toque sem flash, inputs de 16 px em tela de toque).
 - `apps/web/src/query/inspection.ts`; `apps/web/src/query/session.ts` usa a última sessão sem rede; sair apaga o que o aparelho guardou.
-- `apps/web/src/components/rich-text-editor.tsx` — "Inserir foto"; `apps/web/src/lib/api/client.api.ts` — `sendFile` (antes `postFile`) com `PUT`.
+- `apps/web/src/components/rich-text-editor.tsx` — "Inserir foto"; mídias da vistoria saem pela `uploadFile` de `apps/web/src/lib/api/client.api.ts`, direto ao bucket (`arquivos-s3`, AD-334).
 - Detalhe da perícia (`@components/case-inspections.tsx`), detalhe do compromisso na agenda, `/office` (aviso), navegação e barra inferior.
 
 ### `packages`
@@ -80,6 +80,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-03 — Foto, áudio e assinatura vão do aparelho direto ao bucket em três passos repetíveis (link, envio, confirmação); a leitura da mídia responde 302 ao link assinado (`docs/features/arquivos-s3/feature.md`).
 - 2026-11-20 — Logística separada em Mapa, Planejamento de rota e Serviços agendados, com intervalo de datas; o registro passa a `/field/inspections/details` e ganha o termo em PDF com as assinaturas em `logistica-paginas` (AD-239).
 - 2026-11-10 — A seção "Campo" passa a se chamar "Logística" no menu, na barra do celular e no título da tela (chave `logistics`; a rota `/field` continua). A chave `field` ("Campo") segue no mapeamento de colunas do CSV.
 - 2026-11-09 — Custo de deslocamento e lugares no trajeto no mapa em `custo-deslocamento` (AD-212, AD-213).

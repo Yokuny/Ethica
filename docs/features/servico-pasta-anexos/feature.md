@@ -49,5 +49,6 @@ pnpm vitest run apps/api/src/modules/case/case-attachment.router.e2e.test.ts
 
 ## Histórico
 
+- 2026-12-03 — Anexo vai do navegador direto ao bucket (link, envio, confirmação em `/:uploadId/confirm`) e o download devolve `{ url, name }` (`docs/features/arquivos-s3/feature.md`).
 - 2026-11-06 — Conferido com armazenamento real: criar com dois anexos, baixar com o nome acentuado intacto, trocar anexo na edição, excluir o serviço (arquivos saem e a cota volta ao valor anterior) e limites de tipo, tamanho e quantidade. A escolha do arquivo foi simulada na página, porque o navegador da verificação não abre a janela do sistema.
 - 2026-11-05 — Link da pasta e anexos entregues (AD-197).

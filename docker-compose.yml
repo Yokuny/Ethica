@@ -59,7 +59,8 @@ services:
     volumes:
       - s3-data:/data
 
-  # Cria o bucket privado `ethica` uma vez (idempotente), tentando até o s3 responder.
+  # Cria o bucket privado `ethica` (idempotente), tentando até o s3 responder, e libera o CORS para o web local
+  # (15173 e o 15174 do web-s3): o navegador envia e baixa os arquivos direto do bucket (AD-334).
   s3-init:
     image: amazon/aws-cli:2.38.1
     depends_on:
@@ -68,10 +69,13 @@ services:
       AWS_ACCESS_KEY_ID: ethica
       AWS_SECRET_ACCESS_KEY: ethica-dev-secret
       AWS_DEFAULT_REGION: us-east-1
+      CORS: '{"CORSRules":[{"AllowedOrigins":["http://localhost:15173","http://localhost:15174"],"AllowedMethods":["GET","PUT","HEAD"],"AllowedHeaders":["content-type"],"MaxAgeSeconds":3000}]}'
     entrypoint: >
       sh -c "for i in $$(seq 1 30); do
-      aws --endpoint-url http://s3:9000 s3api head-bucket --bucket ethica 2>/dev/null && exit 0;
-      aws --endpoint-url http://s3:9000 s3 mb s3://ethica && exit 0;
+      (aws --endpoint-url http://s3:9000 s3api head-bucket --bucket ethica 2>/dev/null
+      || aws --endpoint-url http://s3:9000 s3 mb s3://ethica)
+      && aws --endpoint-url http://s3:9000 s3api put-bucket-cors --bucket ethica --cors-configuration \"$$CORS\"
+      && exit 0;
       sleep 2; done; exit 1"
 
   api:

@@ -35,7 +35,7 @@ Pedido da perita (2026-11-03). Ela escolheu: "importar laudo" é o mesmo que ane
 - `apps/api/src/modules/documents/report.service.ts` — `attachReport` (cota reservada antes, AD-120), `fileDelivery` (o "Registrar a entrega" de `completeReport`, agora usado pelos dois), `attachedPdf` no `generatePdf`, Word 404, `deleteReport` aceita rascunho ou anexado, `saveAsTemplate` do anexado lê o texto do PDF (`importService.extractPdfText`).
 - `apps/api/src/modules/documents/report.attachment.ts` — `templateSectionsFromText` (títulos numerados → itens).
 - `apps/api/src/modules/documents/report.repository.ts` — `fileOf` e `remove` (substitui `removeDraft`).
-- Rota nova: `POST /expert-reports/file?caseId=&name=&recordDelivery=true` com o PDF no corpo (`attachReportQuerySchema`).
+- Rotas: `POST /expert-reports/file/upload` (link para o bucket) e `POST /expert-reports/file/:uploadId/confirm` com `caseId`, `name` e `recordDelivery` (`attachReportSchema`); o PDF vai direto ao bucket (`arquivos-s3`, AD-334) e `GET /:id/pdf` devolve `{ url, name }`.
 
 ### `apps/web`
 
@@ -65,4 +65,5 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-03 — O PDF anexado vai do navegador direto ao bucket e baixa por link assinado (`docs/features/arquivos-s3/feature.md`).
 - 2026-11-03 — Implementado ANL-01 a ANL-04 (AD-179). Spec em `.specs/features/anexar-laudo/spec.md`.

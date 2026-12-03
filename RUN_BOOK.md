@@ -147,6 +147,8 @@ Infra em `infra/aws/file-storage.yml` (stack `ethica-files`, us-east-2): bucket 
 - Trocar a chave: `aws iam create-access-key --user-name ethica-files-api`, atualizar as duas variáveis, publicar e só então `aws iam delete-access-key` da antiga. O usuário aceita no máximo duas chaves.
 - Conferir uso: `aws iam list-access-keys --user-name ethica-files-api` e `aws iam get-access-key-last-used --access-key-id <id>`.
 - Dev e testes não assumem papel: sem `S3_ROLE_ARN`, a API usa a chave do RustFS direto.
+- O navegador envia e baixa os arquivos direto do bucket por link assinado de 15 minutos (AD-334), então o bucket precisa de CORS para a origem do app: parâmetro `AppOrigins` da stack (`--parameter-overrides AppOrigins=https://<origem>`; vazio = sem CORS, e o envio direto não funciona). Local, o `s3-init` do compose já aplica o CORS para `http://localhost:15173` e `http://localhost:15174`.
+- Para conferir no navegador contra o RustFS: `api-s3` + `web-s3` do `.claude/launch.json` (web em `http://localhost:15174`).
 
 ## Comandos úteis
 

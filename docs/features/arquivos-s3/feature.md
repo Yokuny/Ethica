@@ -20,31 +20,46 @@ spec: [.specs/features/arquivos-s3]
 
 ## O que foi feito
 
-- Planejamento completo: spec, design e tasks em `.specs/features/arquivos-s3/`.
-- Modelo do bucket (`infra/aws/file-storage.yml`) já com versões apagadas em 14 dias e o parâmetro `AppOrigins` para o CORS; falta aplicar na AWS (usuário).
-- Provider pronto para os links (T4): `apps/api/src/providers/file-storage.ts` assina envio (tipo e tamanho na assinatura) e download (nome UTF-8), lê o começo do arquivo (`peek`), guarda até 100 clientes de escritório e não assina com sessão que vence antes dos 15 minutos. Nenhuma rota usa ainda: os arquivos continuam passando pela API (`apps/api/src/middlewares/file-body.middleware.ts`).
+- Anexo do serviço, foto, áudio e assinatura da vistoria (inclusive a fila offline), foto do rascunho do laudo e PDF de laudo anexado vão do navegador direto ao bucket em três passos: pedir o link (tipo e tamanho), enviar, confirmar. A API reserva a cota no pedido e, na confirmação, lê o começo do arquivo e confere tamanho, tipo e formato; não bateu, o arquivo sai e a cota volta.
+- Envio pedido e nunca confirmado fica como pendente (`pending_uploads`) e é acertado no próximo pedido de link do escritório.
+- Leitura: `<img>`/`<audio>` continuam no endereço da API, que responde 302 para o link assinado; download de anexo e de laudo anexado recebe `{ url, name }` e o navegador baixa do bucket.
+- Continuam pela API: logos, importações (CSV, PDF), PDF e Word gerados, fotos dentro do PDF e ZIP.
+- Modelo do bucket com versões apagadas em 14 dias e o parâmetro `AppOrigins` para o CORS; falta aplicar na AWS (usuário). Local, o `s3-init` do compose aplica o CORS.
+- **Não está em produção**: os commits das rotas e do web (T7 a T11) ficaram só no repositório local, sem push, porque com o deploy pela `main` o envio de arquivos quebraria em produção até o bucket ter o CORS (T2 + `AppOrigins`).
 
 ## Por que
 
 Anexos e áudios de 20 MB e PDFs de 50 MB atravessam o repasse da Vercel e a API na Railway, ocupando memória e banda só para copiar bytes. Com link assinado, a API decide quem pode e quanto cabe na cota, e o arquivo vai e volta direto do bucket (AD-334). O link é assinado pela sessão do papel do escritório, então a separação por escritório continua garantida pela AWS (AD-202).
 
-Decisões que não devem ser desfeitas sem ler o motivo: PUT com `signableHeaders` explícito (sem isso o tipo não é conferido); cliente com `requestChecksumCalculation: 'WHEN_REQUIRED'` (sem isso o link leva o CRC32 de um corpo vazio e o bucket recusa o arquivo); confirmação por leitura parcial e não `HeadObject` (que só repete o tipo declarado); `fetch` de download recebe `{ url, name }` em vez de redirecionamento (o RustFS não manda `Access-Control-Allow-Credentials`; no S3 ainda não conferido); "Registrar a entrega" continua chamada direta (AD-337).
+Decisões que não devem ser desfeitas sem ler o motivo: PUT com `signableHeaders` explícito (sem isso o tipo não é conferido); cliente com `requestChecksumCalculation: 'WHEN_REQUIRED'` (sem isso o link leva o CRC32 de um corpo vazio e o bucket recusa o arquivo); confirmação por leitura parcial e não `HeadObject` (que só repete o tipo declarado); `fetch` de download recebe `{ url, name }` em vez de redirecionamento (o RustFS não manda `Access-Control-Allow-Credentials`; no S3 ainda não conferido); o redirecionamento das imagens sai com `max-age=600`, menor que a validade do link; "Registrar a entrega" continua chamada direta (AD-337).
 
 ## Como
 
-Planejado; o mapa ponto a ponto (o que muda e o que fica) está em `.specs/features/arquivos-s3/design.md`.
+Mapa ponto a ponto em `.specs/features/arquivos-s3/design.md`; onde a implementação mudou, ver "Histórico".
 
 ### `infra`
 
 - `infra/aws/file-storage.yml` — `NoncurrentDays: 14`; `AppOrigins` (vazio = sem CORS) e `CorsConfiguration` condicional (AD-335).
+- `docker-compose.yml` — `s3-init` cria o bucket local e aplica o CORS de `localhost:15173` e `15174`.
+
+### `packages/contracts` e `packages/db`
+
+- `packages/contracts/src/schemas/document.schema.ts` — `fileUploadSchema`, `FILE_SIGNATURES` e `matchesFileSignature`; chaves `upload_not_received` e `upload_mismatch` em `packages/contracts/src/response/messages.ts`.
+- `packages/db/src/models/pending-upload.model.ts` — envio pendente (dono `identity`).
 
 ### `apps/api`
 
-- `apps/api/src/providers/file-storage.ts` — `signUpload`, `signDownload`, `peek`; `Map` de clientes com limite (AD-336); troca a sessão do escritório se faltar menos de 15 min para vencer.
+- `apps/api/src/providers/file-storage.ts` — `signUpload`, `signDownload`, `peek`; `Map` de clientes com limite (AD-336); troca a sessão do escritório se faltar menos de 15 min para vencer. `apps/api/src/providers/memory-file-storage.ts` é o bucket em memória dos testes.
+- `apps/api/src/modules/identity/office.service.ts` — `startUpload` (acerta vencidos, reserva, assina) e `finishUpload` (confere).
+- Rotas: `POST /expert-cases/:id/attachments/upload` e `/:uploadId/confirm`; `POST /inspections/:appointmentId/media/:mediaId/upload` e `/confirm`; `POST /expert-reports/:id/media/:mediaId/upload` e `/confirm`; `POST /expert-reports/file/upload` e `/file/:uploadId/confirm`. Leitura em `case.controller.ts`, `inspection.controller.ts` e `report.controller.ts` (`reportPdf` devolve `{ url, name }` só para o laudo anexado).
+
+### `apps/web`
+
+- `apps/web/src/lib/api/client.api.ts` — `uploadFile` (link, envio ao bucket, confirmação) e `getFile` (baixa o link quando a API devolve `{ url, name }`); `sendFile` ficou só para importações e logos. Usam: `query/case.ts`, `query/report.ts`, `lib/offline/sync.ts`.
 
 ## Como testar
 
-Depois da implementação, pelo `tasks.md` (T11): `api-s3` + `web-s3` do `.claude/launch.json` contra o RustFS.
+`api-s3` + `web-s3` do `.claude/launch.json` contra o RustFS (web em `http://localhost:15174`); o que foi conferido está em `.specs/features/arquivos-s3/validation.md`.
 
 ## Pendências
 
@@ -52,10 +67,13 @@ Depois da implementação, pelo `tasks.md` (T11): `api-s3` + `web-s3` do `.claud
 - [ ] Origem do app em produção em `AppOrigins` (sem domínio próprio ainda); antes disso o web com envio direto não vai ao ar.
 - [x] T3 (`case:deleted` em automação e prospecção).
 - [x] T4 (provider com links assinados).
-- [ ] T5 a T12 de `.specs/features/arquivos-s3/tasks.md` (T12: prova no bucket de produção, com OK do usuário).
+- [x] T5 a T11 (contrato, envio pendente, rotas, web e conferência local).
+- [ ] Enviar à `main` os commits locais de T7 a T11 junto com a T12, depois da T2 e do `AppOrigins`.
+- [ ] T12: prova no bucket de produção com escritório descartável, com OK do usuário na hora.
 
 ## Histórico
 
+- 2026-12-03 — T5 a T11 feitas. Divergências do design: o pedido do link é `POST` também na mídia (era `PUT`), para o web ter uma função só; o anexo e o laudo anexado confirmam em `/:uploadId/confirm` (não `:attachmentId`), e o nome vai na confirmação; o CORS local entrou no `s3-init` do compose em vez de um passo manual no `RUN_BOOK.md`. Conferido no navegador contra o RustFS (`validation.md`). Commits das rotas e do web seguram o push até o bucket de produção ter CORS.
 - 2026-12-03 — T4 feita: provider assina envio e download, lê o começo do arquivo e limita os clientes a 100. O teste achou que o link levava `x-amz-checksum-crc32` de corpo vazio (o S3 recusaria o envio): cliente passa a calcular checksum só quando exigido.
 - 2026-12-02 — T3 feita: `case:deleted` com assinantes em `automation` e `prospecting` (AD-338); oportunidade fechada sem serviço aceita fechar de novo.
 - 2026-12-02 — Planejado com o usuário (links de 15 min; origem do CORS pendente por falta de domínio; stack atualizada pelo usuário por prompt); modelo do bucket ajustado (AD-334 a AD-338).

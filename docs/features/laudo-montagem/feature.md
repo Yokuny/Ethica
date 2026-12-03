@@ -34,7 +34,7 @@ Pedido da perita (2026-11-01). A leitura do processo é por regras sobre o texto
 
 - `apps/api/src/modules/documents/report.service.ts` — `chooseSections` (LMO-01), `fillFromProcess` (LMO-03), `uploadMedia`/`getMedia` e a leitura das fotos na exportação (LMO-05), `generatePdf` com `preview` (LMO-04); `deleteReport` apaga as fotos do laudo e devolve a cota.
 - `apps/api/src/modules/documents/report.process.ts` — `extractProcess` (regras) e `applyProcess` (o que muda em cada seção).
-- `apps/api/src/modules/documents/report.router.ts` — `PUT /:id/sections`, `POST /:id/process`, `PUT|GET /:id/media/:mediaId`, `GET /:id/pdf?preview=true`.
+- `apps/api/src/modules/documents/report.router.ts` — `PUT /:id/sections`, `POST /:id/process`, `POST /:id/media/:mediaId/upload` e `/confirm`, `GET /:id/media/:mediaId` (302 ao link assinado, `arquivos-s3`), `GET /:id/pdf?preview=true`.
 - `apps/api/src/modules/documents/report.library.ts` — seções novas do modelo trabalhista.
 - `apps/api/src/modules/documents/report.docx.ts` e `report.templates.ts` — foto na célula com meia largura e colunas iguais.
 - `apps/api/src/modules/case/import.service.ts` — `extractPdfText`, usado pela ata e pelo processo.
@@ -68,5 +68,6 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-03 — Foto do rascunho vai direto ao bucket em três passos e a leitura redireciona ao link assinado (`docs/features/arquivos-s3/feature.md`).
 - 2026-11-01 — Implementado LMO-01 a LMO-05; validação em `.specs/features/laudo-montagem/validation.md`. Divergências do design: a pré-visualização mostra os dados sem valor entre colchetes, sem destaque de cor; a perita é avisada quando há quesitos mas o laudo não tem seção de quesitos marcada; o local de trabalho só é lido quando rotulado ("Local de trabalho:").
 - 2026-11-01 — Spec criada (`.specs/features/laudo-montagem/spec.md`).
