@@ -26,7 +26,7 @@ spec: [.specs/features/arquivos-s3]
 - Continuam pela API: logos, importações (CSV, PDF), PDF e Word gerados, fotos dentro do PDF e ZIP.
 - `application/vnd.ms-excel` não tem conferência de formato, só de tamanho e tipo: o Windows manda CSV com esse tipo (`packages/contracts/src/schemas/document.schema.ts`).
 - Modelo do bucket com versões apagadas em 14 dias e o parâmetro `AppOrigins` para o CORS, publicado em sa-east-1 na conta pessoal do usuário com `AppOrigins=https://ethica-zeta.vercel.app` (AD-339). Local, o `s3-init` do compose aplica o CORS.
-- **Não está em produção**: os commits das rotas e do web (T7 a T11) ficaram só no repositório local, sem push, porque com o deploy pela `main` o envio de arquivos quebraria em produção até o bucket ter o CORS (T2 + `AppOrigins`).
+- No ar desde 2026-12-03 (push com a stack de sa-east-1 já com CORS, AD-339).
 
 ## Por que
 
@@ -69,9 +69,10 @@ Mapa ponto a ponto em `.specs/features/arquivos-s3/design.md`; onde a implementa
 - [x] T3 (`case:deleted` em automação e prospecção).
 - [x] T4 (provider com links assinados).
 - [x] T5 a T11 (contrato, envio pendente, rotas, web e conferência local).
-- [ ] Enviar à `main` os commits locais de T7 a T11 junto com a T12, depois da T2 e do `AppOrigins`.
+- [x] Commits de T7 a T11 na `main` (2026-12-03), depois da stack com CORS.
 - [x] T12 no bucket de produção: tipo e tamanho errados, outro escritório, link sem checksum, `peek` sem arquivo e download conferidos (`validation.md`).
-- [ ] Depois da T2: conferir o CORS da origem do app e uma imagem seguindo o 302 pela Vercel.
+- [x] CORS da origem do app conferido no bucket de sa-east-1.
+- [ ] Conferir em produção, num escritório escolhido pelo usuário: anexo, foto da vistoria, imagem seguindo o 302 pela Vercel e download.
 
 ## Histórico
 
