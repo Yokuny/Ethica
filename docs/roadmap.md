@@ -11,6 +11,7 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 | Fotos e anotações da vistoria no laudo; editar e excluir laudo | `laudo-vistoria` | AD-149 |
 | Rotas de vistoria com ponto de partida e serviço de rota próprio | `rotas-vistoria` | AD-150 |
 | Imagem de produção da API e arquivos por perícia no S3 | `producao-api` | AD-146 |
+| Arquivos direto no S3 por link assinado de 15 min, cota conferida no envio | `arquivos-s3` | AD-334 a AD-338; spec, design e tasks prontos |
 | Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 5 prontas; leitura em produção pelo computador do usuário até a Hosteg (AD-328) |
 
 Em paralelo: validação do que já existe pela perita, com pequenas correções direto na `main` (AD-143).
@@ -55,7 +56,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
   4. Asaas > Integrações > Webhooks > "Ethica billing": conferir nos logs que as entregas saíram com sucesso e que a fila não está pausada.
   5. Trazer ao agente: QR Code ou "PIX indisponível", quanto tempo levou para entrar e se o estorno fechou o acesso. "PIX indisponível" com chave Pix cadastrada pede criar a cobrança do PIX como `PIX` (pendência do `cadastro-checkout`).
 - [ ] Railway: `S3_BUCKET`, trocar a chave de `ethica-files-api` (apareceu em conversas) e conferir logo e anexo em produção — `producao-api`, `servico-pasta-anexos`
-- [ ] Pôr no `.env.prod.local` uma chave com permissão de CloudFormation e S3 na conta (hoje as `AWS_*` são do `ethica-files-api`, que não altera a stack), ou atualizar a stack `ethica-files` pelo console quando o plano de `arquivos-s3` pedir (versões em 14 dias e CORS) — `arquivos-s3`
+- [ ] Atualizar a stack `ethica-files` na AWS (versões apagadas em 14 dias) pelo prompt `.specs/features/arquivos-s3/plans/2026-12-02-prompt-stack-aws.md`, com uma credencial que altere CloudFormation (a do `.env.prod.local` é a `ethica-files-api`) — `arquivos-s3`
+- [ ] Definir a origem do app em produção (domínio próprio ou o endereço da Vercel) e aplicá-la em `AppOrigins` da stack (mesmo prompt, seção "Depois"); sem ela o envio direto ao bucket não funciona e o web novo não pode ir ao ar — `arquivos-s3`
 
 ### Validar e confirmar — você (e a perita)
 
@@ -106,9 +108,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Código que ficou para trás — agente
 
-- [ ] Planejar os arquivos direto no S3: links assinados, versões apagadas em 14 dias, limite de clientes por escritório, e os dois itens abaixo; prompt pronto em `.specs/plans/2026-12-01-arquivos-s3-prompt.md` — `arquivos-s3`, `producao-api`
-- [ ] `case:deleted` sem assinante em `automation` (o `CaseCourtSync` do serviço excluído fica no banco, sem efeito porque o worker lista a partir dos serviços) e em `prospecting` (a oportunidade fechada guarda o `caseId` do serviço excluído) — `automacao-datajud`, `prospeccao-djen`
-- [ ] Avaliar com a perita trocar a chamada direta de "Registrar a entrega" do laudo (`fileDelivery` em `apps/api/src/modules/documents/report.service.ts`) por um evento `report:delivered`: a resposta não usa o resultado, mas a falha passaria a ficar só no log e a fase pode aparecer atrasada — `laudos`
+- [ ] Implementar `arquivos-s3` (T4 a T11 de `.specs/features/arquivos-s3/tasks.md`): links assinados, cota conferida no envio, limite de clientes por escritório — `arquivos-s3`
+- [ ] `case:deleted` sem assinante em `automation` (o `CaseCourtSync` do serviço excluído fica no banco, sem efeito porque o worker lista a partir dos serviços) e em `prospecting` (a oportunidade fechada guarda o `caseId` do serviço excluído): decidido na AD-338, task T3 de `arquivos-s3` — `automacao-datajud`, `prospeccao-djen`
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker`, o cadastro de serviço e os da Prospecção); sozinhos passam — `gestao-membros`
 - [ ] Conferir a tela de planos no celular (a emulação de celular do navegador do agente troca o aparelho e derruba a sessão local; precisa de um aparelho de verdade) — `prospeccao-djen`
 - [ ] Aviso no sino quando o pacote completo está para vencer, como o da Automação — `prospeccao-djen`
@@ -140,6 +141,10 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
+
+- [x] 2026-12-02 — Planejados os arquivos direto no S3 (spec, design, tasks, AD-334 a AD-338) e ajustado o modelo do bucket (14 dias, parâmetro `AppOrigins`) — `arquivos-s3`, `producao-api`
+
+- [x] 2026-12-02 — "Registrar a entrega" do laudo continua chamada direta, sem evento `report:delivered` (AD-337) — `laudos`
 
 - [x] 2026-12-01 — Excluir a perícia apagar as fotos do laudo no storage, resolvido pela AD-332 — `laudo-montagem`
 

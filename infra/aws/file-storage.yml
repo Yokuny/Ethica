@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >-
-  Ethica tenant file storage (AD-120, AD-146, AD-202). Private S3 bucket whose keys start with
+  Ethica tenant file storage (AD-120, AD-146, AD-202, AD-334, AD-335). Private S3 bucket whose keys start with
   tenants/<tenantId>/, an IAM user for the API hosted outside AWS (Railway) and a role that only
   reaches the prefix of the tenant named in the session tag tenantId (ABAC). The user itself has
   no S3 access: every request goes through a session assumed for one tenant.
@@ -8,6 +8,17 @@ Description: >-
 Metadata:
   AWSToolsMetrics:
     AWSAgentToolkit: aws-cloudformation@3
+
+Parameters:
+  AppOrigins:
+    Type: CommaDelimitedList
+    Default: ''
+    Description: >-
+      Origins of the web app allowed to send and read files with signed links (AD-334), e.g.
+      https://app.example.com. Empty leaves the bucket without CORS.
+
+Conditions:
+  HasAppOrigins: !Not [!Equals [!Join ['', !Ref AppOrigins], '']]
 
 Resources:
   FilesBucket:
@@ -18,7 +29,7 @@ Resources:
       com.aws.cloudformation.Context:
         why: Holds every tenant file (logo, case attachments, inspection media, reports).
         must:
-          - Never public; the API reads the bytes and returns them to the user.
+          - Never public; the browser only reaches it through links signed by a tenant session (AD-334).
           - Keys always start with tenants/<tenantId>/ (AD-146); TenantFilesRole depends on it.
     Properties:
       BucketName: !Sub '${AWS::StackName}-${AWS::AccountId}'
@@ -41,10 +52,19 @@ Resources:
           - Id: expire-old-versions
             Status: Enabled
             NoncurrentVersionExpiration:
-              NoncurrentDays: 30
+              NoncurrentDays: 14
             ExpiredObjectDeleteMarker: true
             AbortIncompleteMultipartUpload:
               DaysAfterInitiation: 7
+      CorsConfiguration: !If
+        - HasAppOrigins
+        - CorsRules:
+            - Id: app-signed-links
+              AllowedOrigins: !Ref AppOrigins
+              AllowedMethods: [GET, PUT, HEAD]
+              AllowedHeaders: [content-type]
+              MaxAge: 3000
+        - !Ref AWS::NoValue
 
   FilesBucketPolicy:
     Type: AWS::S3::BucketPolicy

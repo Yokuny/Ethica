@@ -2183,6 +2183,46 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-01
 - **Status**: active
 
+### AD-334
+- **Decision**: Anexo do serviço, foto/áudio/assinatura da vistoria, foto do rascunho do laudo e PDF de laudo anexado passam a ir **direto do navegador ao bucket**, por link assinado (presigned URL) de **15 minutos**, assinado com a sessão do papel do escritório (AD-202). Envio em três passos repetíveis: pedir o link (a API confere permissão e limites, reserva a cota e grava um `PendingUpload`), PUT ao bucket, confirmar (a API lê o começo do arquivo com `GetObject` + `Range`, confere tamanho real, tipo e assinatura do formato; se não bate, apaga e devolve a cota). O link é **PUT com `Content-Type` e `Content-Length` assinados** (`signableHeaders` explícito), não POST com política. Pendente nunca confirmado é acertado (arquivo apagado, cota devolvida) quando o mesmo escritório pede outro link. Leitura: `<img>`/`<audio>` seguem no endereço da API, que responde 302 para o link; download por `fetch` recebe `{ url, name }` e baixa sem credencial. Logos, importações e o que a API monta (PDF/Word, fotos e logo no PDF, ZIP) continuam pela API.
+- **Reason**: pedido do usuário (prompt de 2026-12-01, respostas em 2026-12-02): tirar da API e do repasse da Vercel arquivos de até 50 MB. PUT porque o navegador sabe o tamanho exato e o envio já é `fetch` com o corpo; testado no RustFS: sem `signableHeaders` o presigner só assina `content-length` e o tipo errado passa. Leitura parcial em vez de `HeadObject` porque este só devolve o tipo declarado. Acerto no próximo pedido porque o worker não acessa o bucket e não importa nada da API (AD-267).
+- **Trade-off**: supersede da **AD-120** só "servidos só pela API (sem URL pública ou assinada)" para esses quatro tipos de arquivo. Um pendente esquecido segura a cota até o escritório pedir outro link. O link pode sobrescrever a mesma chave até vencer, mesmo depois de confirmado. Exige CORS no bucket com a origem do app (AD-335); sem ela o envio direto não funciona em produção.
+- **Scope**: `apps/api/src/providers/file-storage.ts`, `packages/db/src/models/pending-upload.model.ts`, `apps/api/src/modules/{identity,case,agenda,documents}/`, `packages/contracts`, `apps/web/src/lib/api/client.api.ts`, `apps/web/src/lib/offline/sync.ts`, `apps/web/src/query/report.ts`; detalhe em `.specs/features/arquivos-s3/design.md`.
+- **Date**: 2026-12-02
+- **Status**: active
+
+### AD-335
+- **Decision**: No bucket `ethica-files-*` (`infra/aws/file-storage.yml`), versão sobrescrita ou apagada fica **14 dias** (`NoncurrentDays: 14`), e o CORS vale só para as origens do parâmetro `AppOrigins` (`GET`, `PUT`, `HEAD`, cabeçalho `content-type`); vazio, o bucket fica sem CORS. Local, o mesmo CORS vai no bucket `ethica` do RustFS.
+- **Reason**: pedido do usuário (2026-12-01): menos espaço pago além da cota lógica; CORS necessário para o envio direto (AD-334) e restrito ao app.
+- **Trade-off**: supersede da **AD-202** só os 30 dias das versões antigas: arquivo apagado por engano só volta por 14 dias. O app ainda não tem domínio próprio, então `AppOrigins` fica pendente (roadmap). A stack é atualizada pelo usuário: a chave do `.env.prod.local` (`ethica-files-api`) não altera a stack.
+- **Scope**: `infra/aws/file-storage.yml`, `RUN_BOOK.md`.
+- **Date**: 2026-12-02
+- **Status**: active
+
+### AD-336
+- **Decision**: O `Map` de clientes S3 por escritório em `apps/api/src/providers/file-storage.ts` guarda no máximo 100 clientes: ler move o escritório para o fim, e o mais antigo sai com `destroy()`. Antes de assinar um link, a credencial do escritório precisa valer pelo menos 15 minutos; senão o cliente é recriado (sessão nova do papel).
+- **Reason**: pedido do usuário (2026-12-01): o `Map` crescia para sempre. O link assinado morre com a sessão do papel (até 1 hora, AD-202), e um link de 15 minutos não pode nascer de uma sessão que vence antes.
+- **Trade-off**: escritório que volta depois de sair do `Map` assume o papel de novo (uma chamada ao STS). Sem camada nova: o próprio `Map` faz a ordem de uso.
+- **Scope**: `apps/api/src/providers/file-storage.ts`.
+- **Date**: 2026-12-02
+- **Status**: active
+
+### AD-337
+- **Decision**: "Registrar a entrega" do laudo (`fileDelivery` em `apps/api/src/modules/documents/report.service.ts`) **continua chamada direta**, não vira evento `report:delivered`.
+- **Reason**: pela própria AD-039, evento só para efeito do qual a resposta não depende. Ao concluir ou anexar o laudo, a tela mostra logo em seguida a fase avançada e o prazo cumprido; com evento, a falha ficaria só no log e a fase poderia aparecer atrasada. Recomendação aceita pelo usuário em 2026-12-02.
+- **Trade-off**: `documents` continua dependendo de `notifications` e `case` nesse ponto.
+- **Scope**: `apps/api/src/modules/documents/report.service.ts`.
+- **Date**: 2026-12-02
+- **Status**: active
+
+### AD-338
+- **Decision**: `case:deleted` ganha assinante em `automation`, que apaga o `CaseCourtSync` do serviço, e em `prospecting`, que tira das oportunidades o vínculo (`lead.Case`) com o serviço excluído; a oportunidade continua.
+- **Reason**: pendência do levantamento de processos por evento (roadmap, 2026-12-01); decisão do usuário em 2026-12-02. Evento porque a resposta da exclusão não usa o resultado (AD-039).
+- **Trade-off**: falha do assinante só deixa log; o acompanhamento órfão não tem efeito (o worker parte dos serviços) e o vínculo órfão só aponta para um serviço que não existe.
+- **Scope**: `apps/api/src/events/subscribers/`, `apps/api/src/modules/{automation,prospecting}/`.
+- **Date**: 2026-12-02
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

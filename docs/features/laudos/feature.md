@@ -2,7 +2,7 @@
 feature: Laudo automatizado
 slug: laudos
 descricao: Modelos de laudo por seções sim/não com variáveis do processo, parecer técnico e exportação em PDF e Word
-data: 2026-11-09
+data: 2026-12-02
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
 decisoes: [AD-103, AD-107, AD-113, AD-119, AD-121, AD-123, AD-124, AD-125, AD-126, AD-127, AD-181, AD-192, AD-193, AD-332]
@@ -75,6 +75,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-02 — "Registrar a entrega" continua chamada direta, sem evento `report:delivered` (AD-337); fotos do rascunho e PDF anexado vão direto ao bucket no plano de `arquivos-s3` (AD-334).
 - 2026-12-01 — Conferido com o S3 local: excluir o serviço removeu do bucket o anexo do serviço, o PDF do laudo anexado e a foto do rascunho, e a cota do escritório voltou a zero.
 - 2026-12-01 — Excluir o serviço agora remove do bucket o PDF anexado e as fotos dos laudos dele e devolve a cota do escritório; antes só os documentos saíam do banco (AD-332).
 - 2026-11-25 — Abas com a contagem ao lado (Todos e cada situação): `GET /expert-reports` devolve `counts` por situação no mesmo `aggregate` da lista. O número é um `Badge` no tamanho padrão, com a cor da situação (`REPORT_STATUS_VARIANT`; Todos em `info`).

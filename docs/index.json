@@ -2,6 +2,95 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "arquivos-s3",
+      "feature": "Arquivos direto no S3",
+      "descricao": "Navegador envia e baixa anexos, mídias da vistoria e arquivos do laudo direto do bucket por link assinado de 15 minutos",
+      "data": "2026-12-02",
+      "status": "planejado",
+      "areas": [
+        "infra",
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-334",
+        "AD-335",
+        "AD-336",
+        "AD-337",
+        "AD-338"
+      ],
+      "spec": [
+        ".specs/features/arquivos-s3"
+      ],
+      "planos": [
+        ".specs/features/arquivos-s3/plans/2026-12-01-arquivos-s3-prompt.md",
+        ".specs/features/arquivos-s3/plans/2026-12-02-prompt-stack-aws.md"
+      ],
+      "doc": "features/arquivos-s3/feature.md"
+    },
+    {
+      "slug": "laudos",
+      "feature": "Laudo automatizado",
+      "descricao": "Modelos de laudo por seções sim/não com variáveis do processo, parecer técnico e exportação em PDF e Word",
+      "data": "2026-12-02",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-103",
+        "AD-107",
+        "AD-113",
+        "AD-119",
+        "AD-121",
+        "AD-123",
+        "AD-124",
+        "AD-125",
+        "AD-126",
+        "AD-127",
+        "AD-181",
+        "AD-192",
+        "AD-193",
+        "AD-332"
+      ],
+      "spec": [
+        ".specs/features/laudos"
+      ],
+      "planos": [],
+      "doc": "features/laudos/feature.md"
+    },
+    {
+      "slug": "producao-api",
+      "feature": "Imagem de produção da API e arquivos por perícia",
+      "descricao": "API na Railway (Dockerfile com Chromium) e web na Vercel com deploy pela main; falta o storage S3 em pastas por escritório e perícia",
+      "data": "2026-12-02",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "infra"
+      ],
+      "decisoes": [
+        "AD-119",
+        "AD-120",
+        "AD-129",
+        "AD-146",
+        "AD-153",
+        "AD-202"
+      ],
+      "spec": [
+        ".specs/features/producao-api"
+      ],
+      "planos": [
+        ".specs/features/producao-api/plans/2026-11-09-s3-acesso-por-escritorio.md"
+      ],
+      "doc": "features/producao-api/feature.md"
+    },
+    {
       "slug": "grupo-recolhivel",
       "feature": "Grupo recolhível único e edição do lançamento na página",
       "descricao": "Blocos recolhíveis numa moldura só com cabeçalho fino e acinzentado, e lançamento editado na própria página de detalhe",
@@ -684,66 +773,6 @@
       "doc": "features/custo-deslocamento/feature.md"
     },
     {
-      "slug": "laudos",
-      "feature": "Laudo automatizado",
-      "descricao": "Modelos de laudo por seções sim/não com variáveis do processo, parecer técnico e exportação em PDF e Word",
-      "data": "2026-11-09",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-103",
-        "AD-107",
-        "AD-113",
-        "AD-119",
-        "AD-121",
-        "AD-123",
-        "AD-124",
-        "AD-125",
-        "AD-126",
-        "AD-127",
-        "AD-181",
-        "AD-192",
-        "AD-193",
-        "AD-332"
-      ],
-      "spec": [
-        ".specs/features/laudos"
-      ],
-      "planos": [],
-      "doc": "features/laudos/feature.md"
-    },
-    {
-      "slug": "producao-api",
-      "feature": "Imagem de produção da API e arquivos por perícia",
-      "descricao": "API na Railway (Dockerfile com Chromium) e web na Vercel com deploy pela main; falta o storage S3 em pastas por escritório e perícia",
-      "data": "2026-11-09",
-      "status": "parcial",
-      "areas": [
-        "apps/api",
-        "infra"
-      ],
-      "decisoes": [
-        "AD-119",
-        "AD-120",
-        "AD-129",
-        "AD-146",
-        "AD-153",
-        "AD-202"
-      ],
-      "spec": [
-        ".specs/features/producao-api"
-      ],
-      "planos": [
-        ".specs/features/producao-api/plans/2026-11-09-s3-acesso-por-escritorio.md"
-      ],
-      "doc": "features/producao-api/feature.md"
-    },
-    {
       "slug": "dashboard",
       "feature": "Dashboard",
       "descricao": "Seção com os totais de serviços e honorários, serviços por tipo e por mês e o financeiro do escritório",
@@ -1375,12 +1404,7 @@
       "doc": "features/rotas-vistoria/feature.md"
     }
   ],
-  "planos_nao_arquivados": [
-    {
-      "arquivo": ".specs/plans/2026-12-01-arquivos-s3-prompt.md",
-      "titulo": "Prompt: planejar os arquivos direto no S3 e o ajuste do bucket"
-    }
-  ],
+  "planos_nao_arquivados": [],
   "specs_sem_registro": [],
   "decisoes": [
     {
@@ -3007,6 +3031,36 @@
       "id": "AD-333",
       "decisao": "Membros do escritório ganham, além de desativar e reativar, a exclusão definitiva: `DELETE /auth/users/:id` apaga o `User` com as sessões, p",
       "data": "2026-12-01",
+      "status": "active"
+    },
+    {
+      "id": "AD-334",
+      "decisao": "Anexo do serviço, foto/áudio/assinatura da vistoria, foto do rascunho do laudo e PDF de laudo anexado passam a ir direto do navegador ao buc",
+      "data": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "AD-335",
+      "decisao": "No bucket `ethica-files-*` (`infra/aws/file-storage.yml`), versão sobrescrita ou apagada fica 14 dias (`NoncurrentDays: 14`), e o CORS vale",
+      "data": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "AD-336",
+      "decisao": "O `Map` de clientes S3 por escritório em `apps/api/src/providers/file-storage.ts` guarda no máximo 100 clientes: ler move o escritório para",
+      "data": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "AD-337",
+      "decisao": "\"Registrar a entrega\" do laudo (`fileDelivery` em `apps/api/src/modules/documents/report.service.ts`) continua chamada direta, não vira even",
+      "data": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "AD-338",
+      "decisao": "`case:deleted` ganha assinante em `automation`, que apaga o `CaseCourtSync` do serviço, e em `prospecting`, que tira das oportunidades o vín",
+      "data": "2026-12-02",
       "status": "active"
     }
   ]
