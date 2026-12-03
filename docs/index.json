@@ -1409,7 +1409,12 @@
       "doc": "features/rotas-vistoria/feature.md"
     }
   ],
-  "planos_nao_arquivados": [],
+  "planos_nao_arquivados": [
+    {
+      "arquivo": ".specs/plans/2026-12-03-pastas-por-servico.md",
+      "titulo": "Pastas por serviço no bucket (PRD-01 da `producao-api`) — ponto de partida"
+    }
+  ],
   "specs_sem_registro": [],
   "decisoes": [
     {

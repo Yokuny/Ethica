@@ -34,7 +34,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 ### Ir ao ar — você
 
 - [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
-- [ ] Railway: pôr `DATAJUD_API_KEY` (a mesma do worker) no serviço da API, para a busca do processo pelo número no cadastro — `sugestoes-datajud`
 - [ ] Conferir na tela, depois do deploy, o cadastro com os quatro tipos de serviço, a fase por tipo e o filtro pronto "Serviços finalizados" (AD-310) — `servico-enums`
 - [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
 - [ ] Escritório ETHICA em produção com assinatura só no banco (sem Asaas): `subscriptionPlan: automation_monthly`, acesso e Automação até 31/12/2027, gravados à mão em 2026-11-22. Antes dessa data, assinar de verdade pelo app ou estender a data, senão o acesso fecha — `automacao-datajud`
@@ -58,7 +57,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 ### Validar e confirmar — você (e a perita)
 
 - [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
-- [ ] Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324); até lá a leitura do DJEN roda no computador do usuário (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker — `prospeccao-djen`
+- [ ] Em espera (decisão do usuário em 2026-12-03: o leitor do DJEN no notebook basta por enquanto). Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324); até lá a leitura do DJEN roda no computador do usuário (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker — `prospeccao-djen`
 - [ ] Usuário: deixar o Docker Desktop abrindo no login do Mac (Settings → General → "Start Docker Desktop when you sign in"), para o leitor do DJEN (`docker-compose.djen.yml`) voltar sozinho — `prospeccao-djen`
 - [ ] Usuário: antes de ligar a leitura do DJEN na Hosteg, confirmar o plano do Atlas e medir o tamanho das collections de `DjenPublication` e `ProspectProcess` depois de alguns dias de leitura (a base cresce até a retenção de 90 dias, AD-326) — `prospeccao-djen`
 
@@ -136,6 +135,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-03 — `DATAJUD_API_KEY` conferida na Railway: presente na API e no worker, a mesma do `.env` local (conferência pela soma, sem expor o valor) — `sugestoes-datajud`
 - [x] 2026-12-03 — Projetos antigos da AWS fechados ("Ready Set Build", com o bucket de us-east-2 e a chave exposta, e "knk", vazio) — `arquivos-s3`, `producao-api`
 - [x] 2026-12-03 — Envio direto ao bucket conferido em produção (anexo, download, exclusão, fotos da vistoria) e sobras de teste apagadas — `arquivos-s3`
 - [x] 2026-12-03 — Arquivos direto no bucket no ar: rotas e web (T7 a T11) na `main` — `arquivos-s3`

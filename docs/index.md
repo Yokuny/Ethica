@@ -25,7 +25,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Planos não arquivados (`.specs/plans/`)
 
-_Nenhum._
+- [Pastas por serviço no bucket (PRD-01 da `producao-api`) — ponto de partida](../.specs/plans/2026-12-03-pastas-por-servico.md)
 
 ## Features (53)
 
