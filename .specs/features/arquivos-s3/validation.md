@@ -43,7 +43,23 @@ Bucket de produção pelo provider real (`createS3FileStorage` com o papel por e
 | CORS | preflight 403 sem `access-control-allow-origin`: esperado, a stack ainda não tem `AppOrigins` |
 | Limpeza | os dois objetos saíram (ficam só como versão apagada, que vence pelo lifecycle) |
 
+## Produção em sa-east-1 (T12 de novo, 2026-12-03, AD-339)
+
+Bucket `ethica-files-838329745472` (conta pessoal, sa-east-1) pelo provider real com a chave nova do `.env.prod.local` (a mesma da Railway), escritórios descartáveis `tenants/t12-…/`, objetos apagados no fim.
+
+| Conferência | Resultado |
+| --- | --- |
+| Link de envio | host `ethica-files-838329745472.s3.sa-east-1.amazonaws.com`; sem checksum; `content-length;content-type;host`; 900 s |
+| Tipo errado / tamanho errado / PUT certo | 403 / 403 / 200 |
+| `peek` antes / depois | `null` / 28 bytes, `application/pdf`, `%PDF-` |
+| Download assinado | 200, mesmos bytes, `filename*=UTF-8''Laudo%20a%C3%A7%C3%A3o.pdf` |
+| `put`/`get` da API | grava e lê |
+| Arquivo copiado do bucket antigo | logo do escritório lido pela sessão do papel: 439226 bytes, `image/png` |
+| Cópia dos 7 arquivos | tamanho, tipo e MD5 iguais aos do bucket antigo |
+| CORS | preflight de `https://ethica-zeta.vercel.app` com `PUT` e `content-type` → 200 com `Access-Control-Allow-Origin` |
+
+A separação entre escritórios é do mesmo modelo conferido em 2026-11-09 e na T12 de us-east-2.
+
 ## Pendente
 
-- T2: stack `ethica-files` atualizada pelo usuário (14 dias) e `AppOrigins` com a origem do app.
-- Depois da T2: preflight de CORS da origem do app respondendo e uma foto `<img>` seguindo o 302 pelo repasse da Vercel até o bucket.
+- Com o push: uma foto `<img>` seguindo o 302 pelo repasse da Vercel até o bucket, e anexo, foto da vistoria e download num escritório de teste.
