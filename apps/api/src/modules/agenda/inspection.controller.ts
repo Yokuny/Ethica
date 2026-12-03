@@ -1,7 +1,7 @@
 import { respObj } from '@ethica/contracts';
 import type { Request, Response } from 'express';
 import type { FileStorage } from '../../providers/file-storage.js';
-import type { InspectionPeriodQuery, MediaUploadQuery } from './inspection.schema.js';
+import type { InspectionPeriodQuery } from './inspection.schema.js';
 import * as inspectionService from './inspection.service.js';
 import { InspectionConflictError } from './inspection.service.js';
 
@@ -33,16 +33,22 @@ export const saveInspection = async (req: Request, res: Response): Promise<void>
   }
 };
 
-export const uploadMedia =
+export const startMedia =
   (storage: FileStorage | undefined) =>
   async (req: Request, res: Response): Promise<void> => {
-    const data = await inspectionService.uploadMedia(
+    const data = await inspectionService.startMedia(storage, tenantOf(req), appointmentId(req), mediaId(req), req.body);
+    res.json(respObj({ data }));
+  };
+
+export const confirmMedia =
+  (storage: FileStorage | undefined) =>
+  async (req: Request, res: Response): Promise<void> => {
+    const data = await inspectionService.confirmMedia(
       storage,
       tenantOf(req),
       appointmentId(req),
       mediaId(req),
-      req.query as unknown as MediaUploadQuery,
-      { body: req.body as Buffer, mime: (req.get('content-type') ?? '').split(';')[0] as string },
+      req.body,
     );
     res.json(respObj({ data }));
   };
@@ -59,10 +65,11 @@ export const removeMedia =
     res.json(respObj({}));
   };
 
-// Media is immutable (new id for each file): the browser may cache it freely.
+// Redirect to the signed link (AD-334): `<img>`/`<audio>` keep the API address. The redirect is cached for less
+// than the link lives (15 min).
 export const getMedia =
   (storage: FileStorage | undefined) =>
   async (req: Request, res: Response): Promise<void> => {
-    const media = await inspectionService.getMedia(storage, tenantOf(req), appointmentId(req), mediaId(req));
-    res.set('Content-Type', media.mime).set('Cache-Control', 'private, max-age=31536000, immutable').end(media.body);
+    const url = await inspectionService.mediaLink(storage, tenantOf(req), appointmentId(req), mediaId(req));
+    res.set('Cache-Control', 'private, max-age=600').redirect(302, url);
   };

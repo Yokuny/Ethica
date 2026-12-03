@@ -11,6 +11,7 @@ import {
   Inspection,
   Notification,
   Party,
+  PendingUpload,
   Report,
   Session,
   Tenant,
@@ -21,23 +22,11 @@ import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from '../../app.js';
 import { env } from '../../config/env.config.js';
-import type { FileStorage } from '../../providers/file-storage.js';
+import { createMemoryFileStorage } from '../../providers/memory-file-storage.js';
 import type { PdfDocument } from '../../providers/pdf-renderer.js';
 
 const DEVICE = 'test-agent';
-const objects = new Map<string, Buffer>();
-const storage: FileStorage = {
-  put: async (key, body) => {
-    objects.set(key, body);
-  },
-  get: async (key) => objects.get(key) ?? null,
-  remove: async (key) => {
-    objects.delete(key);
-  },
-  signUpload: async (key) => ({ url: `https://bucket.test/${key}`, headers: {} }),
-  signDownload: async (key) => `https://bucket.test/${key}`,
-  peek: async () => null,
-};
+const { storage, objects, upload } = createMemoryFileStorage();
 const sent: Array<{ to: string; subject: string; body: string }> = [];
 const geocoded: string[] = [];
 let rendered: PdfDocument | undefined;
@@ -123,6 +112,28 @@ const DATA = {
 
 const media = () => crypto.randomUUID();
 
+// Link, upload straight to the bucket and confirmation, as the device does (AD-334). A refused link or a media
+// already saved returns the link answer.
+const sendMedia = async (
+  as: <T extends request.Test>(req: T) => T,
+  id: string,
+  mediaId: string,
+  file: { type: string; body: Buffer; mime: string; caption?: string },
+) => {
+  const path = `/inspections/${id}/media/${mediaId}`;
+  const link = await as(request(app).put(`${path}/upload`)).send({
+    type: file.type,
+    mime: file.mime,
+    bytes: file.body.length,
+  });
+  if (link.status !== 200 || link.body.data.done) return link;
+  upload(link.body.data.url, file.body, file.mime);
+  return as(request(app).post(`${path}/confirm`)).send({
+    type: file.type,
+    ...(file.caption ? { caption: file.caption } : {}),
+  });
+};
+
 describe('campo e vistorias (CAM-01..09)', () => {
   beforeAll(async () => {
     await connect(process.env.MONGODB_URI as string);
@@ -142,6 +153,7 @@ describe('campo e vistorias (CAM-01..09)', () => {
       Session.deleteMany({}),
       User.deleteMany({}),
       Tenant.deleteMany({}),
+      PendingUpload.deleteMany({}),
     ]);
   });
   afterAll(async () => {
@@ -240,31 +252,24 @@ describe('campo e vistorias (CAM-01..09)', () => {
     const { tenant, operator, id } = await prepare();
     const photoId = media();
     const envio = () =>
-      operator
-        .as(request(app).put(`/inspections/${id}/media/${photoId}?type=photo&caption=Prensa`))
-        .set('Content-Type', 'image/jpeg')
-        .send(JPEG);
+      sendMedia(operator.as, id, photoId, { type: 'photo', body: JPEG, mime: 'image/jpeg', caption: 'Prensa' });
     const photo = await envio();
     expect(photo.status).toBe(200);
     expect(photo.body.data).toMatchObject({ id: photoId, type: 'photo', bytes: JPEG.length, caption: 'Prensa' });
-    expect((await envio()).status).toBe(200);
+    expect((await envio()).body.data).toEqual({ done: true });
     const record = await operator.as(request(app).get(`/inspections/${id}`));
     expect(record.body.data.inspection.media).toHaveLength(1);
     expect((await Tenant.findById(tenant._id).lean())?.storageBytes).toBe(JPEG.length);
 
-    const bytes = await operator.as(request(app).get(`/inspections/${id}/media/${photoId}`));
-    expect(bytes.headers['content-type']).toBe('image/jpeg');
-    const wrongType = await operator
-      .as(request(app).put(`/inspections/${id}/media/${media()}?type=photo`))
-      .set('Content-Type', 'image/png')
-      .send(JPEG);
+    const redirect = await operator.as(request(app).get(`/inspections/${id}/media/${photoId}`));
+    expect(redirect.status).toBe(302);
+    expect(redirect.headers.location).toBe(`memory://tenants/${tenant._id}/inspections/${id}/${photoId}`);
+    expect(redirect.headers['cache-control']).toBe('private, max-age=600');
+    const wrongType = await sendMedia(operator.as, id, media(), { type: 'photo', body: JPEG, mime: 'image/png' });
     expect(wrongType.status).toBe(415);
 
     await Tenant.updateOne({ _id: tenant._id }, { storageBytes: 1024 * 1024 * 1024 });
-    const semCota = await operator
-      .as(request(app).put(`/inspections/${id}/media/${media()}?type=photo`))
-      .set('Content-Type', 'image/jpeg')
-      .send(JPEG);
+    const semCota = await sendMedia(operator.as, id, media(), { type: 'photo', body: JPEG, mime: 'image/jpeg' });
     expect(semCota.body.message).toBe('storage_quota_exceeded');
     await Tenant.updateOne({ _id: tenant._id }, { storageBytes: JPEG.length });
 
@@ -338,11 +343,10 @@ describe('campo e vistorias (CAM-01..09)', () => {
       .send({ version: 0, data: DATA })
       .expect(200);
     const photoId = media();
-    await operator
-      .as(request(app).put(`/inspections/${id}/media/${photoId}?type=photo&caption=Prensa`))
-      .set('Content-Type', 'image/jpeg')
-      .send(JPEG)
-      .expect(200);
+    expect(
+      (await sendMedia(operator.as, id, photoId, { type: 'photo', body: JPEG, mime: 'image/jpeg', caption: 'Prensa' }))
+        .status,
+    ).toBe(200);
     const { body: template } = await operator.as(request(app).get('/expert-reports/templates/standard-report'));
     const encerramento = template.data.sections.find((section: { title: string }) => section.title === 'Encerramento');
     const report = await operator.as(request(app).post('/expert-reports')).send({
@@ -396,11 +400,9 @@ describe('campo e vistorias (CAM-01..09)', () => {
         },
       })
       .expect(200);
-    await operator
-      .as(request(app).put(`/inspections/${id}/media/${signatureId}?type=signature`))
-      .set('Content-Type', 'image/png')
-      .send(PNG)
-      .expect(200);
+    expect(
+      (await sendMedia(operator.as, id, signatureId, { type: 'signature', body: PNG, mime: 'image/png' })).status,
+    ).toBe(200);
 
     const term = await operator.as(request(app).get(`/documents/inspections/${id}`));
     expect(term.status).toBe(200);

@@ -1,4 +1,4 @@
-import { INSPECTION_EMPTY_DATA, INSPECTION_MEDIA_LIMITS, REPORT_IMG_SRC } from '@ethica/contracts';
+import { INSPECTION_EMPTY_DATA, INSPECTION_MEDIA_LIMITS, REPORT_IMG_SRC, type UploadLink } from '@ethica/contracts';
 import { CustomError, KeyedError } from '../../middlewares/error-handler.middleware.js';
 import type { FileStorage } from '../../providers/file-storage.js';
 import * as caseService from '../case/case.service.js';
@@ -11,8 +11,9 @@ import type {
   FieldCase,
   InspectionPeriodQuery,
   InspectionRecord,
+  MediaConfirm,
   MediaRecord,
-  MediaUploadQuery,
+  MediaUpload,
   SaveInspection,
 } from './inspection.schema.js';
 
@@ -94,51 +95,64 @@ export const saveInspection = async (
   );
 };
 
-// CAM-03/06/07: file in storage with the quota reserved first (AD-120, AD-129). The same id
-// again returns the media already saved (offline resend, AD-128).
-export const uploadMedia = async (
+const mediaKey = (tenantId: string, appointmentId: string, mediaId: string) =>
+  `tenants/${tenantId}/inspections/${appointmentId}/${mediaId}`;
+
+// CAM-03/06/07, AD-334: the device sends the file straight to the bucket. The id comes from the device (AD-128):
+// asking the link of a media already saved answers `done`, and confirming it again returns it as it is.
+export const startMedia = async (
   storage: FileStorage | undefined,
   tenantId: string,
   appointmentId: string,
   mediaId: string,
-  { type, caption }: MediaUploadQuery,
-  file: { body: Buffer; mime: string },
-): Promise<MediaRecord> => {
-  const files = requireStorage(storage);
+  { type, mime, bytes }: MediaUpload,
+): Promise<UploadLink | { done: true }> => {
   const limit = INSPECTION_MEDIA_LIMITS[type];
-  if (!limit.mimes.includes(file.mime)) throw new CustomError('unsupported_file_type', 415, file.mime);
-  if (file.body.length > limit.maxBytes) throw new CustomError('file_too_large', 413);
+  if (!limit.mimes.includes(mime)) throw new CustomError('unsupported_file_type', 415, mime);
+  if (bytes > limit.maxBytes) throw new CustomError('file_too_large', 413);
+  await appointmentService.getAppointment(tenantId, appointmentId);
+  const current = await inspectionRepository.findByAppointment(tenantId, appointmentId);
+  if (current?.media.some((media) => media.id === mediaId)) return { done: true };
+  if ((current?.media.filter((media) => media.type === type).length ?? 0) >= limit.maxByInspection) {
+    throw new CustomError('media_limit_reached', 422);
+  }
+  return officeService.startUpload(storage, tenantId, { key: mediaKey(tenantId, appointmentId, mediaId), mime, bytes });
+};
+
+export const confirmMedia = async (
+  storage: FileStorage | undefined,
+  tenantId: string,
+  appointmentId: string,
+  mediaId: string,
+  { type, caption }: MediaConfirm,
+): Promise<MediaRecord> => {
   const appointment = await appointmentService.getAppointment(tenantId, appointmentId);
   const current = await inspectionRepository.findByAppointment(tenantId, appointmentId);
   const existing = current?.media.find((media) => media.id === mediaId);
   if (existing) return existing;
-  if ((current?.media.filter((media) => media.type === type).length ?? 0) >= limit.maxByInspection) {
-    throw new CustomError('media_limit_reached', 422);
+  const key = mediaKey(tenantId, appointmentId, mediaId);
+  const { bytes, mime } = await officeService.finishUpload(storage, tenantId, key);
+  if (!INSPECTION_MEDIA_LIMITS[type].mimes.includes(mime)) {
+    await requireStorage(storage).remove(key);
+    await officeService.returnFile(tenantId, bytes);
+    throw new CustomError('unsupported_file_type', 415, mime);
   }
-  const media = {
-    id: mediaId,
-    type,
-    key: `tenants/${tenantId}/inspections/${appointmentId}/${mediaId}`,
-    bytes: file.body.length,
-    mime: file.mime,
-    ...(caption ? { caption } : {}),
-    createdAt: new Date(),
-  };
-  await officeService.reserveFile(tenantId, media.bytes);
+  const media = { id: mediaId, type, key, bytes, mime, ...(caption ? { caption } : {}), createdAt: new Date() };
   try {
-    await files.put(media.key, file.body, media.mime);
     if (!(await inspectionRepository.addMedia(tenantId, appointmentId, appointment.caseId, media))) {
-      // Another upload of the same id won the race: the file is the same, only the reservation is left over.
-      await officeService.returnFile(tenantId, media.bytes);
+      // Another confirmation of the same id won the race: the file is the same, only the reservation is left over.
+      await officeService.returnFile(tenantId, bytes);
     }
   } catch (error) {
-    await officeService.returnFile(tenantId, media.bytes);
+    await requireStorage(storage).remove(key);
+    await officeService.returnFile(tenantId, bytes);
     throw error;
   }
   const { key: _key, ...record } = media;
   return record;
 };
 
+// Bytes of the media, for the PDFs that embed it (AD-129, AD-239).
 export const getMedia = async (
   storage: FileStorage | undefined,
   tenantId: string,
@@ -149,6 +163,18 @@ export const getMedia = async (
   const body = media && storage ? await storage.get(media.key) : null;
   if (!media || !body) throw new CustomError('not_found', 404);
   return { body, mime: media.mime };
+};
+
+// Signed link of the media (AD-334): the screens keep the API address, which redirects to it.
+export const mediaLink = async (
+  storage: FileStorage | undefined,
+  tenantId: string,
+  appointmentId: string,
+  mediaId: string,
+): Promise<string> => {
+  const media = await inspectionRepository.findMedia(tenantId, appointmentId, mediaId);
+  if (!media) throw new CustomError('not_found', 404);
+  return requireStorage(storage).signDownload(media.key);
 };
 
 // Report photo (AD-129): `src` stored in the HTML → bytes, only from the same tenant; `null` if it is gone.

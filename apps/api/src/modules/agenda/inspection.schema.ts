@@ -2,6 +2,7 @@ import type { InspectionData, MediaType, SaveInspection, UpdateMedia } from '@et
 import {
   APPOINTMENT_TYPES,
   calendarDateSchema,
+  fileUploadSchema,
   idSchema,
   MEDIA_TYPES,
   mediaIdSchema,
@@ -30,10 +31,13 @@ export const inspectionPeriodQuerySchema = z
     path: ['to'],
   });
 export type InspectionPeriodQuery = z.infer<typeof inspectionPeriodQuerySchema>;
-export const mediaUploadQuerySchema = z
+// Sent straight to the bucket (AD-334): the link with type, format and size; the confirmation with type and caption.
+export const mediaUploadSchema = fileUploadSchema.extend({ type: z.enum(MEDIA_TYPES) }).strict();
+export type MediaUpload = z.infer<typeof mediaUploadSchema>;
+export const mediaConfirmSchema = z
   .object({ type: z.enum(MEDIA_TYPES), caption: z.string().trim().max(200).optional() })
   .strict();
-export type MediaUploadQuery = z.infer<typeof mediaUploadQuerySchema>;
+export type MediaConfirm = z.infer<typeof mediaConfirmSchema>;
 
 export type InspectionRouterDeps = { validToken: RequestHandler; storage?: FileStorage };
 

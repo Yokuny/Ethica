@@ -11,7 +11,8 @@ import {
   inspectionMediaParamSchema,
   inspectionParamSchema,
   inspectionPeriodQuerySchema,
-  mediaUploadQuerySchema,
+  mediaConfirmSchema,
+  mediaUploadSchema,
 } from './agenda/inspection.schema.js';
 import {
   automationCaseParamSchema,
@@ -105,7 +106,8 @@ export const apiSchemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }>
   { name: 'inspectionMediaParamSchema', schema: inspectionMediaParamSchema },
   { name: 'inspectionCaseParamSchema', schema: inspectionCaseParamSchema },
   { name: 'inspectionPeriodQuerySchema', schema: inspectionPeriodQuerySchema },
-  { name: 'mediaUploadQuerySchema', schema: mediaUploadQuerySchema },
+  { name: 'mediaUploadSchema', schema: mediaUploadSchema },
+  { name: 'mediaConfirmSchema', schema: mediaConfirmSchema },
   { name: 'templateIdParamSchema', schema: templateIdParamSchema },
   { name: 'templateSectionParamSchema', schema: templateSectionParamSchema },
   { name: 'reportIdParamSchema', schema: reportIdParamSchema },

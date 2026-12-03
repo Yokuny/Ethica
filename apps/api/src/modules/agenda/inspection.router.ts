@@ -1,7 +1,5 @@
-import { INSPECTION_MEDIA_LIMITS } from '@ethica/contracts';
 import { Router } from 'express';
 import { can } from '../../middlewares/authorization.middleware.js';
-import { fileBody } from '../../middlewares/file-body.middleware.js';
 import { tenantAssignmentCheck } from '../../middlewares/tenant-assign.middleware.js';
 import { validBody, validParams, validParsedQuery } from '../../middlewares/validation.middleware.js';
 import * as inspectionController from './inspection.controller.js';
@@ -11,13 +9,11 @@ import {
   inspectionMediaParamSchema,
   inspectionParamSchema,
   inspectionPeriodQuerySchema,
-  mediaUploadQuerySchema,
+  mediaConfirmSchema,
+  mediaUploadSchema,
   saveInspectionSchema,
   updateMediaSchema,
 } from './inspection.schema.js';
-
-const MIMES = Object.values(INSPECTION_MEDIA_LIMITS).flatMap((limit) => limit.mimes);
-const GREATER = Math.max(...Object.values(INSPECTION_MEDIA_LIMITS).map((limit) => limit.maxBytes));
 
 // Field (CAM-01..07): inspection record and media, agenda permission (AD-137).
 // Mounted on `/inspections`; `/day` and `/expert-case` come before `/:appointmentId`.
@@ -55,14 +51,22 @@ export const createInspectionRouter = (deps: InspectionRouterDeps): Router => {
     validBody(saveInspectionSchema),
     inspectionController.saveInspection,
   );
+  // Sent straight to the bucket (AD-334): link, upload by the device, confirmation.
   router.put(
-    '/:appointmentId/media/:mediaId',
+    '/:appointmentId/media/:mediaId/upload',
     ...guard,
     can('agenda', 'update'),
     media,
-    validParsedQuery(mediaUploadQuerySchema),
-    fileBody(MIMES, GREATER),
-    inspectionController.uploadMedia(deps.storage),
+    validBody(mediaUploadSchema),
+    inspectionController.startMedia(deps.storage),
+  );
+  router.post(
+    '/:appointmentId/media/:mediaId/confirm',
+    ...guard,
+    can('agenda', 'update'),
+    media,
+    validBody(mediaConfirmSchema),
+    inspectionController.confirmMedia(deps.storage),
   );
   router.get(
     '/:appointmentId/media/:mediaId',
