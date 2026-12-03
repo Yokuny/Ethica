@@ -5,7 +5,7 @@ descricao: Navegador envia e baixa anexos, mídias da vistoria e arquivos do lau
 data: 2026-12-03
 status: em-andamento
 areas: [infra, apps/api, apps/web, packages/contracts, packages/db]
-decisoes: [AD-334, AD-335, AD-336, AD-337, AD-338]
+decisoes: [AD-334, AD-335, AD-336, AD-337, AD-338, AD-339]
 spec: [.specs/features/arquivos-s3]
 ---
 
@@ -25,7 +25,7 @@ spec: [.specs/features/arquivos-s3]
 - Leitura: `<img>`/`<audio>` continuam no endereço da API, que responde 302 para o link assinado; download de anexo e de laudo anexado recebe `{ url, name }` e o navegador baixa do bucket.
 - Continuam pela API: logos, importações (CSV, PDF), PDF e Word gerados, fotos dentro do PDF e ZIP.
 - `application/vnd.ms-excel` não tem conferência de formato, só de tamanho e tipo: o Windows manda CSV com esse tipo (`packages/contracts/src/schemas/document.schema.ts`).
-- Modelo do bucket com versões apagadas em 14 dias e o parâmetro `AppOrigins` para o CORS; falta aplicar na AWS (usuário). Local, o `s3-init` do compose aplica o CORS.
+- Modelo do bucket com versões apagadas em 14 dias e o parâmetro `AppOrigins` para o CORS, publicado em sa-east-1 na conta pessoal do usuário com `AppOrigins=https://ethica-zeta.vercel.app` (AD-339). Local, o `s3-init` do compose aplica o CORS.
 - **Não está em produção**: os commits das rotas e do web (T7 a T11) ficaram só no repositório local, sem push, porque com o deploy pela `main` o envio de arquivos quebraria em produção até o bucket ter o CORS (T2 + `AppOrigins`).
 
 ## Por que
@@ -64,8 +64,8 @@ Mapa ponto a ponto em `.specs/features/arquivos-s3/design.md`; onde a implementa
 
 ## Pendências
 
-- [ ] Atualizar a stack `ethica-files` (usuário): `.specs/features/arquivos-s3/plans/2026-12-02-prompt-stack-aws.md`.
-- [ ] Origem do app em produção em `AppOrigins` (sem domínio próprio ainda); antes disso o web com envio direto não vai ao ar.
+- [x] Stack com CORS: em vez de atualizar a de us-east-2, stack nova em sa-east-1 com `AppOrigins=https://ethica-zeta.vercel.app` (AD-339).
+- [ ] Usuário: fechar o projeto antigo da AWS ("Ready Set Build", conta 677296948879, bucket de us-east-2) depois de alguns dias sem erro: `.specs/features/arquivos-s3/plans/2026-12-03-prompts-sa-east-1.md`, passo 5.
 - [x] T3 (`case:deleted` em automação e prospecção).
 - [x] T4 (provider com links assinados).
 - [x] T5 a T11 (contrato, envio pendente, rotas, web e conferência local).
@@ -75,6 +75,7 @@ Mapa ponto a ponto em `.specs/features/arquivos-s3/design.md`; onde a implementa
 
 ## Histórico
 
+- 2026-12-03 — Tudo em São Paulo (AD-339): o projeto da AWS só libera us-east-2, então o bucket foi para uma stack nova em sa-east-1 na conta pessoal do usuário, já com o CORS da Vercel; 7 arquivos copiados e conferidos byte a byte, `S3_*` trocadas na Railway. Os passos 3 a 10 de `plans/2026-12-03-migracao-sa-east-1.md` e o projeto novo de `plans/2026-12-03-prompts-sa-east-1.md` não foram feitos (a AWS não oferece sa-east-1 em projetos).
 - 2026-12-03 — T12 no bucket de produção com escritórios descartáveis, com OK do usuário: o bucket recusa tipo e tamanho errados e chave de outro escritório, o link sai sem checksum e o arquivo ausente responde `NoSuchKey`. CORS ainda sem resposta, à espera do `AppOrigins`.
 - 2026-12-03 — T5 a T11 feitas. Divergências do design: o pedido do link é `POST` também na mídia (era `PUT`), para o web ter uma função só; o anexo e o laudo anexado confirmam em `/:uploadId/confirm` (não `:attachmentId`), e o nome vai na confirmação; o CORS local entrou no `s3-init` do compose em vez de um passo manual no `RUN_BOOK.md`. Conferido no navegador contra o RustFS (`validation.md`). Commits das rotas e do web seguram o push até o bucket de produção ter CORS.
 - 2026-12-03 — T4 feita: provider assina envio e download, lê o começo do arquivo e limita os clientes a 100. O teste achou que o link levava `x-amz-checksum-crc32` de corpo vazio (o S3 recusaria o envio): cliente passa a calcular checksum só quando exigido.

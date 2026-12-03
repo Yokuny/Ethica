@@ -55,9 +55,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
   3. Estornar a cobrança no painel do Asaas (Cobranças), recarregar o Ethica e ver o acesso fechar.
   4. Asaas > Integrações > Webhooks > "Ethica billing": conferir nos logs que as entregas saíram com sucesso e que a fila não está pausada.
   5. Trazer ao agente: QR Code ou "PIX indisponível", quanto tempo levou para entrar e se o estorno fechou o acesso. "PIX indisponível" com chave Pix cadastrada pede criar a cobrança do PIX como `PIX` (pendência do `cadastro-checkout`).
-- [ ] Railway: `S3_BUCKET`, trocar a chave de `ethica-files-api` (apareceu em conversas) e conferir logo e anexo em produção — `producao-api`, `servico-pasta-anexos`
-- [ ] Atualizar a stack `ethica-files` na AWS (versões apagadas em 14 dias) pelo prompt `.specs/features/arquivos-s3/plans/2026-12-02-prompt-stack-aws.md`, com uma credencial que altere CloudFormation (a do `.env.prod.local` é a `ethica-files-api`) — `arquivos-s3`
-- [ ] Definir a origem do app em produção (domínio próprio ou o endereço da Vercel) e aplicá-la em `AppOrigins` da stack (mesmo prompt, seção "Depois"); sem ela o envio direto ao bucket não funciona e o web novo não pode ir ao ar — `arquivos-s3`
+- [ ] Fechar o projeto antigo da AWS ("Ready Set Build", conta 677296948879) depois de alguns dias sem erro com o bucket de sa-east-1 (`.specs/features/arquivos-s3/plans/2026-12-03-prompts-sa-east-1.md`, passo 5); some junto a chave antiga que apareceu em conversas — `arquivos-s3`, `producao-api`
 
 ### Validar e confirmar — você (e a perita)
 
@@ -141,6 +139,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-03 — Bucket em sa-east-1 na conta pessoal (AD-339): stack `ethica-files` com CORS da Vercel e versões em 14 dias, arquivos copiados, chave nova e `S3_*` trocadas na Railway; conta pessoal limpa (dental-ease, iotlog, projetinho, horaAtual) — `arquivos-s3`, `producao-api`
 - [x] 2026-12-03 — Prova no bucket de produção (T12): tipo, tamanho e escritório errados recusados, link sem checksum — `arquivos-s3`
 - [x] 2026-12-03 — Arquivos direto no bucket: contrato, envio pendente com cota, rotas de anexo, vistoria e laudo, web e conferência local no RustFS (T5 a T11; push das rotas e do web segurado até o CORS de produção) — `arquivos-s3`
 - [x] 2026-12-03 — Provider de arquivos com links assinados de envio e download, leitura do começo do arquivo e limite de 100 clientes por escritório (T4, AD-336) — `arquivos-s3`

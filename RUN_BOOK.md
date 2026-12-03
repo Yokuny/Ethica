@@ -138,17 +138,30 @@ pnpm docs:check                # gateway de documentação em dia
 - O nome do banco de testes contém `test`; a suíte recusa a URI do app e recusa apagar banco sem `test` no nome.
 - `integration` e `e2e` rodam em sequência no mesmo banco: não rode duas suítes ao mesmo tempo.
 
-## Arquivos em produção (S3, AD-202)
+## Arquivos em produção (S3, AD-202, AD-339)
 
-Infra em `infra/aws/file-storage.yml` (stack `ethica-files`, us-east-2): bucket privado, usuário `ethica-files-api` sem acesso direto e papel `ethica-files-tenant`, que a API assume por escritório com a etiqueta `tenantId` e só alcança `tenants/<tenantId>/`.
+Infra em `infra/aws/file-storage.yml`, stack `ethica-files` em **sa-east-1** na conta pessoal do usuário (838329745472): bucket privado `ethica-files-838329745472`, usuário `ethica-files-api` sem acesso direto e papel `ethica-files-tenant`, que a API assume por escritório com a etiqueta `tenantId` e só alcança `tenants/<tenantId>/`. Todos os nomes saem do nome da stack. O modelo recusa outra região (toda a infra fica em São Paulo, AD-339).
 
-- Publicar ou atualizar a infra: `aws cloudformation deploy --stack-name ethica-files --template-file infra/aws/file-storage.yml --capabilities CAPABILITY_NAMED_IAM --region us-east-2 --profile <perfil>`.
-- Variáveis na Railway: `S3_REGION=us-east-2`, `S3_BUCKET` (saída `BucketName` da stack), `S3_ROLE_ARN` (saída `TenantRoleArn`), `S3_ACCESS_KEY_ID` e `S3_SECRET_ACCESS_KEY` (chave de `ethica-files-api`). Sem `S3_ENDPOINT`. Sem `S3_BUCKET` o envio fica desligado.
+- Login de administrador na CLI: `aws login --profile yokuny` (conta 838329745472). Conferir antes de qualquer comando: `aws sts get-caller-identity --profile yokuny --query Account --output text`.
+- Publicar ou atualizar a infra: `aws cloudformation deploy --stack-name ethica-files --template-file infra/aws/file-storage.yml --capabilities CAPABILITY_NAMED_IAM --region sa-east-1 --profile yokuny --parameter-overrides AppOrigins=https://ethica-zeta.vercel.app`. Para revisar antes, `create-change-set` + `describe-change-set`.
+- Variáveis do serviço da API na Railway (o worker não usa o bucket): `S3_REGION=sa-east-1`, `S3_BUCKET` (saída `BucketName`), `S3_ROLE_ARN` (saída `TenantRoleArn`), `S3_ACCESS_KEY_ID` e `S3_SECRET_ACCESS_KEY` (chave de `ethica-files-api`). Sem `S3_ENDPOINT`. Sem `S3_BUCKET` o envio fica desligado. As mesmas no `.env.prod.local`.
 - Trocar a chave: `aws iam create-access-key --user-name ethica-files-api`, atualizar as duas variáveis, publicar e só então `aws iam delete-access-key` da antiga. O usuário aceita no máximo duas chaves.
 - Conferir uso: `aws iam list-access-keys --user-name ethica-files-api` e `aws iam get-access-key-last-used --access-key-id <id>`.
 - Dev e testes não assumem papel: sem `S3_ROLE_ARN`, a API usa a chave do RustFS direto.
 - O navegador envia e baixa os arquivos direto do bucket por link assinado de 15 minutos (AD-334), então o bucket precisa de CORS para a origem do app: parâmetro `AppOrigins` da stack (`--parameter-overrides AppOrigins=https://<origem>`; vazio = sem CORS, e o envio direto não funciona). Local, o `s3-init` do compose já aplica o CORS para `http://localhost:15173` e `http://localhost:15174`.
 - Para conferir no navegador contra o RustFS: `api-s3` + `web-s3` do `.claude/launch.json` (web em `http://localhost:15174`).
+
+## Trocar o nome do produto na infra
+
+O nome "Ethica" é provisório. Onde ele aparece fora do código e como trocar sem perder nada:
+
+| Onde | Hoje | Como trocar |
+| --- | --- | --- |
+| AWS (conta 838329745472, sa-east-1) | stack `ethica-files` → bucket `ethica-files-838329745472`, usuário `ethica-files-api`, papel `ethica-files-tenant` | Publicar o mesmo modelo com outra `--stack-name` (ex.: `<nome>-files`), copiar os objetos com o tipo original (`aws s3 sync s3://<antigo> s3://<novo>` mantém o `Content-Type` dentro da mesma conta), criar a chave do usuário novo, trocar as cinco `S3_*` na Railway e no `.env.prod.local`, conferir e só então esvaziar o bucket antigo (versões incluídas, `DeletionPolicy: Retain`) e apagar a stack antiga. O banco guarda só o caminho (`tenants/<tenantId>/…`), sem o nome do bucket. |
+| CORS do bucket | `AppOrigins=https://ethica-zeta.vercel.app` | Domínio novo do web entra no `AppOrigins` (atualizar a stack) antes de o web mudar de endereço. |
+| Railway | serviços `Ethica API` e `worker`, domínio `ethica-api.up.railway.app` | Domínio novo da API → `vercel.json` (rewrite de `/api`). |
+| Vercel | projeto `ethica`, domínio `ethica-zeta.vercel.app` | Domínio novo → `CORS_ORIGIN` da API, `AppOrigins` do bucket e retorno do Asaas (`/billing`). |
+| Atlas | cluster em `SA_EAST_1` | Nome do banco está na `MONGODB_URI`; trocar exige copiar o banco, fica fora da troca de nome. |
 
 ## Comandos úteis
 

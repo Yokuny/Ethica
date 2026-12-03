@@ -19,16 +19,47 @@
         "AD-335",
         "AD-336",
         "AD-337",
-        "AD-338"
+        "AD-338",
+        "AD-339"
       ],
       "spec": [
         ".specs/features/arquivos-s3"
       ],
       "planos": [
         ".specs/features/arquivos-s3/plans/2026-12-01-arquivos-s3-prompt.md",
-        ".specs/features/arquivos-s3/plans/2026-12-02-prompt-stack-aws.md"
+        ".specs/features/arquivos-s3/plans/2026-12-02-prompt-stack-aws.md",
+        ".specs/features/arquivos-s3/plans/2026-12-03-migracao-sa-east-1.md",
+        ".specs/features/arquivos-s3/plans/2026-12-03-prompts-plataformas.md",
+        ".specs/features/arquivos-s3/plans/2026-12-03-prompts-sa-east-1.md"
       ],
       "doc": "features/arquivos-s3/feature.md"
+    },
+    {
+      "slug": "producao-api",
+      "feature": "Imagem de produção da API e arquivos por perícia",
+      "descricao": "API na Railway (Dockerfile com Chromium) e web na Vercel com deploy pela main; falta o storage S3 em pastas por escritório e perícia",
+      "data": "2026-12-03",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "infra"
+      ],
+      "decisoes": [
+        "AD-119",
+        "AD-120",
+        "AD-129",
+        "AD-146",
+        "AD-153",
+        "AD-202",
+        "AD-339"
+      ],
+      "spec": [
+        ".specs/features/producao-api"
+      ],
+      "planos": [
+        ".specs/features/producao-api/plans/2026-11-09-s3-acesso-por-escritorio.md"
+      ],
+      "doc": "features/producao-api/feature.md"
     },
     {
       "slug": "automacao-datajud",
@@ -103,32 +134,6 @@
       ],
       "planos": [],
       "doc": "features/laudos/feature.md"
-    },
-    {
-      "slug": "producao-api",
-      "feature": "Imagem de produção da API e arquivos por perícia",
-      "descricao": "API na Railway (Dockerfile com Chromium) e web na Vercel com deploy pela main; falta o storage S3 em pastas por escritório e perícia",
-      "data": "2026-12-02",
-      "status": "parcial",
-      "areas": [
-        "apps/api",
-        "infra"
-      ],
-      "decisoes": [
-        "AD-119",
-        "AD-120",
-        "AD-129",
-        "AD-146",
-        "AD-153",
-        "AD-202"
-      ],
-      "spec": [
-        ".specs/features/producao-api"
-      ],
-      "planos": [
-        ".specs/features/producao-api/plans/2026-11-09-s3-acesso-por-escritorio.md"
-      ],
-      "doc": "features/producao-api/feature.md"
     },
     {
       "slug": "prospeccao-djen",
@@ -3061,6 +3066,12 @@
       "id": "AD-338",
       "decisao": "`case:deleted` ganha assinante em `automation`, que apaga o `CaseCourtSync` do serviço, e em `prospecting`, que tira das oportunidades o vín",
       "data": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "AD-339",
+      "decisao": "Toda infraestrutura do Ethica fica em São Paulo (`sa-east-1` na AWS e a região de São Paulo em qualquer outro provedor). O bucket de arquivo",
+      "data": "2026-12-03",
       "status": "active"
     }
   ]
