@@ -34,6 +34,9 @@ const storage: FileStorage = {
   remove: async (key) => {
     objects.delete(key);
   },
+  signUpload: async (key) => ({ url: `https://bucket.test/${key}`, headers: {} }),
+  signDownload: async (key) => `https://bucket.test/${key}`,
+  peek: async () => null,
 };
 const sent: Array<{ to: string; subject: string; body: string }> = [];
 const geocoded: string[] = [];

@@ -17,6 +17,9 @@ const storage: FileStorage = {
   remove: async (key) => {
     objects.delete(key);
   },
+  signUpload: async (key) => ({ url: `https://bucket.test/${key}`, headers: {} }),
+  signDownload: async (key) => `https://bucket.test/${key}`,
+  peek: async () => null,
 };
 const app = buildApp({ storage });
 const PDF = Buffer.from('%PDF-1.7 test');

@@ -35,6 +35,9 @@ const storage: FileStorage = {
   remove: async (key) => {
     objects.delete(key);
   },
+  signUpload: async (key) => ({ url: `https://bucket.test/${key}`, headers: {} }),
+  signDownload: async (key) => `https://bucket.test/${key}`,
+  peek: async () => null,
 };
 // Minimal JPEG (SOI, APP0, SOF0 320×240, EOI).
 const JPEG = Buffer.from([

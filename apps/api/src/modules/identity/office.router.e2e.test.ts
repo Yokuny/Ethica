@@ -19,6 +19,9 @@ const storage: FileStorage = {
   remove: async (key) => {
     objects.delete(key);
   },
+  signUpload: async (key) => ({ url: `https://bucket.test/${key}`, headers: {} }),
+  signDownload: async (key) => `https://bucket.test/${key}`,
+  peek: async () => null,
 };
 let rendered: PdfDocument | undefined;
 const pdf = {
