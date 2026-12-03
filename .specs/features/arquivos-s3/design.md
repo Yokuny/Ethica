@@ -15,6 +15,8 @@ Script descartável contra o `ethica-s3` (porta 19000), objetos de teste apagado
 | `GetObject` com `Range: bytes=0-7` | 206, `ContentRange: bytes 0-7/<total>` e `ContentType`: uma chamada dá tamanho real, tipo e primeiros bytes |
 | CORS no bucket (`PutBucketCors`) | aceito; preflight devolve `Access-Control-Allow-Origin`, **sem** `Access-Control-Allow-Credentials` |
 
+Tudo acima foi só no RustFS. No S3 de verdade ainda não foi provado: a etiqueta do papel barrando link de outro escritório, a recusa de tipo/tamanho e o CORS (task T12), nem se o presigner da versão do repo põe `x-amz-checksum-*` no link (o que pode quebrar o PUT do navegador no S3).
+
 O usuário do `.env.prod.local` é `ethica-files-api` (só assume o papel): não altera a stack. A atualização fica com o usuário (`plans/2026-12-02-prompt-stack-aws.md`).
 
 ## Escolhas
@@ -92,7 +94,7 @@ No `Map` de `file-storage.ts`: ler move a entrada para o fim (`delete` + `set`);
 ### `case:deleted`
 
 - `apps/api/src/events/subscribers/automation.subscriber.ts` (novo) → `automationService.removeByCase(tenantId, caseId)` apaga o `CaseCourtSync`.
-- Assinante existente de `prospecting` (já ouve `user:deleted`) → `prospectingService.unlinkCase(tenantId, caseId)` tira `lead.Case` das oportunidades.
+- `apps/api/src/events/subscribers/prospecting.subscriber.ts` (já ouve `user:deleted`) ganha `case:deleted` → `prospectingService.unlinkCase(tenantId, caseId)` tira o campo `Case` do `Lead` (`packages/db/src/models/lead.model.ts`).
 
 ### `fileDelivery` fica chamada direta
 
@@ -102,16 +104,16 @@ AD-039: evento só para efeito cuja resposta não depende. "Registrar a entrega"
 
 | Ponto | Hoje | Depois |
 | --- | --- | --- |
-| Anexo do serviço (`case.service.ts` `addAttachment`, `case.router.ts` `fileBody`) | corpo pela API | `POST /expert-cases/:id/attachments/upload` → `{ attachmentId, url, headers }`; `POST /expert-cases/:id/attachments/:attachmentId/confirm`; `fileBody` sai da rota |
+| Anexo do serviço (`case.service.ts` `addAttachment`, `POST /expert-cases/:id/attachments` com `fileBody`; web em `apps/web/src/query/case.ts`) | corpo pela API | `POST /expert-cases/:id/attachments/upload` → `{ attachmentId, url, headers }`; `POST /expert-cases/:id/attachments/:attachmentId/confirm`; `fileBody` sai da rota |
 | Download do anexo (`getAttachment`) | bytes | JSON `{ url, name }` |
 | Excluir anexo / serviço | `remove` + `returnFile` | igual |
-| Mídia da vistoria (`inspection.service.ts` `uploadMedia`, `inspection.router.ts`) | `PUT …/media/:mediaId` com corpo | `PUT …/media/:mediaId/upload` (`type`, `caption`, `mime`, `bytes`) → `{ url, headers }` ou `{ done }`; `POST …/media/:mediaId/confirm` |
+| Mídia da vistoria, inclusive assinatura (`type=signature`) (`inspection.service.ts` `uploadMedia`, `PUT /inspections/:appointmentId/media/:mediaId`) | `PUT …/media/:mediaId` com corpo | `PUT …/media/:mediaId/upload` (`type`, `caption`, `mime`, `bytes`) → `{ url, headers }` ou `{ done }`; `POST …/media/:mediaId/confirm` |
 | Leitura da mídia (`getMedia`) | bytes | 302 |
 | Foto do laudo no PDF (`readReportPhoto`, `readPhoto`) | `storage.get` | igual |
 | Foto do rascunho (`report.service.ts` `uploadMedia`) | corpo | `…/media/:mediaId/upload` + `confirm`, mesmo `src` devolvido |
-| Leitura da foto do laudo (`getMedia`) | bytes | 302 |
-| PDF anexado (`attachReport`) | corpo, confere `%PDF-` | `POST /expert-reports/attach/upload` → `{ fileId, url, headers }`; `POST /expert-reports/attach/:fileId/confirm` (`caseId`, `name`, `recordDelivery`) |
-| Download do PDF anexado (`attachedPdf` em `generatePdf`) | bytes | JSON `{ url, name }` |
+| Leitura da foto do laudo (`getMedia`, hoje com `Cache-Control: … immutable` de 1 ano) | bytes | 302 com `Cache-Control: private, max-age=600` (menor que a validade do link) |
+| PDF anexado (`attachReport`, `POST /expert-reports/file`) | corpo, confere `%PDF-` | `POST /expert-reports/file/upload` → `{ fileId, url, headers }`; `POST /expert-reports/file/:fileId/confirm` (`caseId`, `name`, `recordDelivery`); `fileBody` sai da rota |
+| Download e prévia do PDF anexado (`GET /expert-reports/:id/pdf` → `generatePdf` → `attachedPdf`; único chamador é `reportPdf` em `report.controller.ts`) | bytes | JSON `{ url, name }` só quando o laudo é anexado; o laudo gerado continua devolvendo o PDF montado. `getFile` distingue pelo `Content-Type` da resposta |
 | Modelo a partir do PDF anexado (`attachedAsTemplate`) | `storage.get` | igual |
 | Logos (`office.service.ts`, `signatory.service.ts`) | corpo e bytes | igual |
 | Importações (`fileBody` de CSV e PDF) | corpo | igual |
@@ -119,7 +121,7 @@ AD-039: evento só para efeito cuja resposta não depende. "Registrar a entrega"
 | Web: `sendFile` nos quatro fluxos (`query/report.ts`, `lib/offline/sync.ts`, anexos do serviço) | um `fetch` à API | `uploadFile(path, file, type)` em `client.api.ts`: pede o link, envia, confirma |
 | Web: `getFile` | blob da API | se a resposta é JSON com `url`, baixa a URL sem credencial |
 
-`FileStorage` (`apps/api/src/providers/file-storage.ts`) ganha `signUpload(key, mime, bytes)`, `signDownload(key, name?)` e `peek(key)` (leitura parcial: `{ bytes, mime, head } | null`). Os testes usam o storage falso que já existe nos testes de serviço.
+`FileStorage` (`apps/api/src/providers/file-storage.ts`) ganha `signUpload(key, mime, bytes)`, `signDownload(key, name?)` e `peek(key)` (leitura parcial: `{ bytes, mime, head } | null`). Os e2e já declaram um `FileStorage` falso (`case-attachment.router.e2e.test.ts`, `report.router.e2e.test.ts`, `office.router.e2e.test.ts`) e ganham as três funções.
 
 ## Chaves de erro novas
 
@@ -128,4 +130,5 @@ AD-039: evento só para efeito cuja resposta não depende. "Registrar a entrega"
 ## Riscos
 
 - Produção sem CORS até haver origem em `AppOrigins`: não publicar o web novo antes.
+- Redirecionamento guardado em cache além da validade do link quebraria a imagem: o 302 sai com `max-age` menor que 15 minutos.
 - Link vazado vale 15 minutos e só para aquela chave; o PUT pode sobrescrever a mesma chave até vencer, mesmo depois de confirmado (a versão anterior fica 14 dias). Aceito.

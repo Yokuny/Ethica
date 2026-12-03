@@ -28,7 +28,7 @@ spec: [.specs/features/arquivos-s3]
 
 Anexos e áudios de 20 MB e PDFs de 50 MB atravessam o repasse da Vercel e a API na Railway, ocupando memória e banda só para copiar bytes. Com link assinado, a API decide quem pode e quanto cabe na cota, e o arquivo vai e volta direto do bucket (AD-334). O link é assinado pela sessão do papel do escritório, então a separação por escritório continua garantida pela AWS (AD-202).
 
-Decisões que não devem ser desfeitas sem ler o motivo: PUT com `signableHeaders` explícito (sem isso o tipo não é conferido); confirmação por leitura parcial e não `HeadObject` (que só repete o tipo declarado); `fetch` de download recebe `{ url, name }` em vez de redirecionamento (o bucket não manda `Access-Control-Allow-Credentials`); "Registrar a entrega" continua chamada direta (AD-337).
+Decisões que não devem ser desfeitas sem ler o motivo: PUT com `signableHeaders` explícito (sem isso o tipo não é conferido); confirmação por leitura parcial e não `HeadObject` (que só repete o tipo declarado); `fetch` de download recebe `{ url, name }` em vez de redirecionamento (o RustFS não manda `Access-Control-Allow-Credentials`; no S3 ainda não conferido); "Registrar a entrega" continua chamada direta (AD-337).
 
 ## Como
 
@@ -46,7 +46,7 @@ Depois da implementação, pelo `tasks.md` (T11): `api-s3` + `web-s3` do `.claud
 
 - [ ] Atualizar a stack `ethica-files` (usuário): `.specs/features/arquivos-s3/plans/2026-12-02-prompt-stack-aws.md`.
 - [ ] Origem do app em produção em `AppOrigins` (sem domínio próprio ainda); antes disso o web com envio direto não vai ao ar.
-- [ ] T3 a T11 de `.specs/features/arquivos-s3/tasks.md`.
+- [ ] T3 a T12 de `.specs/features/arquivos-s3/tasks.md` (T12: prova no bucket de produção, com OK do usuário).
 
 ## Histórico
 

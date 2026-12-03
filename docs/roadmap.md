@@ -108,7 +108,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Código que ficou para trás — agente
 
-- [ ] Implementar `arquivos-s3` (T4 a T11 de `.specs/features/arquivos-s3/tasks.md`): links assinados, cota conferida no envio, limite de clientes por escritório — `arquivos-s3`
+- [ ] Implementar `arquivos-s3` (T4 a T12 de `.specs/features/arquivos-s3/tasks.md`): links assinados, cota conferida no envio, limite de clientes por escritório — `arquivos-s3`
 - [ ] `case:deleted` sem assinante em `automation` (o `CaseCourtSync` do serviço excluído fica no banco, sem efeito porque o worker lista a partir dos serviços) e em `prospecting` (a oportunidade fechada guarda o `caseId` do serviço excluído): decidido na AD-338, task T3 de `arquivos-s3` — `automacao-datajud`, `prospeccao-djen`
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker`, o cadastro de serviço e os da Prospecção); sozinhos passam — `gestao-membros`
 - [ ] Conferir a tela de planos no celular (a emulação de celular do navegador do agente troca o aparelho e derruba a sessão local; precisa de um aparelho de verdade) — `prospeccao-djen`
