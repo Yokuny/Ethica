@@ -65,7 +65,7 @@ Mapa ponto a ponto em `.specs/features/arquivos-s3/design.md`; onde a implementa
 ## Pendências
 
 - [x] Stack com CORS: em vez de atualizar a de us-east-2, stack nova em sa-east-1 com `AppOrigins=https://ethica-zeta.vercel.app` (AD-339).
-- [ ] Usuário: fechar o projeto antigo da AWS ("Ready Set Build", conta 677296948879, bucket de us-east-2) depois de alguns dias sem erro: `.specs/features/arquivos-s3/plans/2026-12-03-prompts-sa-east-1.md`, passo 5.
+- [x] Projeto antigo da AWS ("Ready Set Build", conta 677296948879) fechado em 2026-12-03, com o bucket de us-east-2 e a chave que apareceu em conversas; reabrível pelo suporte por 90 dias.
 - [x] T3 (`case:deleted` em automação e prospecção).
 - [x] T4 (provider com links assinados).
 - [x] T5 a T11 (contrato, envio pendente, rotas, web e conferência local).
@@ -76,6 +76,7 @@ Mapa ponto a ponto em `.specs/features/arquivos-s3/design.md`; onde a implementa
 
 ## Histórico
 
+- 2026-12-03 — Projetos "Ready Set Build" (conta do bucket antigo) e "knk" (vazio) fechados no settings.aws.com; perfil `ethica` saiu da AWS CLI e o `yokuny` passou a usar sa-east-1.
 - 2026-12-03 — Conferido em produção pelo usuário (anexo, download, exclusão e fotos da vistoria), cota e envios pendentes conferidos no banco, versões de teste apagadas do bucket. Concluída; fica só fechar o projeto antigo da AWS.
 - 2026-12-03 — Tudo em São Paulo (AD-339): o projeto da AWS só libera us-east-2, então o bucket foi para uma stack nova em sa-east-1 na conta pessoal do usuário, já com o CORS da Vercel; 7 arquivos copiados e conferidos byte a byte, `S3_*` trocadas na Railway. Os passos 3 a 10 de `plans/2026-12-03-migracao-sa-east-1.md` e o projeto novo de `plans/2026-12-03-prompts-sa-east-1.md` não foram feitos (a AWS não oferece sa-east-1 em projetos).
 - 2026-12-03 — T12 no bucket de produção com escritórios descartáveis, com OK do usuário: o bucket recusa tipo e tamanho errados e chave de outro escritório, o link sai sem checksum e o arquivo ausente responde `NoSuchKey`. CORS ainda sem resposta, à espera do `AppOrigins`.

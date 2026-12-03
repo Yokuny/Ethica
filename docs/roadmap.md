@@ -54,7 +54,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
   3. Estornar a cobrança no painel do Asaas (Cobranças), recarregar o Ethica e ver o acesso fechar.
   4. Asaas > Integrações > Webhooks > "Ethica billing": conferir nos logs que as entregas saíram com sucesso e que a fila não está pausada.
   5. Trazer ao agente: QR Code ou "PIX indisponível", quanto tempo levou para entrar e se o estorno fechou o acesso. "PIX indisponível" com chave Pix cadastrada pede criar a cobrança do PIX como `PIX` (pendência do `cadastro-checkout`).
-- [ ] Fechar o projeto antigo da AWS ("Ready Set Build", conta 677296948879) depois de alguns dias sem erro com o bucket de sa-east-1 (`.specs/features/arquivos-s3/plans/2026-12-03-prompts-sa-east-1.md`, passo 5); some junto a chave antiga que apareceu em conversas — `arquivos-s3`, `producao-api`
 
 ### Validar e confirmar — você (e a perita)
 
@@ -137,6 +136,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-03 — Projetos antigos da AWS fechados ("Ready Set Build", com o bucket de us-east-2 e a chave exposta, e "knk", vazio) — `arquivos-s3`, `producao-api`
 - [x] 2026-12-03 — Envio direto ao bucket conferido em produção (anexo, download, exclusão, fotos da vistoria) e sobras de teste apagadas — `arquivos-s3`
 - [x] 2026-12-03 — Arquivos direto no bucket no ar: rotas e web (T7 a T11) na `main` — `arquivos-s3`
 - [x] 2026-12-03 — Bucket em sa-east-1 na conta pessoal (AD-339): stack `ethica-files` com CORS da Vercel e versões em 14 dias, arquivos copiados, chave nova e `S3_*` trocadas na Railway; conta pessoal limpa (dental-ease, iotlog, projetinho, horaAtual) — `arquivos-s3`, `producao-api`
