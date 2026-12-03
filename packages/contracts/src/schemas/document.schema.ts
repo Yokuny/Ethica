@@ -24,7 +24,8 @@ export type UploadLink = { url: string; headers: Record<string, string> };
 // Signed GET link of a stored file, with the name to save it under.
 export type DownloadLink = { url: string; name: string };
 
-// First bytes of each stored type, checked after the upload; a type missing here (text) is checked by size and type only.
+// First bytes of each stored type, checked after the upload. A type missing here is checked by size and type only:
+// text, and `application/vnd.ms-excel`, which Windows also gives to a CSV.
 const ZIP = [{ at: 0, bytes: [0x50, 0x4b, 0x03, 0x04] }];
 const OLE = [{ at: 0, bytes: [0xd0, 0xcf, 0x11, 0xe0] }];
 export const FILE_SIGNATURES: Record<string, { at: number; bytes: number[] }[]> = {
@@ -42,7 +43,6 @@ export const FILE_SIGNATURES: Record<string, { at: number; bytes: number[] }[]> 
   'application/zip': ZIP,
   'application/x-zip-compressed': ZIP,
   'application/msword': OLE,
-  'application/vnd.ms-excel': OLE,
 };
 
 export const matchesFileSignature = (mime: string, head: Uint8Array): boolean =>

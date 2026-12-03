@@ -24,6 +24,7 @@ spec: [.specs/features/arquivos-s3]
 - Envio pedido e nunca confirmado fica como pendente (`pending_uploads`) e é acertado no próximo pedido de link do escritório.
 - Leitura: `<img>`/`<audio>` continuam no endereço da API, que responde 302 para o link assinado; download de anexo e de laudo anexado recebe `{ url, name }` e o navegador baixa do bucket.
 - Continuam pela API: logos, importações (CSV, PDF), PDF e Word gerados, fotos dentro do PDF e ZIP.
+- `application/vnd.ms-excel` não tem conferência de formato, só de tamanho e tipo: o Windows manda CSV com esse tipo (`packages/contracts/src/schemas/document.schema.ts`).
 - Modelo do bucket com versões apagadas em 14 dias e o parâmetro `AppOrigins` para o CORS; falta aplicar na AWS (usuário). Local, o `s3-init` do compose aplica o CORS.
 - **Não está em produção**: os commits das rotas e do web (T7 a T11) ficaram só no repositório local, sem push, porque com o deploy pela `main` o envio de arquivos quebraria em produção até o bucket ter o CORS (T2 + `AppOrigins`).
 
@@ -69,7 +70,7 @@ Mapa ponto a ponto em `.specs/features/arquivos-s3/design.md`; onde a implementa
 - [x] T4 (provider com links assinados).
 - [x] T5 a T11 (contrato, envio pendente, rotas, web e conferência local).
 - [ ] Enviar à `main` os commits locais de T7 a T11 junto com a T12, depois da T2 e do `AppOrigins`.
-- [ ] T12: prova no bucket de produção com escritório descartável, com OK do usuário na hora.
+- [ ] T12: prova no bucket de produção com escritório descartável, com OK do usuário na hora. Conferir também: confirmar antes de enviar responde 409 (o papel só tem `ListBucket` com prefixo, e o S3 pode responder 403 em vez de `NoSuchKey` ao `peek`, o que viraria 500); `<img>` segue o 302 pelo repasse da Vercel até o bucket; a gravação pela API (`put` com checksum só quando exigido) continua funcionando.
 
 ## Histórico
 

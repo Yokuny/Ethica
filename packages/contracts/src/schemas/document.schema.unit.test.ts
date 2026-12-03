@@ -22,12 +22,20 @@ describe('matchesFileSignature', () => {
     expect(matchesFileSignature('text/csv', text('a;b'))).toBe(true);
   });
 
-  it('todo tipo aceito no envio direto, fora texto, tem assinatura', () => {
+  it('xls não tem assinatura: o Windows manda CSV com esse tipo', () => {
+    expect(matchesFileSignature('application/vnd.ms-excel', text('a;b'))).toBe(true);
+  });
+
+  it('todo tipo aceito no envio direto, fora texto e xls, tem assinatura', () => {
     const accepted = [
       ...CASE_ATTACHMENT_LIMIT.mimes,
       ...REPORT_MEDIA_LIMIT.mimes,
       ...Object.values(INSPECTION_MEDIA_LIMITS).flatMap((limit) => limit.mimes),
     ];
-    expect(accepted.filter((mime) => !mime.startsWith('text/') && !FILE_SIGNATURES[mime])).toEqual([]);
+    expect(
+      accepted.filter(
+        (mime) => !mime.startsWith('text/') && mime !== 'application/vnd.ms-excel' && !FILE_SIGNATURES[mime],
+      ),
+    ).toEqual([]);
   });
 });
