@@ -6,23 +6,11 @@ import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from '../../app.js';
 import { env } from '../../config/env.config.js';
-import type { FileStorage } from '../../providers/file-storage.js';
+import { createMemoryFileStorage } from '../../providers/memory-file-storage.js';
 import type { PdfDocument } from '../../providers/pdf-renderer.js';
 
 const DEVICE = 'test-agent';
-const objects = new Map<string, Buffer>();
-const storage: FileStorage = {
-  put: async (key, body) => {
-    objects.set(key, body);
-  },
-  get: async (key) => objects.get(key) ?? null,
-  remove: async (key) => {
-    objects.delete(key);
-  },
-  signUpload: async (key) => ({ url: `https://bucket.test/${key}`, headers: {} }),
-  signDownload: async (key) => `https://bucket.test/${key}`,
-  peek: async () => null,
-};
+const { storage, objects } = createMemoryFileStorage();
 let rendered: PdfDocument | undefined;
 const pdf = {
   render: async (document: PdfDocument) => {

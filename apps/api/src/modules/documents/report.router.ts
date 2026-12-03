@@ -1,9 +1,4 @@
-import {
-  PDF_IMPORT_MAX_BYTES,
-  REPORT_MEDIA_LIMIT,
-  TEMPLATE_IMPORT_MIMES,
-  TENANT_LOGO_MAX_BYTES,
-} from '@ethica/contracts';
+import { PDF_IMPORT_MAX_BYTES, TEMPLATE_IMPORT_MIMES, TENANT_LOGO_MAX_BYTES } from '@ethica/contracts';
 import { Router } from 'express';
 import { can } from '../../middlewares/authorization.middleware.js';
 import { fileBody } from '../../middlewares/file-body.middleware.js';
@@ -12,11 +7,13 @@ import { validBody, validParams, validParsedQuery } from '../../middlewares/vali
 import * as reportController from './report.controller.js';
 import {
   addReportSectionSchema,
-  attachReportQuerySchema,
+  attachReportParamSchema,
+  attachReportSchema,
   chooseReportSectionsSchema,
   completeReportSchema,
   createReportSchema,
   createTemplateSchema,
+  fileUploadSchema,
   importTemplateQuerySchema,
   listReportsQuerySchema,
   listTemplatesQuerySchema,
@@ -197,25 +194,40 @@ export const createReportRouter = (deps: ReportRouterDeps): Router => {
     validBody(createReportSchema),
     reportController.createReport(providers),
   );
-  // Report made outside the Ethica (ANL-02): the PDF in the body, like the process (AD-118).
+  // Report made outside the Ethica (ANL-02): the PDF goes straight to the bucket (AD-334), then is confirmed.
   router.post(
-    '/file',
+    '/file/upload',
     ...guard,
     can('expert_reports', 'create'),
-    validParsedQuery(attachReportQuerySchema),
-    fileBody('application/pdf', PDF_IMPORT_MAX_BYTES),
+    validBody(fileUploadSchema),
+    reportController.startAttachedReport(providers),
+  );
+  router.post(
+    '/file/:uploadId/confirm',
+    ...guard,
+    can('expert_reports', 'create'),
+    validParams(attachReportParamSchema),
+    validBody(attachReportSchema),
     reportController.attachReport(providers),
   );
   router.get('/:id', ...guard, can('expert_reports', 'view'), report, reportController.getReport);
   router.delete('/:id', ...guard, can('expert_reports', 'delete'), report, reportController.deleteReport(providers));
-  // Photos sent in the report (LMO-05); the id comes from the browser so a resend does not duplicate.
+  // Photos sent in the report (LMO-05), straight to the bucket (AD-334); the id comes from the browser so a resend
+  // does not duplicate.
   router.put(
-    '/:id/media/:mediaId',
+    '/:id/media/:mediaId/upload',
     ...guard,
     can('expert_reports', 'update'),
     validParams(reportMediaParamSchema),
-    fileBody(REPORT_MEDIA_LIMIT.mimes, REPORT_MEDIA_LIMIT.maxBytes),
-    reportController.uploadReportMedia(providers),
+    validBody(fileUploadSchema),
+    reportController.startReportMedia(providers),
+  );
+  router.post(
+    '/:id/media/:mediaId/confirm',
+    ...guard,
+    can('expert_reports', 'update'),
+    validParams(reportMediaParamSchema),
+    reportController.confirmReportMedia(providers),
   );
   router.get(
     '/:id/media/:mediaId',

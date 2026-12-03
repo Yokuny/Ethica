@@ -4,6 +4,8 @@ import {
   type CasePhase,
   caseArea,
   caseLabel,
+  type DownloadLink,
+  PDF_IMPORT_MAX_BYTES,
   REPORT_LAYOUT_DEFAULT,
   REPORT_MEDIA_LIMIT,
   REPORT_VARIABLES,
@@ -35,10 +37,11 @@ import { applyProcess, extractProcess } from './report.process.js';
 import * as reportRepository from './report.repository.js';
 import type {
   AddReportSection,
-  AttachReportQuery,
+  AttachReport,
   ChooseReportSections,
   CompleteReport,
   CreateReport,
+  FileUpload,
   ListReportsQuery,
   MoveSection,
   ProcessFill,
@@ -51,6 +54,7 @@ import type {
   TemplateSectionRecord,
   UpdateReportSection,
   UpdateTemplate,
+  UploadLink,
 } from './report.schema.js';
 import { reportHtml } from './report.templates.js';
 import { reportValues } from './report.variables.js';
@@ -497,25 +501,42 @@ export const completeReport = async (
   return getReport(ctx.tenantId, id);
 };
 
-// ANL-02/03: PDF made outside the Ethica, born completed, with the quota reserved first (AD-120). The type
-// follows the role on the case, like the title of the case panel (LAU-06).
+// ANL-02/03, AD-334: PDF made outside the Ethica, sent straight to the bucket. The link reserves the quota;
+// confirming checks the file and creates the report, born completed. The type follows the role on the case, like
+// the title of the case panel (LAU-06). Confirming again returns the report already created.
+const attachedKey = (tenantId: string, uploadId: string) => `tenants/${tenantId}/reports/files/${uploadId}.pdf`;
+
+export const startAttachedReport = async (
+  providers: Pick<Providers, 'storage'>,
+  tenantId: string,
+  { mime, bytes }: FileUpload,
+): Promise<UploadLink & { uploadId: string }> => {
+  if (mime !== 'application/pdf') throw new CustomError('unsupported_file_type', 415, mime);
+  if (bytes > PDF_IMPORT_MAX_BYTES) throw new CustomError('file_too_large', 413);
+  const uploadId = randomUUID();
+  const link = await officeService.startUpload(providers.storage, tenantId, {
+    key: attachedKey(tenantId, uploadId),
+    mime,
+    bytes,
+  });
+  return { ...link, uploadId };
+};
+
 export const attachReport = async (
   providers: Pick<Providers, 'storage'>,
   ctx: DocumentContext,
-  { caseId, name, recordDelivery }: AttachReportQuery,
-  body: Buffer,
+  uploadId: string,
+  { caseId, name, recordDelivery }: AttachReport,
 ): Promise<ReportRecord> => {
-  if (!providers.storage) throw new CustomError('storage_not_configured', 503);
-  if (Buffer.from(body.subarray(0, 5)).toString('latin1') !== '%PDF-') {
-    throw new CustomError('unsupported_file_type', 415);
-  }
+  const key = attachedKey(ctx.tenantId, uploadId);
   const legalCase = await caseService.getCase(ctx.tenantId, caseId);
+  const recorded = await reportRepository.findByFileKey(ctx.tenantId, key);
+  if (recorded) return { ...recorded, caseNumber: caseLabel(legalCase) };
+  const { bytes } = await officeService.finishUpload(providers.storage, ctx.tenantId, key);
   const type = reportTypeOf(legalCase.serviceType);
-  const file = { key: `tenants/${ctx.tenantId}/reports/files/${randomUUID()}.pdf`, name, bytes: body.length };
-  await officeService.reserveFile(ctx.tenantId, file.bytes);
+  const file = { key, name, bytes };
   let report: ReportRecord;
   try {
-    await providers.storage.put(file.key, body, 'application/pdf');
     report = await reportRepository.create({
       tenantId: ctx.tenantId,
       caseId: legalCase.id,
@@ -529,8 +550,8 @@ export const attachReport = async (
       completedAt: ctx.now,
     });
   } catch (error) {
-    await providers.storage.remove(file.key).catch(() => undefined);
-    await officeService.returnFile(ctx.tenantId, file.bytes);
+    await providers.storage?.remove(key).catch(() => undefined);
+    await officeService.returnFile(ctx.tenantId, bytes);
     throw error;
   }
   if (recordDelivery) await fileDelivery(ctx, legalCase, `${report.title} anexado no Ethica.`);
@@ -573,42 +594,53 @@ export const deleteReport = async (
   }
 };
 
-// LMO-05: photo sent in the draft, with the quota reserved first (AD-120). The same id again is
-// accepted without saving twice (resend after a network failure).
-export const uploadMedia = async (
+// LMO-05, AD-334: photo of the draft sent straight to the bucket. The id comes from the browser: asking the link
+// of a photo already saved answers `done`, and confirming it again returns the same `src`.
+const mediaSrc = (id: string, mediaId: string) => `/expert-reports/${id}/media/${mediaId}`;
+const mediaKey = (tenantId: string, id: string, mediaId: string) => `tenants/${tenantId}/reports/${id}/${mediaId}`;
+
+export const startMedia = async (
   providers: Pick<Providers, 'storage'>,
   tenantId: string,
   id: string,
   mediaId: string,
-  file: { body: Buffer; mime: string },
-): Promise<{ src: string }> => {
-  if (!providers.storage) throw new CustomError('storage_not_configured', 503);
-  if (!REPORT_MEDIA_LIMIT.mimes.includes(file.mime)) throw new CustomError('unsupported_file_type', 415, file.mime);
-  if (file.body.length > REPORT_MEDIA_LIMIT.maxBytes) throw new CustomError('file_too_large', 413);
-  const src = `/expert-reports/${id}/media/${mediaId}`;
+  { mime, bytes }: FileUpload,
+): Promise<UploadLink | { done: true }> => {
+  if (!REPORT_MEDIA_LIMIT.mimes.includes(mime)) throw new CustomError('unsupported_file_type', 415, mime);
+  if (bytes > REPORT_MEDIA_LIMIT.maxBytes) throw new CustomError('file_too_large', 413);
   await editable(tenantId, id);
   const current = await reportRepository.listMedia(tenantId, id);
-  if (current.some((media) => media.id === mediaId)) return { src };
+  if (current.some((media) => media.id === mediaId)) return { done: true };
   if (current.length >= REPORT_MEDIA_LIMIT.maxByReport) throw new CustomError('media_limit_reached', 422);
-  const media = {
-    id: mediaId,
-    key: `tenants/${tenantId}/reports/${id}/${mediaId}`,
-    bytes: file.body.length,
-    mime: file.mime,
-    createdAt: new Date(),
-  };
-  await officeService.reserveFile(tenantId, media.bytes);
-  try {
-    await providers.storage.put(media.key, file.body, media.mime);
-    if (!(await reportRepository.addMedia(tenantId, id, media))) await officeService.returnFile(tenantId, media.bytes);
-  } catch (error) {
-    await officeService.returnFile(tenantId, media.bytes);
-    throw error;
-  }
-  return { src };
+  return officeService.startUpload(providers.storage, tenantId, { key: mediaKey(tenantId, id, mediaId), mime, bytes });
 };
 
-export const getMedia = async (
+export const confirmMedia = async (
+  providers: Pick<Providers, 'storage'>,
+  tenantId: string,
+  id: string,
+  mediaId: string,
+): Promise<{ src: string }> => {
+  await editable(tenantId, id);
+  const current = await reportRepository.listMedia(tenantId, id);
+  if (current.some((media) => media.id === mediaId)) return { src: mediaSrc(id, mediaId) };
+  const key = mediaKey(tenantId, id, mediaId);
+  const { bytes, mime } = await officeService.finishUpload(providers.storage, tenantId, key);
+  try {
+    if (!(await reportRepository.addMedia(tenantId, id, { id: mediaId, key, bytes, mime, createdAt: new Date() }))) {
+      // Another confirmation of the same id won the race: only the reservation is left over.
+      await officeService.returnFile(tenantId, bytes);
+    }
+  } catch (error) {
+    await providers.storage?.remove(key).catch(() => undefined);
+    await officeService.returnFile(tenantId, bytes);
+    throw error;
+  }
+  return { src: mediaSrc(id, mediaId) };
+};
+
+// Bytes of the photo, for the PDF and the Word that embed it.
+const readMedia = async (
   providers: Pick<Providers, 'storage'>,
   tenantId: string,
   id: string,
@@ -620,11 +652,24 @@ export const getMedia = async (
   return { body, mime: media.mime };
 };
 
+// Signed link of the photo (AD-334): the `src` saved in the text keeps the API address, which redirects to it.
+export const mediaLink = async (
+  providers: Pick<Providers, 'storage'>,
+  tenantId: string,
+  id: string,
+  mediaId: string,
+): Promise<string> => {
+  const media = await reportRepository.findMedia(tenantId, id, mediaId);
+  if (!media) throw new CustomError('not_found', 404);
+  if (!providers.storage) throw new CustomError('storage_not_configured', 503);
+  return providers.storage.signDownload(media.key);
+};
+
 // Photo in the text → bytes: sent in the report (LMO-05) or from the inspection (AD-129); `null` if it is gone.
 const readPhoto = (providers: Pick<Providers, 'storage'>, tenantId: string, src: string) => {
   const [, origin, id, , mediaId] = src.split('/');
   return origin === 'expert-reports'
-    ? getMedia(providers, tenantId, id as string, mediaId as string).catch(() => null)
+    ? readMedia(providers, tenantId, id as string, mediaId as string).catch(() => null)
     : inspectionService.readReportPhoto(providers.storage, tenantId, src);
 };
 
@@ -667,19 +712,18 @@ const toExport = async (providers: Providers, ctx: DocumentContext, id: string, 
 const fileName = (report: ReportRecord, legalCase: CaseRecord, extension: string): string =>
   `${report.type === 'technical_opinion' ? 'technical-opinion' : 'report'}-${legalCase.processNumber ?? legalCase.id}.${extension}`;
 
-// Attached report (ANL-02): the PDF that was sent, with its name.
-const attachedPdf = async (
+// Attached report (ANL-02, AD-334): signed link of the PDF that was sent, with its name; null for a report made in
+// the Ethica, whose PDF the API assembles.
+export const attachedPdfLink = async (
   providers: Pick<Providers, 'storage'>,
   tenantId: string,
   id: string,
-): Promise<GeneratedFile | null> => {
+): Promise<DownloadLink | null> => {
   const file = await reportRepository.fileOf(tenantId, id);
   if (!file) return null;
-  const body = providers.storage ? await providers.storage.get(file.key) : null;
-  if (!body) throw new CustomError('not_found', 404);
-  // The name goes in the Content-Disposition header: only ASCII, without quotes.
-  const name = file.name.normalize('NFD').replace(/[^\x20-\x7e]|"/g, '');
-  return { name: /\.pdf$/i.test(name) ? name : `${name}.pdf`, type: 'application/pdf', conteudo: body };
+  if (!providers.storage) throw new CustomError('storage_not_configured', 503);
+  const name = /\.pdf$/i.test(file.name) ? file.name : `${file.name}.pdf`;
+  return { url: await providers.storage.signDownload(file.key, name), name };
 };
 
 export const generatePdf = async (
@@ -688,8 +732,6 @@ export const generatePdf = async (
   id: string,
   { preview = false }: { preview?: boolean } = {},
 ): Promise<GeneratedFile> => {
-  const attached = await attachedPdf(providers, ctx.tenantId, id);
-  if (attached) return attached;
   const data = await toExport(providers, ctx, id, preview);
   return {
     name: fileName(data.report, data.legalCase, 'pdf'),

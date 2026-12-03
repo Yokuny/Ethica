@@ -2,7 +2,6 @@ import { hasPermission, respObj } from '@ethica/contracts';
 import type { Request, Response } from 'express';
 import type { DocumentContext, GeneratedFile } from './documents.schema.js';
 import type {
-  AttachReportQuery,
   ImportTemplateQuery,
   ListReportsQuery,
   ListTemplatesQuery,
@@ -138,16 +137,17 @@ export const saveReportAsTemplate =
     );
   };
 
+export const startAttachedReport =
+  (providers: Providers) =>
+  async (req: Request, res: Response): Promise<void> => {
+    res.json(respObj({ data: await reportService.startAttachedReport(providers, tenantOf(req), req.body) }));
+  };
+
 export const attachReport =
   (providers: Providers) =>
   async (req: Request, res: Response): Promise<void> => {
-    const query = req.query as unknown as AttachReportQuery;
-    res.status(201).json(
-      respObj({
-        data: await reportService.attachReport(providers, context(req), query, req.body as Buffer),
-        message: 'created_successfully',
-      }),
-    );
+    const data = await reportService.attachReport(providers, context(req), req.params.uploadId as string, req.body);
+    res.status(201).json(respObj({ data, message: 'created_successfully' }));
   };
 
 export const moveReportSection = async (req: Request, res: Response): Promise<void> => {
@@ -195,26 +195,38 @@ export const deleteReport =
     res.json(respObj({ message: 'removed_successfully' }));
   };
 
-export const uploadReportMedia =
+export const startReportMedia =
   (providers: Providers) =>
   async (req: Request, res: Response): Promise<void> => {
-    const data = await reportService.uploadMedia(providers, tenantOf(req), id(req), mediaId(req), {
-      body: req.body as Buffer,
-      mime: (req.get('content-type') ?? '').split(';')[0] as string,
-    });
-    res.json(respObj({ data }));
+    res.json(
+      respObj({ data: await reportService.startMedia(providers, tenantOf(req), id(req), mediaId(req), req.body) }),
+    );
   };
 
+export const confirmReportMedia =
+  (providers: Providers) =>
+  async (req: Request, res: Response): Promise<void> => {
+    res.json(respObj({ data: await reportService.confirmMedia(providers, tenantOf(req), id(req), mediaId(req)) }));
+  };
+
+// Redirect to the signed link (AD-334): the `src` in the report text keeps the API address. The redirect is cached
+// for less than the link lives (15 min).
 export const getReportMedia =
   (providers: Providers) =>
   async (req: Request, res: Response): Promise<void> => {
-    const media = await reportService.getMedia(providers, tenantOf(req), id(req), mediaId(req));
-    res.set('Content-Type', media.mime).set('Cache-Control', 'private, max-age=31536000, immutable').end(media.body);
+    const url = await reportService.mediaLink(providers, tenantOf(req), id(req), mediaId(req));
+    res.set('Cache-Control', 'private, max-age=600').redirect(302, url);
   };
 
+// Attached report: the signed link of the PDF sent (AD-334); report made in the Ethica: the PDF assembled here.
 export const reportPdf =
   (providers: Providers) =>
   async (req: Request, res: Response): Promise<void> => {
+    const attached = await reportService.attachedPdfLink(providers, tenantOf(req), id(req));
+    if (attached) {
+      res.set('Cache-Control', 'no-store').json(respObj({ data: attached }));
+      return;
+    }
     const preview = (req.query as unknown as ReportPdfQuery).preview === 'true';
     send(res, await reportService.generatePdf(providers, context(req), id(req), { preview }));
   };

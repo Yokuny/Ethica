@@ -21,6 +21,7 @@ import {
   completeReportSchema,
   createReportSchema,
   createTemplateSchema,
+  fileUploadSchema,
   idSchema,
   mediaIdSchema,
   moveSectionSchema,
@@ -76,15 +77,19 @@ export const reportSectionParamSchema = z.object({ id: idSchema, sectionId: idSc
 export const reportMediaParamSchema = z.object({ id: idSchema, mediaId: mediaIdSchema }).strict();
 
 // Preview (LMO-04): the PDF also leaves with pending markers, which stay visible in the text.
-// Attached PDF (ANL-02): the file goes in the body, the rest in the query.
-export const attachReportQuerySchema = z
+// Attached PDF (ANL-02) and draft photos (LMO-05) go straight to the bucket (AD-334): link with type and size,
+// then the confirmation; the attached one is confirmed with its service and name.
+export type { FileUpload, UploadLink } from '@ethica/contracts';
+export { fileUploadSchema };
+export const attachReportParamSchema = z.object({ uploadId: z.uuid() }).strict();
+export const attachReportSchema = z
   .object({
     caseId: idSchema,
     name: z.string().trim().min(1).max(200),
-    recordDelivery: z.enum(['true']).optional(),
+    recordDelivery: z.boolean().optional(),
   })
   .strict();
-export type AttachReportQuery = z.infer<typeof attachReportQuerySchema>;
+export type AttachReport = z.infer<typeof attachReportSchema>;
 
 // Template imported from a PDF or Word file sent in the body (BIB-04).
 export const importTemplateQuerySchema = createTemplateSchema.pick({ name: true, type: true, area: true }).strict();

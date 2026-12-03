@@ -9,6 +9,7 @@ import {
   hashToken,
   Notification,
   Party,
+  PendingUpload,
   Report,
   Session,
   Template,
@@ -21,24 +22,12 @@ import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from '../../app.js';
 import { env } from '../../config/env.config.js';
-import type { FileStorage } from '../../providers/file-storage.js';
+import { createMemoryFileStorage } from '../../providers/memory-file-storage.js';
 import type { PdfDocument } from '../../providers/pdf-renderer.js';
 
 const DEVICE = 'test-agent';
 let rendered: PdfDocument | undefined;
-const objects = new Map<string, Buffer>();
-const storage: FileStorage = {
-  put: async (key, body) => {
-    objects.set(key, body);
-  },
-  get: async (key) => objects.get(key) ?? null,
-  remove: async (key) => {
-    objects.delete(key);
-  },
-  signUpload: async (key) => ({ url: `https://bucket.test/${key}`, headers: {} }),
-  signDownload: async (key) => `https://bucket.test/${key}`,
-  peek: async () => null,
-};
+const { storage, objects, upload } = createMemoryFileStorage();
 // Minimal JPEG (SOI, APP0, SOF0 320×240, EOI).
 const JPEG = Buffer.from([
   0xff, 0xd8, 0xff, 0xe0, 0x00, 0x04, 0x00, 0x00, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x00, 0xf0, 0x01, 0x40, 0x03, 0x01,
@@ -146,6 +135,7 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
       Session.deleteMany({}),
       User.deleteMany({}),
       Tenant.deleteMany({}),
+      PendingUpload.deleteMany({}),
     ]);
   });
   afterAll(async () => {
@@ -412,26 +402,29 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     });
     const id = created.body.data.id;
     const mediaId = crypto.randomUUID();
-    const upload = () =>
-      admin
-        .as(request(app).put(`/expert-reports/${id}/media/${mediaId}`))
-        .set('Content-Type', 'image/jpeg')
-        .send(JPEG);
+    // Link, upload straight to the bucket and confirmation, as the browser does (AD-334).
+    const sendPhoto = async (photoId: string, mime = 'image/jpeg') => {
+      const path = `/expert-reports/${id}/media/${photoId}`;
+      const link = await admin.as(request(app).put(`${path}/upload`)).send({ mime, bytes: JPEG.length });
+      if (link.status !== 200 || link.body.data.done) return link;
+      upload(link.body.data.url, JPEG, mime);
+      return admin.as(request(app).post(`${path}/confirm`));
+    };
 
-    const sent = await upload();
+    const sent = await sendPhoto(mediaId);
     expect(sent.status).toBe(200);
     expect(sent.body.data.src).toBe(`/expert-reports/${id}/media/${mediaId}`);
-    await upload().expect(200);
+    expect((await sendPhoto(mediaId)).body.data).toEqual({ done: true });
+    expect((await admin.as(request(app).post(`/expert-reports/${id}/media/${mediaId}/confirm`))).body.data.src).toBe(
+      sent.body.data.src,
+    );
     expect((await Report.findById(id).lean())?.media).toHaveLength(1);
-    const read = await admin.as(request(app).get(sent.body.data.src)).buffer(true).parse(binary);
-    expect(read.status).toBe(200);
-    expect(Buffer.compare(read.body as Buffer, JPEG)).toBe(0);
+    const read = await admin.as(request(app).get(sent.body.data.src));
+    expect(read.status).toBe(302);
+    expect(read.headers.location).toBe(`memory://tenants/${tenant._id}/reports/${id}/${mediaId}`);
+    expect(read.headers['cache-control']).toBe('private, max-age=600');
 
-    const png = await admin
-      .as(request(app).put(`/expert-reports/${id}/media/${crypto.randomUUID()}`))
-      .set('Content-Type', 'image/png')
-      .send(JPEG);
-    expect(png.status).toBe(415);
+    expect((await sendPhoto(crypto.randomUUID(), 'image/png')).status).toBe(415);
 
     const key = `tenants/${tenant._id}/reports/${id}/${mediaId}`;
     expect(objects.has(key)).toBe(true);
@@ -453,14 +446,23 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
       '2. CONCLUSAO',
       'Nao ha insalubridade.',
     ]);
-    const attach = (query: string, body: Buffer = file) =>
-      admin
-        .as(request(app).post(`/expert-reports/file?caseId=${caseId}${query}`))
-        .set('Content-Type', 'application/pdf')
-        .send(body);
+    // Link, upload straight to the bucket and confirmation, as the browser does (AD-334).
+    const attach = async (body: { caseId: string; name: string; recordDelivery?: boolean }, pdf: Buffer = file) => {
+      const link = await admin.as(request(app).post('/expert-reports/file/upload')).send({
+        mime: 'application/pdf',
+        bytes: pdf.length,
+      });
+      upload(link.body.data.url, pdf, 'application/pdf');
+      return admin.as(request(app).post(`/expert-reports/file/${link.body.data.uploadId}/confirm`)).send(body);
+    };
 
-    expect((await attach('&name=x.pdf', Buffer.from('not a pdf'))).status).toBe(415);
-    const created = await attach('&name=Laudo%20final.pdf&recordDelivery=true');
+    const refused = await admin
+      .as(request(app).post('/expert-reports/file/upload'))
+      .send({ mime: 'text/html', bytes: 10 });
+    expect(refused.status).toBe(415);
+    const notPdf = Buffer.from('not a pdf, but the same size');
+    expect((await attach({ caseId, name: 'x.pdf' }, notPdf)).status).toBe(422);
+    const created = await attach({ caseId, name: 'Laudo final.pdf', recordDelivery: true });
     expect(created.status).toBe(201);
     const report = created.body.data;
     expect(report).toMatchObject({
@@ -481,14 +483,7 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
       contractor: { name: 'Maria' },
       reportDueDate: '2026-12-01',
     });
-    const opinion = await admin
-      .as(
-        request(app).post(
-          `/expert-reports/file?caseId=${assistance.body.data.id}&name=Parecer.pdf&recordDelivery=true`,
-        ),
-      )
-      .set('Content-Type', 'application/pdf')
-      .send(file);
+    const opinion = await attach({ caseId: assistance.body.data.id, name: 'Parecer.pdf', recordDelivery: true });
     expect(opinion.status).toBe(201);
     const assisted = await admin.as(request(app).get(`/expert-cases/${assistance.body.data.id}`));
     expect(assisted.body.data.phase).toBe('technical_opinion_delivered');
@@ -506,13 +501,12 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     const listed = await admin.as(request(app).get(`/expert-reports?caseId=${caseId}`));
     expect(listed.body.data.items[0].file).toEqual({ name: 'Laudo final.pdf', bytes: file.length });
 
-    const pdf = await admin
-      .as(request(app).get(`/expert-reports/${report.id}/pdf`))
-      .buffer()
-      .parse(binary);
+    const pdf = await admin.as(request(app).get(`/expert-reports/${report.id}/pdf`));
     expect(pdf.status).toBe(200);
-    expect(pdf.headers['content-disposition']).toContain('Laudo final.pdf');
-    expect(Buffer.compare(pdf.body as Buffer, file)).toBe(0);
+    expect(pdf.body.data).toEqual({
+      url: expect.stringContaining(`?name=${encodeURIComponent('Laudo final.pdf')}`),
+      name: 'Laudo final.pdf',
+    });
     expect((await admin.as(request(app).get(`/expert-reports/${report.id}/docx`))).status).toBe(404);
 
     const template = await admin

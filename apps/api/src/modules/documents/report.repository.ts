@@ -319,6 +319,13 @@ export const fileOf = async (tenantId: string, id: string): Promise<ReportFileWr
     return doc?.file ? { key: doc.file.key, name: doc.file.name, bytes: doc.file.bytes } : null;
   });
 
+// Attached report already recorded for this file (a confirmation sent again, AD-334).
+export const findByFileKey = async (tenantId: string, key: string): Promise<ReportRecord | null> =>
+  withDbTiming('report.findByFileKey', async () => {
+    const doc = await Report.findOne(tenantScoped({ Tenant: tenantId, 'file.key': key })).lean();
+    return doc ? toRecord(doc) : null;
+  });
+
 // A draft or an attached PDF is removed; a report completed in the Ethica stays (AD-126).
 export const remove = async (tenantId: string, id: string): Promise<{ deletedCount: number }> =>
   withDbTiming('report.remove', async () => {
