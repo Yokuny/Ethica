@@ -154,3 +154,7 @@ export const lookupCourtProcess = async (
     ...(found.subjects.length > 0 ? { subject: found.subjects.join(', ') } : {}),
   };
 };
+
+// Service deleted (`case:deleted`, AD-338): its court tracking leaves with it.
+export const removeByCase = (tenantId: string, caseId: string) =>
+  automationRepository.deleteCourtSync(tenantId, caseId);

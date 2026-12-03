@@ -355,6 +355,11 @@ export const saveLead = async (
   });
 
 // A member deleted from the office (AD-333): their areas and the leads assigned to them leave too.
+export const unlinkCase = async (tenantId: string, caseId: string): Promise<void> =>
+  withDbTiming('prospecting.unlinkCase', async () => {
+    await Lead.updateMany(tenantScoped({ Tenant: tenantId, Case: caseId }), { $unset: { Case: 1 } });
+  });
+
 export const deleteByUser = async (tenantId: string, userId: string): Promise<void> =>
   withDbTiming('prospecting.deleteByUser', async () => {
     await Promise.all([

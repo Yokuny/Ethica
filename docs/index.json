@@ -6,7 +6,7 @@
       "feature": "Arquivos direto no S3",
       "descricao": "Navegador envia e baixa anexos, mídias da vistoria e arquivos do laudo direto do bucket por link assinado de 15 minutos",
       "data": "2026-12-02",
-      "status": "planejado",
+      "status": "em-andamento",
       "areas": [
         "infra",
         "apps/api",
@@ -29,6 +29,46 @@
         ".specs/features/arquivos-s3/plans/2026-12-02-prompt-stack-aws.md"
       ],
       "doc": "features/arquivos-s3/feature.md"
+    },
+    {
+      "slug": "automacao-datajud",
+      "feature": "Automação Datajud (premium)",
+      "descricao": "Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa",
+      "data": "2026-12-02",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "apps/worker",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-268",
+        "AD-269",
+        "AD-270",
+        "AD-271",
+        "AD-274",
+        "AD-275",
+        "AD-276",
+        "AD-277",
+        "AD-278",
+        "AD-279",
+        "AD-280",
+        "AD-281",
+        "AD-286",
+        "AD-287",
+        "AD-303",
+        "AD-314"
+      ],
+      "spec": [
+        ".specs/features/automacao-datajud"
+      ],
+      "planos": [
+        ".specs/features/automacao-datajud/plans/2026-11-22-pagina-automacao-fim-prospeccao.md",
+        ".specs/features/automacao-datajud/plans/2026-11-24-diagnostico-falhas-datajud.md"
+      ],
+      "doc": "features/automacao-datajud/feature.md"
     },
     {
       "slug": "laudos",
@@ -91,32 +131,10 @@
       "doc": "features/producao-api/feature.md"
     },
     {
-      "slug": "grupo-recolhivel",
-      "feature": "Grupo recolhível único e edição do lançamento na página",
-      "descricao": "Blocos recolhíveis numa moldura só com cabeçalho fino e acinzentado, e lançamento editado na própria página de detalhe",
-      "data": "2026-12-01",
-      "status": "concluido",
-      "areas": [
-        "apps/web"
-      ],
-      "decisoes": [
-        "AD-312",
-        "AD-238",
-        "AD-172"
-      ],
-      "spec": [
-        ".specs/features/grupo-recolhivel"
-      ],
-      "planos": [
-        ".specs/features/grupo-recolhivel/plans/2026-11-28-grupo-recolhivel-edicao-lancamento.md"
-      ],
-      "doc": "features/grupo-recolhivel/feature.md"
-    },
-    {
       "slug": "prospeccao-djen",
       "feature": "Prospecção pelo DJEN (premium)",
       "descricao": "Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos",
-      "data": "2026-12-01",
+      "data": "2026-12-02",
       "status": "parcial",
       "areas": [
         "apps/api",
@@ -152,6 +170,28 @@
         ".specs/features/prospeccao-djen/plans/2026-12-01-prospeccao-detalhes.md"
       ],
       "doc": "features/prospeccao-djen/feature.md"
+    },
+    {
+      "slug": "grupo-recolhivel",
+      "feature": "Grupo recolhível único e edição do lançamento na página",
+      "descricao": "Blocos recolhíveis numa moldura só com cabeçalho fino e acinzentado, e lançamento editado na própria página de detalhe",
+      "data": "2026-12-01",
+      "status": "concluido",
+      "areas": [
+        "apps/web"
+      ],
+      "decisoes": [
+        "AD-312",
+        "AD-238",
+        "AD-172"
+      ],
+      "spec": [
+        ".specs/features/grupo-recolhivel"
+      ],
+      "planos": [
+        ".specs/features/grupo-recolhivel/plans/2026-11-28-grupo-recolhivel-edicao-lancamento.md"
+      ],
+      "doc": "features/grupo-recolhivel/feature.md"
     },
     {
       "slug": "filtros-lista",
@@ -445,46 +485,6 @@
         ".specs/features/api-padrao-unico/plans/2026-11-23-api-padrao-unico.md"
       ],
       "doc": "features/api-padrao-unico/feature.md"
-    },
-    {
-      "slug": "automacao-datajud",
-      "feature": "Automação Datajud (premium)",
-      "descricao": "Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa",
-      "data": "2026-11-23",
-      "status": "parcial",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "apps/worker",
-        "packages/contracts",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-268",
-        "AD-269",
-        "AD-270",
-        "AD-271",
-        "AD-274",
-        "AD-275",
-        "AD-276",
-        "AD-277",
-        "AD-278",
-        "AD-279",
-        "AD-280",
-        "AD-281",
-        "AD-286",
-        "AD-287",
-        "AD-303",
-        "AD-314"
-      ],
-      "spec": [
-        ".specs/features/automacao-datajud"
-      ],
-      "planos": [
-        ".specs/features/automacao-datajud/plans/2026-11-22-pagina-automacao-fim-prospeccao.md",
-        ".specs/features/automacao-datajud/plans/2026-11-24-diagnostico-falhas-datajud.md"
-      ],
-      "doc": "features/automacao-datajud/feature.md"
     },
     {
       "slug": "central-notificacoes",

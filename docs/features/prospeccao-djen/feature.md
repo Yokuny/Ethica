@@ -2,7 +2,7 @@
 feature: Prospecção pelo DJEN (premium)
 slug: prospeccao-djen
 descricao: Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos
-data: 2026-12-01
+data: 2026-12-02
 status: parcial
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db, packages/djen]
 decisoes: [AD-320, AD-321, AD-322, AD-323, AD-324, AD-326, AD-327, AD-328, AD-329, AD-330]
@@ -94,6 +94,7 @@ enquanto o computador está desligado.
 
 ## Histórico
 
+- 2026-12-02 — Excluir o serviço tira o vínculo (`Case`) da oportunidade fechada pelo assinante de `case:deleted` (`prospectingService.unlinkCase`, AD-338); a oportunidade continua fechada e pode ser fechada de novo com outro serviço.
 - 2026-11-29 — Spec a partir da conversa com o usuário sobre o protótipo `monitor-djen-ethica.html` e a skill pública `skills-datajud-djen`. Decisões do usuário: módulo pago à parte, servidor no Brasil, vários pacotes de especialidade, TRTs e TJs, etapas nomeação, perícia marcada e laudo entregue, pacote completo de R$ 120/mês incluindo a Automação processual (AD-320; composição a confirmar). Consulta real ao DJEN do computador local (TRT12, "insalubridade", 26 e 27/11): 759 publicações, ~6% nomeações; uma busca por texto aceitou 100 itens por página (a skill diz que o máximo é 50; não testamos a busca por OAB); partes vêm com o lado e advogados sem.
 
 - 2026-11-29 — Composição do pacote confirmada pelo usuário: os R$ 120/mês já incluem o acesso ao Ethica, a Automação processual e a Prospecção (não somam aos R$ 60). A futura Automação DJEN também entra no pacote, sem custo a mais.

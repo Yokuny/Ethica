@@ -847,6 +847,14 @@ describe('prospecção: funil da oportunidade', () => {
       .expect(409);
     expect(second.body.message).toBe('request_conflict');
 
+    // Service deleted (AD-338): the lead keeps closed without the link and can be closed with a new service.
+    await Lead.updateOne({ Tenant: owner.tenant, processNumber }, { $unset: { Case: 1 } });
+    const relinked = await owner
+      .as(request(app).post(`${lead(processNumber)}/close`))
+      .send({ caseId: service.id, client: 'defendant' })
+      .expect(200);
+    expect(relinked.body.data).toMatchObject({ status: 'closed', caseId: service.id, client: 'defendant' });
+
     // The list item carries what the funnel form edits.
     await ProspectArea.create({
       Tenant: owner.tenant,

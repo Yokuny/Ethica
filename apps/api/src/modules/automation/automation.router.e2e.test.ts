@@ -10,6 +10,7 @@ import {
   dateInDisplayTz,
   disconnect,
   hashToken,
+  Lead,
   Notification,
   Session,
   shiftMonth,
@@ -61,7 +62,7 @@ describe('Automação Datajud: linha do tempo no tribunal (ADT-02, AD-276)', () 
   });
   afterEach(async () => {
     await Promise.all(
-      [CaseCourtSync, CourtProcess, CourtSyncDay, Notification, Case, Session, User, Tenant].map((model) =>
+      [CaseCourtSync, CourtProcess, CourtSyncDay, Lead, Notification, Case, Session, User, Tenant].map((model) =>
         (model as typeof Tenant).deleteMany({}),
       ),
     );
@@ -108,6 +109,41 @@ describe('Automação Datajud: linha do tempo no tribunal (ADT-02, AD-276)', () 
     const other = await seedSession();
     await Tenant.updateOne({ _id: other.tenant._id }, { automationUntil: new Date(Date.now() + 86_400_000) });
     expect((await other.as(request(app).get(path))).status).toBe(404);
+  });
+
+  it('excluir o serviço apaga o acompanhamento dele e tira o vínculo da oportunidade (AD-338)', async () => {
+    const { as, tenant, user } = await seedSession(['admin']);
+    const legalCase = (
+      await as(request(app).post('/expert-cases')).send({
+        processNumber: NUMBER,
+        courtType: 'labor',
+        serviceType: 'technical_assistance',
+        court: 'TRT24',
+        subject: 'Insalubridade',
+      })
+    ).body.data as { id: string };
+    await CaseCourtSync.create({
+      Tenant: tenant._id,
+      Case: legalCase.id,
+      court: 'TRT24',
+      processNumber: NUMBER,
+      syncedAt: new Date(),
+    });
+    await Lead.create({
+      Tenant: tenant._id,
+      User: user._id,
+      processNumber: NUMBER,
+      status: 'closed',
+      Case: legalCase.id,
+      client: 'plaintiff',
+      closedAt: new Date(),
+    });
+
+    await as(request(app).delete(`/expert-cases/${legalCase.id}`)).expect(200);
+
+    await expect.poll(() => CaseCourtSync.countDocuments({ Case: legalCase.id })).toBe(0);
+    await expect.poll(async () => (await Lead.findOne({ processNumber: NUMBER }).lean())?.Case).toBeUndefined();
+    expect(await Lead.countDocuments({ processNumber: NUMBER, status: 'closed' })).toBe(1);
   });
 
   it('lista paginada de todo processo acompanhado com a situação, pela última movimentação (PAC-01, PAC-02, PAT-03)', async () => {

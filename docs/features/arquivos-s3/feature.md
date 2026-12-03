@@ -3,7 +3,7 @@ feature: Arquivos direto no S3
 slug: arquivos-s3
 descricao: Navegador envia e baixa anexos, mídias da vistoria e arquivos do laudo direto do bucket por link assinado de 15 minutos
 data: 2026-12-02
-status: planejado
+status: em-andamento
 areas: [infra, apps/api, apps/web, packages/contracts, packages/db]
 decisoes: [AD-334, AD-335, AD-336, AD-337, AD-338]
 spec: [.specs/features/arquivos-s3]
@@ -11,7 +11,7 @@ spec: [.specs/features/arquivos-s3]
 
 # Arquivos direto no S3
 
-**Status**: planejado · **Atualizado**: 2026-12-02 · **Áreas**: `infra`, `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
+**Status**: em-andamento · **Atualizado**: 2026-12-02 · **Áreas**: `infra`, `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Responde "o que é verdade agora e onde mexer". Onde divergir de
 > `spec.md`/`design.md`/planos (escritos ANTES da implementação e congelados), **o código é a
@@ -46,10 +46,12 @@ Depois da implementação, pelo `tasks.md` (T11): `api-s3` + `web-s3` do `.claud
 
 - [ ] Atualizar a stack `ethica-files` (usuário): `.specs/features/arquivos-s3/plans/2026-12-02-prompt-stack-aws.md`.
 - [ ] Origem do app em produção em `AppOrigins` (sem domínio próprio ainda); antes disso o web com envio direto não vai ao ar.
-- [ ] T3 a T12 de `.specs/features/arquivos-s3/tasks.md` (T12: prova no bucket de produção, com OK do usuário).
+- [x] T3 (`case:deleted` em automação e prospecção).
+- [ ] T4 a T12 de `.specs/features/arquivos-s3/tasks.md` (T12: prova no bucket de produção, com OK do usuário).
 
 ## Histórico
 
+- 2026-12-02 — T3 feita: `case:deleted` com assinantes em `automation` e `prospecting` (AD-338); oportunidade fechada sem serviço aceita fechar de novo.
 - 2026-12-02 — Planejado com o usuário (links de 15 min; origem do CORS pendente por falta de domínio; stack atualizada pelo usuário por prompt); modelo do bucket ajustado (AD-334 a AD-338).
 
 ## Referências

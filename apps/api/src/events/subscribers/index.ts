@@ -1,4 +1,5 @@
 import { registerAgendaSubscriber } from './agenda.subscriber.js';
+import { registerAutomationSubscriber } from './automation.subscriber.js';
 import { registerDocumentsSubscriber } from './documents.subscriber.js';
 import { registerFinanceSubscriber } from './finance.subscriber.js';
 import { registerNotificationsSubscriber } from './notifications.subscriber.js';
@@ -16,4 +17,5 @@ export const registerAllSubscribers = (): void => {
   registerAgendaSubscriber();
   registerNotificationsSubscriber();
   registerProspectingSubscriber();
+  registerAutomationSubscriber();
 };

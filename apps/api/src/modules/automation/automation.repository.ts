@@ -26,6 +26,12 @@ export const findCourtProcess = async (court: string, processNumber: string) =>
     };
   });
 
+// Service deleted (AD-338): what the worker recorded of it leaves too.
+export const deleteCourtSync = async (tenantId: string, caseId: string): Promise<void> =>
+  withDbTiming('automation.deleteCourtSync', async () => {
+    await CaseCourtSync.deleteMany(tenantScoped({ Tenant: tenantId, Case: caseId }));
+  });
+
 // What the worker recorded of each case (PAC-02): the last successful query, whether the court brought the process
 // (baseline) and its newest movement. One query for the whole list.
 export const findCourtSyncs = async (tenantId: string, caseIds: string[]) =>

@@ -510,8 +510,9 @@ export const closeLead = async (
   { caseId, client }: CloseLead,
 ): Promise<LeadRecord> => {
   const lead = await leadOf(tenantId, processNumber);
-  // Closing again with the same service changes nothing; another service is a conflict.
-  if (lead?.status === 'closed') {
+  // Closing again with the same service changes nothing; another service is a conflict. A lead whose service
+  // was deleted (AD-338) can be closed again.
+  if (lead?.status === 'closed' && lead.Case) {
     if (lead.Case !== caseId) throw new CustomError('request_conflict', 409);
     return toLeadRecord(lead);
   }
@@ -567,3 +568,6 @@ export const prefillLead = async (tenantId: string, processNumber: string): Prom
 
 // `user:deleted` (AD-333): the areas and leads of a member deleted from the office.
 export const deleteByUser = (tenantId: string, userId: string) => prospectingRepository.deleteByUser(tenantId, userId);
+
+// Service deleted (`case:deleted`, AD-338): the lead stays, only the link to the service leaves.
+export const unlinkCase = (tenantId: string, caseId: string) => prospectingRepository.unlinkCase(tenantId, caseId);
