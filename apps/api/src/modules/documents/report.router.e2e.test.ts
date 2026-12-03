@@ -405,7 +405,7 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     // Link, upload straight to the bucket and confirmation, as the browser does (AD-334).
     const sendPhoto = async (photoId: string, mime = 'image/jpeg') => {
       const path = `/expert-reports/${id}/media/${photoId}`;
-      const link = await admin.as(request(app).put(`${path}/upload`)).send({ mime, bytes: JPEG.length });
+      const link = await admin.as(request(app).post(`${path}/upload`)).send({ mime, bytes: JPEG.length });
       if (link.status !== 200 || link.body.data.done) return link;
       upload(link.body.data.url, JPEG, mime);
       return admin.as(request(app).post(`${path}/confirm`));

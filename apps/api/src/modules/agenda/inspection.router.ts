@@ -52,7 +52,7 @@ export const createInspectionRouter = (deps: InspectionRouterDeps): Router => {
     inspectionController.saveInspection,
   );
   // Sent straight to the bucket (AD-334): link, upload by the device, confirmation.
-  router.put(
+  router.post(
     '/:appointmentId/media/:mediaId/upload',
     ...guard,
     can('agenda', 'update'),

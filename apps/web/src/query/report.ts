@@ -19,7 +19,7 @@ import type {
 import { DOCX_MIME } from '@ethica/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
-import { del, get, patch, post, put, sendFile } from '../lib/api/client.api.js';
+import { del, get, patch, post, put, sendFile, uploadFile } from '../lib/api/client.api.js';
 import { t } from '../lib/helpers/translate.helper.js';
 import { caseKeys } from './case.js';
 import { notificationKeys } from './notification.js';
@@ -169,11 +169,9 @@ export const attachReportMutation = (
 ): UseMutationOptions<ReportRecord, Error, { caseId: string; file: File; recordDelivery: boolean }> => ({
   mutationFn: async ({ caseId, file, recordDelivery }) =>
     unwrap(
-      await sendFile<ReportRecord>(
-        `/expert-reports/file${qs({ caseId, name: file.name, recordDelivery: recordDelivery ? 'true' : undefined })}`,
-        file,
-        'application/pdf',
-      ),
+      await uploadFile<ReportRecord>('/expert-reports/file', file, 'application/pdf', {
+        confirm: { caseId, name: file.name, ...(recordDelivery ? { recordDelivery } : {}) },
+      }),
       'save_error',
     ),
   onSuccess: (report) => {
@@ -220,7 +218,7 @@ export const chooseReportSectionsMutation = (
 export const uploadReportPhotoMutation = (): UseMutationOptions<string, Error, { id: string; photo: Blob }> => ({
   mutationFn: async ({ id, photo }) =>
     unwrap(
-      await sendFile<{ src: string }>(`/expert-reports/${id}/media/${crypto.randomUUID()}`, photo, 'image/jpeg', 'PUT'),
+      await uploadFile<{ src: string }>(`/expert-reports/${id}/media/${crypto.randomUUID()}`, photo, 'image/jpeg'),
       'save_error',
     ).src,
 });

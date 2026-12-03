@@ -16,7 +16,7 @@ import type {
 } from '@ethica/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
-import { del, get, patch, post, sendFile } from '../lib/api/client.api.js';
+import { del, get, patch, post, uploadFile } from '../lib/api/client.api.js';
 import { t } from '../lib/helpers/translate.helper.js';
 
 export type CaseAttachment = { id: string; name: string; mime: string; bytes: number };
@@ -160,10 +160,11 @@ export const uploadCaseAttachmentMutation = (
   queryClient: QueryClient,
 ): UseMutationOptions<CaseRecord, Error, { caseId: string; file: File }> => ({
   mutationFn: async ({ caseId, file }) => {
-    const res = await sendFile<CaseRecord>(
-      `/expert-cases/${encodeURIComponent(caseId)}/attachments?name=${encodeURIComponent(file.name)}`,
+    const res = await uploadFile<CaseRecord>(
+      `/expert-cases/${encodeURIComponent(caseId)}/attachments`,
       file,
       file.type,
+      { confirm: { name: file.name } },
     );
     if (!res.success || !res.data) throw new Error(res.message ?? t('save_error'));
     return res.data;

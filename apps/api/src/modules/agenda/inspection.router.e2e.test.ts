@@ -121,7 +121,7 @@ const sendMedia = async (
   file: { type: string; body: Buffer; mime: string; caption?: string },
 ) => {
   const path = `/inspections/${id}/media/${mediaId}`;
-  const link = await as(request(app).put(`${path}/upload`)).send({
+  const link = await as(request(app).post(`${path}/upload`)).send({
     type: file.type,
     mime: file.mime,
     bytes: file.body.length,

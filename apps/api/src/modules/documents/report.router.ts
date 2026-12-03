@@ -214,7 +214,7 @@ export const createReportRouter = (deps: ReportRouterDeps): Router => {
   router.delete('/:id', ...guard, can('expert_reports', 'delete'), report, reportController.deleteReport(providers));
   // Photos sent in the report (LMO-05), straight to the bucket (AD-334); the id comes from the browser so a resend
   // does not duplicate.
-  router.put(
+  router.post(
     '/:id/media/:mediaId/upload',
     ...guard,
     can('expert_reports', 'update'),

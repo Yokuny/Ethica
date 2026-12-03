@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { del, get, getWithStatus, patch, post, put } from './client.api.js';
+import { del, get, getFile, getWithStatus, patch, post, put, uploadFile } from './client.api.js';
 
 describe('client.api', () => {
   afterEach(() => {
@@ -207,6 +207,84 @@ describe('client.api', () => {
         message: 'Não foi possível conectar ao servidor. Tente novamente.',
         status: 0,
       });
+    });
+  });
+
+  // AD-334: the file goes straight to the bucket, the API only signs and confirms.
+  describe('uploadFile', () => {
+    const json = (body: unknown) => ({ ok: true, json: () => Promise.resolve(body) });
+
+    it('pede o link, envia ao bucket sem o cookie e confirma pelo id devolvido', async () => {
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(
+          json({
+            success: true,
+            data: { url: 'https://bucket/a', headers: { 'Content-Type': 'application/pdf' }, uploadId: 'u1' },
+          }),
+        )
+        .mockResolvedValueOnce({ ok: true })
+        .mockResolvedValueOnce(json({ success: true, data: { id: 'c1' } }));
+      vi.stubGlobal('fetch', fetchMock);
+
+      const file = new Blob(['%PDF-1.7']);
+      const result = await uploadFile('/expert-cases/c1/attachments', file, 'application/pdf', {
+        confirm: { name: 'a.pdf' },
+      });
+
+      expect(result).toEqual({ success: true, data: { id: 'c1' } });
+      expect(fetchMock.mock.calls[0]?.[0]).toContain('/expert-cases/c1/attachments/upload');
+      expect(JSON.parse(fetchMock.mock.calls[0]?.[1].body)).toEqual({ mime: 'application/pdf', bytes: file.size });
+      expect(fetchMock.mock.calls[1]).toEqual([
+        'https://bucket/a',
+        { method: 'PUT', headers: { 'Content-Type': 'application/pdf' }, body: file },
+      ]);
+      expect(fetchMock.mock.calls[2]?.[0]).toContain('/expert-cases/c1/attachments/u1/confirm');
+      expect(JSON.parse(fetchMock.mock.calls[2]?.[1].body)).toEqual({ name: 'a.pdf' });
+    });
+
+    it('arquivo já gravado (done) só confirma de novo, sem enviar ao bucket', async () => {
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(json({ success: true, data: { done: true } }))
+        .mockResolvedValueOnce(json({ success: true, data: { src: '/x' } }));
+      vi.stubGlobal('fetch', fetchMock);
+
+      await uploadFile('/expert-reports/r1/media/m1', new Blob(['x']), 'image/jpeg');
+
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(fetchMock.mock.calls[1]?.[0]).toContain('/expert-reports/r1/media/m1/confirm');
+    });
+
+    it('bucket recusou: não confirma e avisa a falha do envio', async () => {
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce(json({ success: true, data: { url: 'https://bucket/a', headers: {} } }))
+        .mockResolvedValueOnce({ ok: false });
+      vi.stubGlobal('fetch', fetchMock);
+
+      const result = await uploadFile('/inspections/a1/media/m1', new Blob(['x']), 'image/jpeg');
+
+      expect(result).toEqual({ success: false, message: 'Falha no envio' });
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
+  });
+
+  describe('getFile', () => {
+    it('link assinado: baixa direto do bucket e usa o nome devolvido pela API', async () => {
+      const blob = new Blob(['%PDF']);
+      const fetchMock = vi
+        .fn()
+        .mockResolvedValueOnce({
+          ok: true,
+          headers: new Headers({ 'content-type': 'application/json; charset=utf-8' }),
+          json: () => Promise.resolve({ success: true, data: { url: 'https://bucket/a', name: 'Laudo técnico.pdf' } }),
+        })
+        .mockResolvedValueOnce({ ok: true, blob: () => Promise.resolve(blob) });
+      vi.stubGlobal('fetch', fetchMock);
+
+      expect(await getFile('/expert-reports/r1/pdf')).toEqual({ success: true, blob, filename: 'Laudo técnico.pdf' });
+      expect(fetchMock.mock.calls[1]).toEqual(['https://bucket/a']);
     });
   });
 });

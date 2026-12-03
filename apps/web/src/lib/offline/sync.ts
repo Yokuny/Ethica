@@ -1,6 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
-import { patch, put, sendFile } from '@/lib/api/client.api.js';
+import { patch, put, uploadFile } from '@/lib/api/client.api.js';
 import { type InspectionRecord, inspectionKeys } from '@/query/inspection.js';
 import {
   deleteDraft,
@@ -79,12 +79,15 @@ export const runSync = async (queryClient: QueryClient) => {
       } else if (res.data && current) await saveDraft({ ...current, conflict: res.data });
     }
     for (const media of await listMedia()) {
-      const query = new URLSearchParams({ type: media.type, ...(media.caption ? { caption: media.caption } : {}) });
-      const res = await sendFile(
-        `/inspections/${media.appointmentId}/media/${media.mediaId}?${query.toString()}`,
+      // Straight to the bucket in three repeatable steps (AD-334): a resend never duplicates.
+      const res = await uploadFile(
+        `/inspections/${media.appointmentId}/media/${media.mediaId}`,
         media.blob,
         media.mime,
-        'PUT',
+        {
+          link: { type: media.type },
+          confirm: { type: media.type, ...(media.caption ? { caption: media.caption } : {}) },
+        },
       );
       if (res.success) await deleteMedia(media.mediaId);
       else if (navigator.onLine) await storeFailure(media.mediaId, res.message ?? '');
