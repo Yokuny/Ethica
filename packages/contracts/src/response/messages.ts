@@ -82,6 +82,9 @@ export const API_MESSAGE_KEYS = [
   // Office files (AD-120)
   'storage_not_configured',
   'storage_quota_exceeded',
+  // Direct upload to the bucket (AD-334)
+  'upload_not_received',
+  'upload_mismatch',
   // Laudos (AD-126)
   'standard_template_read_only',
   'report_template_type_mismatch',

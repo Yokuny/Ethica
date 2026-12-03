@@ -11,6 +11,43 @@ export const TENANT_LOGO_MAX_SIDE = 600;
 // Office file quota in storage (AD-120).
 export const TENANT_STORAGE_QUOTA_BYTES = 1024 * 1024 * 1024;
 
+// File sent by the browser straight to the bucket (AD-334): asked with its type and exact size.
+export const fileUploadSchema = z
+  .object({
+    mime: z.string().trim().min(1).max(200),
+    bytes: z.number().int().positive(),
+  })
+  .strict();
+export type FileUpload = z.infer<typeof fileUploadSchema>;
+// Signed PUT link (15 min) and the headers the browser must send with it.
+export type UploadLink = { url: string; headers: Record<string, string> };
+// Signed GET link of a stored file, with the name to save it under.
+export type DownloadLink = { url: string; name: string };
+
+// First bytes of each stored type, checked after the upload; a type missing here (text) is checked by size and type only.
+const ZIP = [{ at: 0, bytes: [0x50, 0x4b, 0x03, 0x04] }];
+const OLE = [{ at: 0, bytes: [0xd0, 0xcf, 0x11, 0xe0] }];
+export const FILE_SIGNATURES: Record<string, { at: number; bytes: number[] }[]> = {
+  'application/pdf': [{ at: 0, bytes: [0x25, 0x50, 0x44, 0x46, 0x2d] }],
+  'image/jpeg': [{ at: 0, bytes: [0xff, 0xd8, 0xff] }],
+  'image/png': [{ at: 0, bytes: [0x89, 0x50, 0x4e, 0x47] }],
+  'image/webp': [
+    { at: 0, bytes: [0x52, 0x49, 0x46, 0x46] },
+    { at: 8, bytes: [0x57, 0x45, 0x42, 0x50] },
+  ],
+  'audio/webm': [{ at: 0, bytes: [0x1a, 0x45, 0xdf, 0xa3] }],
+  'audio/mp4': [{ at: 4, bytes: [0x66, 0x74, 0x79, 0x70] }],
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ZIP,
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ZIP,
+  'application/zip': ZIP,
+  'application/x-zip-compressed': ZIP,
+  'application/msword': OLE,
+  'application/vnd.ms-excel': OLE,
+};
+
+export const matchesFileSignature = (mime: string, head: Uint8Array): boolean =>
+  (FILE_SIGNATURES[mime] ?? []).every(({ at, bytes }) => bytes.every((byte, index) => head[at + index] === byte));
+
 // An open case without movement for longer than this is stalled (AD-121).
 export const STALLED_CASE_DAYS = 60;
 

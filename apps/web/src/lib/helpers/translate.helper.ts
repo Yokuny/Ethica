@@ -1124,6 +1124,8 @@ const translations: Record<string, string> = {
   generate_pdf: 'Gerar PDF',
   storage_not_configured: 'Armazenamento de arquivos não configurado.',
   storage_quota_exceeded: 'O espaço de arquivos do escritório acabou.',
+  upload_not_received: 'O arquivo ainda não chegou. Envie de novo.',
+  upload_mismatch: 'O arquivo enviado não confere com o informado. Envie de novo.',
   // Laudos (AD-123 a AD-127)
   templates: 'Modelos',
   report: 'Laudo pericial',

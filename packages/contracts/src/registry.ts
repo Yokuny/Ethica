@@ -33,6 +33,7 @@ import { createInviteSchema } from './schemas/createInvite.schema.js';
 import { calendarDateSchema, wallTimeSchema } from './schemas/date.schema.js';
 import {
   documentTextStyleSchema,
+  fileUploadSchema,
   financeReportQuerySchema,
   serviceOrderSettingsSchema,
   updateOfficeSchema,
@@ -131,6 +132,7 @@ export const schemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }> = 
   { name: 'updateCaseSchema', schema: updateCaseSchema },
   { name: 'createMovementSchema', schema: createMovementSchema },
   { name: 'documentTextStyleSchema', schema: documentTextStyleSchema },
+  { name: 'fileUploadSchema', schema: fileUploadSchema },
   { name: 'updateOfficeSchema', schema: updateOfficeSchema },
   { name: 'serviceOrderSettingsSchema', schema: serviceOrderSettingsSchema },
   { name: 'financeReportQuerySchema', schema: financeReportQuerySchema },

@@ -44,6 +44,7 @@ describe('schemaRegistry', () => {
         'updateCaseSchema',
         'createMovementSchema',
         'documentTextStyleSchema',
+        'fileUploadSchema',
         'updateOfficeSchema',
         'financeReportQuerySchema',
         'documentSchema',
