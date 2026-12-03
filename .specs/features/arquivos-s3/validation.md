@@ -25,7 +25,25 @@ Conferido no navegador do app chamando as funções do próprio web (`uploadFile
 | ARQ-04 envio abandonado | coberto pela integração `apps/api/src/modules/identity/office.service.int.test.ts` (o pedido seguinte apaga o arquivo e devolve a cota); não conferido no navegador |
 | ARQ-08 CORS local | preflight `OPTIONS` do `localhost:15174` com `PUT` e `content-type` → 200 com `access-control-allow-origin`; o `s3-init` do compose aplica sozinho |
 
+## Produção (T12, 2026-12-03, com OK do usuário)
+
+Bucket de produção pelo provider real (`createS3FileStorage` com o papel por escritório), dois escritórios descartáveis de id aleatório (`tenants/t12-…/`), sem tocar o banco. Os objetos criados foram apagados no fim.
+
+| Conferência | Resultado |
+| --- | --- |
+| Link de envio | sem `x-amz-checksum-*`; `X-Amz-SignedHeaders=content-length;content-type;host`; `X-Amz-Expires=900`; leva o token da sessão do papel |
+| Tipo errado no PUT | 403 |
+| Tamanho errado no PUT | 403 |
+| PUT certo | 200 |
+| Link assinado pela sessão do escritório A para chave do escritório B | 403 (etiqueta `tenantId`, AD-202) |
+| `peek` antes do envio | `null` (o S3 respondeu `NoSuchKey`, não 403): confirmar antes de enviar dá 409, não 500 |
+| `peek` depois | tamanho 34, tipo `application/pdf`, começo `%PDF-` |
+| Download assinado | 200, mesmos bytes, `Content-Disposition` com `filename*=UTF-8''Laudo%20t%C3%A9cnico.pdf` |
+| Gravação pela API (`put` com checksum só quando exigido) | grava e lê de volta |
+| CORS | preflight 403 sem `access-control-allow-origin`: esperado, a stack ainda não tem `AppOrigins` |
+| Limpeza | os dois objetos saíram (ficam só como versão apagada, que vence pelo lifecycle) |
+
 ## Pendente
 
 - T2: stack `ethica-files` atualizada pelo usuário (14 dias) e `AppOrigins` com a origem do app.
-- T12: prova no bucket de produção com um escritório descartável, com OK do usuário na hora: link de outro escritório recusado pela etiqueta, tipo e tamanho errados recusados, CORS para `AppOrigins`, link sem `x-amz-checksum-*`.
+- Depois da T2: preflight de CORS da origem do app respondendo e uma foto `<img>` seguindo o 302 pelo repasse da Vercel até o bucket.

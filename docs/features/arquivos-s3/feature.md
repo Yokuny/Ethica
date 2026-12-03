@@ -70,10 +70,12 @@ Mapa ponto a ponto em `.specs/features/arquivos-s3/design.md`; onde a implementa
 - [x] T4 (provider com links assinados).
 - [x] T5 a T11 (contrato, envio pendente, rotas, web e conferência local).
 - [ ] Enviar à `main` os commits locais de T7 a T11 junto com a T12, depois da T2 e do `AppOrigins`.
-- [ ] T12: prova no bucket de produção com escritório descartável, com OK do usuário na hora. Conferir também: confirmar antes de enviar responde 409 (o papel só tem `ListBucket` com prefixo, e o S3 pode responder 403 em vez de `NoSuchKey` ao `peek`, o que viraria 500); `<img>` segue o 302 pelo repasse da Vercel até o bucket; a gravação pela API (`put` com checksum só quando exigido) continua funcionando.
+- [x] T12 no bucket de produção: tipo e tamanho errados, outro escritório, link sem checksum, `peek` sem arquivo e download conferidos (`validation.md`).
+- [ ] Depois da T2: conferir o CORS da origem do app e uma imagem seguindo o 302 pela Vercel.
 
 ## Histórico
 
+- 2026-12-03 — T12 no bucket de produção com escritórios descartáveis, com OK do usuário: o bucket recusa tipo e tamanho errados e chave de outro escritório, o link sai sem checksum e o arquivo ausente responde `NoSuchKey`. CORS ainda sem resposta, à espera do `AppOrigins`.
 - 2026-12-03 — T5 a T11 feitas. Divergências do design: o pedido do link é `POST` também na mídia (era `PUT`), para o web ter uma função só; o anexo e o laudo anexado confirmam em `/:uploadId/confirm` (não `:attachmentId`), e o nome vai na confirmação; o CORS local entrou no `s3-init` do compose em vez de um passo manual no `RUN_BOOK.md`. Conferido no navegador contra o RustFS (`validation.md`). Commits das rotas e do web seguram o push até o bucket de produção ter CORS.
 - 2026-12-03 — T4 feita: provider assina envio e download, lê o começo do arquivo e limita os clientes a 100. O teste achou que o link levava `x-amz-checksum-crc32` de corpo vazio (o S3 recusaria o envio): cliente passa a calcular checksum só quando exigido.
 - 2026-12-02 — T3 feita: `case:deleted` com assinantes em `automation` e `prospecting` (AD-338); oportunidade fechada sem serviço aceita fechar de novo.
