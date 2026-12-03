@@ -45,7 +45,7 @@ Só existe a imagem de desenvolvimento, e as pastas do storage são por tipo de 
 - [ ] `design.md` e `tasks.md` (skill `ethica-spec-driven`).
 - [ ] Implementação, validação e UAT das pastas por perícia (PRD-01).
 - [ ] Criar os projetos na Railway e na Vercel e o cluster no Atlas; conferir se o domínio gerado pela Railway bate com o `vercel.json`.
-- [ ] Ligar o envio na Railway (`S3_BUCKET=ethica-files-677296948879`), trocar a chave de `ethica-files-api` (a atual apareceu em conversas) e conferir logo e anexo em produção.
+- [x] Envio ligado na Railway com o bucket de sa-east-1 e chave nova (2026-12-03, AD-339); logo, anexo e fotos da vistoria conferidos em produção.
 
 ## Histórico
 

@@ -8,7 +8,6 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Em andamento
 
-- [`arquivos-s3`](features/arquivos-s3/feature.md) — **em-andamento** — Navegador envia e baixa anexos, mídias da vistoria e arquivos do laudo direto do bucket por link assinado de 15 minutos
 - [`producao-api`](features/producao-api/feature.md) — **parcial** — API na Railway (Dockerfile com Chromium) e web na Vercel com deploy pela main; falta o storage S3 em pastas por escritório e perícia
 - [`automacao-datajud`](features/automacao-datajud/feature.md) — **parcial** — Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa
 - [`prospeccao-djen`](features/prospeccao-djen/feature.md) — **parcial** — Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos
@@ -32,7 +31,7 @@ _Nenhum._
 
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Arquivos direto no S3](features/arquivos-s3/feature.md) | Navegador envia e baixa anexos, mídias da vistoria e arquivos do laudo direto do bucket por link assinado de 15 minutos | em-andamento | 2026-12-03 | `infra` `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/arquivos-s3) | 5 |
+| [Arquivos direto no S3](features/arquivos-s3/feature.md) | Navegador envia e baixa anexos, mídias da vistoria e arquivos do laudo direto do bucket por link assinado de 15 minutos | concluido | 2026-12-03 | `infra` `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/arquivos-s3) | 5 |
 | [Imagem de produção da API e arquivos por perícia](features/producao-api/feature.md) | API na Railway (Dockerfile com Chromium) e web na Vercel com deploy pela main; falta o storage S3 em pastas por escritório e perícia | parcial | 2026-12-03 | `apps/api` `infra` | [spec](../.specs/features/producao-api) | 1 |
 | [Automação Datajud (premium)](features/automacao-datajud/feature.md) | Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa | parcial | 2026-12-02 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/automacao-datajud) | 2 |
 | [Laudo automatizado](features/laudos/feature.md) | Modelos de laudo por seções sim/não com variáveis do processo, parecer técnico e exportação em PDF e Word | concluido | 2026-12-02 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/laudos) | — |

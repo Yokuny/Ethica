@@ -11,7 +11,6 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 | Fotos e anotações da vistoria no laudo; editar e excluir laudo | `laudo-vistoria` | AD-149 |
 | Rotas de vistoria com ponto de partida e serviço de rota próprio | `rotas-vistoria` | AD-150 |
 | Imagem de produção da API e arquivos por perícia no S3 | `producao-api` | AD-146 |
-| Arquivos direto no S3 por link assinado de 15 min, cota conferida no envio | `arquivos-s3` | AD-334 a AD-338; spec, design e tasks prontos |
 | Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 5 prontas; leitura em produção pelo computador do usuário até a Hosteg (AD-328) |
 
 Em paralelo: validação do que já existe pela perita, com pequenas correções direto na `main` (AD-143).
@@ -59,7 +58,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Validar e confirmar — você (e a perita)
 
-- [ ] Conferir em produção o envio direto ao bucket: anexar e baixar um arquivo num serviço e abrir a foto de uma vistoria — `arquivos-s3`
 - [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
 - [ ] Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324); até lá a leitura do DJEN roda no computador do usuário (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker — `prospeccao-djen`
 - [ ] Usuário: deixar o Docker Desktop abrindo no login do Mac (Settings → General → "Start Docker Desktop when you sign in"), para o leitor do DJEN (`docker-compose.djen.yml`) voltar sozinho — `prospeccao-djen`
@@ -139,6 +137,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-03 — Envio direto ao bucket conferido em produção (anexo, download, exclusão, fotos da vistoria) e sobras de teste apagadas — `arquivos-s3`
 - [x] 2026-12-03 — Arquivos direto no bucket no ar: rotas e web (T7 a T11) na `main` — `arquivos-s3`
 - [x] 2026-12-03 — Bucket em sa-east-1 na conta pessoal (AD-339): stack `ethica-files` com CORS da Vercel e versões em 14 dias, arquivos copiados, chave nova e `S3_*` trocadas na Railway; conta pessoal limpa (dental-ease, iotlog, projetinho, horaAtual) — `arquivos-s3`, `producao-api`
 - [x] 2026-12-03 — Prova no bucket de produção (T12): tipo, tamanho e escritório errados recusados, link sem checksum — `arquivos-s3`

@@ -13,7 +13,7 @@ vi.mock('@aws-sdk/credential-providers', () => ({
   },
 }));
 
-const base = { region: 'us-east-2', bucket: 'files', accessKeyId: 'key', secretAccessKey: 'secret' };
+const base = { region: 'sa-east-1', bucket: 'files', accessKeyId: 'key', secretAccessKey: 'secret' };
 const roleArn = 'arn:aws:iam::123456789012:role/files-tenant';
 
 describe('createS3FileStorage', () => {

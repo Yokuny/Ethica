@@ -3,7 +3,7 @@ feature: Arquivos direto no S3
 slug: arquivos-s3
 descricao: Navegador envia e baixa anexos, mídias da vistoria e arquivos do laudo direto do bucket por link assinado de 15 minutos
 data: 2026-12-03
-status: em-andamento
+status: concluido
 areas: [infra, apps/api, apps/web, packages/contracts, packages/db]
 decisoes: [AD-334, AD-335, AD-336, AD-337, AD-338, AD-339]
 spec: [.specs/features/arquivos-s3]
@@ -11,7 +11,7 @@ spec: [.specs/features/arquivos-s3]
 
 # Arquivos direto no S3
 
-**Status**: em-andamento · **Atualizado**: 2026-12-03 · **Áreas**: `infra`, `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
+**Status**: concluido · **Atualizado**: 2026-12-03 · **Áreas**: `infra`, `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Responde "o que é verdade agora e onde mexer". Onde divergir de
 > `spec.md`/`design.md`/planos (escritos ANTES da implementação e congelados), **o código é a
@@ -72,10 +72,11 @@ Mapa ponto a ponto em `.specs/features/arquivos-s3/design.md`; onde a implementa
 - [x] Commits de T7 a T11 na `main` (2026-12-03), depois da stack com CORS.
 - [x] T12 no bucket de produção: tipo e tamanho errados, outro escritório, link sem checksum, `peek` sem arquivo e download conferidos (`validation.md`).
 - [x] CORS da origem do app conferido no bucket de sa-east-1.
-- [ ] Conferir em produção, num escritório escolhido pelo usuário: anexo, foto da vistoria, imagem seguindo o 302 pela Vercel e download.
+- [x] Conferido em produção (2026-12-03, serviço de teste no escritório do usuário): anexo enviado, baixado com os mesmos bytes e apagado com a cota de volta; fotos da vistoria carregando pelo 302; sem envio pendente sobrando. Sobras de teste apagadas do bucket.
 
 ## Histórico
 
+- 2026-12-03 — Conferido em produção pelo usuário (anexo, download, exclusão e fotos da vistoria), cota e envios pendentes conferidos no banco, versões de teste apagadas do bucket. Concluída; fica só fechar o projeto antigo da AWS.
 - 2026-12-03 — Tudo em São Paulo (AD-339): o projeto da AWS só libera us-east-2, então o bucket foi para uma stack nova em sa-east-1 na conta pessoal do usuário, já com o CORS da Vercel; 7 arquivos copiados e conferidos byte a byte, `S3_*` trocadas na Railway. Os passos 3 a 10 de `plans/2026-12-03-migracao-sa-east-1.md` e o projeto novo de `plans/2026-12-03-prompts-sa-east-1.md` não foram feitos (a AWS não oferece sa-east-1 em projetos).
 - 2026-12-03 — T12 no bucket de produção com escritórios descartáveis, com OK do usuário: o bucket recusa tipo e tamanho errados e chave de outro escritório, o link sai sem checksum e o arquivo ausente responde `NoSuchKey`. CORS ainda sem resposta, à espera do `AppOrigins`.
 - 2026-12-03 — T5 a T11 feitas. Divergências do design: o pedido do link é `POST` também na mídia (era `PUT`), para o web ter uma função só; o anexo e o laudo anexado confirmam em `/:uploadId/confirm` (não `:attachmentId`), e o nome vai na confirmação; o CORS local entrou no `s3-init` do compose em vez de um passo manual no `RUN_BOOK.md`. Conferido no navegador contra o RustFS (`validation.md`). Commits das rotas e do web seguram o push até o bucket de produção ter CORS.

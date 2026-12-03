@@ -6,7 +6,7 @@
       "feature": "Arquivos direto no S3",
       "descricao": "Navegador envia e baixa anexos, mídias da vistoria e arquivos do laudo direto do bucket por link assinado de 15 minutos",
       "data": "2026-12-03",
-      "status": "em-andamento",
+      "status": "concluido",
       "areas": [
         "infra",
         "apps/api",
