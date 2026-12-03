@@ -1,5 +1,5 @@
 import { TENANT_STORAGE_QUOTA_BYTES } from '@ethica/contracts';
-import { Tenant } from '@ethica/db';
+import { PendingUpload, Tenant, tenantScoped } from '@ethica/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { TenantLogo, UpdateOffice } from './office.schema.js';
 
@@ -61,6 +61,43 @@ export const returnBytes = async (tenantId: string, bytes: number): Promise<void
   withDbTiming('office.returnBytes', async () => {
     await Tenant.updateOne({ _id: tenantId }, { $inc: { storageBytes: -bytes } });
   });
+
+// Direct upload not confirmed yet (AD-334): one per key. `false` = another request already created it.
+export const createPendingUpload = async (
+  tenantId: string,
+  upload: { key: string; mime: string; bytes: number; expiresAt: Date },
+): Promise<boolean> =>
+  withDbTiming('office.createPendingUpload', async () => {
+    const result = await PendingUpload.updateOne(
+      { key: upload.key },
+      { $setOnInsert: { Tenant: tenantId, ...upload } },
+      { upsert: true },
+    );
+    return result.upsertedCount === 1;
+  });
+
+export const findPendingUpload = async (tenantId: string, key: string) =>
+  withDbTiming('office.findPendingUpload', async () =>
+    PendingUpload.findOne(tenantScoped({ Tenant: tenantId, key })).lean(),
+  );
+
+export const extendPendingUpload = async (tenantId: string, key: string, expiresAt: Date): Promise<void> =>
+  withDbTiming('office.extendPendingUpload', async () => {
+    await PendingUpload.updateOne(tenantScoped({ Tenant: tenantId, key }), { $set: { expiresAt } });
+  });
+
+// Taking deletes it: only whoever took it settles the file and the quota, even with two requests at once.
+export const takePendingUpload = async (tenantId: string, key: string) =>
+  withDbTiming('office.takePendingUpload', async () =>
+    PendingUpload.findOneAndDelete(tenantScoped({ Tenant: tenantId, key })).lean(),
+  );
+
+export const expiredPendingUploads = async (tenantId: string, now: Date) =>
+  withDbTiming('office.expiredPendingUploads', async () =>
+    PendingUpload.find(tenantScoped({ Tenant: tenantId, expiresAt: { $lt: now } }))
+      .select('key')
+      .lean(),
+  );
 
 export const setScheduleNotice = async (tenantId: string, notice: { subject: string; body: string }) =>
   withDbTiming('office.setScheduleNotice', async () => {

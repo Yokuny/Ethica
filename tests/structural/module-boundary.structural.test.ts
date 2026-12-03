@@ -34,6 +34,7 @@ const DB_OWNERSHIP: Record<string, readonly string[]> = {
     'AccessKey',
     'Activity',
     'PushSubscription',
+    'PendingUpload',
     'transitionTenantStatus',
   ],
   case: [

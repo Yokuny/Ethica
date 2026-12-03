@@ -43,6 +43,8 @@ export type { PartyDocument } from './models/party.model.js';
 export { Party } from './models/party.model.js';
 export type { PasskeyDocument } from './models/passkey.model.js';
 export { Passkey } from './models/passkey.model.js';
+export type { PendingUploadDocument } from './models/pending-upload.model.js';
+export { PendingUpload } from './models/pending-upload.model.js';
 export type { ProspectAreaDocument } from './models/prospect-area.model.js';
 export { ProspectArea } from './models/prospect-area.model.js';
 export type { ProspectProcessDocument } from './models/prospect-process.model.js';
@@ -137,6 +139,7 @@ import { Notification } from './models/notification.model.js';
 import { NotificationDelivery } from './models/notification-delivery.model.js';
 import { Party } from './models/party.model.js';
 import { Passkey } from './models/passkey.model.js';
+import { PendingUpload } from './models/pending-upload.model.js';
 import { ProspectArea } from './models/prospect-area.model.js';
 import { ProspectProcess } from './models/prospect-process.model.js';
 import { PushSubscription } from './models/push-subscription.model.js';
@@ -161,6 +164,7 @@ export const syncIndexes = async (): Promise<void> => {
     Session.createIndexes(),
     Passkey.createIndexes(),
     AccessKey.createIndexes(),
+    PendingUpload.createIndexes(),
     // syncIndexes replaces the old unique process number index by the partial one (AD-158).
     Case.syncIndexes(),
     Signatory.createIndexes(),

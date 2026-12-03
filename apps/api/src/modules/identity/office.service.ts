@@ -1,4 +1,10 @@
-import { DOCUMENT_TEXT_STYLE_DEFAULT, TENANT_STORAGE_QUOTA_BYTES } from '@ethica/contracts';
+import {
+  DOCUMENT_TEXT_STYLE_DEFAULT,
+  type FileUpload,
+  matchesFileSignature,
+  TENANT_STORAGE_QUOTA_BYTES,
+  type UploadLink,
+} from '@ethica/contracts';
 import { dateInDisplayTz } from '@ethica/db';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import type { FileStorage } from '../../providers/file-storage.js';
@@ -114,6 +120,69 @@ export const reserveFile = async (tenantId: string, bytes: number): Promise<void
 };
 
 export const returnFile = (tenantId: string, bytes: number) => officeRepository.returnBytes(tenantId, bytes);
+
+// Direct upload (AD-334): the link lives 15 min; the pending one a bit longer, so a late upload is not settled mid-way.
+const PENDING_UPLOAD_MS = 30 * 60 * 1000;
+
+const dropPendingUpload = async (files: FileStorage, tenantId: string, key: string): Promise<void> => {
+  const pending = await officeRepository.takePendingUpload(tenantId, key);
+  if (!pending) return;
+  await files.remove(key);
+  await returnFile(tenantId, pending.bytes);
+};
+
+// Asks the link of a file the browser sends straight to the bucket. First settles the office's expired uploads
+// (file left over deleted, quota back), then reserves the quota of this one. The same key again only signs again;
+// the same key with another type or size starts over.
+export const startUpload = async (
+  storage: FileStorage | undefined,
+  tenantId: string,
+  { key, mime, bytes }: FileUpload & { key: string },
+  now: Date = new Date(),
+): Promise<UploadLink> => {
+  const files = requireStorage(storage);
+  for (const expired of await officeRepository.expiredPendingUploads(tenantId, now)) {
+    await dropPendingUpload(files, tenantId, expired.key);
+  }
+  const expiresAt = new Date(now.getTime() + PENDING_UPLOAD_MS);
+  const pending = await officeRepository.findPendingUpload(tenantId, key);
+  if (pending && pending.mime === mime && pending.bytes === bytes) {
+    await officeRepository.extendPendingUpload(tenantId, key, expiresAt);
+  } else {
+    if (pending) await dropPendingUpload(files, tenantId, key);
+    await reserveFile(tenantId, bytes);
+    // Two requests at once for the same key: only one reservation stays.
+    if (!(await officeRepository.createPendingUpload(tenantId, { key, mime, bytes, expiresAt }))) {
+      await returnFile(tenantId, bytes);
+    }
+  }
+  return files.signUpload(key, mime, bytes);
+};
+
+// Confirms the upload by reading the start of the file in the bucket: real size, stored type and the first bytes
+// of the format. Not there yet → 409 (the browser may send again with the same link). Different → the file
+// leaves, the quota comes back, 422. Matching → the reserved quota now belongs to the file the caller records.
+export const finishUpload = async (
+  storage: FileStorage | undefined,
+  tenantId: string,
+  key: string,
+): Promise<{ bytes: number; mime: string }> => {
+  const files = requireStorage(storage);
+  const pending = await officeRepository.findPendingUpload(tenantId, key);
+  if (!pending) throw new CustomError('not_found', 404);
+  const file = await files.peek(key);
+  if (!file) throw new CustomError('upload_not_received', 409);
+  if (
+    file.bytes !== pending.bytes ||
+    file.contentType !== pending.mime ||
+    !matchesFileSignature(pending.mime, file.head)
+  ) {
+    await dropPendingUpload(files, tenantId, key);
+    throw new CustomError('upload_mismatch', 422);
+  }
+  if (!(await officeRepository.takePendingUpload(tenantId, key))) throw new CustomError('not_found', 404);
+  return { bytes: pending.bytes, mime: pending.mime };
+};
 
 // Template of the schedule notice to the parties (AD-131); with no saved template, the default applies.
 export const DEFAULT_SCHEDULE_NOTICE: UpdateScheduleNotice = {
