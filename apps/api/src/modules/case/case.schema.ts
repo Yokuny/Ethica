@@ -18,6 +18,7 @@ import {
   calendarDateSchema,
   createCaseSchema,
   createMovementSchema,
+  fileUploadSchema,
   idSchema,
   queryListSchema,
   SERVICE_TYPES,
@@ -35,8 +36,11 @@ export { createCaseSchema, createMovementSchema, updateCaseSchema };
 export const caseIdParamSchema = z.object({ id: idSchema }).strict();
 export const movementIdParamSchema = z.object({ id: idSchema, movementId: idSchema }).strict();
 export const attachmentIdParamSchema = z.object({ id: idSchema, attachmentId: idSchema }).strict();
-export const attachmentUploadQuerySchema = z.object({ name: z.string().trim().min(1).max(200) }).strict();
-export type AttachmentUploadQuery = z.infer<typeof attachmentUploadQuerySchema>;
+// Direct upload (AD-334): the link is asked with type and size; the id comes back to confirm it with the name.
+export type { FileUpload, UploadLink } from '@ethica/contracts';
+export { fileUploadSchema };
+export const attachmentConfirmParamSchema = z.object({ id: idSchema, uploadId: z.uuid() }).strict();
+export const attachmentConfirmSchema = z.object({ name: z.string().trim().min(1).max(200) }).strict();
 
 // Pagination validated at the edge (never a silent clamp in the service).
 export const listCasesQuerySchema = z

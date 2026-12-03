@@ -19,8 +19,9 @@ import {
   listTrackedCasesQuerySchema,
 } from './automation/automation.schema.js';
 import {
+  attachmentConfirmParamSchema,
+  attachmentConfirmSchema,
   attachmentIdParamSchema,
-  attachmentUploadQuerySchema,
   caseIdParamSchema,
   listCasesQuerySchema,
   movementIdParamSchema,
@@ -97,7 +98,8 @@ export const apiSchemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }>
   { name: 'listCalendarEntriesQuerySchema', schema: listCalendarEntriesQuerySchema },
   { name: 'movementIdParamSchema', schema: movementIdParamSchema },
   { name: 'attachmentIdParamSchema', schema: attachmentIdParamSchema },
-  { name: 'attachmentUploadQuerySchema', schema: attachmentUploadQuerySchema },
+  { name: 'attachmentConfirmSchema', schema: attachmentConfirmSchema },
+  { name: 'attachmentConfirmParamSchema', schema: attachmentConfirmParamSchema },
   { name: 'documentCaseParamSchema', schema: documentCaseParamSchema },
   { name: 'inspectionParamSchema', schema: inspectionParamSchema },
   { name: 'inspectionMediaParamSchema', schema: inspectionMediaParamSchema },

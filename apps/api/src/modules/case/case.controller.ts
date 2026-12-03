@@ -2,7 +2,7 @@ import { hasPermission, respObj } from '@ethica/contracts';
 import type { Request, Response } from 'express';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import type { FileStorage } from '../../providers/file-storage.js';
-import type { AttachmentUploadQuery, ListCasesQuery } from './case.schema.js';
+import type { ListCasesQuery } from './case.schema.js';
 import * as caseService from './case.service.js';
 import type { CsvImportQuery } from './import.schema.js';
 import * as importService from './import.service.js';
@@ -46,33 +46,37 @@ export const updateCase = async (req: Request, res: Response): Promise<void> => 
   res.json(respObj({ data: withoutFees(req, result) }));
 };
 
-export const addAttachment =
+export const startAttachment =
   (storage: FileStorage | undefined) =>
   async (req: Request, res: Response): Promise<void> => {
-    const { name } = req.query as unknown as AttachmentUploadQuery;
-    const mime = req.get('content-type')?.split(';')[0] ?? '';
-    const result = await caseService.addAttachment(
+    const data = await caseService.startAttachment(storage, tenantOf(req), req.params.id as string, req.body);
+    res.json(respObj({ data }));
+  };
+
+export const confirmAttachment =
+  (storage: FileStorage | undefined) =>
+  async (req: Request, res: Response): Promise<void> => {
+    const data = await caseService.confirmAttachment(
       storage,
       tenantOf(req),
       req.params.id as string,
-      name,
-      mime,
-      req.body as Buffer,
+      req.params.uploadId as string,
+      req.body.name,
     );
-    res.status(201).json(respObj({ data: result, message: 'created_successfully' }));
+    res.status(201).json(respObj({ data, message: 'created_successfully' }));
   };
 
-// Always a download (SPA-04): an uploaded HTML never runs on the API domain.
+// Signed link of the file (AD-334): the browser downloads it straight from the bucket, always as a download.
 export const getAttachment =
   (storage: FileStorage | undefined) =>
   async (req: Request, res: Response): Promise<void> => {
-    const { body, name, mime } = await caseService.getAttachment(
+    const data = await caseService.getAttachment(
       storage,
       tenantOf(req),
       req.params.id as string,
       req.params.attachmentId as string,
     );
-    res.attachment(name).type(mime).set('X-Content-Type-Options', 'nosniff').end(body);
+    res.json(respObj({ data }));
   };
 
 export const deleteAttachment =

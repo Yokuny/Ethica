@@ -34,10 +34,12 @@ import type {
   CaseRecord,
   CreateCaseInput,
   CreateMovement,
+  FileUpload,
   ListCasesQuery,
   ServiceOrderPreview,
   StalledCase,
   UpdateCase,
+  UploadLink,
 } from './case.schema.js';
 import * as partyService from './party.service.js';
 import * as serviceOrderRepository from './service-order.repository.js';
@@ -255,27 +257,47 @@ const releaseAttachment = async (
   await officeService.returnFile(tenantId, bytes);
 };
 
-// SPA-03: file in the storage with the quota reserved first (AD-120).
-export const addAttachment = async (
+// SPA-03, AD-334: the browser sends the file straight to the bucket. The link reserves the quota and names the
+// file; confirming checks it in the bucket and records it. Confirming again returns the service as it is.
+const attachmentKey = (tenantId: string, id: string, uploadId: string) =>
+  `tenants/${tenantId}/expert-cases/${id}/${uploadId}`;
+
+export const startAttachment = async (
   storage: FileStorage | undefined,
   tenantId: string,
   id: string,
-  name: string,
-  mime: string,
-  body: Buffer,
-): Promise<CaseRecord> => {
-  if (!storage) throw new CustomError('storage_not_configured', 503);
+  { mime, bytes }: FileUpload,
+): Promise<UploadLink & { uploadId: string }> => {
+  if (!CASE_ATTACHMENT_LIMIT.mimes.includes(mime)) throw new CustomError('unsupported_file_type', 415, mime);
+  if (bytes > CASE_ATTACHMENT_LIMIT.maxBytes) throw new CustomError('file_too_large', 413);
   const { attachments } = await getCase(tenantId, id);
   if (attachments.length >= CASE_ATTACHMENT_LIMIT.maxByCase) throw new CustomError('attachment_limit_reached', 422);
-  const key = `tenants/${tenantId}/expert-cases/${id}/${randomUUID()}`;
-  await officeService.reserveFile(tenantId, body.length);
+  const uploadId = randomUUID();
+  const link = await officeService.startUpload(storage, tenantId, {
+    key: attachmentKey(tenantId, id, uploadId),
+    mime,
+    bytes,
+  });
+  return { ...link, uploadId };
+};
+
+export const confirmAttachment = async (
+  storage: FileStorage | undefined,
+  tenantId: string,
+  id: string,
+  uploadId: string,
+  name: string,
+): Promise<CaseRecord> => {
+  const key = attachmentKey(tenantId, id, uploadId);
+  const current = await caseRepository.listAttachments(tenantId, id);
+  if (current.some((attachment) => attachment.key === key)) return getCase(tenantId, id);
+  const { bytes, mime } = await officeService.finishUpload(storage, tenantId, key);
   try {
-    await storage.put(key, body, mime);
-    const updated = await caseRepository.addAttachment(tenantId, id, { key, name, mime, bytes: body.length });
+    const updated = await caseRepository.addAttachment(tenantId, id, { key, name, mime, bytes });
     if (!updated) throw new CustomError('not_found', 404);
     return updated;
   } catch (error) {
-    await releaseAttachment(storage, tenantId, { key, bytes: body.length });
+    await releaseAttachment(storage, tenantId, { key, bytes });
     throw error;
   }
 };
@@ -287,16 +309,16 @@ const findAttachment = async (tenantId: string, id: string, attachmentId: string
   return attachment;
 };
 
+// Download straight from the bucket (AD-334): the signed link always saves the file, never opens it.
 export const getAttachment = async (
   storage: FileStorage | undefined,
   tenantId: string,
   id: string,
   attachmentId: string,
 ) => {
-  const { key, name, mime } = await findAttachment(tenantId, id, attachmentId);
-  const body = await storage?.get(key);
-  if (!body) throw new CustomError('not_found', 404);
-  return { body, name, mime };
+  const { key, name } = await findAttachment(tenantId, id, attachmentId);
+  if (!storage) throw new CustomError('storage_not_configured', 503);
+  return { url: await storage.signDownload(key, name), name };
 };
 
 export const deleteAttachment = async (

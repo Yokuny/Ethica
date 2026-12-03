@@ -1,9 +1,4 @@
-import {
-  CASE_ATTACHMENT_LIMIT,
-  CSV_IMPORT_MAX_BYTES,
-  PDF_IMPORT_MAX_BYTES,
-  serviceOrderSettingsSchema,
-} from '@ethica/contracts';
+import { CSV_IMPORT_MAX_BYTES, PDF_IMPORT_MAX_BYTES, serviceOrderSettingsSchema } from '@ethica/contracts';
 import { Router } from 'express';
 import { can, isAdmin } from '../../middlewares/authorization.middleware.js';
 import { fileBody } from '../../middlewares/file-body.middleware.js';
@@ -12,11 +7,13 @@ import { validBody, validParams, validParsedQuery } from '../../middlewares/vali
 import * as caseController from './case.controller.js';
 import type { CaseRouterDeps } from './case.schema.js';
 import {
+  attachmentConfirmParamSchema,
+  attachmentConfirmSchema,
   attachmentIdParamSchema,
-  attachmentUploadQuerySchema,
   caseIdParamSchema,
   createCaseSchema,
   createMovementSchema,
+  fileUploadSchema,
   listCasesQuerySchema,
   movementIdParamSchema,
   updateCaseSchema,
@@ -75,14 +72,22 @@ export const createCaseRouter = (deps: CaseRouterDeps): Router => {
   );
   router.get('/:id', ...guard, can('expert_cases', 'view'), validParams(caseIdParamSchema), caseController.getCase);
   // Files of the service (SPA-03), with the permission of the service (AD-137).
+  // Sent straight to the bucket (AD-334): link, upload by the browser, confirmation.
   router.post(
-    '/:id/attachments',
+    '/:id/attachments/upload',
     ...guard,
     can('expert_cases', 'update'),
     validParams(caseIdParamSchema),
-    validParsedQuery(attachmentUploadQuerySchema),
-    fileBody(CASE_ATTACHMENT_LIMIT.mimes, CASE_ATTACHMENT_LIMIT.maxBytes),
-    caseController.addAttachment(deps.storage),
+    validBody(fileUploadSchema),
+    caseController.startAttachment(deps.storage),
+  );
+  router.post(
+    '/:id/attachments/:uploadId/confirm',
+    ...guard,
+    can('expert_cases', 'update'),
+    validParams(attachmentConfirmParamSchema),
+    validBody(attachmentConfirmSchema),
+    caseController.confirmAttachment(deps.storage),
   );
   router.get(
     '/:id/attachments/:attachmentId',
