@@ -56,7 +56,7 @@ export const createAgendaRouter = (deps: AgendaRouterDeps): Router => {
     can('agenda', 'update'),
     validParams(appointmentIdParamSchema),
     validBody(updateAppointmentSchema),
-    appointmentController.updateAppointment,
+    appointmentController.updateAppointment(deps.storage),
   );
   router.delete(
     '/:id',

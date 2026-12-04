@@ -249,7 +249,7 @@ describe('campo e vistorias (CAM-01..09)', () => {
   });
 
   it('mídia: idempotente pelo id, limite de tipo, cota reservada e devolvida, exclusão do compromisso leva tudo', async () => {
-    const { tenant, operator, id } = await prepare();
+    const { tenant, operator, id, caseId } = await prepare();
     const photoId = media();
     const envio = () =>
       sendMedia(operator.as, id, photoId, { type: 'photo', body: JPEG, mime: 'image/jpeg', caption: 'Prensa' });
@@ -263,7 +263,9 @@ describe('campo e vistorias (CAM-01..09)', () => {
 
     const redirect = await operator.as(request(app).get(`/inspections/${id}/media/${photoId}`));
     expect(redirect.status).toBe(302);
-    expect(redirect.headers.location).toBe(`memory://tenants/${tenant._id}/inspections/${id}/${photoId}`);
+    expect(redirect.headers.location).toBe(
+      `memory://tenants/${tenant._id}/cases/${caseId}/inspections/${id}/${photoId}`,
+    );
     expect(redirect.headers['cache-control']).toBe('private, max-age=600');
     const wrongType = await sendMedia(operator.as, id, media(), { type: 'photo', body: JPEG, mime: 'image/png' });
     expect(wrongType.status).toBe(415);
@@ -286,6 +288,65 @@ describe('campo e vistorias (CAM-01..09)', () => {
     expect(await Inspection.countDocuments({ Appointment: id })).toBe(0);
     expect((await Tenant.findById(tenant._id).lean())?.storageBytes).toBe(0);
     expect(objects.size).toBe(0);
+  });
+
+  it('vistoria só em compromisso com serviço; trocar o serviço leva os arquivos (AD-340)', async () => {
+    const { tenant, admin, operator, id, caseId } = await prepare();
+    const meeting = await operator.as(request(app).post('/agenda')).send({
+      type: 'meeting',
+      title: 'Reunião',
+      date: '2026-11-10',
+      time: '14:00',
+      durationMinutes: 30,
+    });
+    const withoutCase = meeting.body.data.id as string;
+    const save = await operator
+      .as(request(app).put(`/inspections/${withoutCase}`))
+      .send({ version: 0, data: INSPECTION_EMPTY_DATA });
+    expect(save.status).toBe(422);
+    expect(save.body.message).toBe('inspection_requires_case');
+    const refused = await sendMedia(operator.as, withoutCase, media(), {
+      type: 'photo',
+      body: JPEG,
+      mime: 'image/jpeg',
+    });
+    expect(refused.body.message).toBe('inspection_requires_case');
+
+    const photoId = media();
+    await sendMedia(operator.as, id, photoId, { type: 'photo', body: JPEG, mime: 'image/jpeg' });
+    const other = await admin.as(request(app).post('/expert-cases')).send({
+      serviceType: 'technical_assistance',
+      subject: 'Assistência ao reclamante',
+      contractor: { name: 'Maria' },
+      reportDueDate: '2026-12-01',
+    });
+    const otherId = other.body.data.id as string;
+    await operator
+      .as(request(app).patch(`/agenda/${id}`))
+      .send({ caseId: otherId })
+      .expect(200);
+    const moved = `tenants/${tenant._id}/cases/${otherId}/inspections/${id}/${photoId}`;
+    expect([...objects.keys()]).toEqual([moved]);
+    const record = await Inspection.findOne({ Appointment: id }).lean();
+    expect(String(record?.Case)).toBe(otherId);
+    expect(record?.media.map((item) => item.key)).toEqual([moved]);
+    const redirect = await operator.as(request(app).get(`/inspections/${id}/media/${photoId}`));
+    expect(redirect.headers.location).toBe(`memory://${moved}`);
+    expect(caseId).not.toBe(otherId);
+  });
+
+  it('excluir o serviço leva a pasta, a vistoria e a cota; o compromisso fica sem o serviço (AD-340)', async () => {
+    const { tenant, admin, operator, id, caseId } = await prepare();
+    await sendMedia(operator.as, id, media(), { type: 'photo', body: JPEG, mime: 'image/jpeg' });
+    await sendMedia(operator.as, id, media(), { type: 'photo', body: JPEG, mime: 'image/jpeg' });
+    expect(objects.size).toBe(2);
+    await admin.as(request(app).delete(`/expert-cases/${caseId}`)).expect(200);
+    expect(objects.size).toBe(0);
+    await expect.poll(() => Inspection.countDocuments({ Appointment: id })).toBe(0);
+    await expect.poll(async () => (await Tenant.findById(tenant._id).lean())?.storageBytes).toBe(0);
+    const appointment = await Appointment.findById(id).lean();
+    expect(appointment).not.toBeNull();
+    expect(appointment?.Case).toBeUndefined();
   });
 
   it('geocodificação com cache e aviso por e-mail só a quem tem e-mail, com registro', async () => {

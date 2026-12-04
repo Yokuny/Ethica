@@ -4,7 +4,6 @@ import { DropdownMenuItem } from '@ethica/ui/components/dropdown-menu';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
-import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from '@/components/page-card.js';
@@ -29,6 +28,7 @@ import { CaseMovements } from './@components/case-movements.js';
 import { CaseNotifications } from './@components/case-notifications.js';
 import { CaseRelated } from './@components/case-related.js';
 import { CaseReports } from './@components/case-reports.js';
+import { RemoveCaseDialog } from './@components/remove-case-dialog.js';
 import { useCaseActions } from './@hooks/use-case-actions.js';
 import { type CaseDetailsSearch, caseDetailsSearchSchema } from './@interface/case-details.interface.js';
 
@@ -143,15 +143,8 @@ export function CaseDetailsPage() {
           <CardAction>{editAction}</CardAction>
         </CardFooter>
       )}
-      {isConfirmingDelete && (
-        <ConfirmDialog
-          title={t('remove_expert_case_question')}
-          description={t('action_cannot_be_undone')}
-          confirmLabel={t('remove')}
-          pending={isDeleting}
-          onConfirm={handleDelete}
-          onClose={cancelDelete}
-        />
+      {isConfirmingDelete && legalCase && (
+        <RemoveCaseDialog legalCase={legalCase} pending={isDeleting} onConfirm={handleDelete} onClose={cancelDelete} />
       )}
     </Card>
   );

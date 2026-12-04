@@ -233,9 +233,10 @@ export const updateCase = async (tenantId: string, id: string, data: UpdateCase)
   return updated;
 };
 
-// Deleting is an admin action (case.router.ts) and keeps its service order number used; the reports, the
-// notifications and the agenda entries leave through `case:deleted` (AD-126, AD-169, AD-264). Appointments and transactions
-// that point to it lose the link: a missing reference becomes a missing field.
+// Deleting is an admin action (case.router.ts) and keeps its service order number used. Every file of the service
+// is in its folder (AD-340) and leaves at once; the reports, the inspections, the notifications and the agenda
+// entries leave through `case:deleted`, each module giving back the quota of its own files (AD-126, AD-169, AD-264).
+// Appointments and transactions that point to it lose the link: a missing reference becomes a missing field.
 export const deleteCase = async (tenantId: string, id: string, storage?: FileStorage): Promise<void> => {
   const legalCase = await getCase(tenantId, id);
   const attachments = await caseRepository.listAttachments(tenantId, id);
@@ -243,8 +244,10 @@ export const deleteCase = async (tenantId: string, id: string, storage?: FileSto
   if (legalCase.serviceOrder) await serviceOrderRepository.retire(tenantId, legalCase.serviceOrder);
   const { deletedCount } = await caseRepository.deleteCase(tenantId, id);
   if (deletedCount === 0) throw new CustomError('not_found', 404);
-  await Promise.all(attachments.map((attachment) => releaseAttachment(storage, tenantId, attachment)));
-  domainEventBus.emit('case:deleted', { tenantId, caseId: id, storage });
+  await storage?.removeFolder(`tenants/${tenantId}/cases/${id}/`);
+  const bytes = attachments.reduce((total, attachment) => total + attachment.bytes, 0);
+  if (bytes) await officeService.returnFile(tenantId, bytes);
+  domainEventBus.emit('case:deleted', { tenantId, caseId: id });
 };
 
 // The file leaves the storage and its space goes back to the tenant quota (AD-120).
@@ -260,7 +263,7 @@ const releaseAttachment = async (
 // SPA-03, AD-334: the browser sends the file straight to the bucket. The link reserves the quota and names the
 // file; confirming checks it in the bucket and records it. Confirming again returns the service as it is.
 const attachmentKey = (tenantId: string, id: string, uploadId: string) =>
-  `tenants/${tenantId}/expert-cases/${id}/${uploadId}`;
+  `tenants/${tenantId}/cases/${id}/attachments/${uploadId}`;
 
 export const startAttachment = async (
   storage: FileStorage | undefined,

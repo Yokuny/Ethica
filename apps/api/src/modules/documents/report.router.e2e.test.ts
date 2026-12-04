@@ -401,6 +401,7 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
       sections: [{ id: sectionByTitle(template.data.sections, 'Objetivo').id, variant: 'yes' }],
     });
     const id = created.body.data.id;
+    const caseId = legalCase.body.data.id;
     const mediaId = crypto.randomUUID();
     // Link, upload straight to the bucket and confirmation, as the browser does (AD-334).
     const sendPhoto = async (photoId: string, mime = 'image/jpeg') => {
@@ -421,12 +422,12 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     expect((await Report.findById(id).lean())?.media).toHaveLength(1);
     const read = await admin.as(request(app).get(sent.body.data.src));
     expect(read.status).toBe(302);
-    expect(read.headers.location).toBe(`memory://tenants/${tenant._id}/reports/${id}/${mediaId}`);
+    expect(read.headers.location).toBe(`memory://tenants/${tenant._id}/cases/${caseId}/reports/${id}/${mediaId}`);
     expect(read.headers['cache-control']).toBe('private, max-age=600');
 
     expect((await sendPhoto(crypto.randomUUID(), 'image/png')).status).toBe(415);
 
-    const key = `tenants/${tenant._id}/reports/${id}/${mediaId}`;
+    const key = `tenants/${tenant._id}/cases/${caseId}/reports/${id}/${mediaId}`;
     expect(objects.has(key)).toBe(true);
     await admin.as(request(app).delete(`/expert-reports/${id}`)).expect(200);
     expect(objects.has(key)).toBe(false);
@@ -449,6 +450,7 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     // Link, upload straight to the bucket and confirmation, as the browser does (AD-334).
     const attach = async (body: { caseId: string; name: string; recordDelivery?: boolean }, pdf: Buffer = file) => {
       const link = await admin.as(request(app).post('/expert-reports/file/upload')).send({
+        caseId: body.caseId,
         mime: 'application/pdf',
         bytes: pdf.length,
       });
@@ -458,7 +460,7 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
 
     const refused = await admin
       .as(request(app).post('/expert-reports/file/upload'))
-      .send({ mime: 'text/html', bytes: 10 });
+      .send({ caseId, mime: 'text/html', bytes: 10 });
     expect(refused.status).toBe(415);
     const notPdf = Buffer.from('not a pdf, but the same size');
     expect((await attach({ caseId, name: 'x.pdf' }, notPdf)).status).toBe(422);
@@ -487,9 +489,8 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     expect(opinion.status).toBe(201);
     const assisted = await admin.as(request(app).get(`/expert-cases/${assistance.body.data.id}`));
     expect(assisted.body.data.phase).toBe('technical_opinion_delivered');
-    // Deleting the case takes the attached PDF out of the storage and gives its quota back (AD-332).
-    const reportFiles = () =>
-      [...objects.keys()].filter((item) => item.startsWith(`tenants/${tenant._id}/reports/files/`)).length;
+    // Deleting the case takes its folder, with the attached PDF, and gives the quota back (AD-340).
+    const reportFiles = () => [...objects.keys()].filter((item) => item.includes('/reports/files/')).length;
     expect(reportFiles()).toBe(2);
     const usedBefore = (await Tenant.findById(tenant._id).lean())?.storageBytes ?? 0;
     await admin.as(request(app).delete(`/expert-cases/${assistance.body.data.id}`)).expect(200);
@@ -523,7 +524,9 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     ]);
     expect(template.body.data.sections[1].yesText).toBe('<p>Apurar a insalubridade alegada.</p>');
 
-    const key = [...objects.keys()].find((item) => item.startsWith(`tenants/${tenant._id}/reports/files/`));
+    const key = [...objects.keys()].find((item) =>
+      item.startsWith(`tenants/${tenant._id}/cases/${caseId}/reports/files/`),
+    );
     expect(key).toBeDefined();
     await admin.as(request(app).delete(`/expert-reports/${report.id}`)).expect(200);
     expect(objects.has(key as string)).toBe(false);

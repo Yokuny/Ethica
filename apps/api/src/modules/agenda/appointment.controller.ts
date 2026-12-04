@@ -33,10 +33,13 @@ export const listUpcoming = async (req: Request, res: Response): Promise<void> =
   res.json(respObj({ data: await appointmentService.listUpcoming(tenantOf(req), query) }));
 };
 
-export const updateAppointment = async (req: Request, res: Response): Promise<void> => {
-  const result = await appointmentService.updateAppointment(tenantOf(req), req.params.id as string, req.body);
-  res.json(respObj({ data: result }));
-};
+// Changing the service moves the inspection files with it (AD-340).
+export const updateAppointment =
+  (storage: FileStorage | undefined) =>
+  async (req: Request, res: Response): Promise<void> => {
+    const result = await inspectionService.updateAppointment(storage, tenantOf(req), req.params.id as string, req.body);
+    res.json(respObj({ data: result }));
+  };
 
 // Deleting takes the inspection record and the media with it (AD-130).
 export const deleteAppointment =

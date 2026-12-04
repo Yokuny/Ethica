@@ -45,7 +45,7 @@ export const setLogo = async (storage: FileStorage | undefined, tenantId: string
     throw new CustomError('unsupported_file_type', 415);
   }
   const current = (await found(tenantId, id)).logo;
-  const logo = { key: `tenants/${tenantId}/signatories/${id}/${Date.now()}.png`, bytes: png.length };
+  const logo = { key: `tenants/${tenantId}/office/signatories/${id}/${Date.now()}.png`, bytes: png.length };
   await officeService.reserveFile(tenantId, logo.bytes);
   try {
     await storage.put(logo.key, png, 'image/png');

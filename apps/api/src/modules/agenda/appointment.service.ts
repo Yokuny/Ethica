@@ -179,4 +179,6 @@ export const sendNotice = async (
 };
 
 export const listByCase = (tenantId: string, caseId: string) => appointmentRepository.listAll(tenantId, { caseId });
+
+export const unlinkCase = (tenantId: string, caseId: string) => appointmentRepository.unlinkCase(tenantId, caseId);
 export const listForExport = (tenantId: string) => appointmentRepository.listAll(tenantId);

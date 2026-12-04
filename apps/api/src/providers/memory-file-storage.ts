@@ -16,6 +16,20 @@ export const createMemoryFileStorage = () => {
       objects.delete(key);
       types.delete(key);
     },
+    removeFolder: async (prefix) => {
+      for (const key of [...objects.keys()].filter((item) => item.startsWith(prefix))) {
+        objects.delete(key);
+        types.delete(key);
+      }
+    },
+    move: async (from, to) => {
+      const body = objects.get(from);
+      if (!body) return;
+      objects.set(to, body);
+      types.set(to, types.get(from) ?? '');
+      objects.delete(from);
+      types.delete(from);
+    },
     signUpload: async (key, contentType) => ({ url: `memory://${key}`, headers: { 'Content-Type': contentType } }),
     signDownload: async (key, name) => `memory://${key}${name ? `?name=${encodeURIComponent(name)}` : ''}`,
     peek: async (key) => {

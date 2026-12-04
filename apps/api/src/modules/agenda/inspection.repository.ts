@@ -145,3 +145,53 @@ export const deleteByAppointment = async (tenantId: string, appointmentId: strin
     const doc = await Inspection.findOneAndDelete(ofAppointment(tenantId, appointmentId)).lean();
     return doc?.media ?? [];
   });
+
+// Service deleted (AD-340): the records of its appointments leave; returns the media to give the quota back.
+export const deleteByAppointments = async (tenantId: string, ids: string[]): Promise<InspectionMediaWrite[]> =>
+  withDbTiming('inspection.deleteByAppointments', async () => {
+    if (!ids.length) return [];
+    const filter = tenantScoped({ Tenant: tenantId, Appointment: { $in: ids } });
+    const docs = await Inspection.find(filter, { media: 1 }).lean();
+    await Inspection.deleteMany(filter);
+    return docs.flatMap((doc) => doc.media);
+  });
+
+// The appointment changed service (AD-340): the record follows it, and every media key under the old service
+// folder moves to the new one.
+export const moveToCase = async (
+  tenantId: string,
+  appointmentId: string,
+  caseId: string,
+  folders: { from: string; to: string },
+): Promise<void> =>
+  withDbTiming('inspection.moveToCase', async () => {
+    await Inspection.updateOne(
+      ofAppointment(tenantId, appointmentId),
+      [
+        {
+          $set: {
+            Case: toObjectId(caseId),
+            media: {
+              $map: {
+                input: '$media',
+                in: {
+                  $mergeObjects: [
+                    '$$this',
+                    { key: { $replaceOne: { input: '$$this.key', find: folders.from, replacement: folders.to } } },
+                  ],
+                },
+              },
+            },
+          },
+        },
+      ],
+      { updatePipeline: true },
+    );
+  });
+
+// Keys of the record's media (null without a record), to move the files.
+export const findMediaKeys = async (tenantId: string, appointmentId: string): Promise<string[] | null> =>
+  withDbTiming('inspection.findMediaKeys', async () => {
+    const doc = await Inspection.findOne(ofAppointment(tenantId, appointmentId), { 'media.key': 1 }).lean();
+    return doc ? doc.media.map((media) => media.key) : null;
+  });

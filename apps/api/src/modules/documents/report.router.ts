@@ -7,6 +7,7 @@ import { validBody, validParams, validParsedQuery } from '../../middlewares/vali
 import * as reportController from './report.controller.js';
 import {
   addReportSectionSchema,
+  attachedReportUploadSchema,
   attachReportParamSchema,
   attachReportSchema,
   chooseReportSectionsSchema,
@@ -199,7 +200,7 @@ export const createReportRouter = (deps: ReportRouterDeps): Router => {
     '/file/upload',
     ...guard,
     can('expert_reports', 'create'),
-    validBody(fileUploadSchema),
+    validBody(attachedReportUploadSchema),
     reportController.startAttachedReport(providers),
   );
   router.post(

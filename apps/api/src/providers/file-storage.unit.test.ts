@@ -33,9 +33,9 @@ describe('createS3FileStorage', () => {
 
   it('com papel, assume uma sessão por escritório, etiquetada com o escritório da chave', async () => {
     const storage = createS3FileStorage({ ...base, roleArn });
-    await storage.put('tenants/t1/expert-cases/c1/a.pdf', Buffer.from('x'), 'application/pdf');
-    await storage.remove('tenants/t1/expert-cases/c1/a.pdf');
-    await storage.put('tenants/t2/logo/1.png', Buffer.from('x'), 'image/png');
+    await storage.put('tenants/t1/cases/c1/attachments/a.pdf', Buffer.from('x'), 'application/pdf');
+    await storage.remove('tenants/t1/cases/c1/attachments/a.pdf');
+    await storage.put('tenants/t2/office/logo/1.png', Buffer.from('x'), 'image/png');
 
     expect(roleSessions).toEqual([
       expect.objectContaining({
@@ -51,7 +51,7 @@ describe('createS3FileStorage', () => {
 
   it('sem papel (RustFS local), usa a chave direto e não assume sessão', async () => {
     const storage = createS3FileStorage({ ...base, endpoint: 'http://localhost:19000' });
-    await storage.put('tenants/t1/logo/1.png', Buffer.from('x'), 'image/png');
+    await storage.put('tenants/t1/office/logo/1.png', Buffer.from('x'), 'image/png');
     expect(roleSessions).toEqual([]);
     expect(S3Client.prototype.send).toHaveBeenCalledTimes(1);
   });
@@ -73,9 +73,9 @@ describe('createS3FileStorage', () => {
 
   it('link de envio assina tipo e tamanho e vale 15 minutos', async () => {
     const storage = createS3FileStorage({ ...base, endpoint: 'http://localhost:19000' });
-    const { url, headers } = await storage.signUpload('tenants/t1/expert-cases/c1/a.pdf', 'application/pdf', 1234);
+    const { url, headers } = await storage.signUpload('tenants/t1/cases/c1/attachments/a.pdf', 'application/pdf', 1234);
     const link = new URL(url);
-    expect(link.pathname).toBe('/files/tenants/t1/expert-cases/c1/a.pdf');
+    expect(link.pathname).toBe('/files/tenants/t1/cases/c1/attachments/a.pdf');
     expect(link.searchParams.get('X-Amz-Expires')).toBe('900');
     expect(link.searchParams.get('X-Amz-SignedHeaders')?.split(';')).toEqual(
       expect.arrayContaining(['content-length', 'content-type', 'host']),
@@ -127,5 +127,39 @@ describe('createS3FileStorage', () => {
     vi.spyOn(S3Client.prototype, 'send').mockRejectedValue(new NoSuchKey({ message: 'missing', $metadata: {} }));
     const storage = createS3FileStorage({ ...base, endpoint: 'http://localhost:19000' });
     expect(await storage.peek('tenants/t1/a.pdf')).toBeNull();
+  });
+
+  it('removeFolder apaga a pasta página por página, em lotes', async () => {
+    const send = vi
+      .spyOn(S3Client.prototype, 'send')
+      .mockResolvedValueOnce({
+        Contents: [{ Key: 'tenants/t1/cases/c1/a' }],
+        IsTruncated: true,
+        NextContinuationToken: 'n',
+      } as never)
+      .mockResolvedValueOnce({} as never)
+      .mockResolvedValueOnce({ Contents: [{ Key: 'tenants/t1/cases/c1/b' }], IsTruncated: false } as never)
+      .mockResolvedValueOnce({} as never);
+    const storage = createS3FileStorage({ ...base, endpoint: 'http://localhost:19000' });
+    await storage.removeFolder('tenants/t1/cases/c1/');
+    const inputs = send.mock.calls.map(([command]) => (command as { input: unknown }).input);
+    expect(inputs).toEqual([
+      { Bucket: 'files', Prefix: 'tenants/t1/cases/c1/', ContinuationToken: undefined },
+      { Bucket: 'files', Delete: { Objects: [{ Key: 'tenants/t1/cases/c1/a' }], Quiet: true } },
+      { Bucket: 'files', Prefix: 'tenants/t1/cases/c1/', ContinuationToken: 'n' },
+      { Bucket: 'files', Delete: { Objects: [{ Key: 'tenants/t1/cases/c1/b' }], Quiet: true } },
+    ]);
+    await expect(storage.removeFolder('tenants/t1/cases/c1')).rejects.toThrow('trailing slash');
+  });
+
+  it('move copia e apaga a origem, só dentro do mesmo escritório', async () => {
+    const send = vi.spyOn(S3Client.prototype, 'send').mockResolvedValue({} as never);
+    const storage = createS3FileStorage({ ...base, endpoint: 'http://localhost:19000' });
+    await storage.move('tenants/t1/cases/c1/x', 'tenants/t1/cases/c2/x');
+    expect(send.mock.calls.map(([command]) => (command as { input: unknown }).input)).toEqual([
+      { Bucket: 'files', Key: 'tenants/t1/cases/c2/x', CopySource: 'files/tenants/t1/cases/c1/x' },
+      { Bucket: 'files', Key: 'tenants/t1/cases/c1/x' },
+    ]);
+    await expect(storage.move('tenants/t1/a', 'tenants/t2/a')).rejects.toThrow('across tenants');
   });
 });

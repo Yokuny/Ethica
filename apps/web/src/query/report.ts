@@ -170,6 +170,7 @@ export const attachReportMutation = (
   mutationFn: async ({ caseId, file, recordDelivery }) =>
     unwrap(
       await uploadFile<ReportRecord>('/expert-reports/file', file, 'application/pdf', {
+        link: { caseId },
         confirm: { caseId, name: file.name, ...(recordDelivery ? { recordDelivery } : {}) },
       }),
       'save_error',

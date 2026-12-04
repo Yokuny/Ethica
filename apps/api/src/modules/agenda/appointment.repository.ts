@@ -173,3 +173,9 @@ export const addNotice = async (
     ).lean();
     return doc ? toRecord(doc) : null;
   });
+
+// Service deleted (AD-340): its appointments stay on the agenda, without the service.
+export const unlinkCase = async (tenantId: string, caseId: string): Promise<void> =>
+  withDbTiming('agenda.unlinkCase', async () => {
+    await Appointment.updateMany(tenantScoped({ Tenant: tenantId, Case: caseId }), { $unset: { Case: 1 } });
+  });

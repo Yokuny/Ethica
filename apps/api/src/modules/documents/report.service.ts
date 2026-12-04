@@ -37,6 +37,7 @@ import { applyProcess, extractProcess } from './report.process.js';
 import * as reportRepository from './report.repository.js';
 import type {
   AddReportSection,
+  AttachedReportUpload,
   AttachReport,
   ChooseReportSections,
   CompleteReport,
@@ -504,18 +505,20 @@ export const completeReport = async (
 // ANL-02/03, AD-334: PDF made outside the Ethica, sent straight to the bucket. The link reserves the quota;
 // confirming checks the file and creates the report, born completed. The type follows the role on the case, like
 // the title of the case panel (LAU-06). Confirming again returns the report already created.
-const attachedKey = (tenantId: string, uploadId: string) => `tenants/${tenantId}/reports/files/${uploadId}.pdf`;
+const attachedKey = (tenantId: string, caseId: string, uploadId: string) =>
+  `tenants/${tenantId}/cases/${caseId}/reports/files/${uploadId}.pdf`;
 
 export const startAttachedReport = async (
   providers: Pick<Providers, 'storage'>,
   tenantId: string,
-  { mime, bytes }: FileUpload,
+  { caseId, mime, bytes }: AttachedReportUpload,
 ): Promise<UploadLink & { uploadId: string }> => {
   if (mime !== 'application/pdf') throw new CustomError('unsupported_file_type', 415, mime);
   if (bytes > PDF_IMPORT_MAX_BYTES) throw new CustomError('file_too_large', 413);
+  const legalCase = await caseService.getCase(tenantId, caseId);
   const uploadId = randomUUID();
   const link = await officeService.startUpload(providers.storage, tenantId, {
-    key: attachedKey(tenantId, uploadId),
+    key: attachedKey(tenantId, legalCase.id, uploadId),
     mime,
     bytes,
   });
@@ -528,8 +531,8 @@ export const attachReport = async (
   uploadId: string,
   { caseId, name, recordDelivery }: AttachReport,
 ): Promise<ReportRecord> => {
-  const key = attachedKey(ctx.tenantId, uploadId);
   const legalCase = await caseService.getCase(ctx.tenantId, caseId);
+  const key = attachedKey(ctx.tenantId, legalCase.id, uploadId);
   const recorded = await reportRepository.findByFileKey(ctx.tenantId, key);
   if (recorded) return { ...recorded, caseNumber: caseLabel(legalCase) };
   const { bytes } = await officeService.finishUpload(providers.storage, ctx.tenantId, key);
@@ -597,7 +600,8 @@ export const deleteReport = async (
 // LMO-05, AD-334: photo of the draft sent straight to the bucket. The id comes from the browser: asking the link
 // of a photo already saved answers `done`, and confirming it again returns the same `src`.
 const mediaSrc = (id: string, mediaId: string) => `/expert-reports/${id}/media/${mediaId}`;
-const mediaKey = (tenantId: string, id: string, mediaId: string) => `tenants/${tenantId}/reports/${id}/${mediaId}`;
+const mediaKey = ({ tenantId, caseId, id }: { tenantId: string; caseId: string; id: string }, mediaId: string) =>
+  `tenants/${tenantId}/cases/${caseId}/reports/${id}/${mediaId}`;
 
 export const startMedia = async (
   providers: Pick<Providers, 'storage'>,
@@ -608,11 +612,12 @@ export const startMedia = async (
 ): Promise<UploadLink | { done: true }> => {
   if (!REPORT_MEDIA_LIMIT.mimes.includes(mime)) throw new CustomError('unsupported_file_type', 415, mime);
   if (bytes > REPORT_MEDIA_LIMIT.maxBytes) throw new CustomError('file_too_large', 413);
-  await editable(tenantId, id);
+  const report = await editable(tenantId, id);
   const current = await reportRepository.listMedia(tenantId, id);
   if (current.some((media) => media.id === mediaId)) return { done: true };
   if (current.length >= REPORT_MEDIA_LIMIT.maxByReport) throw new CustomError('media_limit_reached', 422);
-  return officeService.startUpload(providers.storage, tenantId, { key: mediaKey(tenantId, id, mediaId), mime, bytes });
+  const key = mediaKey({ tenantId, caseId: report.caseId, id }, mediaId);
+  return officeService.startUpload(providers.storage, tenantId, { key, mime, bytes });
 };
 
 export const confirmMedia = async (
@@ -621,10 +626,10 @@ export const confirmMedia = async (
   id: string,
   mediaId: string,
 ): Promise<{ src: string }> => {
-  await editable(tenantId, id);
+  const report = await editable(tenantId, id);
   const current = await reportRepository.listMedia(tenantId, id);
   if (current.some((media) => media.id === mediaId)) return { src: mediaSrc(id, mediaId) };
-  const key = mediaKey(tenantId, id, mediaId);
+  const key = mediaKey({ tenantId, caseId: report.caseId, id }, mediaId);
   const { bytes, mime } = await officeService.finishUpload(providers.storage, tenantId, key);
   try {
     if (!(await reportRepository.addMedia(tenantId, id, { id: mediaId, key, bytes, mime, createdAt: new Date() }))) {
@@ -673,15 +678,13 @@ const readPhoto = (providers: Pick<Providers, 'storage'>, tenantId: string, src:
     : inspectionService.readReportPhoto(providers.storage, tenantId, src);
 };
 
-// Deleting the case takes its reports, completed ones too (AD-126): the PDFs and photos leave the storage and
-// give the quota back, like deleteReport.
-export const deleteByCase = async (storage: FileStorage | undefined, tenantId: string, caseId: string) => {
+// Deleting the case takes its reports, completed ones too (AD-126), and gives back the quota of their PDFs and
+// photos; the files already left with the service folder (AD-340).
+export const deleteByCase = async (tenantId: string, caseId: string) => {
   const files = await reportRepository.filesByCase(tenantId, caseId);
   await reportRepository.deleteByCase(tenantId, caseId);
-  for (const item of files) {
-    await storage?.remove(item.key).catch(() => undefined);
-    await officeService.returnFile(tenantId, item.bytes);
-  }
+  const bytes = files.reduce((total, item) => total + item.bytes, 0);
+  if (bytes) await officeService.returnFile(tenantId, bytes);
 };
 
 // Export (LAU-03.2): same variables resolved again, without saving; pending → 422, except in the

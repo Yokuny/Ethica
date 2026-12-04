@@ -1,4 +1,13 @@
-import { DeleteObjectCommand, GetObjectCommand, NoSuchKey, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import {
+  CopyObjectCommand,
+  DeleteObjectCommand,
+  DeleteObjectsCommand,
+  GetObjectCommand,
+  ListObjectsV2Command,
+  NoSuchKey,
+  PutObjectCommand,
+  S3Client,
+} from '@aws-sdk/client-s3';
 import { fromTemporaryCredentials } from '@aws-sdk/credential-providers';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 
@@ -11,6 +20,10 @@ export type FileStorage = {
   put: (key: string, body: Buffer, contentType: string) => Promise<void>;
   get: (key: string) => Promise<Buffer | null>;
   remove: (key: string) => Promise<void>;
+  // Everything under a folder (`tenants/<tenantId>/cases/<caseId>/`, AD-340), in one go.
+  removeFolder: (prefix: string) => Promise<void>;
+  // Same tenant, same stored type (AD-340: the inspection follows its appointment to another service).
+  move: (from: string, to: string) => Promise<void>;
   // PUT link that only accepts exactly this type and size.
   signUpload: (
     key: string,
@@ -122,6 +135,25 @@ export const createS3FileStorage = (config: {
     },
     remove: async (key) => {
       await clientFor(key).send(new DeleteObjectCommand({ Bucket, Key: key }));
+    },
+    removeFolder: async (prefix) => {
+      if (!prefix.endsWith('/')) throw new Error(`Folder without a trailing slash: ${prefix}`);
+      const client = clientFor(prefix);
+      let ContinuationToken: string | undefined;
+      do {
+        // Up to 1000 keys per page, the most DeleteObjects takes.
+        const page = await client.send(new ListObjectsV2Command({ Bucket, Prefix: prefix, ContinuationToken }));
+        const keys = (page.Contents ?? []).flatMap((item) => (item.Key ? [{ Key: item.Key }] : []));
+        if (keys.length)
+          await client.send(new DeleteObjectsCommand({ Bucket, Delete: { Objects: keys, Quiet: true } }));
+        ContinuationToken = page.IsTruncated ? page.NextContinuationToken : undefined;
+      } while (ContinuationToken);
+    },
+    move: async (from, to) => {
+      if (tenantOf(from) !== tenantOf(to)) throw new Error(`Move across tenants: ${from} -> ${to}`);
+      const client = clientFor(from);
+      await client.send(new CopyObjectCommand({ Bucket, Key: to, CopySource: encodeURI(`${Bucket}/${from}`) }));
+      await client.send(new DeleteObjectCommand({ Bucket, Key: from }));
     },
     signUpload: async (key, contentType, bytes) => {
       const command = new PutObjectCommand({ Bucket, Key: key, ContentType: contentType, ContentLength: bytes });

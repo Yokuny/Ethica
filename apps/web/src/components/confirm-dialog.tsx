@@ -13,6 +13,8 @@ type ConfirmDialogProps = {
   confirmLabel: string;
   variant?: 'destructive' | 'default';
   pending?: boolean;
+  // Confirming waits for something in `children` (e.g. "I am aware").
+  disabled?: boolean;
   errorMessage?: string | null;
   onConfirm: () => void;
   onClose: () => void;
@@ -25,6 +27,7 @@ export function ConfirmDialog({
   confirmLabel,
   variant = 'destructive',
   pending = false,
+  disabled = false,
   errorMessage,
   onConfirm,
   onClose,
@@ -42,7 +45,7 @@ export function ConfirmDialog({
         <Button type="button" variant="outline" disabled={pending} onClick={onClose}>
           {t('cancel')}
         </Button>
-        <Button type="button" variant={variant} disabled={pending} onClick={onConfirm}>
+        <Button type="button" variant={variant} disabled={pending || disabled} onClick={onConfirm}>
           {confirmLabel}
         </Button>
       </div>

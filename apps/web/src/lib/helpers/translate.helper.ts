@@ -729,6 +729,9 @@ const translations: Record<string, string> = {
   remove_commitment_question: 'Remover este compromisso?',
   remove_error: 'Não foi possível remover o registro.',
   remove_expert_case_question: 'Remover este serviço?',
+  remove_service_related_data:
+    'Não dá para desfazer. Saem junto os anexos, laudos e vistorias abaixo, com fotos, áudios e assinaturas. Compromissos e lançamentos ficam, sem o serviço.',
+  remove_service_aware: 'Estou ciente de que o serviço e os dados ligados a ele serão apagados.',
   remove_photo: 'Remover foto',
   removed_successfully: 'Removido com sucesso.',
   reopen: 'Reabrir',

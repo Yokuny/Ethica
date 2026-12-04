@@ -46,6 +46,11 @@ export function InspectionPage() {
         <CardContent>
           <DefaultEmptyData title={t('not_found')} />
         </CardContent>
+      ) : !item.appointment.caseId ? (
+        // AD-340: an inspection only exists on an appointment linked to a service.
+        <CardContent>
+          <DefaultEmptyData title={t('inspection_requires_case')} />
+        </CardContent>
       ) : (
         <CardContent className="gap-6">
           <RecordHeader>

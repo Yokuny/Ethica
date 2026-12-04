@@ -90,6 +90,9 @@ export const attachReportSchema = z
   })
   .strict();
 export type AttachReport = z.infer<typeof attachReportSchema>;
+// The link of an attached PDF already names its service: the file goes to the service folder (AD-340).
+export const attachedReportUploadSchema = fileUploadSchema.extend({ caseId: idSchema }).strict();
+export type AttachedReportUpload = z.infer<typeof attachedReportUploadSchema>;
 
 // Template imported from a PDF or Word file sent in the body (BIB-04).
 export const importTemplateQuerySchema = createTemplateSchema.pick({ name: true, type: true, area: true }).strict();

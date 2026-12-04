@@ -9,7 +9,7 @@ let tenantId: string;
 let counter = 0;
 
 const usedBytes = async () => (await Tenant.findById(tenantId).lean())?.storageBytes ?? 0;
-const keyOf = (name: string) => `tenants/${tenantId}/expert-cases/c1/${name}`;
+const keyOf = (name: string) => `tenants/${tenantId}/cases/c1/attachments/${name}`;
 
 describe('office.service — envio direto ao bucket (AD-334)', () => {
   beforeAll(async () => {

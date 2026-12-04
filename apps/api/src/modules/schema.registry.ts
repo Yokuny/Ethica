@@ -37,6 +37,7 @@ import { csvImportQuerySchema } from './case/import.schema.js';
 import { listPartiesQuerySchema, partyIdParamSchema } from './case/party.schema.js';
 import { documentCaseParamSchema } from './documents/documents.schema.js';
 import {
+  attachedReportUploadSchema,
   attachReportParamSchema,
   attachReportSchema,
   importTemplateQuerySchema,
@@ -114,6 +115,7 @@ export const apiSchemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }>
   { name: 'reportIdParamSchema', schema: reportIdParamSchema },
   { name: 'reportSectionParamSchema', schema: reportSectionParamSchema },
   { name: 'attachReportSchema', schema: attachReportSchema },
+  { name: 'attachedReportUploadSchema', schema: attachedReportUploadSchema },
   { name: 'attachReportParamSchema', schema: attachReportParamSchema },
   { name: 'importTemplateQuerySchema', schema: importTemplateQuerySchema },
   { name: 'reportPdfQuerySchema', schema: reportPdfQuerySchema },

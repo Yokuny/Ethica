@@ -3,7 +3,7 @@ import { CustomError, KeyedError } from '../../middlewares/error-handler.middlew
 import type { FileStorage } from '../../providers/file-storage.js';
 import * as caseService from '../case/case.service.js';
 import * as officeService from '../identity/office.service.js';
-import type { AppointmentRecord } from './appointment.schema.js';
+import type { AppointmentRecord, UpdateAppointment } from './appointment.schema.js';
 import * as appointmentService from './appointment.service.js';
 import * as inspectionRepository from './inspection.repository.js';
 import type {
@@ -81,6 +81,15 @@ export const getInspection = async (tenantId: string, appointmentId: string): Pr
   return { appointment, ...(legalCase ? { legalCase } : {}), inspection: inspection ?? empty(appointment) };
 };
 
+// An inspection only exists on an appointment linked to a service (AD-340): its files live in the service folder.
+const caseOf = (appointment: AppointmentRecord): string => {
+  if (!appointment.caseId) throw new CustomError('inspection_requires_case', 422);
+  return appointment.caseId;
+};
+
+const caseFolder = (tenantId: string, caseId: string, appointmentId: string) =>
+  `tenants/${tenantId}/cases/${caseId}/inspections/${appointmentId}/`;
+
 // CAM-02 and CAM-05: saves the whole form only over the version the device knew.
 export const saveInspection = async (
   tenantId: string,
@@ -88,15 +97,15 @@ export const saveInspection = async (
   { version, data }: SaveInspection,
 ): Promise<InspectionRecord> => {
   const appointment = await appointmentService.getAppointment(tenantId, appointmentId);
-  const saved = await inspectionRepository.save(tenantId, appointmentId, appointment.caseId, version, data);
+  const saved = await inspectionRepository.save(tenantId, appointmentId, caseOf(appointment), version, data);
   if (saved) return saved;
   throw new InspectionConflictError(
     (await inspectionRepository.findByAppointment(tenantId, appointmentId)) ?? empty(appointment),
   );
 };
 
-const mediaKey = (tenantId: string, appointmentId: string, mediaId: string) =>
-  `tenants/${tenantId}/inspections/${appointmentId}/${mediaId}`;
+const mediaKey = (tenantId: string, appointment: AppointmentRecord, mediaId: string) =>
+  `${caseFolder(tenantId, caseOf(appointment), appointment.id)}${mediaId}`;
 
 // CAM-03/06/07, AD-334: the device sends the file straight to the bucket. The id comes from the device (AD-128):
 // asking the link of a media already saved answers `done`, and confirming it again returns it as it is.
@@ -110,13 +119,14 @@ export const startMedia = async (
   const limit = INSPECTION_MEDIA_LIMITS[type];
   if (!limit.mimes.includes(mime)) throw new CustomError('unsupported_file_type', 415, mime);
   if (bytes > limit.maxBytes) throw new CustomError('file_too_large', 413);
-  await appointmentService.getAppointment(tenantId, appointmentId);
+  const appointment = await appointmentService.getAppointment(tenantId, appointmentId);
+  const key = mediaKey(tenantId, appointment, mediaId);
   const current = await inspectionRepository.findByAppointment(tenantId, appointmentId);
   if (current?.media.some((media) => media.id === mediaId)) return { done: true };
   if ((current?.media.filter((media) => media.type === type).length ?? 0) >= limit.maxByInspection) {
     throw new CustomError('media_limit_reached', 422);
   }
-  return officeService.startUpload(storage, tenantId, { key: mediaKey(tenantId, appointmentId, mediaId), mime, bytes });
+  return officeService.startUpload(storage, tenantId, { key, mime, bytes });
 };
 
 export const confirmMedia = async (
@@ -130,7 +140,7 @@ export const confirmMedia = async (
   const current = await inspectionRepository.findByAppointment(tenantId, appointmentId);
   const existing = current?.media.find((media) => media.id === mediaId);
   if (existing) return existing;
-  const key = mediaKey(tenantId, appointmentId, mediaId);
+  const key = mediaKey(tenantId, appointment, mediaId);
   const { bytes, mime } = await officeService.finishUpload(storage, tenantId, key);
   if (!INSPECTION_MEDIA_LIMITS[type].mimes.includes(mime)) {
     await requireStorage(storage).remove(key);
@@ -225,6 +235,41 @@ export const listByCase = async (tenantId: string, caseId: string): Promise<DayI
 // Report (AD-130): the most recent done inspection of the case that has a record.
 export const lastDoneByCase = async (tenantId: string, caseId: string) =>
   (await listByCase(tenantId, caseId)).find(({ appointment }) => appointment.status === 'done');
+
+// Changing the service of an appointment (AD-340): the inspection files follow it to the new service folder.
+// Media under another folder (none expected) keep their key.
+export const updateAppointment = async (
+  storage: FileStorage | undefined,
+  tenantId: string,
+  id: string,
+  data: UpdateAppointment,
+): Promise<AppointmentRecord> => {
+  const before = await appointmentService.getAppointment(tenantId, id);
+  const updated = await appointmentService.updateAppointment(tenantId, id, data);
+  if (!before.caseId || !updated.caseId || before.caseId === updated.caseId) return updated;
+  const inspection = await inspectionRepository.findMediaKeys(tenantId, id);
+  if (!inspection) return updated;
+  const folders = { from: caseFolder(tenantId, before.caseId, id), to: caseFolder(tenantId, updated.caseId, id) };
+  const files = requireStorage(storage);
+  for (const key of inspection.filter((item) => item.startsWith(folders.from))) {
+    await files.move(key, `${folders.to}${key.slice(folders.from.length)}`);
+  }
+  await inspectionRepository.moveToCase(tenantId, id, updated.caseId, folders);
+  return updated;
+};
+
+// Service deleted (AD-340): the inspections of its appointments leave with it and give the quota back; the files
+// already left with the service folder. The appointments stay on the agenda, without the service.
+export const deleteByCase = async (tenantId: string, caseId: string): Promise<void> => {
+  const appointments = await appointmentService.listByCase(tenantId, caseId);
+  const media = await inspectionRepository.deleteByAppointments(
+    tenantId,
+    appointments.map((appointment) => appointment.id),
+  );
+  await appointmentService.unlinkCase(tenantId, caseId);
+  const bytes = media.reduce((total, item) => total + item.bytes, 0);
+  if (bytes) await officeService.returnFile(tenantId, bytes);
+};
 
 // Deleting the appointment takes the record and the media, giving the quota back (AD-130).
 export const removeAppointment = async (storage: FileStorage | undefined, tenantId: string, id: string) => {

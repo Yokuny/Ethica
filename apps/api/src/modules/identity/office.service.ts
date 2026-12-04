@@ -69,7 +69,7 @@ export const setLogo = async (storage: FileStorage | undefined, tenantId: string
     throw new CustomError('unsupported_file_type', 415);
   }
   const current = (await findOfficeOrThrow(tenantId)).logo as TenantLogo | undefined;
-  const logo = { key: `tenants/${tenantId}/logo/${Date.now()}.png`, bytes: png.length };
+  const logo = { key: `tenants/${tenantId}/office/logo/${Date.now()}.png`, bytes: png.length };
   await files.put(logo.key, png, 'image/png');
   if (!(await officeRepository.replaceLogo(tenantId, logo, current))) {
     await files.remove(logo.key);
