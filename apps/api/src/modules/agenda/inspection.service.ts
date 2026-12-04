@@ -247,13 +247,12 @@ export const updateAppointment = async (
   const before = await appointmentService.getAppointment(tenantId, id);
   const updated = await appointmentService.updateAppointment(tenantId, id, data);
   if (!before.caseId || !updated.caseId || before.caseId === updated.caseId) return updated;
-  const inspection = await inspectionRepository.findMediaKeys(tenantId, id);
-  if (!inspection) return updated;
+  const keys = await inspectionRepository.findMediaKeys(tenantId, id);
+  if (!keys) return updated;
   const folders = { from: caseFolder(tenantId, before.caseId, id), to: caseFolder(tenantId, updated.caseId, id) };
-  const files = requireStorage(storage);
-  for (const key of inspection.filter((item) => item.startsWith(folders.from))) {
-    await files.move(key, `${folders.to}${key.slice(folders.from.length)}`);
-  }
+  const moving = keys.filter((item) => item.startsWith(folders.from));
+  // A move that fails midway is not healed by repeating the request (the service no longer changes).
+  for (const key of moving) await requireStorage(storage).move(key, `${folders.to}${key.slice(folders.from.length)}`);
   await inspectionRepository.moveToCase(tenantId, id, updated.caseId, folders);
   return updated;
 };

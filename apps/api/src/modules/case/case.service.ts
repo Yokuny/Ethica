@@ -244,10 +244,13 @@ export const deleteCase = async (tenantId: string, id: string, storage?: FileSto
   if (legalCase.serviceOrder) await serviceOrderRepository.retire(tenantId, legalCase.serviceOrder);
   const { deletedCount } = await caseRepository.deleteCase(tenantId, id);
   if (deletedCount === 0) throw new CustomError('not_found', 404);
-  await storage?.removeFolder(`tenants/${tenantId}/cases/${id}/`);
   const bytes = attachments.reduce((total, attachment) => total + attachment.bytes, 0);
   if (bytes) await officeService.returnFile(tenantId, bytes);
   domainEventBus.emit('case:deleted', { tenantId, caseId: id });
+  // Last, so a bucket failure leaves only files behind, never records or quota (as in AD-332).
+  await storage?.removeFolder(`tenants/${tenantId}/cases/${id}/`).catch((error: unknown) => {
+    console.error(JSON.stringify({ event: 'case.remove_folder_failed', tenantId, caseId: id, message: String(error) }));
+  });
 };
 
 // The file leaves the storage and its space goes back to the tenant quota (AD-120).

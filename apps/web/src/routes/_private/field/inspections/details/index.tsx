@@ -49,7 +49,10 @@ export function InspectionPage() {
       ) : !item.appointment.caseId ? (
         // AD-340: an inspection only exists on an appointment linked to a service.
         <CardContent>
-          <DefaultEmptyData title={t('inspection_requires_case')} />
+          <DefaultEmptyData
+            title={t('inspection_requires_case')}
+            description={t('inspection_requires_case_description')}
+          />
         </CardContent>
       ) : (
         <CardContent className="gap-6">

@@ -1510,6 +1510,7 @@ const translations: Record<string, string> = {
   inspection_conflict: 'Este registro foi alterado em outro lugar.',
   media_limit_reached: 'Limite de arquivos desta vistoria atingido.',
   inspection_requires_case: 'O compromisso precisa estar ligado a um serviço.',
+  inspection_requires_case_description: 'Escolha o serviço no compromisso, pela agenda, para registrar a vistoria.',
   no_recipients: 'Nenhuma parte ou advogado do serviço tem e-mail cadastrado.',
   geocoding_unavailable: 'Localização de endereços indisponível agora.',
   notice_sent: 'Aviso enviado às partes.',
