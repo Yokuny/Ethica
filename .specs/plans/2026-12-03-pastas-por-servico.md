@@ -29,11 +29,27 @@ Pontos que o design precisa resolver:
 - Excluir por prefixo: o papel por escritório só lista com prefixo `tenants/<tenantId>/…` (AD-202), o que basta; listar e apagar em lote (`DeleteObjects`) no provider.
 - Versões: o bucket guarda versões apagadas por 14 dias (AD-335); a cota é lógica (`storageBytes`).
 
+## Perguntas levadas à perita (2026-12-03, aguardando resposta)
+
+Levantadas numa sessão de descoberta a partir do código; entre parênteses, a sugestão se ela não tiver preferência.
+
+1. Tudo o que é de um serviço fica junto (anexos, fotos, áudios e assinaturas da vistoria, fotos do laudo, PDF de laudo anexado); o que é do escritório fica à parte (logo do escritório e dos responsáveis técnicos). (Sim.)
+2. Hoje, excluir o serviço apaga anexos e laudos, mas a vistoria do compromisso continua com fotos, áudios e assinaturas ocupando espaço sem aparecer em serviço nenhum. Ao excluir o serviço, apagar também a vistoria dele? (Apagar a vistoria inteira e devolver o espaço; o compromisso fica na agenda, sem o serviço.)
+3. Vistoria em compromisso sem serviço (ex.: reunião) acontece na rotina? (Aceitar vistoria só em compromisso ligado a um serviço.)
+4. Trocar o serviço de um compromisso que já tem fotos: os arquivos acompanham o compromisso para o serviço novo? (Sim.)
+5. PDF e Word do laudo continuam montados na hora, sem guardar; só o PDF anexado fica guardado. (Sim.)
+
+Ajuste só de código, sem pergunta: o pedido do link do laudo anexado passa a levar o serviço (a tela já sabe qual é).
+
 ## Produção
 
 - Hoje há **7 arquivos** reais em produção, todos do escritório `6ae91fd8e1b6cc090c0572ab` ("ETHICA"): 6 mídias de vistoria e 1 logo. Mover agora é barato. Memória do usuário: no MVP, ajustar direto em produção, sem scripts de migração permanentes, preservando os dados da Tamires; toda gravação em produção pede o OK do usuário na hora (`AGENTS.md`, "Acesso à produção").
 - AWS: conta pessoal 838329745472, stack `ethica-files` em sa-east-1, bucket `ethica-files-838329745472` (AD-339). Administração pelo `aws login --profile yokuny`; a chave do `.env.prod.local` é a da API (só assume o papel por escritório).
 - Mongo de produção: `PROD_MONGODB_URI` (leitura; não lê `pending_uploads`) e `PROD_ADMIN_MONGODB_URI` no `.env.prod.local`, lidos por parser (a URI tem `&`), sem imprimir valores.
+
+## Onde rodar
+
+Numa sessão **local** do Claude Code nesta pasta (`/Users/yokuny/Documents/GitHub/Ethica`): uma sessão na nuvem não tem o `.env.prod.local` nem o `aws login --profile yokuny` e não tem permissão de push em `Yokuny/Ethica`.
 
 ## Fluxo esperado
 

@@ -6,7 +6,7 @@ Sobe mongo (Atlas Local), `api` e `web` em containers, com hot-reload do código
 
 - Docker Desktop rodando, Node 24+ e pnpm 11 (`corepack enable`).
 - Arquivo `.env` na raiz: `cp .env.example .env`.
-- Para a Automação Datajud (só o worker): `DATAJUD_API_KEY` com a chave pública vigente do CNJ (https://datajud-wiki.cnj.jus.br/api-publica/acesso). Sem ela, o resto do app funciona e o acompanhamento no tribunal fica desligado.
+- Para o Datajud (worker e busca do processo pelo número na API): `DATAJUD_API_KEY` com a chave pública vigente do CNJ (https://datajud-wiki.cnj.jus.br/api-publica/acesso), a mesma no `.env`, no serviço da API e no worker da Railway. O CNJ avisa que a chave "poderá ser alterada a qualquer momento", sem data: se o Datajud começar a responder 401, compare com a da wiki e troque nos três lugares. Sem ela, o resto do app funciona e o acompanhamento no tribunal fica desligado.
 
 ## Subir o ambiente
 
