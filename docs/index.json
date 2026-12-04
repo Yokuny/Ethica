@@ -37,7 +37,7 @@
     {
       "slug": "producao-api",
       "feature": "Imagem de produção da API e arquivos por perícia",
-      "descricao": "API na Railway (Dockerfile com Chromium) e web na Vercel com deploy pela main; falta o storage S3 em pastas por escritório e perícia",
+      "descricao": "API na Railway (Dockerfile com Chromium), web na Vercel e arquivos no S3 em pastas por escritório e por serviço",
       "data": "2026-12-03",
       "status": "parcial",
       "areas": [
@@ -51,13 +51,15 @@
         "AD-146",
         "AD-153",
         "AD-202",
-        "AD-339"
+        "AD-339",
+        "AD-340"
       ],
       "spec": [
         ".specs/features/producao-api"
       ],
       "planos": [
-        ".specs/features/producao-api/plans/2026-11-09-s3-acesso-por-escritorio.md"
+        ".specs/features/producao-api/plans/2026-11-09-s3-acesso-por-escritorio.md",
+        ".specs/features/producao-api/plans/2026-12-03-pastas-por-servico.md"
       ],
       "doc": "features/producao-api/feature.md"
     },
@@ -1409,12 +1411,7 @@
       "doc": "features/rotas-vistoria/feature.md"
     }
   ],
-  "planos_nao_arquivados": [
-    {
-      "arquivo": ".specs/plans/2026-12-03-pastas-por-servico.md",
-      "titulo": "Pastas por serviço no bucket (PRD-01 da `producao-api`) — ponto de partida"
-    }
-  ],
+  "planos_nao_arquivados": [],
   "specs_sem_registro": [],
   "decisoes": [
     {
@@ -3076,6 +3073,12 @@
     {
       "id": "AD-339",
       "decisao": "Toda infraestrutura do Ethica fica em São Paulo (`sa-east-1` na AWS e a região de São Paulo em qualquer outro provedor). O bucket de arquivo",
+      "data": "2026-12-03",
+      "status": "active"
+    },
+    {
+      "id": "AD-340",
+      "decisao": "Todo arquivo de um serviço fica em `tenants/<tenantId>/cases/<caseId>/` (`attachments/`, `inspections/<appointmentId>/`, `reports/<reportId>",
       "data": "2026-12-03",
       "status": "active"
     }

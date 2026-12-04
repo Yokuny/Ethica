@@ -8,7 +8,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Em andamento
 
-- [`producao-api`](features/producao-api/feature.md) — **parcial** — API na Railway (Dockerfile com Chromium) e web na Vercel com deploy pela main; falta o storage S3 em pastas por escritório e perícia
+- [`producao-api`](features/producao-api/feature.md) — **parcial** — API na Railway (Dockerfile com Chromium), web na Vercel e arquivos no S3 em pastas por escritório e por serviço
 - [`automacao-datajud`](features/automacao-datajud/feature.md) — **parcial** — Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa
 - [`prospeccao-djen`](features/prospeccao-djen/feature.md) — **parcial** — Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos
 - [`logistica-paginas`](features/logistica-paginas/feature.md) — **parcial** — Logística em hub com Mapa, Planejamento de rota e Serviços agendados, intervalo de datas, e termo da vistoria em PDF com as assinaturas
@@ -25,14 +25,14 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Planos não arquivados (`.specs/plans/`)
 
-- [Pastas por serviço no bucket (PRD-01 da `producao-api`) — ponto de partida](../.specs/plans/2026-12-03-pastas-por-servico.md)
+_Nenhum._
 
 ## Features (53)
 
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Arquivos direto no S3](features/arquivos-s3/feature.md) | Navegador envia e baixa anexos, mídias da vistoria e arquivos do laudo direto do bucket por link assinado de 15 minutos | concluido | 2026-12-03 | `infra` `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/arquivos-s3) | 5 |
-| [Imagem de produção da API e arquivos por perícia](features/producao-api/feature.md) | API na Railway (Dockerfile com Chromium) e web na Vercel com deploy pela main; falta o storage S3 em pastas por escritório e perícia | parcial | 2026-12-03 | `apps/api` `infra` | [spec](../.specs/features/producao-api) | 1 |
+| [Imagem de produção da API e arquivos por perícia](features/producao-api/feature.md) | API na Railway (Dockerfile com Chromium), web na Vercel e arquivos no S3 em pastas por escritório e por serviço | parcial | 2026-12-03 | `apps/api` `infra` | [spec](../.specs/features/producao-api) | 2 |
 | [Automação Datajud (premium)](features/automacao-datajud/feature.md) | Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa | parcial | 2026-12-02 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/automacao-datajud) | 2 |
 | [Laudo automatizado](features/laudos/feature.md) | Modelos de laudo por seções sim/não com variáveis do processo, parecer técnico e exportação em PDF e Word | concluido | 2026-12-02 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/laudos) | — |
 | [Prospecção pelo DJEN (premium)](features/prospeccao-djen/feature.md) | Módulo pago que encontra todo dia, no DJEN, oportunidades de assistência técnica nas nomeações de outros peritos | parcial | 2026-12-02 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/djen` | [spec](../.specs/features/prospeccao-djen) | 8 |
@@ -104,6 +104,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-340** (2026-12-03, active) — Todo arquivo de um serviço fica em `tenants/<tenantId>/cases/<caseId>/` (`attachments/`, `inspections/<appointmentId>/`, `reports/<reportId>
 - **AD-339** (2026-12-03, active) — Toda infraestrutura do Ethica fica em São Paulo (`sa-east-1` na AWS e a região de São Paulo em qualquer outro provedor). O bucket de arquivo
 - **AD-338** (2026-12-02, active) — `case:deleted` ganha assinante em `automation`, que apaga o `CaseCourtSync` do serviço, e em `prospecting`, que tira das oportunidades o vín
 - **AD-337** (2026-12-02, active) — "Registrar a entrega" do laudo (`fileDelivery` em `apps/api/src/modules/documents/report.service.ts`) continua chamada direta, não vira even
@@ -113,7 +114,6 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 - **AD-333** (2026-12-01, active) — Membros do escritório ganham, além de desativar e reativar, a exclusão definitiva: `DELETE /auth/users/:id` apaga o `User` com as sessões, p
 - **AD-332** (2026-12-01, active) — O evento `case:deleted` leva, opcional, o `storage` da requisição que excluiu o serviço. O assinante de `documents` passa a apagar os laudos
 - **AD-331** (2026-12-01, active) — Cada vara tem a página `/court-divisions/details?id=`, aberta pela linha da lista, no lugar das janelas de sugestões, de "Sugerir alteração"
-- **AD-330** (2026-12-01, active) — Cada processo da Prospecção tem a página `/prospecting/details?processNumber=`, aberta pela linha das duas listas, no lugar do diálogo do fu
 
 ## Outros documentos
 
