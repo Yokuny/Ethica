@@ -2,7 +2,7 @@
 feature: Imagem de produção da API e arquivos por perícia
 slug: producao-api
 descricao: API na Railway (Dockerfile com Chromium), web na Vercel e arquivos no S3 em pastas por escritório e por serviço
-data: 2026-12-03
+data: 2026-12-04
 status: parcial
 areas: [apps/api, apps/web, infra]
 decisoes: [AD-119, AD-120, AD-129, AD-146, AD-153, AD-202, AD-339, AD-340]
@@ -46,13 +46,14 @@ Só existe a imagem de desenvolvimento, e as pastas do storage são por tipo de 
 ## Pendências
 
 - [x] Perguntas confirmadas com a perita (2026-12-03), `design.md`, `tasks.md` e implementação (AD-340).
-- [ ] Mover os 7 arquivos de produção para as chaves novas (T7, com OK do usuário na hora).
+- [x] 7 arquivos de produção movidos para as chaves novas (2026-12-04, T7, com OK do usuário).
 - [x] Conferido no navegador local contra o RustFS (`.specs/features/producao-api/validation.md`).
 - [x] Railway, Vercel e Atlas no ar; o repasse `/api` do `vercel.json` chega à API da Railway (conferido em 2026-12-03).
 - [x] Envio ligado na Railway com o bucket de sa-east-1 e chave nova (2026-12-03, AD-339); logo, anexo e fotos da vistoria conferidos em produção.
 
 ## Histórico
 
+- 2026-12-04 — Com OK do usuário, os 7 arquivos de produção do escritório ETHICA (6 fotos da vistoria do `002-2026-ETH` e o logo) foram copiados para as pastas novas pela chave da API sob o papel do escritório, conferidos (tamanho, tipo e ETag), atualizados no banco e apagados da chave antiga. Antes, cópia, listagem e exclusão em lote conferidas sob o papel num escritório fictício (`tenants/check340/`, apagado; as versões somem em 14 dias).
 - 2026-12-03 — Pastas por serviço (PRD-01, AD-340), com as respostas da perita às cinco perguntas: chaves novas, exclusão da pasta inteira com a vistoria, diálogo com o que sai e "estou ciente", vistoria só com serviço, mídias acompanham a troca de serviço, link do laudo anexado com o serviço. Divergências da spec: as subpastas ganham `attachments/` e os logos vão para `office/`; os arquivos já gravados em produção são movidos à mão (a spec deixava migração fora de escopo). O `storage` saiu do payload do `case:deleted` (parte da AD-332).
 - 2026-12-03 — Bucket migrado para sa-east-1 na conta pessoal do usuário (AD-339): o projeto da AWS de us-east-2 só oferece três regiões fora do Brasil. Stack `ethica-files` nova, 7 arquivos copiados com o tipo original e conferidos byte a byte, variáveis `S3_*` trocadas na Railway. O isolamento conferido em 2026-11-09 vale para o mesmo modelo.
 - 2026-12-02 — Bucket: versões apagadas em 14 dias e parâmetro `AppOrigins` (CORS) no `infra/aws/file-storage.yml`, a aplicar na AWS; arquivos direto no bucket por link assinado planejados em `arquivos-s3` (AD-334, AD-335).

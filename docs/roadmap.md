@@ -32,7 +32,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Ir ao ar — você
 
-- [ ] Dar o OK para mover os 7 arquivos de produção (6 fotos da vistoria do `002-2026-ETH` e o logo) para as pastas novas, depois do deploy — `producao-api`
 - [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
 - [ ] Conferir na tela, depois do deploy, o cadastro com os quatro tipos de serviço, a fase por tipo e o filtro pronto "Serviços finalizados" (AD-310) — `servico-enums`
 - [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
@@ -135,6 +134,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-04 — 7 arquivos de produção movidos para as pastas por serviço e do escritório, com os registros atualizados — `producao-api`
 - [x] 2026-12-03 — Pastas por serviço no bucket (PRD-01, AD-340): perguntas respondidas pela perita, design, tasks e código, conferido no navegador local contra o RustFS — `producao-api`
 - [x] 2026-12-03 — `DATAJUD_API_KEY` conferida na Railway: presente na API e no worker, a mesma do `.env` local (conferência pela soma, sem expor o valor) — `sugestoes-datajud`
 - [x] 2026-12-03 — Projetos antigos da AWS fechados ("Ready Set Build", com o bucket de us-east-2 e a chave exposta, e "knk", vazio) — `arquivos-s3`, `producao-api`

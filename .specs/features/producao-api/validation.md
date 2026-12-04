@@ -15,4 +15,4 @@ Local, com `api-s3` + `web-s3` contra o RustFS. A sessão do escritório local f
 | `removeFolder` e `move` no provider contra o RustFS | cópia com o tipo original, origem apagada, pasta apagada e a vizinha intacta |
 | Testes | `pnpm run check` verde; e2e de `inspection.router` (sem serviço, troca de serviço, exclusão) e `report.router` |
 
-Falta: `removeFolder` e `move` sob o papel por escritório no bucket de produção (junto da T7, com OK do usuário).
+Produção (2026-12-04, com OK do usuário): sob o papel por escritório, cópia, listagem e `DeleteObjects` num escritório fictício (`tenants/check340/`, 2 objetos, 0 depois); os 7 arquivos do escritório ETHICA copiados com tamanho, tipo e ETag iguais, chaves trocadas em `inspections.media.key` e `tenants.logo.key`, chaves antigas apagadas. O bucket do escritório ficou só com `cases/6aea…d2/inspections/…` (6) e `office/logo/…` (1).
