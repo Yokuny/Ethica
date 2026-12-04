@@ -2,10 +2,10 @@
 feature: Anexar laudo
 slug: anexar-laudo
 descricao: Laudo feito fora do Ethica anexado em PDF no serviço, concluído com a entrega e salvável como modelo
-data: 2026-11-03
+data: 2026-12-03
 status: concluido
 areas: [apps/api, apps/web, packages/db]
-decisoes: [AD-179]
+decisoes: [AD-179, AD-340]
 spec: [.specs/features/anexar-laudo]
 branches: [main]
 ---
@@ -65,5 +65,6 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-03 — O pedido do link (`POST /expert-reports/file/upload`) passa a levar `caseId`: o PDF vai para a pasta do serviço (AD-340, `producao-api`).
 - 2026-12-03 — O PDF anexado vai do navegador direto ao bucket e baixa por link assinado (`docs/features/arquivos-s3/feature.md`).
 - 2026-11-03 — Implementado ANL-01 a ANL-04 (AD-179). Spec em `.specs/features/anexar-laudo/spec.md`.

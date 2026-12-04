@@ -2,10 +2,10 @@
 feature: Campo e vistorias
 slug: campo-vistorias
 descricao: Rota de campo no celular com registro de vistoria, fotos, áudio e assinatura offline, mapa do dia, aviso às partes e campo no laudo
-data: 2026-11-01
+data: 2026-12-03
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
-decisoes: [AD-208, AD-103, AD-107, AD-113, AD-118, AD-120, AD-123, AD-124, AD-126, AD-128, AD-129, AD-130, AD-131, AD-132, AD-194, AD-195]
+decisoes: [AD-208, AD-103, AD-107, AD-113, AD-118, AD-120, AD-123, AD-124, AD-126, AD-128, AD-129, AD-130, AD-131, AD-132, AD-194, AD-195, AD-340]
 spec: [.specs/features/campo-vistorias]
 branches: [feat/campo-vistorias]
 ---
@@ -80,6 +80,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-03 — Vistoria só em compromisso ligado a um serviço (`inspection_requires_case` ao salvar ou enviar mídia; a tela mostra a mensagem); mídias ficam na pasta do serviço e acompanham o compromisso quando ele troca de serviço; excluir o serviço apaga as vistorias dos compromissos dele, que ficam na agenda sem o serviço (AD-340, `producao-api`).
 - 2026-12-03 — Foto, áudio e assinatura vão do aparelho direto ao bucket em três passos repetíveis (link, envio, confirmação); a leitura da mídia responde 302 ao link assinado (`docs/features/arquivos-s3/feature.md`).
 - 2026-11-20 — Logística separada em Mapa, Planejamento de rota e Serviços agendados, com intervalo de datas; o registro passa a `/field/inspections/details` e ganha o termo em PDF com as assinaturas em `logistica-paginas` (AD-239).
 - 2026-11-10 — A seção "Campo" passa a se chamar "Logística" no menu, na barra do celular e no título da tela (chave `logistics`; a rota `/field` continua). A chave `field` ("Campo") segue no mapeamento de colunas do CSV.

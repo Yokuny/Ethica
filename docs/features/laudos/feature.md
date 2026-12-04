@@ -2,10 +2,10 @@
 feature: Laudo automatizado
 slug: laudos
 descricao: Modelos de laudo por seções sim/não com variáveis do processo, parecer técnico e exportação em PDF e Word
-data: 2026-12-02
+data: 2026-12-03
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
-decisoes: [AD-103, AD-107, AD-113, AD-119, AD-121, AD-123, AD-124, AD-125, AD-126, AD-127, AD-181, AD-192, AD-193, AD-332]
+decisoes: [AD-103, AD-107, AD-113, AD-119, AD-121, AD-123, AD-124, AD-125, AD-126, AD-127, AD-181, AD-192, AD-193, AD-332, AD-340]
 spec: [.specs/features/laudos]
 branches: [feat/laudos]
 ---
@@ -75,6 +75,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-03 — Fotos do rascunho e PDF anexado passam a ficar na pasta do serviço (`tenants/<t>/cases/<caseId>/reports/…`); excluir o serviço apaga a pasta inteira e o assinante só devolve a cota (AD-340, `producao-api`).
 - 2026-12-02 — "Registrar a entrega" continua chamada direta, sem evento `report:delivered` (AD-337); fotos do rascunho e PDF anexado vão direto ao bucket no plano de `arquivos-s3` (AD-334).
 - 2026-12-01 — Conferido com o S3 local: excluir o serviço removeu do bucket o anexo do serviço, o PDF do laudo anexado e a foto do rascunho, e a cota do escritório voltou a zero.
 - 2026-12-01 — Excluir o serviço agora remove do bucket o PDF anexado e as fotos dos laudos dele e devolve a cota do escritório; antes só os documentos saíam do banco (AD-332).

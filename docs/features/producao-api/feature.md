@@ -4,7 +4,7 @@ slug: producao-api
 descricao: API na Railway (Dockerfile com Chromium), web na Vercel e arquivos no S3 em pastas por escritório e por serviço
 data: 2026-12-03
 status: parcial
-areas: [apps/api, infra]
+areas: [apps/api, apps/web, infra]
 decisoes: [AD-119, AD-120, AD-129, AD-146, AD-153, AD-202, AD-339, AD-340]
 spec: [.specs/features/producao-api]
 ---
@@ -34,7 +34,7 @@ Só existe a imagem de desenvolvimento, e as pastas do storage são por tipo de 
 - `VITE_API_URL=/api` na Vercel; `CORS_ORIGIN` na Railway é o endereço da Vercel (também usado nos links dos e-mails).
 - Chaves montadas no módulo dono: `attachmentKey` em `apps/api/src/modules/case/case.service.ts`, `mediaKey`/`caseFolder` em `apps/api/src/modules/agenda/inspection.service.ts`, `mediaKey`/`attachedKey` em `apps/api/src/modules/documents/report.service.ts`, logos em `identity/office.service.ts` e `documents/signatory.service.ts`.
 - `removeFolder` e `move` em `apps/api/src/providers/file-storage.ts` (e no bucket em memória dos testes). `caseService.deleteCase` apaga a pasta; os assinantes de `case:deleted` em `documents` e `agenda` (`inspectionService.deleteByCase`) só devolvem a cota dos próprios registros.
-- `PATCH /agenda/:id` passa por `inspectionService.updateAppointment`, que move as mídias quando o serviço muda.
+- `PATCH /agenda/:id` passa por `inspectionService.updateAppointment`, que move as mídias quando o serviço muda. Limite aceito: se a cópia falhar no meio, repetir o pedido não termina (o serviço já é o novo); mídia confirmada durante a troca fica na pasta do anterior, com a chave certa no registro.
 - Web: `apps/web/src/routes/_private/expert-cases/details/@components/remove-case-dialog.tsx`; o registro da vistoria sem serviço mostra `inspection_requires_case`; o link do laudo anexado leva `caseId` (`apps/web/src/query/report.ts`).
 
 ## Como testar
@@ -47,7 +47,7 @@ Só existe a imagem de desenvolvimento, e as pastas do storage são por tipo de 
 
 - [x] Perguntas confirmadas com a perita (2026-12-03), `design.md`, `tasks.md` e implementação (AD-340).
 - [ ] Mover os 7 arquivos de produção para as chaves novas (T7, com OK do usuário na hora).
-- [ ] Conferir no navegador o diálogo de excluir serviço (anexos, laudos, vistorias com fotos e "estou ciente") e o registro de vistoria em compromisso sem serviço.
+- [x] Conferido no navegador local contra o RustFS (`.specs/features/producao-api/validation.md`).
 - [x] Railway, Vercel e Atlas no ar; o repasse `/api` do `vercel.json` chega à API da Railway (conferido em 2026-12-03).
 - [x] Envio ligado na Railway com o bucket de sa-east-1 e chave nova (2026-12-03, AD-339); logo, anexo e fotos da vistoria conferidos em produção.
 
