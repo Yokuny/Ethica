@@ -88,7 +88,7 @@ export const generateFinance = async (providers: Providers, ctx: DocumentContext
 
 export const generateStalled = async (providers: Providers, ctx: DocumentContext) => {
   const [baseData, stalled] = await Promise.all([base(providers, ctx), caseService.listStalled(ctx.tenantId, ctx.now)]);
-  return pdf(providers, 'pericias-paradas.pdf', stalledHtml({ ...baseData, stalled }));
+  return pdf(providers, 'servicos-parados.pdf', stalledHtml({ ...baseData, stalled }));
 };
 
 // Inspection term (AD-239): everything collected but the internal notes, photos and signatures embedded.

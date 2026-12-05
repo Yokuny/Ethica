@@ -162,7 +162,7 @@ describe('documentos (DOC-02, DOC-03)', () => {
     expect(html).toContain(`<span class="nowrap">${legalCase.processNumber}</span>`);
   });
 
-  it('perícias paradas mostram a referência e os dias parados', () => {
+  it('serviços parados mostram a referência e os dias parados', () => {
     const { html } = stalledHtml({
       ...base,
       stalled: [

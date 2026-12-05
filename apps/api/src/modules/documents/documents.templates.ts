@@ -155,7 +155,7 @@ export const sheetHtml = (data: SheetData): PdfDocument => {
 
   return document(
     data,
-    'Ficha da perícia',
+    'Ficha do serviço',
     legalCase.processNumber,
     [
       section('Dados do processo', processData(legalCase)),
@@ -335,8 +335,8 @@ export const financeHtml = (data: FinanceData): PdfDocument => {
 export const stalledHtml = (data: StalledData): PdfDocument =>
   document(
     data,
-    'Perícias paradas',
-    `Abertas sem movimentação (entrega do laudo, honorários, intimação para esclarecimentos ou laudo complementar) há mais de ${STALLED_CASE_DAYS} dias`,
+    'Serviços parados',
+    `Abertos sem movimentação (entrega do laudo, honorários, intimação para esclarecimentos ou laudo complementar) há mais de ${STALLED_CASE_DAYS} dias`,
     data.stalled.length
       ? table(
           ['Processo', 'Fase', 'Tribunal / vara', 'Desde', 'Dias parada'],
@@ -348,7 +348,7 @@ export const stalledHtml = (data: StalledData): PdfDocument =>
             `<span class="num">${stalled.stalledDays}</span>`,
           ]),
         )
-      : empty('Nenhuma perícia parada.'),
+      : empty('Nenhum serviço parado.'),
   );
 
 // Inspection term (AD-239). The case of the field has no justice type: the sides use both names, as on the screen.
