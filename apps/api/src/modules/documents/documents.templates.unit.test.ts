@@ -158,6 +158,8 @@ describe('documentos (DOC-02, DOC-03)', () => {
     expect(html).toContain('Vencido há 1 dia');
     expect(html).toContain('Faltam 10 dias · vence em breve');
     expect(html).toContain('Faltam 61 dias</td>');
+    // The process number does not break in the narrow column.
+    expect(html).toContain(`<span class="nowrap">${legalCase.processNumber}</span>`);
   });
 
   it('perícias paradas mostram a referência e os dias parados', () => {

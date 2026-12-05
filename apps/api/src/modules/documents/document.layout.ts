@@ -154,6 +154,7 @@ th, td { border: 0.3mm solid #d0d7de; padding: 1.8mm 2mm; text-align: left; vert
 th { background: #f6f8fa; font-weight: 600; }
 tr { break-inside: avoid; }
 td.num, th.num { text-align: right; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
 .fios th, .fios td { border-width: 0 0 0.3mm; }
 .fios th { background: none; }
 .fios th:last-child, .fios td:last-child, .fios.data th:first-child, .fios.data td:first-child,

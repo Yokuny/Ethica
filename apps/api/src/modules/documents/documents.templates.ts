@@ -267,7 +267,7 @@ export const scheduleHtml = (data: ScheduleData): PdfDocument =>
           data.deadlines.map((deadline) => [
             esc(day(deadline.dueDate)),
             missing(daysUntil(data.today, deadline.dueDate)),
-            esc(deadline.caseNumber),
+            `<span class="nowrap">${esc(deadline.caseNumber)}</span>`,
             esc(deadline.title),
           ]),
         )
@@ -341,7 +341,7 @@ export const stalledHtml = (data: StalledData): PdfDocument =>
       ? table(
           ['Processo', 'Fase', 'Tribunal / vara', 'Desde', 'Dias parada'],
           data.stalled.map((stalled) => [
-            esc(stalled.processNumber),
+            `<span class="nowrap">${esc(stalled.processNumber)}</span>`,
             esc(label(stalled.phase)),
             esc([stalled.court, stalled.division].filter(Boolean).join(' · ')),
             esc(`${day(stalled.reference)} (${label(stalled.origin)})`),
