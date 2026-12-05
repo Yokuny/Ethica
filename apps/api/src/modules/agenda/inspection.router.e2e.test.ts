@@ -480,5 +480,12 @@ describe('campo e vistorias (CAM-01..09)', () => {
 
     const other = await seedSession((await seedTenant())._id, ['admin']);
     expect((await other.as(request(app).get(`/documents/inspections/${id}`))).status).toBe(404);
+
+    // Deleting the signature leaves the attendee unsigned, in a new version.
+    await operator.as(request(app).delete(`/inspections/${id}/media/${signatureId}`)).expect(200);
+    const after = await operator.as(request(app).get(`/inspections/${id}`));
+    expect(after.body.data.inspection.version).toBe(2);
+    expect(after.body.data.inspection.data.attendees[0].signatureId).toBeUndefined();
+    expect(after.body.data.inspection.data.attendees[1].signatureId).toBe(missingId);
   });
 });

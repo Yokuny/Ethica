@@ -124,7 +124,8 @@ export const updateCaption = async (
     return result.matchedCount === 1;
   });
 
-// Returns the removed media (to delete the file and give the quota back) or `null`.
+// Returns the removed media (to delete the file and give the quota back) or `null`. A signature also leaves the
+// attendee who signed, in a new version: a device still holding the old one gets the conflict (AD-128).
 export const removeMedia = async (
   tenantId: string,
   appointmentId: string,
@@ -136,7 +137,14 @@ export const removeMedia = async (
       { $pull: { media: { id: mediaId } } },
       { returnDocument: 'before', projection: { media: { $elemMatch: { id: mediaId } } } },
     ).lean();
-    return before?.media?.[0] ?? null;
+    const removed = before?.media?.[0] ?? null;
+    if (removed?.type === 'signature') {
+      await Inspection.updateOne(
+        { ...ofAppointment(tenantId, appointmentId), 'data.attendees.signatureId': mediaId },
+        { $unset: { 'data.attendees.$.signatureId': 1 }, $inc: { version: 1 } },
+      );
+    }
+    return removed;
   });
 
 // A deleted appointment takes the record with it (AD-130); returns the media so the files are deleted.

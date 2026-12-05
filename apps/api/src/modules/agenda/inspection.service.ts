@@ -205,7 +205,7 @@ export const updateCaption = async (tenantId: string, appointmentId: string, med
   return getInspection(tenantId, appointmentId);
 };
 
-// Deleting gives the quota back. A deleted signature leaves `signatureId` without a file: readers ignore it.
+// Deleting gives the quota back; a deleted signature leaves the attendee unsigned.
 export const removeMedia = async (
   storage: FileStorage | undefined,
   tenantId: string,
