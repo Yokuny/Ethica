@@ -116,7 +116,8 @@
         "AD-267",
         "AD-272",
         "AD-273",
-        "AD-280"
+        "AD-280",
+        "AD-342"
       ],
       "spec": [
         ".specs/features/central-notificacoes"
@@ -1927,7 +1928,7 @@
       "id": "AD-147",
       "decisao": "Os avisos (prazos hoje; financeiro e push em `avisos-notificacoes`) passam a sair de uma varredura agendada (cron no processo da API, a cada",
       "data": "2026-11-01",
-      "status": "active (local da varredura superseded by AD-267)"
+      "status": "active (local da varredura superseded by AD-267; trava pessoa a pessoa em toda rodada superseded by AD-342)"
     },
     {
       "id": "AD-148",
@@ -3090,6 +3091,12 @@
     {
       "id": "AD-341",
       "decisao": "Depois do estorno ou chargeback de uma cobrança (AD-232), a API lê as últimas cobranças do escritório no Asaas (a mesma leitura da tela de p",
+      "data": "2026-12-05",
+      "status": "active"
+    },
+    {
+      "id": "AD-342",
+      "decisao": "A rodada de hora em hora do resumo do dia lê numa consulta só quem já recebeu o `digest:<dia>` (por canal, e-mail e push, `sentAt` gravado)",
       "data": "2026-12-05",
       "status": "active"
     }

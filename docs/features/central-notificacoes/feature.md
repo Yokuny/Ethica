@@ -5,7 +5,7 @@ descricao: Notification única (prazo, alerta, sugestão, aviso) no lugar do Dea
 data: 2026-12-05
 status: concluido
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db, packages/mail, docs]
-decisoes: [AD-263, AD-264, AD-265, AD-266, AD-267, AD-272, AD-273, AD-280]
+decisoes: [AD-263, AD-264, AD-265, AD-266, AD-267, AD-272, AD-273, AD-280, AD-342]
 spec: [.specs/features/central-notificacoes]
 ---
 
@@ -70,6 +70,7 @@ pnpm vitest run apps/api/src/modules/notifications apps/worker apps/web/src/comp
 
 ## Histórico
 
+- 2026-12-05 — O resumo do dia de hora em hora lê de uma vez quem já recebeu no dia e pula essas pessoas, em vez de refazer a trava pessoa a pessoa (AD-342).
 - 2026-12-05 — Índice `{ status, dueDate }` em `Transaction` (`packages/db/src/models/transaction.model.ts`): `listFinanceDueUntil` passa de `COLLSCAN` a `IXSCAN` no `explain` local. A API cria o índice ao subir (`syncIndexes`).
 - 2026-11-25 — Revisão de escala do worker (só leitura): `listFinanceDueUntil` (varredura de lembretes e resumo do dia, de hora em hora, todos os escritórios) lê `transactions` sem índice (`COLLSCAN` no `explain` local; nenhum índice começa por `status` ou `dueDate`). O resumo de hora em hora (AD-147) refaz, para cada pessoa já atendida no dia, a tentativa de trava em `NotificationDelivery` (inserção recusada + `findOneAndUpdate`); custo linear em pessoas × 17 rodadas, sem envio duplicado. Os dois no roadmap.
 - 2026-11-25 — Abas Abertas e Resolvidas com a contagem ao lado: `GET /notifications` devolve `counts` no mesmo `aggregate` da lista (`$facet`), com o tipo e o período filtrados e sem a própria aba; sem contador gravado. O número é um `Badge` no tamanho padrão, âmbar em Abertas e verde em Resolvidas. A contagem "Abertas" não é o número do menu (`countDue` só conta o que já chegou no dia).

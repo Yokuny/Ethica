@@ -693,7 +693,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: uma collection a mais só para a trava; o aviso pode chegar até uma hora depois das 07:00 quando a API volta.
 - **Scope**: `apps/api/src/server.ts`, `apps/api/src/modules/agenda/deadlineReminder.service.ts`, `packages/db`. Supersede, na AD-110, o disparo único às 07:00 por timer (preferência por usuário e conteúdo do aviso continuam).
 - **Date**: 2026-11-01
-- **Status**: active (local da varredura superseded by AD-267)
+- **Status**: active (local da varredura superseded by AD-267; trava pessoa a pessoa em toda rodada superseded by AD-342)
 
 ### AD-148
 - **Decision**: Membros do escritório têm CRUD **só do admin**: convidar (já existe), editar nome e perfil, desativar e reativar, e cancelar ou reenviar convite pendente. "Remover" é **desativar** (`User.active: false`, sessões encerradas): o membro nunca é apagado, para o diário de bordo e os registros em que é responsável continuarem legíveis. O admin não desativa a si mesmo nem troca o próprio perfil. Detalhe em `.specs/features/gestao-membros/spec.md`.
@@ -2244,6 +2244,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Reason**: roadmap de 2026-12-05 (`cadastro-checkout`): com avulsa e assinatura valendo juntas, estornar uma fechava o acesso que a outra pagava.
 - **Trade-off**: supersede o trade-off da **AD-232** sem guardar os pagamentos no banco; a leitura cobre as 10 cobranças mais recentes do cliente no Asaas.
 - **Scope**: `apps/api/src/modules/identity/billing.{service,controller}.ts`.
+- **Date**: 2026-12-05
+- **Status**: active
+
+### AD-342
+- **Decision**: A rodada de hora em hora do resumo do dia lê numa consulta só quem já recebeu o `digest:<dia>` (por canal, e-mail e push, `sentAt` gravado) entre os destinatários da rodada, pelo índice único `{ User, channel, key }`, e pula essas pessoas antes de montar e tentar a trava. A trava por pessoa (`deliverOnce`) continua valendo para quem ainda não recebeu, e é ela que impede o envio duplo entre duas rodadas ao mesmo tempo.
+- **Reason**: roadmap (`central-notificacoes`, revisão de escala de 2026-11-25): a cada rodada, cada pessoa já atendida refazia a inserção recusada e o `findOneAndUpdate` da trava, com custo de pessoas × 17 rodadas por dia.
+- **Trade-off**: supersede da **AD-147** a tentativa da trava pessoa a pessoa em toda rodada; a trava e o envio a partir das 07:00 seguem iguais.
+- **Scope**: `apps/worker/src/jobs/email-digest.ts`, `apps/worker/src/queue/delivery-lock.ts`.
 - **Date**: 2026-12-05
 - **Status**: active
 

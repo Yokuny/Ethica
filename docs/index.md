@@ -104,6 +104,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-342** (2026-12-05, active) — A rodada de hora em hora do resumo do dia lê numa consulta só quem já recebeu o `digest:<dia>` (por canal, e-mail e push, `sentAt` gravado)
 - **AD-341** (2026-12-05, active) — Depois do estorno ou chargeback de uma cobrança (AD-232), a API lê as últimas cobranças do escritório no Asaas (a mesma leitura da tela de p
 - **AD-340** (2026-12-03, active) — Todo arquivo de um serviço fica em `tenants/<tenantId>/cases/<caseId>/` (`attachments/`, `inspections/<appointmentId>/`, `reports/<reportId>
 - **AD-339** (2026-12-03, active) — Toda infraestrutura do Ethica fica em São Paulo (`sa-east-1` na AWS e a região de São Paulo em qualquer outro provedor). O bucket de arquivo
@@ -113,7 +114,6 @@ _Nenhum._
 - **AD-335** (2026-12-02, active) — No bucket `ethica-files-*` (`infra/aws/file-storage.yml`), versão sobrescrita ou apagada fica 14 dias (`NoncurrentDays: 14`), e o CORS vale
 - **AD-334** (2026-12-02, active) — Anexo do serviço, foto/áudio/assinatura da vistoria, foto do rascunho do laudo e PDF de laudo anexado passam a ir direto do navegador ao buc
 - **AD-333** (2026-12-01, active) — Membros do escritório ganham, além de desativar e reativar, a exclusão definitiva: `DELETE /auth/users/:id` apaga o `User` com as sessões, p
-- **AD-332** (2026-12-01, active) — O evento `case:deleted` leva, opcional, o `storage` da requisição que excluiu o serviço. O assinante de `documents` passa a apagar os laudos
 
 ## Outros documentos
 
