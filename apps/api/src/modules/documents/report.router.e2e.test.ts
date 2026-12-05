@@ -530,6 +530,9 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     expect(key).toBeDefined();
     await admin.as(request(app).delete(`/expert-reports/${report.id}`)).expect(200);
     expect(objects.has(key as string)).toBe(false);
+    // The deadline the deleted PDF had filed is pending again.
+    expect(await Notification.findById(deadline?._id).lean()).toMatchObject({ status: 'pending' });
+    expect((await Notification.findById(deadline?._id).lean())?.filedDate).toBeUndefined();
   });
 
   it('PDF do layout do modelo: dados do serviço como marcadores; modelo de outro escritório 404 (BIB-07)', async () => {

@@ -151,6 +151,12 @@ export const fileReportDelivery = async (tenantId: string, caseId: string, now: 
   return filed;
 };
 
+// The attached report that filed the deadline was deleted: the deadline is pending again (gone = nothing to do).
+export const reopenReportDelivery = async (tenantId: string, id: string): Promise<void> => {
+  const reopened = await notificationRepository.updateDated(tenantId, id, { status: 'pending', filedDate: null });
+  if (reopened) syncAgenda(tenantId, id, reopened);
+};
+
 // Case deleted (`case:deleted`): its notifications go along; the agenda drops its own entries by case.
 export const deleteByCase = (tenantId: string, caseId: string) => notificationRepository.deleteByCase(tenantId, caseId);
 

@@ -557,13 +557,19 @@ export const attachReport = async (
     await officeService.returnFile(ctx.tenantId, bytes);
     throw error;
   }
-  if (recordDelivery) await fileDelivery(ctx, legalCase, `${report.title} anexado no Ethica.`);
+  const deadlineId = recordDelivery && (await fileDelivery(ctx, legalCase, `${report.title} anexado no Ethica.`));
+  if (deadlineId) await reportRepository.setDeadline(ctx.tenantId, report.id, deadlineId);
   return { ...report, caseNumber: caseLabel(legalCase) };
 };
 
-// "Registrar a entrega" (AD-126): files the deadline, posts the movement and advances the phase.
-const fileDelivery = async (ctx: DocumentContext, legalCase: CaseRecord, notes: string): Promise<void> => {
-  await notificationService.fileReportDelivery(ctx.tenantId, legalCase.id, ctx.now);
+// "Registrar a entrega" (AD-126): files the deadline, posts the movement and advances the phase; returns the
+// deadline filed, if there was one pending.
+const fileDelivery = async (
+  ctx: DocumentContext,
+  legalCase: CaseRecord,
+  notes: string,
+): Promise<string | undefined> => {
+  const filed = await notificationService.fileReportDelivery(ctx.tenantId, legalCase.id, ctx.now);
   await caseService.addMovement(ctx.tenantId, legalCase.id, {
     type: 'report_filed',
     date: dateInDisplayTz(ctx.now),
@@ -574,10 +580,11 @@ const fileDelivery = async (ctx: DocumentContext, legalCase: CaseRecord, notes: 
       phase: DELIVERED_PHASE[legalCase.serviceType],
     });
   }
+  return filed?.id;
 };
 
 // A draft or an attached PDF (ANL-02) is removed; the photos and the PDF leave with it and give the quota
-// back (AD-120). A report completed in the Ethica stays.
+// back (AD-120), and the deadline the PDF filed is pending again. A report completed in the Ethica stays.
 export const deleteReport = async (
   providers: Pick<Providers, 'storage'>,
   tenantId: string,
@@ -589,8 +596,9 @@ export const deleteReport = async (
     reportRepository.listMedia(tenantId, id),
     reportRepository.fileOf(tenantId, id),
   ]);
-  const { deletedCount } = await reportRepository.remove(tenantId, id);
-  if (deletedCount === 0) throw new CustomError('not_found', 404);
+  const removed = await reportRepository.remove(tenantId, id);
+  if (!removed) throw new CustomError('not_found', 404);
+  if (removed.deadlineId) await notificationService.reopenReportDelivery(tenantId, removed.deadlineId);
   for (const item of file ? [...media, file] : media) {
     await providers.storage?.remove(item.key).catch(() => undefined);
     await officeService.returnFile(tenantId, item.bytes);

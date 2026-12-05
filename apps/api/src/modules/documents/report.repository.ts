@@ -327,12 +327,20 @@ export const findByFileKey = async (tenantId: string, key: string): Promise<Repo
   });
 
 // A draft or an attached PDF is removed; a report completed in the Ethica stays (AD-126).
-export const remove = async (tenantId: string, id: string): Promise<{ deletedCount: number }> =>
+// The deadline an attached PDF filed (ANL-02).
+export const setDeadline = async (tenantId: string, id: string, deadlineId: string): Promise<void> =>
+  withDbTiming('report.setDeadline', async () => {
+    await Report.updateOne(tenantScoped({ Tenant: tenantId, _id: id }), { $set: { Deadline: deadlineId } });
+  });
+
+// Null when nothing was removed; otherwise the deadline the report had filed, if any.
+export const remove = async (tenantId: string, id: string): Promise<{ deadlineId?: string } | null> =>
   withDbTiming('report.remove', async () => {
-    const result = await Report.deleteOne(
+    const doc = await Report.findOneAndDelete(
       tenantScoped({ Tenant: tenantId, _id: id, $or: [{ status: 'draft' as const }, { file: { $exists: true } }] }),
-    );
-    return { deletedCount: result.deletedCount ?? 0 };
+      { projection: { Deadline: 1 } },
+    ).lean();
+    return doc ? { deadlineId: doc.Deadline?.toString() } : null;
   });
 
 // Storage keys and sizes of every file of the case's reports (attached PDF and photos), in one query.

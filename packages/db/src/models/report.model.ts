@@ -64,6 +64,8 @@ export interface ReportDocument {
   // Last user who wrote in the report; missing in reports saved before this field.
   UpdatedBy?: mongoose.Types.ObjectId;
   completedAt?: Date;
+  // "Entrega do laudo" deadline the attached PDF filed (ANL-02), reopened when the report is deleted.
+  Deadline?: mongoose.Types.ObjectId;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -118,6 +120,7 @@ const reportSchema = new Schema<ReportDocument>(
     CompletedBy: { type: Schema.Types.ObjectId, ref: 'User' },
     UpdatedBy: { type: Schema.Types.ObjectId, ref: 'User' },
     completedAt: { type: Date },
+    Deadline: { type: Schema.Types.ObjectId, ref: 'Notification' },
   },
   { timestamps: true },
 );
