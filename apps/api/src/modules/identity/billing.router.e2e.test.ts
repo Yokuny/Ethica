@@ -333,6 +333,28 @@ describe('billing routes (AD-230)', () => {
     expect(await accessOf()).toEqual(dayStart('2026-12-23'));
   });
 
+  it('refund of one payment keeps the period another paid charge of the office still pays', async () => {
+    const { tenant, cookie } = await seed();
+    const asaas = fakeAsaas();
+    const app = buildTestApp(asaas);
+    const pay = (plan: string) =>
+      request(app).post('/billing/pay').set('Cookie', cookie).set('User-Agent', DEVICE).send({ plan });
+    await pay('monthly');
+    await pay('single_month');
+    const renewal = { id: 'pay_s', subscription: 'sub_1', dueDate: '2026-11-18', confirmedDate: '2026-11-18' };
+    const single = { id: 'pay_m', externalReference: 'single_month', dueDate: '2026-11-25', paymentDate: '2026-11-25' };
+    await webhook(app, renewal);
+    await webhook(app, single, 'PAYMENT_RECEIVED');
+    expect((await Tenant.findById(tenant._id).lean())?.accessUntil).toEqual(dayStart('2026-12-30'));
+
+    asaas.listPayments.mockResolvedValue([
+      { ...renewal, customer: 'cus_1', status: 'REFUNDED' },
+      { ...single, customer: 'cus_1', status: 'RECEIVED' },
+    ] as AsaasPayment[]);
+    await webhook(app, renewal, 'PAYMENT_REFUNDED');
+    expect((await Tenant.findById(tenant._id).lean())?.accessUntil).toEqual(dayStart('2026-12-30'));
+  });
+
   it('refund of the trial closes the office, even with paidAt already set by the trial itself', async () => {
     const { tenant, cookie } = await seed();
     const app = buildTestApp(fakeAsaas());

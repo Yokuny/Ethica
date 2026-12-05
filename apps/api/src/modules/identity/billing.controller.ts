@@ -31,6 +31,6 @@ export const webhook =
     if (!billingService.validWebhookToken(deps.webhookToken, req.headers['asaas-access-token'])) {
       throw new CustomError('invalid_access', 401);
     }
-    await billingService.receiveWebhook(req.body);
+    await billingService.receiveWebhook(deps, req.body);
     res.json(respObj({ data: { received: true } }));
   };

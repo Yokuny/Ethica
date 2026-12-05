@@ -66,14 +66,14 @@ const shouldCheck = (tenant: BillingTenant, now: number): boolean => {
   return true;
 };
 
-// The latest charges of the office in Asaas, each paid one applied as the webhook would. Asaas failing
-// leaves the screen as it is: the next check (or the webhook) tries again.
-const checkPayments = async (asaas: AsaasClient, tenant: BillingTenant): Promise<boolean> => {
+// The latest charges of the office in Asaas, each paid one applied as the webhook would (`except` is a charge
+// just revoked). Asaas failing leaves the access as it is: the next check (or the webhook) tries again.
+const checkPayments = async (asaas: AsaasClient, tenant: BillingTenant, except?: string): Promise<boolean> => {
   let granted = false;
   try {
     for (const raw of await asaas.listPayments(tenant.billing?.customerId as string)) {
       const payment = asaasPaymentSchema.safeParse(raw);
-      if (payment.success && PAID_STATUSES.includes(payment.data.status ?? '')) {
+      if (payment.success && payment.data.id !== except && PAID_STATUSES.includes(payment.data.status ?? '')) {
         granted = (await grant(tenant, payment.data)) === undefined || granted;
       }
     }
@@ -296,7 +296,7 @@ const grant = async (tenant: BillingTenant, payment: AsaasPaymentData): Promise<
 };
 
 // CHK-09: unknown event, customer or charge is ignored without error (Asaas stops the queue on errors).
-export const receiveWebhook = async (body: unknown): Promise<void> => {
+export const receiveWebhook = async (deps: { asaas?: AsaasClient }, body: unknown): Promise<void> => {
   const event = (body as { event?: string } | null)?.event ?? '';
   const granting = PAID_EVENTS.includes(event);
   if (!granting && !REVOKED_EVENTS.includes(event)) return;
@@ -314,8 +314,10 @@ export const receiveWebhook = async (body: unknown): Promise<void> => {
   const period = periodOf(payment, tenant.billing, false);
   if (typeof period === 'string') return ignore(period, body);
   if (!period.from) return ignore('no_payment_date', body);
-  // Back to the start of the period this payment paid; a won chargeback dispute is paid again.
+  // Back to the start of the period this payment paid; a won chargeback dispute is paid again. The other paid
+  // charges of the office (a single month alongside the subscription) give back the period they still pay.
   await billingRepository.revokeAccess(tenant.id, wallClockToUtc(period.from, '00:00'), modulesOf(period.plan));
+  if (deps.asaas) await checkPayments(deps.asaas, await findTenant(tenant.id), payment.id);
 };
 
 // The module rule for the other modules (automation and the suggestions, AD-276): the same `hasAutomation` the
