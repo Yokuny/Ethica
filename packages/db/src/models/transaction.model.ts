@@ -74,6 +74,8 @@ transactionSchema.pre('validate', function () {
 transactionSchema.index({ Tenant: 1, dueDate: 1 });
 transactionSchema.index({ Tenant: 1, Case: 1 });
 transactionSchema.index({ Tenant: 1, kind: 1, status: 1 });
+// Open transactions due by a day, of every office (worker reminders and daily digest, `listFinanceDueUntil`).
+transactionSchema.index({ status: 1, dueDate: 1 });
 transactionSchema.index(
   { Tenant: 1, dedupeKey: 1 },
   { unique: true, partialFilterExpression: { dedupeKey: { $type: 'string' } } },
