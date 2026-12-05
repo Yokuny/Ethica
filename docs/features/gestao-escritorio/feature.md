@@ -2,7 +2,7 @@
 feature: Gestão do escritório
 slug: gestao-escritorio
 descricao: Matriz de permissões por membro, diário de bordo, fase e situação da perícia, honorário do assistente técnico e início configurável
-data: 2026-11-01
+data: 2026-12-05
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db, harness]
 decisoes: [AD-103, AD-113, AD-121, AD-126, AD-133, AD-134, AD-135, AD-136, AD-137, AD-138, AD-319]
@@ -23,7 +23,7 @@ branches: [feat/gestao-escritorio]
 - **Diário de bordo** (`/activity-log`, só admin): quem, quando, módulo, ação e registro (com link quando há detalhe) de toda escrita, exportação e entrada no sistema, com filtros de período, pessoa, módulo e ação; guarda de 1 ano. As últimas exportações do escritório vêm do diário.
 - **Fase detalhada e situação da perícia**: além da etapa, uma fase opcional (ex.: "Respondendo impugnação") e a situação ativa, suspensa (desistência, destituição, acordo) ou encerrada, calculada no servidor; filtros por situação e fase na listagem. Concluir o laudo com a entrega põe a fase "aguardando manifestação das partes". Suspensa não conta como parada.
 - **Assistente técnico**: na perícia de assistente, uma das partes é marcada como contratante e o honorário vira "honorário contratado", lançado no financeiro como "Honorários contratados" com o contratante na listagem e no relatório financeiro.
-- **Início configurável**: "Personalizar" mostra ou esconde cada bloco permitido, por pessoa, com "Restaurar padrão"; bloco novo "Perícias paradas" com as mais antigas e o link para o relatório.
+- **Início configurável**: "Personalizar" mostra ou esconde cada bloco permitido, por pessoa, com "Restaurar padrão"; bloco novo "Serviços parados" com as mais antigas e o link para o relatório.
 
 ## Por que
 

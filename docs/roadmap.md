@@ -112,7 +112,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Criar a receita junto com o recebimento quando o serviço não tem honorário em aberto (hoje a tela manda lançar no Financeiro) — `automacao-datajud`
 - [ ] Circuit breaker por tribunal no cliente Datajud do worker — `automacao-datajud`
 - [ ] Resposta truncada do Datajud (`truncated`) refazer a busca em vez de virar "não encontrado", e juntar o mesmo número de escritórios diferentes no mesmo lote — `automacao-datajud`
-- [ ] Índice `{ status, dueDate }` em `Transaction` para a leitura de lançamentos a vencer de todos os escritórios (hoje `COLLSCAN`, de hora em hora) — `central-notificacoes`
 - [ ] Resumo do dia de hora em hora (AD-147) pular de uma vez quem já recebeu no dia, em vez de tentar a trava pessoa a pessoa (decisão nova supersede a AD-147) — `central-notificacoes`
 - [ ] Pedir o motivo ao rejeitar uma sugestão (a API já guarda) — `automacao-datajud`
 - [ ] Movimentação automática ao protocolar o laudo ou receber parcela (AD-121) — `documentos-pdf`
@@ -130,6 +129,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-05 — Índice `{ status, dueDate }` em `Transaction` para os lançamentos a vencer do worker — `central-notificacoes`
+- [x] 2026-12-05 — PDF de serviços parados e ficha do serviço com o termo serviço (AD-308) — `documentos-pdf`
 - [x] 2026-12-05 — Estorno de um pagamento não fecha o acesso que outro pagamento ainda paga (AD-341) — `cadastro-checkout`
 - [x] 2026-12-05 — Excluir o laudo anexado reabre o prazo "Entrega do laudo" que ele cumpriu — `anexar-laudo`
 - [x] 2026-12-05 — Assinatura apagada tira o `signatureId` do presente — `campo-vistorias`

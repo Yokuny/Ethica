@@ -94,6 +94,39 @@
       "doc": "features/campo-vistorias/feature.md"
     },
     {
+      "slug": "central-notificacoes",
+      "feature": "Central de notificações",
+      "descricao": "Notification única (prazo, alerta, sugestão, aviso) no lugar do Deadline, Central no app e worker de lembretes e entrega",
+      "data": "2026-12-05",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "apps/worker",
+        "packages/contracts",
+        "packages/db",
+        "packages/mail",
+        "docs"
+      ],
+      "decisoes": [
+        "AD-263",
+        "AD-264",
+        "AD-265",
+        "AD-266",
+        "AD-267",
+        "AD-272",
+        "AD-273",
+        "AD-280"
+      ],
+      "spec": [
+        ".specs/features/central-notificacoes"
+      ],
+      "planos": [
+        ".specs/features/central-notificacoes/plans/2026-11-22-automacao-datajud-notificacoes.md"
+      ],
+      "doc": "features/central-notificacoes/feature.md"
+    },
+    {
       "slug": "documentos-pdf",
       "feature": "Base de documentos",
       "descricao": "Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP",
@@ -125,6 +158,41 @@
       ],
       "planos": [],
       "doc": "features/documentos-pdf/feature.md"
+    },
+    {
+      "slug": "gestao-escritorio",
+      "feature": "Gestão do escritório",
+      "descricao": "Matriz de permissões por membro, diário de bordo, fase e situação da perícia, honorário do assistente técnico e início configurável",
+      "data": "2026-12-05",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db",
+        "harness"
+      ],
+      "decisoes": [
+        "AD-103",
+        "AD-113",
+        "AD-121",
+        "AD-126",
+        "AD-133",
+        "AD-134",
+        "AD-135",
+        "AD-136",
+        "AD-137",
+        "AD-138",
+        "AD-319"
+      ],
+      "spec": [
+        ".specs/features/gestao-escritorio"
+      ],
+      "planos": [
+        ".specs/features/gestao-escritorio/plans/2026-11-24-simplificar-componentes.md",
+        ".specs/features/gestao-escritorio/plans/2026-11-28-listas-em-tabela.md"
+      ],
+      "doc": "features/gestao-escritorio/feature.md"
     },
     {
       "slug": "producao-api",
@@ -619,39 +687,6 @@
         ".specs/features/api-padrao-unico/plans/2026-11-23-api-padrao-unico.md"
       ],
       "doc": "features/api-padrao-unico/feature.md"
-    },
-    {
-      "slug": "central-notificacoes",
-      "feature": "Central de notificações",
-      "descricao": "Notification única (prazo, alerta, sugestão, aviso) no lugar do Deadline, Central no app e worker de lembretes e entrega",
-      "data": "2026-11-22",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "apps/worker",
-        "packages/contracts",
-        "packages/db",
-        "packages/mail",
-        "docs"
-      ],
-      "decisoes": [
-        "AD-263",
-        "AD-264",
-        "AD-265",
-        "AD-266",
-        "AD-267",
-        "AD-272",
-        "AD-273",
-        "AD-280"
-      ],
-      "spec": [
-        ".specs/features/central-notificacoes"
-      ],
-      "planos": [
-        ".specs/features/central-notificacoes/plans/2026-11-22-automacao-datajud-notificacoes.md"
-      ],
-      "doc": "features/central-notificacoes/feature.md"
     },
     {
       "slug": "meta-receita",
@@ -1255,41 +1290,6 @@
       ],
       "planos": [],
       "doc": "features/english-naming/feature.md"
-    },
-    {
-      "slug": "gestao-escritorio",
-      "feature": "Gestão do escritório",
-      "descricao": "Matriz de permissões por membro, diário de bordo, fase e situação da perícia, honorário do assistente técnico e início configurável",
-      "data": "2026-11-01",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db",
-        "harness"
-      ],
-      "decisoes": [
-        "AD-103",
-        "AD-113",
-        "AD-121",
-        "AD-126",
-        "AD-133",
-        "AD-134",
-        "AD-135",
-        "AD-136",
-        "AD-137",
-        "AD-138",
-        "AD-319"
-      ],
-      "spec": [
-        ".specs/features/gestao-escritorio"
-      ],
-      "planos": [
-        ".specs/features/gestao-escritorio/plans/2026-11-24-simplificar-componentes.md",
-        ".specs/features/gestao-escritorio/plans/2026-11-28-listas-em-tabela.md"
-      ],
-      "doc": "features/gestao-escritorio/feature.md"
     },
     {
       "slug": "gestao-membros",
