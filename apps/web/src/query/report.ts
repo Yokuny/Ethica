@@ -267,7 +267,11 @@ export const deleteReportMutation = (queryClient: QueryClient): UseMutationOptio
     const res = await del<never>(`/expert-reports/${id}`);
     if (!res.success) throw new Error(res.message ?? t('remove_error'));
   },
-  onSuccess: () => queryClient.invalidateQueries({ queryKey: reportKeys.lists() }),
+  // Deleting an attached PDF reopens the deadline it filed.
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: reportKeys.lists() });
+    queryClient.invalidateQueries({ queryKey: notificationKeys.all });
+  },
 });
 
 // Templates: saves the detail and refetches the template lists.
