@@ -339,7 +339,7 @@ export const stalledHtml = (data: StalledData): PdfDocument =>
     `Abertos sem movimentação (entrega do laudo, honorários, intimação para esclarecimentos ou laudo complementar) há mais de ${STALLED_CASE_DAYS} dias`,
     data.stalled.length
       ? table(
-          ['Processo', 'Fase', 'Tribunal / vara', 'Desde', 'Dias parada'],
+          ['Processo', 'Fase', 'Tribunal / vara', 'Desde', 'Dias parado'],
           data.stalled.map((stalled) => [
             `<span class="nowrap">${esc(stalled.processNumber)}</span>`,
             esc(label(stalled.phase)),
