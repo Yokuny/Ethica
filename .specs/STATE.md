@@ -1373,7 +1373,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: com dois pagamentos valendo ao mesmo tempo (avulsa + assinatura), estornar um fecha o acesso mesmo com o outro pago; resolver exigiria guardar os pagamentos no banco.
 - **Scope**: `apps/api/src/modules/identity/billing.{service,repository}.ts`.
 - **Date**: 2026-11-18
-- **Status**: active
+- **Status**: active (trade-off superseded by AD-341)
 
 ### AD-233
 - **Decision**: O tour guiado do primeiro acesso usa o `Popover` de `packages/ui` ancorado no item do menu lateral (prop `anchor` do `Positioner` do Base UI) e o `Dialog` quando não há item para destacar (boas-vindas e celular); o destaque é um atributo `data-tour-active` no alvo com uma regra de CSS global. Sem biblioteca de tour. O tour só aponta para o menu, sem trocar de página, e os passos saem das mesmas seções que montam o menu (AD-137). O estado é a preferência `onboardingDismissed` que a API já guardava por pessoa: `false` abre o tour, concluir ou pular grava `true`, "Ver tour" no menu do usuário volta a `false`.
@@ -2237,6 +2237,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: supersede da **AD-146** a forma das subpastas (anexos em `attachments/`, logos dentro de `office/`) e da **AD-332** o `storage` no payload do `case:deleted` e a frase "compromissos e mídias da vistoria do serviço excluído continuam". Mídia confirmada durante a troca de serviço fica na pasta do anterior (o registro guarda a chave certa). Os 7 arquivos já gravados em produção são movidos à mão depois do deploy, com o OK do usuário, sem script.
 - **Scope**: `apps/api/src/providers/{file-storage,memory-file-storage}.ts`, `apps/api/src/modules/{case,agenda,documents,identity}/`, `apps/api/src/events/`, `packages/contracts`, `apps/web/src/routes/_private/expert-cases/details/`, `apps/web/src/routes/_private/field/inspections/details/`, `apps/web/src/query/report.ts`.
 - **Date**: 2026-12-03
+- **Status**: active
+
+### AD-341
+- **Decision**: Depois do estorno ou chargeback de uma cobrança (AD-232), a API lê as últimas cobranças do escritório no Asaas (a mesma leitura da tela de planos, CHK-14) e reaplica cada uma ainda paga, fora a estornada: o período que outro pagamento paga volta. Asaas fora do ar deixa o acesso como o estorno deixou; a tela de planos ou o próximo webhook tenta de novo.
+- **Reason**: roadmap de 2026-12-05 (`cadastro-checkout`): com avulsa e assinatura valendo juntas, estornar uma fechava o acesso que a outra pagava.
+- **Trade-off**: supersede o trade-off da **AD-232** sem guardar os pagamentos no banco; a leitura cobre as 10 cobranças mais recentes do cliente no Asaas.
+- **Scope**: `apps/api/src/modules/identity/billing.{service,controller}.ts`.
+- **Date**: 2026-12-05
 - **Status**: active
 
 ## Handoff

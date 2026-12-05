@@ -115,10 +115,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Índice `{ status, dueDate }` em `Transaction` para a leitura de lançamentos a vencer de todos os escritórios (hoje `COLLSCAN`, de hora em hora) — `central-notificacoes`
 - [ ] Resumo do dia de hora em hora (AD-147) pular de uma vez quem já recebeu no dia, em vez de tentar a trava pessoa a pessoa (decisão nova supersede a AD-147) — `central-notificacoes`
 - [ ] Pedir o motivo ao rejeitar uma sugestão (a API já guarda) — `automacao-datajud`
-- [ ] Estorno de um pagamento fecha o acesso mesmo com outro pagamento valendo (AD-232) — `cadastro-checkout`
-- [ ] Excluir o laudo anexado reabrir o prazo "Entrega do laudo" — `anexar-laudo`
-- [ ] Assinatura apagada deixa o presente sem arquivo — `campo-vistorias`
-- [ ] Número do processo quebra no meio nas colunas estreitas do PDF — `documentos-pdf`
 - [ ] Movimentação automática ao protocolar o laudo ou receber parcela (AD-121) — `documentos-pdf`
 - [ ] Rótulo legível no histórico de auditoria (permissões e exclusões) e histórico na exportação ZIP — `gestao-escritorio`
 - [ ] Excluir e mesclar partes duplicadas — `importacao-processos`
@@ -134,6 +130,10 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-05 — Estorno de um pagamento não fecha o acesso que outro pagamento ainda paga (AD-341) — `cadastro-checkout`
+- [x] 2026-12-05 — Excluir o laudo anexado reabre o prazo "Entrega do laudo" que ele cumpriu — `anexar-laudo`
+- [x] 2026-12-05 — Assinatura apagada tira o `signatureId` do presente — `campo-vistorias`
+- [x] 2026-12-05 — Número do processo sem quebra nas tabelas do PDF — `documentos-pdf`
 - [x] 2026-12-04 — Conferido em produção no Chrome do usuário: 3 fotos no painel do serviço `002-2026-ETH` e na vistoria, fotos e assinatura no PDF do termo, logo do escritório — `producao-api`
 - [x] 2026-12-04 — 7 arquivos de produção movidos para as pastas por serviço e do escritório, com os registros atualizados — `producao-api`
 - [x] 2026-12-03 — Pastas por serviço no bucket (PRD-01, AD-340): perguntas respondidas pela perita, design, tasks e código, conferido no navegador local contra o RustFS — `producao-api`

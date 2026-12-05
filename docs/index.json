@@ -2,6 +2,131 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "anexar-laudo",
+      "feature": "Anexar laudo",
+      "descricao": "Laudo feito fora do Ethica anexado em PDF no serviço, concluído com a entrega e salvável como modelo",
+      "data": "2026-12-05",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-179",
+        "AD-340"
+      ],
+      "spec": [
+        ".specs/features/anexar-laudo"
+      ],
+      "planos": [],
+      "doc": "features/anexar-laudo/feature.md"
+    },
+    {
+      "slug": "cadastro-checkout",
+      "feature": "Cadastro com checkout",
+      "descricao": "Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso",
+      "data": "2026-12-05",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db",
+        "harness"
+      ],
+      "decisoes": [
+        "AD-230",
+        "AD-231",
+        "AD-232",
+        "AD-341",
+        "AD-244",
+        "AD-245",
+        "AD-246",
+        "AD-247",
+        "AD-155",
+        "AD-220",
+        "AD-098"
+      ],
+      "spec": [
+        ".specs/features/cadastro-checkout"
+      ],
+      "planos": [
+        ".specs/features/cadastro-checkout/plans/2026-11-21-pix-boleto-nativo.md"
+      ],
+      "doc": "features/cadastro-checkout/feature.md"
+    },
+    {
+      "slug": "campo-vistorias",
+      "feature": "Campo e vistorias",
+      "descricao": "Rota de campo no celular com registro de vistoria, fotos, áudio e assinatura offline, mapa do dia, aviso às partes e campo no laudo",
+      "data": "2026-12-05",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-208",
+        "AD-103",
+        "AD-107",
+        "AD-113",
+        "AD-118",
+        "AD-120",
+        "AD-123",
+        "AD-124",
+        "AD-126",
+        "AD-128",
+        "AD-129",
+        "AD-130",
+        "AD-131",
+        "AD-132",
+        "AD-194",
+        "AD-195",
+        "AD-340"
+      ],
+      "spec": [
+        ".specs/features/campo-vistorias"
+      ],
+      "planos": [],
+      "doc": "features/campo-vistorias/feature.md"
+    },
+    {
+      "slug": "documentos-pdf",
+      "feature": "Base de documentos",
+      "descricao": "Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP",
+      "data": "2026-12-05",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db",
+        "infra"
+      ],
+      "decisoes": [
+        "AD-103",
+        "AD-107",
+        "AD-113",
+        "AD-118",
+        "AD-119",
+        "AD-120",
+        "AD-121",
+        "AD-122",
+        "AD-172",
+        "AD-216",
+        "AD-217",
+        "AD-224"
+      ],
+      "spec": [
+        ".specs/features/documentos-pdf"
+      ],
+      "planos": [],
+      "doc": "features/documentos-pdf/feature.md"
+    },
+    {
       "slug": "producao-api",
       "feature": "Imagem de produção da API e arquivos por perícia",
       "descricao": "API na Railway (Dockerfile com Chromium), web na Vercel e arquivos no S3 em pastas por escritório e por serviço",
@@ -30,27 +155,6 @@
         ".specs/features/producao-api/plans/2026-12-03-pastas-por-servico.md"
       ],
       "doc": "features/producao-api/feature.md"
-    },
-    {
-      "slug": "anexar-laudo",
-      "feature": "Anexar laudo",
-      "descricao": "Laudo feito fora do Ethica anexado em PDF no serviço, concluído com a entrega e salvável como modelo",
-      "data": "2026-12-03",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-179",
-        "AD-340"
-      ],
-      "spec": [
-        ".specs/features/anexar-laudo"
-      ],
-      "planos": [],
-      "doc": "features/anexar-laudo/feature.md"
     },
     {
       "slug": "arquivos-s3",
@@ -84,43 +188,6 @@
         ".specs/features/arquivos-s3/plans/2026-12-03-prompts-sa-east-1.md"
       ],
       "doc": "features/arquivos-s3/feature.md"
-    },
-    {
-      "slug": "campo-vistorias",
-      "feature": "Campo e vistorias",
-      "descricao": "Rota de campo no celular com registro de vistoria, fotos, áudio e assinatura offline, mapa do dia, aviso às partes e campo no laudo",
-      "data": "2026-12-03",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-208",
-        "AD-103",
-        "AD-107",
-        "AD-113",
-        "AD-118",
-        "AD-120",
-        "AD-123",
-        "AD-124",
-        "AD-126",
-        "AD-128",
-        "AD-129",
-        "AD-130",
-        "AD-131",
-        "AD-132",
-        "AD-194",
-        "AD-195",
-        "AD-340"
-      ],
-      "spec": [
-        ".specs/features/campo-vistorias"
-      ],
-      "planos": [],
-      "doc": "features/campo-vistorias/feature.md"
     },
     {
       "slug": "laudos",
@@ -658,39 +725,6 @@
       "doc": "features/paginas-publicas/feature.md"
     },
     {
-      "slug": "cadastro-checkout",
-      "feature": "Cadastro com checkout",
-      "descricao": "Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso",
-      "data": "2026-11-20",
-      "status": "parcial",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db",
-        "harness"
-      ],
-      "decisoes": [
-        "AD-230",
-        "AD-231",
-        "AD-232",
-        "AD-244",
-        "AD-245",
-        "AD-246",
-        "AD-247",
-        "AD-155",
-        "AD-220",
-        "AD-098"
-      ],
-      "spec": [
-        ".specs/features/cadastro-checkout"
-      ],
-      "planos": [
-        ".specs/features/cadastro-checkout/plans/2026-11-21-pix-boleto-nativo.md"
-      ],
-      "doc": "features/cadastro-checkout/feature.md"
-    },
-    {
       "slug": "temas",
       "feature": "Temas",
       "descricao": "Temas Claro, Escuro e Azul escolhidos no menu do usuário, com uma cor de ação por tema nos botões e nos detalhes",
@@ -1193,39 +1227,6 @@
       ],
       "planos": [],
       "doc": "features/contatos-varas/feature.md"
-    },
-    {
-      "slug": "documentos-pdf",
-      "feature": "Base de documentos",
-      "descricao": "Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP",
-      "data": "2026-11-01",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db",
-        "infra"
-      ],
-      "decisoes": [
-        "AD-103",
-        "AD-107",
-        "AD-113",
-        "AD-118",
-        "AD-119",
-        "AD-120",
-        "AD-121",
-        "AD-122",
-        "AD-172",
-        "AD-216",
-        "AD-217",
-        "AD-224"
-      ],
-      "spec": [
-        ".specs/features/documentos-pdf"
-      ],
-      "planos": [],
-      "doc": "features/documentos-pdf/feature.md"
     },
     {
       "slug": "english-naming",
@@ -2436,7 +2437,7 @@
       "id": "AD-232",
       "decisao": "Estorno (`PAYMENT_REFUNDED`) e chargeback (`PAYMENT_CHARGEBACK_REQUESTED`) de uma cobrança do Ethica devolvem o acesso ao início do período",
       "data": "2026-11-18",
-      "status": "active"
+      "status": "active (trade-off superseded by AD-341)"
     },
     {
       "id": "AD-233",
@@ -3084,6 +3085,12 @@
       "id": "AD-340",
       "decisao": "Todo arquivo de um serviço fica em `tenants/<tenantId>/cases/<caseId>/` (`attachments/`, `inspections/<appointmentId>/`, `reports/<reportId>",
       "data": "2026-12-03",
+      "status": "active"
+    },
+    {
+      "id": "AD-341",
+      "decisao": "Depois do estorno ou chargeback de uma cobrança (AD-232), a API lê as últimas cobranças do escritório no Asaas (a mesma leitura da tela de p",
+      "data": "2026-12-05",
       "status": "active"
     }
   ]

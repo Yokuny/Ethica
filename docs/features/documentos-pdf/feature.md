@@ -2,7 +2,7 @@
 feature: Base de documentos
 slug: documentos-pdf
 descricao: Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP
-data: 2026-11-01
+data: 2026-12-05
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db, infra]
 decisoes: [AD-103, AD-107, AD-113, AD-118, AD-119, AD-120, AD-121, AD-122, AD-172, AD-216, AD-217, AD-224]
@@ -68,10 +68,10 @@ pnpm vitest run apps/api/src/modules/documentos apps/api/src/modules/identity pa
 - [ ] Protocolar o prazo "Entrega do laudo" ou receber parcela não lança movimentação sozinho (AD-121).
 - [ ] Imagem de produção da API (hoje só existe `Dockerfile.dev`) precisa do Chromium e das variáveis `S3_*` — spec em `producao-api` (AD-146).
 - [ ] Gerar PDF é síncrono na requisição; com volume, avaliar fila ou limite de páginas simultâneas.
-- [ ] Número do processo quebra no meio em colunas estreitas das tabelas do PDF.
 
 ## Histórico
 
+- 2026-12-05 — Número do processo não quebra mais nas colunas do cronograma de prazos e dos serviços parados (classe `nowrap` em `document.layout.ts`).
 - 2026-11-15 — Relatórios vira uma página só em etapas, no desenho do Escritório: cronograma de prazos, serviços parados e relatório financeiro (só para quem vê o Financeiro), cada um com prévia e PDF; saem os cartões e as páginas `/reports/*`, e o link de serviços parados no Início leva a `/reports` (AD-227, supersede AD-216).
 - 2026-11-14 — Etapas do escritório seguem o bloco `@shadcnblocks/process1` (título grande, estrela laranja, quinas vermelhas, recuo da lista); o bloco foi lido e não ficou no projeto (AD-224).
 - 2026-11-14 — Escritório volta a ser uma página só, um formulário em etapas numeradas (logo, cabeçalho e rodapé, OS, responsáveis técnicos, aviso de agendamento, armazenamento, exportação), cada uma com o próprio salvar; as páginas por assunto saem (AD-224, supersede AD-217).

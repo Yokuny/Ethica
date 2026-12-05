@@ -2,7 +2,7 @@
 feature: Campo e vistorias
 slug: campo-vistorias
 descricao: Rota de campo no celular com registro de vistoria, fotos, áudio e assinatura offline, mapa do dia, aviso às partes e campo no laudo
-data: 2026-12-03
+data: 2026-12-05
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
 decisoes: [AD-208, AD-103, AD-107, AD-113, AD-118, AD-120, AD-123, AD-124, AD-126, AD-128, AD-129, AD-130, AD-131, AD-132, AD-194, AD-195, AD-340]
@@ -75,11 +75,11 @@ pnpm run check && (cd apps/web && pnpm run build)
 - [ ] Transcrição do áudio (IA, AD-124) — adiada (AD-145).
 - [ ] Ponto de partida do mapa por endereço digitado (hoje é a localização do aparelho) — spec em `rotas-vistoria` (AD-150).
 - [ ] Nominatim e OSRM públicos têm limite e nenhuma garantia; com volume, trocar por serviço próprio ou pago (AD-131) — rota própria em `rotas-vistoria` (AD-150).
-- [ ] Assinatura apagada deixa o `signatureId` do presente sem arquivo (ignorado na leitura).
 - [ ] Imagem de produção da API ainda inexistente — spec em `producao-api` (AD-146).
 
 ## Histórico
 
+- 2026-12-05 — Apagar a mídia de uma assinatura (só pela API; a tela não oferece) tira o `signatureId` do presente e sobe a versão do registro: o aparelho com a versão antiga recebe o conflito (AD-128) em vez de regravar a assinatura sem arquivo.
 - 2026-12-03 — Vistoria só em compromisso ligado a um serviço (`inspection_requires_case` ao salvar ou enviar mídia; a tela mostra a mensagem); mídias ficam na pasta do serviço e acompanham o compromisso quando ele troca de serviço; excluir o serviço apaga as vistorias dos compromissos dele, que ficam na agenda sem o serviço (AD-340, `producao-api`).
 - 2026-12-03 — Foto, áudio e assinatura vão do aparelho direto ao bucket em três passos repetíveis (link, envio, confirmação); a leitura da mídia responde 302 ao link assinado (`docs/features/arquivos-s3/feature.md`).
 - 2026-11-20 — Logística separada em Mapa, Planejamento de rota e Serviços agendados, com intervalo de datas; o registro passa a `/field/inspections/details` e ganha o termo em PDF com as assinaturas em `logistica-paginas` (AD-239).

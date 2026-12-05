@@ -2,10 +2,10 @@
 feature: Cadastro com checkout
 slug: cadastro-checkout
 descricao: Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso
-data: 2026-11-20
+data: 2026-12-05
 status: parcial
 areas: [apps/api, apps/web, packages/contracts, packages/db, harness]
-decisoes: [AD-230, AD-231, AD-232, AD-244, AD-245, AD-246, AD-247, AD-155, AD-220, AD-098]
+decisoes: [AD-230, AD-231, AD-232, AD-341, AD-244, AD-245, AD-246, AD-247, AD-155, AD-220, AD-098]
 spec: [.specs/features/cadastro-checkout]
 ---
 
@@ -22,7 +22,7 @@ spec: [.specs/features/cadastro-checkout]
 - Tela de planos em `/billing` (AD-245), no modelo de preços da Vercel (AD-250): barra com a marca e Sair, os cartões em carrossel com o Mensal no centro e recomendado (AD-246), cada um com o preço por mês, a cobrança e o que acrescenta ao plano anterior; três destaques comuns; a tabela "Compare os planos" em grupos com Pagar no cabeçalho; "Precisa de ajuda?" ao lado das perguntas frequentes. Planos: **teste** (R$ 6 pelo primeiro mês, uma vez, AD-247), **mensal** (R$ 60) e **anual** (R$ 612, R$ 51 por mês) no cartão, e **mensalidade avulsa** (R$ 60) por boleto, PIX ou cartão, oferecida dentro do cartão Mensal. Só o admin paga, os demais veem os preços e o aviso. Sair continua.
 - Forma de pagamento (AD-251): mensal e anual abrem a fatura do Asaas no cartão. Teste e mensalidade avulsa perguntam **PIX**, **boleto** ou **cartão de crédito ou débito**: PIX e boleto abrem a tela do Ethica `/billing/payment/<id>` (QR Code e copia e cola, ou linha digitável e PDF, com botão de copiar); o cartão abre a fatura do Asaas. A tela espera o pagamento e entra no sistema sozinha.
 - Pagamento confirmado pelo Asaas libera o acesso até o fim do período, mais 5 dias de carência (o teste também, AD-231). O aviso chega pelo webhook; com a tela de planos ou de pagamento aberta e o acesso fechado, a API também confere as cobranças recentes no Asaas (primeiro pagamento, cobrança dos últimos 7 dias ou renovação da assinatura), no máximo uma vez a cada 30 s por escritório (AD-251), o que basta em dev, sem túnel. Acabou o período, toda entrada volta à tela de planos.
-- Estorno ou chargeback tira o período que o pagamento tinha pago; disputa vencida devolve. Estorno parcial não muda o acesso.
+- Estorno ou chargeback tira o período que o pagamento tinha pago, e as outras cobranças ainda pagas do escritório devolvem o período delas (AD-341); disputa vencida devolve. Estorno parcial não muda o acesso.
 - Feed iCal e aviso diário de prazos param junto com o acesso.
 
 ## Por que
@@ -53,6 +53,7 @@ Configurada em 2026-11-21: variáveis do Asaas na Railway (`.env.example`, retor
 
 ## Histórico
 
+- 2026-12-05 — Estorno de um pagamento não fecha mais o acesso que outro pagamento ainda paga: a API relê as cobranças pagas no Asaas e reaplica (AD-341).
 - 2026-11-18 — Spec criada (`.specs/features/cadastro-checkout/spec.md`), AD-230 proposta.
 - 2026-11-18 — Implementado (AD-230 ativa). Divergências da spec: o plano é escolhido na tela de planos (`/suspended`), depois da passkey, e não no formulário do escritório; o pagamento usa a fatura do Asaas, não o checkout (`/v3/checkouts` não aceita boleto nem o cliente já cadastrado). A cobrança fica no módulo `identity`, dono do `Tenant`.
 - 2026-11-18 — Revisão: escritório suspenso pela plataforma não chega à tela de planos; a tela de planos reconsulta a cada 10 s e entra no sistema quando o pagamento é confirmado; o id da assinatura é gravado antes de buscar a fatura e apagar assinatura que não existe mais não é erro; pagamento ignorado pelo webhook vai ao log (`billing.paid_ignored`); fatura velha do teste paga depois de outro pagamento não vale. Pelo sandbox: retorno da fatura opcional (`ASAAS_RETURN_URL`, o Asaas recusa sem domínio cadastrado) e dígito do CNPJ conferido no cadastro.
