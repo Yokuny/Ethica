@@ -33,6 +33,16 @@ export const claimDelivery = async (
   }
 };
 
+// Who already got `key` (`<user>:<channel>`), in one query by the unique index: the hourly digest skips them
+// without trying the lock person by person.
+export const sentDeliveries = async (userIds: string[], key: string): Promise<Set<string>> => {
+  const docs = await NotificationDelivery.find(
+    { User: { $in: userIds }, key, sentAt: { $exists: true } },
+    { User: 1, channel: 1 },
+  ).lean();
+  return new Set(docs.map((doc) => `${doc.User.toString()}:${doc.channel}`));
+};
+
 export const markSent = ({ userId, channel, key }: Delivery, now = new Date()) =>
   NotificationDelivery.updateOne({ User: userId, channel, key }, { $set: { sentAt: now } });
 

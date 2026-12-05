@@ -12,13 +12,14 @@ import {
 } from '@ethica/db';
 import type { MailProvider } from '@ethica/mail';
 import type { PushSender } from '../push.js';
-import { deliverOnce } from '../queue/delivery-lock.js';
+import { deliverOnce, sentDeliveries } from '../queue/delivery-lock.js';
 import { addDays, escapeHtml, formatDay, formatMoney } from './format.js';
 
 // Daily digest (AD-110, AD-267, CNT-02): one e-mail per person with the pending deadlines and alerts due in
 // 15 days, today and yesterday (who sees cases) and the open transactions due in 7 days, today or overdue
 // (who sees finance, AVS-02), each part as the person's preferences say. It tells the current state: an
-// overdue transaction comes back every day until it is paid. The lock `digest:<day>` sends once per day.
+// overdue transaction comes back every day until it is paid. The lock `digest:<day>` sends once per day; whoever
+// already got it today is skipped up front (AD-342).
 
 type Section = { title: string; items: string[] };
 
@@ -96,7 +97,14 @@ export const sendDigest = async (
   const financeByTenant = byTenant(financeDue);
   const tenantIds = [...new Set([...deadlinesByTenant.keys(), ...financeByTenant.keys()])];
   if (tenantIds.length === 0) return { sent: 0 };
-  const recipients = await listDeliveryRecipients(tenantIds, now);
+  const key = `digest:${today}`;
+  const listed = await listDeliveryRecipients(tenantIds, now);
+  const done = await sentDeliveries(
+    listed.map((person) => person.userId),
+    key,
+  );
+  const pending = (person: DeliveryRecipient, channel: 'email' | 'push') => !done.has(`${person.userId}:${channel}`);
+  const recipients = listed.filter((person) => pending(person, 'email') || pending(person, 'push'));
   const devices = deps.push ? await listPushSubscriptions(recipients.map((person) => person.userId)) : new Map();
 
   let sent = 0;
@@ -117,10 +125,10 @@ export const sendDigest = async (
         wants(person, 'deadlines', 'push') ? deadlineCount : 0,
         wants(person, 'finance', 'push') ? financeCount : 0,
       );
-      if (deps.push && subscriptions.length && body) {
+      if (deps.push && subscriptions.length && body && pending(person, 'push')) {
         const push = deps.push;
         await deliverOnce(
-          { tenantId, userId: person.userId, channel: 'push', key: `digest:${today}` },
+          { tenantId, userId: person.userId, channel: 'push', key },
           () => push.send(subscriptions, { title: 'Ethica', body: `Hoje: ${body}.`, url: '/notifications' }),
           now,
         );
@@ -128,9 +136,9 @@ export const sendDigest = async (
       const html = [wants(person, 'deadlines') ? deadlineHtml : '', wants(person, 'finance') ? financeHtml : '']
         .filter(Boolean)
         .join('');
-      if (!html) continue;
+      if (!html || !pending(person, 'email')) continue;
       const result = await deliverOnce(
-        { tenantId, userId: person.userId, channel: 'email', key: `digest:${today}` },
+        { tenantId, userId: person.userId, channel: 'email', key },
         () => deps.mail.send(person.email, `Avisos do Ethica — ${formatDay(today)}`, html),
         now,
       );

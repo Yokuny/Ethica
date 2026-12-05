@@ -17,6 +17,7 @@ vi.mock('../queue/delivery-lock.js', () => ({
   deliverOnce: vi.fn(async (_delivery: unknown, send: () => Promise<{ sent: boolean }>) =>
     (await send()).sent ? 'sent' : 'failed',
   ),
+  sentDeliveries: vi.fn(async () => new Set<string>()),
 }));
 
 // 2026-11-10 07:00 in São Paulo = 10:00 UTC.
@@ -74,6 +75,22 @@ describe('sendDigest — prazos (PRZ-04, AD-110)', () => {
     expect(html).toContain('Prazo a');
     expect(html).toContain('https://app.ethica/expert-cases/details?id=per-a');
     expect(html).not.toContain('Prazo d');
+  });
+
+  it('quem já recebeu o resumo do dia sai de uma vez, sem tentar a trava (AD-342)', async () => {
+    vi.mocked(db.listPendingDueOn).mockResolvedValue([deadline('b', 't1', '2026-11-10')]);
+    vi.mocked(db.listFinanceDueUntil).mockResolvedValue([]);
+    vi.mocked(db.listDeliveryRecipients).mockResolvedValue([person('t1', 'ana@x.com'), person('t1', 'bia@x.com')]);
+    vi.mocked(db.caseLabelsByIds).mockResolvedValue(new Map());
+    vi.mocked(lock.sentDeliveries).mockResolvedValueOnce(new Set(['u-ana@x.com:email', 'u-ana@x.com:push']));
+    const send = vi.fn().mockResolvedValue({ sent: true });
+
+    const result = await sendDigest({ mail: { send }, appUrl: 'https://app.ethica' }, now);
+
+    expect(lock.sentDeliveries).toHaveBeenCalledWith(['u-ana@x.com', 'u-bia@x.com'], 'digest:2026-11-10');
+    expect(lock.deliverOnce).toHaveBeenCalledTimes(1);
+    expect(send.mock.calls.map((call) => call[0])).toEqual(['bia@x.com']);
+    expect(result).toEqual({ sent: 1 });
   });
 
   it('sem prazo nem lançamento não consulta destinatários nem envia', async () => {
