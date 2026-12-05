@@ -64,7 +64,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
-- 2026-12-05 — O laudo anexado guarda o prazo "Entrega do laudo" que cumpriu (`Report.Deadline`) e, excluído, o prazo volta a pendente. A movimentação e a fase ficam como estão.
+- 2026-12-05 — O laudo anexado guarda o prazo "Entrega do laudo" que cumpriu (`Report.Deadline`) e, excluído, o prazo volta a pendente. A movimentação e a fase ficam como estão. Conferido na tela local: anexar cumpre o prazo, excluir o reabre e o número do menu Notificações volta sem recarregar.
 - 2026-12-03 — O pedido do link (`POST /expert-reports/file/upload`) passa a levar `caseId`: o PDF vai para a pasta do serviço (AD-340, `producao-api`).
 - 2026-12-03 — O PDF anexado vai do navegador direto ao bucket e baixa por link assinado (`docs/features/arquivos-s3/feature.md`).
 - 2026-11-03 — Implementado ANL-01 a ANL-04 (AD-179). Spec em `.specs/features/anexar-laudo/spec.md`.

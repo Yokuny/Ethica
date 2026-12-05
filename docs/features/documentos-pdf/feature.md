@@ -71,7 +71,7 @@ pnpm vitest run apps/api/src/modules/documentos apps/api/src/modules/identity pa
 
 ## Histórico
 
-- 2026-12-05 — Número do processo não quebra mais nas colunas do cronograma de prazos e dos serviços parados (classe `nowrap` em `document.layout.ts`).
+- 2026-12-05 — Número do processo não quebra mais nas colunas do cronograma de prazos e dos serviços parados (classe `nowrap` em `document.layout.ts`). Conferido na prévia local dos dois relatórios.
 - 2026-11-15 — Relatórios vira uma página só em etapas, no desenho do Escritório: cronograma de prazos, serviços parados e relatório financeiro (só para quem vê o Financeiro), cada um com prévia e PDF; saem os cartões e as páginas `/reports/*`, e o link de serviços parados no Início leva a `/reports` (AD-227, supersede AD-216).
 - 2026-11-14 — Etapas do escritório seguem o bloco `@shadcnblocks/process1` (título grande, estrela laranja, quinas vermelhas, recuo da lista); o bloco foi lido e não ficou no projeto (AD-224).
 - 2026-11-14 — Escritório volta a ser uma página só, um formulário em etapas numeradas (logo, cabeçalho e rodapé, OS, responsáveis técnicos, aviso de agendamento, armazenamento, exportação), cada uma com o próprio salvar; as páginas por assunto saem (AD-224, supersede AD-217).
