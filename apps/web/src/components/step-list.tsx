@@ -23,7 +23,7 @@ export function StepList({
           </ItemTitle>
           <Asterisk aria-hidden className="absolute -top-2 -right-2 size-5 text-highlight md:size-10 lg:-right-14" />
         </div>
-        <ItemDescription className="line-clamp-none text-base text-foreground/50">{description}</ItemDescription>
+        <ItemDescription className="line-clamp-none text-base">{description}</ItemDescription>
       </div>
       <ol className="relative col-span-4 w-full [counter-reset:step] lg:pl-22">{children}</ol>
     </div>
@@ -51,9 +51,7 @@ export function StepItem({
           <ItemTitle className="block text-2xl leading-tight font-semibold tracking-tighter text-foreground lg:text-3xl">
             {title}
           </ItemTitle>
-          {description && (
-            <ItemDescription className="line-clamp-none text-base text-foreground/50">{description}</ItemDescription>
-          )}
+          {description && <ItemDescription className="line-clamp-none text-base">{description}</ItemDescription>}
         </div>
         {children}
       </div>

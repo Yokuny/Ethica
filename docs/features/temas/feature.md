@@ -61,8 +61,8 @@ para pastel, `bg-status-*` para estado).
 
 - [ ] Decidir se a borda de campo, caixa e chave sobe para 3:1 (hoje discreta) e se as séries de gráfico deixam de
   ser pastel.
-- [ ] Conferir as telas ainda não vistas em cada tema (lista em `.specs/features/temas-tokens/validation.md`),
-  inclusive Minha conta e o menu lateral recolhido.
+- [ ] Olhar cada tema nas telas que só passaram pela varredura automática de contraste (tabela em
+  `.specs/features/temas-tokens/validation.md`): a conta do texto está feita, falta o olho na composição.
 - [ ] Céu: o Coral do acento fica perto do vermelho de erro e de atraso.
 - [x] 2026-12-06 — Telas logadas conferidas no navegador (pendência da primeira versão).
 
@@ -76,6 +76,8 @@ ao padrão do aparelho.
   Divergências do plano: `--highlight` de Creme, Linho e Céu passou de hexadecimal fixo a derivado do acento (a prova
   atômica falhou na primeira tentativa); a opção **Automático** entrou no menu sem ter sido perguntada; os logos de
   parceiros de `/about` viraram máscara na cor do texto.
+  Uma varredura automática de contraste em todas as telas e temas corrigiu ainda os blocos de calor, a descrição do
+  `StepList`, o horário do bloco da agenda e a aba ativa do celular.
 - 2026-11-20 — Spec (`.specs/features/temas/spec.md`) e implementação (AD-237). Divergência da spec: as vitrines da
   tela de acesso também ganharam tons escuros (mapa e agenda de exemplo); o `next-themes` deixou de gravar
   `color-scheme` em linha, porque gravava `light` no Azul.

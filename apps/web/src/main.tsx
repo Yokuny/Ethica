@@ -23,7 +23,11 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 const syncThemeColor = () => {
   const background = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.setAttribute('content', background);
-  localStorage.setItem('ethica-theme-color', background);
+  try {
+    localStorage.setItem('ethica-theme-color', background);
+  } catch {
+    // No storage: the status bar still follows the theme, only the next first paint does not.
+  }
 };
 new MutationObserver(syncThemeColor).observe(document.documentElement, { attributeFilter: ['class'] });
 syncThemeColor();

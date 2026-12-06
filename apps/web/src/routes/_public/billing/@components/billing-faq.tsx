@@ -14,7 +14,7 @@ export function BillingFaq({ trialAvailable }: { trialAvailable: boolean }) {
           className="flex-col items-start gap-0 text-4xl font-semibold"
         >
           {t('billing_help_title')}
-          <span className="text-muted-foreground/70">{t('billing_help_subtitle')}</span>
+          <span className="text-muted-foreground">{t('billing_help_subtitle')}</span>
         </ItemTitle>
         <ItemDescription className="line-clamp-none text-lg md:text-xl">
           {`${t('billing_help_text')} `}

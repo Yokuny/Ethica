@@ -32,25 +32,56 @@ conta de teste local (RUN_BOOK.md). Contraste calculado na página a partir dos 
 Falhas encontradas na primeira medição e corrigidas na fórmula (não em componente): hover do botão em Creme (4,38),
 destrutivo sobre superfície de hover, texto sobre a seleção em Carvão, ícone ativo do menu no acento vivo.
 
-## Screens seen
+## Automated sweep (every theme, every screen)
+
+Um script na página percorre todo texto visível, compõe o fundo real (ancestrais e opacidade) e calcula a razão em
+cada um dos sete temas, com as transições desligadas. Limite: 4,5:1 (3:1 para texto grande).
+
+- **Desktop (1024px)**: Início, Serviços, serviço aberto, Agenda, Dashboard, Financeiro, Notificações, Escritório,
+  Minha conta, Usuários, Laudos, Logística, Relatórios, Automação, Partes, Varas, Prospecção, Histórico, Planos e
+  Sobre.
+- **Celular (375px)**: Início, Serviços, serviço aberto, Agenda, Dashboard, Financeiro, Notificações, Escritório,
+  Minha conta, Usuários, Logística e a tela de acesso.
+
+Resultado final: nenhum texto abaixo do limite nos sete temas, fora os estados esmaecidos de propósito (compromisso
+concluído ou cancelado, campo "Não preenchido", bloco vazio, a 60% de opacidade), que são anteriores a esta tarefa e
+ficaram como estão.
+
+O que a varredura achou e foi corrigido:
+
+| Onde | Problema | Correção |
+| --- | --- | --- |
+| Blocos de calor do Início e do mês a mês (`apps/web/src/components/heat-tiles.tsx`) | texto secundário sobre o degrau mais forte: 3,4 a 4,3 em Creme, Céu e Carvão | texto sobre o bloco em `text-impact` |
+| Descrição das etapas (`apps/web/src/components/step-list.tsx`: Escritório, Minha conta, Relatórios) | texto a 50%: 2,5 a 3,4 em todos | passa à tinta secundária do tema |
+| Horário dentro do bloco da agenda | texto a 70%: 3,0 a 3,8 | opacidade removida |
+| Rótulos da lista de Usuários no celular | texto a 60% | opacidade removida |
+| Aba ativa do celular (`apps/web/src/components/mobile-dock.tsx`) | rótulo no acento: 3,8 a 4,4 em Pedra, Creme, Linho e Céu | rótulo em `text-impact`, ícone no acento |
+| Subtítulo da ajuda dos planos | texto a 70% | opacidade removida |
+
+O script não mede ícone, borda, gráfico nem texto sobre imagem; esses pares estão na tabela de contraste acima.
+
+## Screens seen (by eye)
 
 | Tela | Desktop | Celular |
 | --- | --- | --- |
-| Lista de Serviços | Neve, Linho, Marinho | Céu |
+| Início | — | Neve |
+| Lista de Serviços | Neve, Linho, Marinho | Céu, Carvão |
 | Serviço aberto | Neve, Pedra | — |
-| Agenda | Neve, Linho, Marinho, Carvão | Céu |
+| Agenda | Neve, Linho, Marinho, Carvão | Céu, Pedra |
 | Dashboard | Neve, Linho, Marinho | Marinho |
-| Financeiro | Neve, Creme | — |
+| Financeiro | Neve, Creme, Carvão | — |
 | Notificações | Neve, Céu | — |
 | Escritório (`StepList`) | Neve, Linho | Creme |
-| Menu lateral e menu de tema | Pedra (e o lateral em toda tela acima) | — |
+| Minha conta | Creme | Linho |
+| Menu lateral recolhido | Carvão | — |
+| Menu de tema | Pedra | — |
 | Diálogo com foco de teclado e aviso | Linho, Carvão | — |
-| Acesso | Marinho | Céu |
+| Acesso | Marinho | Céu, Marinho |
 | Planos | Neve, Linho, Carvão | — |
 | Sobre (logos de parceiros em máscara) | Marinho | — |
 
-**Não vistos**: Minha conta, menu lateral recolhido, e as combinações de tela e tema fora da tabela. Ficaram no
-`docs/roadmap.md`.
+As combinações fora desta tabela passaram pela varredura automática, mas não foram vistas a olho: composição,
+proporção do acento e harmonia nelas ficam para a conferência do usuário (`docs/roadmap.md`).
 
 Amostra das capturas em `.specs/features/temas-tokens/validation/`.
 

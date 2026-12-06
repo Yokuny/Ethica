@@ -14,7 +14,7 @@ import { TYPE_COLORS } from '../@consts/calendar.js';
 const chipClasses =
   'flex w-full min-w-0 flex-col gap-0.5 rounded-md px-1.5 py-1 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50';
 const titleClasses = 'block w-full text-xs text-inherit leading-tight';
-const descriptionClasses = 'line-clamp-1 text-[11px] text-inherit leading-tight opacity-70';
+const descriptionClasses = 'line-clamp-1 text-[11px] text-inherit leading-tight';
 
 export type CalendarEventChipProps = {
   item: AppointmentRecord;

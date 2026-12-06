@@ -4,7 +4,8 @@ import { t } from '@/lib/helpers/translate.helper.js';
 
 const number = new Intl.NumberFormat('pt-BR');
 
-// Pastel scale, lightest to deepest: the tile's share of the largest one picks the step.
+// Pastel scale, lightest to deepest: the tile's share of the largest one picks the step. Text over a tile is
+// always `text-impact`: the deepest step is too strong for the secondary ink in some themes.
 const STEPS = ['bg-status-info/40', 'bg-status-info', 'bg-status-info-border'] as const;
 const step = (ratio: number) => STEPS[Math.min(STEPS.length - 1, Math.floor(ratio * STEPS.length))];
 
@@ -19,12 +20,12 @@ export function HeatTiles({ items }: HeatTilesProps) {
     <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-4">
       {items.map((item) => (
         <div key={item.key} className={cn('flex min-w-0 flex-col gap-3 rounded-md p-4', step(item.count / max))}>
-          <ItemDescription className="text-foreground">{item.label}</ItemDescription>
+          <ItemDescription className="text-impact">{item.label}</ItemDescription>
           <div className="flex items-baseline justify-between gap-2">
             <ItemTitle className="text-2xl font-medium tracking-tight text-impact">
               {number.format(item.count)}
             </ItemTitle>
-            <ItemDescription className="text-xs">{`${Math.round((item.count / (total || 1)) * 100)}%`}</ItemDescription>
+            <ItemDescription className="text-xs text-impact">{`${Math.round((item.count / (total || 1)) * 100)}%`}</ItemDescription>
           </div>
         </div>
       ))}
@@ -47,7 +48,9 @@ export function HeatCell({ value, change, ratio, balance }: HeatCellProps) {
   return (
     <div className={cn('flex min-w-0 items-baseline justify-between gap-3 rounded-md px-3 py-2.5', tone)}>
       <ItemTitle className="font-medium whitespace-nowrap tabular-nums text-impact">{value}</ItemTitle>
-      {change && <ItemDescription className="text-xs whitespace-nowrap tabular-nums">{change}</ItemDescription>}
+      {change && (
+        <ItemDescription className="text-xs whitespace-nowrap tabular-nums text-impact">{change}</ItemDescription>
+      )}
     </div>
   );
 }

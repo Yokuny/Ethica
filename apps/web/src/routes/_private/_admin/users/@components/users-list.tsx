@@ -168,7 +168,7 @@ function UserCard({ user, featured, self }: { user: UserDirectoryEntry; featured
       <dl className="mt-3 grid gap-1.5 border-t pt-3 text-xs">
         <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-baseline sm:gap-3">
           <dt className="shrink-0 sm:w-14">
-            <ItemDescription className="text-xs opacity-60">{t('practice')}</ItemDescription>
+            <ItemDescription className="text-xs">{t('practice')}</ItemDescription>
           </dt>
           <dd className="min-w-0">
             <ItemTitle className="text-xs font-normal">{practiceLabel(user.practice)}</ItemTitle>
@@ -176,7 +176,7 @@ function UserCard({ user, featured, self }: { user: UserDirectoryEntry; featured
         </div>
         <div className="flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-3">
           <dt className="shrink-0 sm:w-14">
-            <ItemDescription className="text-xs opacity-60">{t('email')}</ItemDescription>
+            <ItemDescription className="text-xs">{t('email')}</ItemDescription>
           </dt>
           <dd className="flex w-full min-w-0 flex-1 items-center justify-between gap-2">
             <ItemDescription
