@@ -62,7 +62,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
 - [ ] Escritório ETHICA em produção com assinatura só no banco (sem Asaas): `subscriptionPlan: automation_monthly`, acesso e Automação até 31/12/2027, gravados à mão em 2026-11-22. Antes dessa data, assinar de verdade pelo app ou estender a data, senão o acesso fecha — `automacao-datajud`
 - [ ] Conferir com a perita: aviso na intenção de pagamento (12548, 12165) e sugestão de recebimento no alvará emitido e na RPV ou precatório pago (AD-274, AD-279) — `automacao-datajud`
-- [ ] Assinaturas que já existem em produção foram criadas sem o plano na referência do Asaas: se alguma for trocada antes de renovar, o estorno dela volta a ser ignorado. Conferir com a chave de produção se há assinatura viva e, havendo, gravar a `externalReference` com o plano (pede OK) — `cadastro-checkout`
 - [ ] Perita: decidir se o Teste só permite uma pessoa (bloquear convites até o primeiro plano pago); hoje a diferença "Só você" × "Quantas pessoas quiser" está só no texto da tela de planos (AD-247) — `cadastro-checkout`
 - [ ] Perita: endereço, telefone e e-mail do Ethica para o topo da página Contato, como no modelo — `paginas-publicas`
 - [ ] Perita: trocar os logos da grade de parceiros da página Sobre pelos parceiros reais — hoje são marcas de outras empresas (OpenAI, Claude, Okta…) que não são parceiras do Ethica. Os serviços que o sistema de fato usa estão em `docs/partners.md`; montada a grade, apagar a linha temporária "Parceiros" do `AGENTS.md` — `paginas-publicas`
@@ -140,6 +139,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Conferido no banco de produção (só leitura): nenhum escritório tem assinatura nem cliente no Asaas (o ETHICA tem o plano gravado à mão), então não há assinatura antiga sem o plano para gravar (AD-351) — `cadastro-checkout`
 - [x] 2026-12-06 — Assinatura trocada passa a valer pelo plano da cobrança (AD-351): pagamento dela libera, estorno dela tira; conferido no sandbox — `cadastro-checkout`
 - [x] 2026-12-06 — Assinatura Mensal + Automação testada no sandbox: cartão de teste, acesso e módulo liberados juntos; bateria de cobrança no sandbox e falso alarme do teste no log corrigido — `cadastro-checkout`, `automacao-datajud`
 - [x] 2026-12-06 — Asaas sandbox: conta aprovada pela API (`POST /v3/sandbox/myAccount/approve`, sem formulário), chave Pix aleatória criada e QR Code conferido numa cobrança `UNDEFINED` de teste (apagada em seguida); a API local já tinha subido depois do `ASAAS_WEBHOOK_TOKEN` novo, sem reinício — `cadastro-checkout`
