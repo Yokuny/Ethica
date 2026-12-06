@@ -4,6 +4,18 @@ Planejamento dos próximos passos e checklist do que ficou para trás. Direção
 item novo vira `docs/features/<slug>/` quando começar (protocolo em `AGENTS.md`). O detalhe de cada
 pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a feature.
 
+## Prioridade — próximos a implementar
+
+Pedido do usuário em 2026-12-06: os mais urgentes, na frente de "Agora" e do checklist de lançamento. Os três sem
+feature começam pela spec (`ethica-spec-driven`), com as perguntas respondidas antes do design.
+
+| Item | Feature | Notas |
+| --- | --- | --- |
+| Datajud também nos Tribunais de Justiça (TJ): acompanhamento e sugestões dos serviços cíveis | `automacao-datajud` | Em andamento em outra sessão (2026-12-06); hoje só TRT e TRF respondem e a seção No tribunal some nos serviços cíveis |
+| Temas novos, com cores complementares e mais tokens de cor para personalizar o sistema em mais detalhes | `temas` | Estende os três temas da AD-237; spec nova (quais temas, quais tokens novos e onde cada um aparece) |
+| Novo processo de intimação nos serviços já cadastrados | a criar | Sem spec. Definir com a perita: de onde vem a intimação (lançada à mão, DJEN ou Datajud) e o que ela gera no serviço (prazo, notificação, movimentação). Cruza com a "Automação DJEN" de "Depois" (AD-320) e com as movimentações do serviço (`documentos-pdf`) |
+| Usuário reportar bug, erro ou divergência e sugerir ajuste ou funcionalidade, de dentro do sistema | a criar | Sem spec. Definir: onde fica o botão, o que vai junto (tela, escritório, anexo) e para onde chega (e-mail do Ethica, como o Contato da AD-249, ou lista própria) |
+
 ## Agora — spec pronta, aguardando design
 
 | Item | Feature | Notas |
