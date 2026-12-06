@@ -54,21 +54,36 @@ export const listPartyCases = async (tenantId: string, id: string) => {
   return caseRepository.listByParty(tenantId, id);
 };
 
-// How many services of the office have a lawyer with each of these normalized OABs (a service counts once per OAB).
-export const countCasesByLawyerOab = async (tenantId: string, oabs: string[]): Promise<Record<string, number>> => {
-  const lawyers = await partyRepository.findLawyersByOab(tenantId, [...new Set(oabs)]);
+// How many services of the office have each key (a service counts once per key), from the records found by it.
+const countCasesByKey = async (tenantId: string, records: { id: string; key: string }[]) => {
   const casesByParty = await caseRepository.caseIdsByParty(
     tenantId,
-    lawyers.map(({ id }) => id),
+    records.map(({ id }) => id),
   );
-  const casesByOab = new Map<string, Set<string>>();
-  for (const { id, oab } of lawyers) {
-    const cases = casesByOab.get(oab) ?? new Set<string>();
+  const casesByKey = new Map<string, Set<string>>();
+  for (const { id, key } of records) {
+    const cases = casesByKey.get(key) ?? new Set<string>();
     for (const caseId of casesByParty[id] ?? []) cases.add(caseId);
-    casesByOab.set(oab, cases);
+    casesByKey.set(key, cases);
   }
-  return Object.fromEntries([...casesByOab].map(([oab, cases]) => [oab, cases.size]));
+  return Object.fromEntries([...casesByKey].map(([key, cases]) => [key, cases.size]));
 };
+
+// By normalized OAB: the lawyers of a process the prospecting reads.
+export const countCasesByLawyerOab = async (tenantId: string, oabs: string[]): Promise<Record<string, number>> =>
+  countCasesByKey(
+    tenantId,
+    (await partyRepository.findLawyersByOab(tenantId, [...new Set(oabs)])).map(({ id, oab }) => ({ id, key: oab })),
+  );
+
+// By name key (`partyNameKey`): the parties of a process the prospecting reads, which come without CPF/CNPJ (AD-344).
+export const countCasesByPartyName = async (tenantId: string, names: string[]): Promise<Record<string, number>> =>
+  countCasesByKey(
+    tenantId,
+    (await partyRepository.findPartiesByNameKey(tenantId, [...new Set(names.map(partyNameKey))])).map(
+      ({ id, nameKey }) => ({ id, key: nameKey }),
+    ),
+  );
 
 const CONTACTS = ['document', 'oab', 'crea', 'email', 'phone'] as const;
 

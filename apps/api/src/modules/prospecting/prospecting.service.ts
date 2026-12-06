@@ -422,12 +422,16 @@ const PROCESS_PUBLICATIONS = 20;
 export const getProcess = async (tenantId: string, processNumber: string): Promise<ProcessDetail> => {
   const process = await prospectingRepository.findProcess(processNumber);
   if (!process) throw new CustomError('not_found', 404);
-  const [members, lead, divisions, publications, workedWith] = await Promise.all([
+  const [members, lead, divisions, publications, workedWith, partiesWorkedWith] = await Promise.all([
     authService.listMemberPractices(tenantId),
     prospectingRepository.findLead(tenantId, processNumber),
     process.CourtDivision ? courtDivisionService.listByIds([process.CourtDivision]) : Promise.resolve([]),
     prospectingRepository.listProcessPublications(processNumber, PROCESS_PUBLICATIONS),
     partyService.countCasesByLawyerOab(tenantId, process.lawyers.map(lawyerOab).filter(Boolean)),
+    partyService.countCasesByPartyName(
+      tenantId,
+      process.parties.map(({ name }) => name),
+    ),
   ]);
   const today = dateInDisplayTz(new Date());
   const open = process.stages
@@ -447,7 +451,10 @@ export const getProcess = async (tenantId: string, processNumber: string): Promi
     ...(open ? { stage: { stage: open.stage, day: open.day, closesOn: open.closesOn as string } } : {}),
     stages: [...process.stages].sort((a, b) => b.day.localeCompare(a.day)),
     specialties: lead?.specialty ? [lead.specialty] : process.specialties,
-    parties: process.parties,
+    parties: process.parties.map((party) => ({
+      ...party,
+      workedWith: partiesWorkedWith[partyNameKey(party.name)] ?? 0,
+    })),
     lawyers: process.lawyers.map((lawyer) => ({ ...lawyer, workedWith: workedWith[lawyerOab(lawyer)] ?? 0 })),
     experts: process.experts.map(({ name, registration, reserve }) => ({
       name,

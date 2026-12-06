@@ -45,8 +45,8 @@ const PROCESS: ProcessDetail = {
   stages: [{ stage: 'examination_ordered', day: '2026-11-25', closesOn: '2026-12-10', cancelled: false }],
   specialties: [],
   parties: [
-    { name: 'Maria Souza', side: 'plaintiff' },
-    { name: 'Empresa X', side: 'defendant' },
+    { name: 'Maria Souza', side: 'plaintiff', workedWith: 0 },
+    { name: 'Empresa X', side: 'defendant', workedWith: 1 },
   ],
   lawyers: [{ name: 'Ana Lima', oab: '123.456', state: 'SP', side: 'plaintiff', workedWith: 2 }],
   experts: [{ name: 'Carlos Perito', reserve: false }],
@@ -85,10 +85,16 @@ describe('ProspectingDetailsPage', () => {
     expect(api.get).toHaveBeenCalledWith(`/prospecting/leads/${encodeURIComponent(PROCESS_NUMBER)}`);
     expect(screen.getByText('1ª Vara do Trabalho · Campinas/SP')).toBeInTheDocument();
     expect(screen.getByText('Possível impedimento')).toBeInTheDocument();
+    // AD-344: a dot with the details in the tooltip, on the party and on the lawyer the office worked with.
+    expect(
+      screen.getByLabelText('Possível impedimento · Já trabalhamos juntos (1)', { selector: 'span' }),
+    ).toBeInTheDocument();
     expect(screen.getByText('Retorno hoje')).toBeInTheDocument();
     expect(screen.getByText('Maria Souza')).toBeInTheDocument();
     expect(screen.getAllByText('Reclamante').length).toBeGreaterThan(0);
-    expect(screen.getByText('Já trabalhamos juntos (2)')).toBeInTheDocument();
+    expect(
+      screen.getByLabelText('Possível impedimento · Já trabalhamos juntos (2)', { selector: 'span' }),
+    ).toBeInTheDocument();
     // The blocks start collapsed (AD-312): the links are there, hidden until opened.
     const google = screen.getByRole('link', { name: 'Google', hidden: true });
     expect(google).toHaveAttribute('target', '_blank');

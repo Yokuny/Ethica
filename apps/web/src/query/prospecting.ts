@@ -70,8 +70,8 @@ export type ProcessDetail = Omit<AssistanceItem, 'division' | 'stage'> & {
   division?: { id: string; name: string; city: string; state: BrazilianState };
   stage?: AssistanceItem['stage'];
   stages: { stage: ProspectStage; day: string; closesOn?: string; cancelled: boolean }[];
-  parties: { name: string; side: Side }[];
-  // `workedWith`: services of the office with a lawyer of the same OAB.
+  // `workedWith`: services of the office with a party of the same name (AD-344) or a lawyer of the same OAB.
+  parties: { name: string; side: Side; workedWith: number }[];
   lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
   experts: { name: string; registration?: string; reserve: boolean }[];
   publications: { id: string; day: string; link?: string; text: string; cancelled: boolean }[];

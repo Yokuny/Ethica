@@ -5,7 +5,7 @@ descricao: Módulo pago que encontra todo dia, no DJEN, oportunidades de assist�
 data: 2026-12-02
 status: parcial
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db, packages/djen]
-decisoes: [AD-320, AD-321, AD-322, AD-323, AD-324, AD-326, AD-327, AD-328, AD-329, AD-330]
+decisoes: [AD-320, AD-321, AD-322, AD-323, AD-324, AD-326, AD-327, AD-328, AD-329, AD-330, AD-344]
 spec: [.specs/features/prospeccao-djen]
 ---
 
@@ -94,6 +94,7 @@ enquanto o computador está desligado.
 
 ## Histórico
 
+- 2026-12-05 — Possível impedimento pelas partes (AD-344): na página do processo, cada parte e cada advogado com quem o escritório já trabalhou ganham um ponto amarelo com tooltip "Possível impedimento · Já trabalhamos juntos (N)"; a parte casa pelo nome sem caixa nem acento (`partyService.countCasesByPartyName`), o advogado segue pela OAB. Sai o selo verde "Já trabalhamos juntos (N)" do advogado. No banco local nenhum processo tem parte ou advogado em comum, então o ponto na Prospecção foi conferido pelo teste da página e pelo mesmo componente na lista de Partes e advogados.
 - 2026-12-02 — Excluir o serviço tira o vínculo (`Case`) da oportunidade fechada pelo assinante de `case:deleted` (`prospectingService.unlinkCase`, AD-338); a oportunidade continua fechada e pode ser fechada de novo com outro serviço.
 - 2026-11-29 — Spec a partir da conversa com o usuário sobre o protótipo `monitor-djen-ethica.html` e a skill pública `skills-datajud-djen`. Decisões do usuário: módulo pago à parte, servidor no Brasil, vários pacotes de especialidade, TRTs e TJs, etapas nomeação, perícia marcada e laudo entregue, pacote completo de R$ 120/mês incluindo a Automação processual (AD-320; composição a confirmar). Consulta real ao DJEN do computador local (TRT12, "insalubridade", 26 e 27/11): 759 publicações, ~6% nomeações; uma busca por texto aceitou 100 itens por página (a skill diz que o máximo é 50; não testamos a busca por OAB); partes vêm com o lado e advogados sem.
 

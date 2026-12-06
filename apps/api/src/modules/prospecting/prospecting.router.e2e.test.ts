@@ -525,6 +525,9 @@ describe('prospecção: lista para assistente técnico', () => {
     await service(assistant.tenant, lawyer._id);
     await service(assistant.tenant, lawyer._id);
     await service(other.tenant, otherLawyer._id);
+    // AD-344: a party of the office matches the process party by the name, without case or accent.
+    const company = await Party.create({ Tenant: assistant.tenant, type: 'party', name: 'EMPRÉSA' });
+    await service(assistant.tenant, company._id);
 
     const list = await assistant.as(request(app).get('/prospecting/assistance')).expect(200);
     expect(list.body.data.total).toBe(4);
@@ -556,8 +559,8 @@ describe('prospecção: lista para assistente técnico', () => {
     const details = await assistant.as(request(app).get(`/prospecting/leads/${p1.processNumber}`)).expect(200);
     expect(details.body.data).toMatchObject({
       parties: [
-        { name: 'João', side: 'plaintiff' },
-        { name: 'Empresa', side: 'defendant' },
+        { name: 'João', side: 'plaintiff', workedWith: 0 },
+        { name: 'Empresa', side: 'defendant', workedWith: 1 },
       ],
       lawyers: [
         { name: 'Dr. Fulano', oab: '123.456', state: 'SP', side: 'plaintiff', workedWith: 2 },
@@ -960,7 +963,7 @@ describe('prospecção: funil da oportunidade', () => {
       division: { name: '3ª Vara Cível de São Paulo', city: 'São Paulo', state: 'SP' },
       stage: { stage: 'nomination', closesOn: day(4) },
       specialties: ['medical'],
-      parties: [{ name: 'Maria', side: 'plaintiff' }],
+      parties: [{ name: 'Maria', side: 'plaintiff', workedWith: 0 }],
       lawyers: [{ name: 'Dr. Lima', oab: '123456', state: 'SP', side: 'defendant', workedWith: 0 }],
       experts: [{ name: 'Ana Souza', reserve: false }],
       impediment: 'possible',

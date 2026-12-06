@@ -4,6 +4,7 @@ import { FileText, Gavel, ListChecks, Scale, Users } from 'lucide-react';
 import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { Panel, PanelGroup } from '@/components/panel.js';
 import { sideLabel } from '@/components/party-labels.js';
+import { WorkedTogether } from '@/components/worked-together.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { ProcessDetail } from '@/query/prospecting.js';
@@ -21,8 +22,8 @@ export function lawyerSearches(lawyer: { name: string; oab: string }) {
   ];
 }
 
-// What the reading knows of the process, one collapsible block each (AD-312): parties, lawyers (with the office's
-// services in common and the search shortcuts), the court's experts, the stages and the latest publications.
+// What the reading knows of the process, one collapsible block each (AD-312): parties and lawyers (with the office's
+// services in common, AD-344 and the search shortcuts), the court's experts, the stages and the latest publications.
 export function ProcessPanels({ process }: { process: ProcessDetail }) {
   const side = (value: Parameters<typeof sideLabel>[0]) => sideLabel(value, process.courtType);
   return (
@@ -41,7 +42,10 @@ export function ProcessPanels({ process }: { process: ProcessDetail }) {
                 {process.parties.map((party) => (
                   <TableRow key={`${party.side}-${party.name}`}>
                     <TableCell>
-                      <TableStack width="text">{party.name}</TableStack>
+                      <div className="flex items-center gap-2">
+                        <TableStack width="text">{party.name}</TableStack>
+                        <WorkedTogether count={party.workedWith} />
+                      </div>
                     </TableCell>
                     <TableCell>
                       <TableStack width="fit">{side(party.side)}</TableStack>
@@ -68,14 +72,12 @@ export function ProcessPanels({ process }: { process: ProcessDetail }) {
                 {process.lawyers.map((lawyer) => (
                   <TableRow key={`${lawyer.name}-${lawyer.state}-${lawyer.oab}`}>
                     <TableCell>
-                      <div className="flex flex-col items-start gap-1">
+                      <div className="flex items-center gap-2">
                         <TableIdentity
                           title={lawyer.name}
                           description={lawyer.oab ? `OAB/${lawyer.state} ${lawyer.oab}` : undefined}
                         />
-                        {lawyer.workedWith > 0 && (
-                          <TableStatus variant="success">{`${t('worked_together_before')} (${lawyer.workedWith})`}</TableStatus>
-                        )}
+                        <WorkedTogether count={lawyer.workedWith} />
                       </div>
                     </TableCell>
                     <TableCell>

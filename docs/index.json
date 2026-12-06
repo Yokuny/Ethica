@@ -210,7 +210,8 @@
       "decisoes": [
         "AD-164",
         "AD-165",
-        "AD-343"
+        "AD-343",
+        "AD-344"
       ],
       "spec": [
         ".specs/features/partes-servico"
@@ -380,7 +381,8 @@
         "AD-327",
         "AD-328",
         "AD-329",
-        "AD-330"
+        "AD-330",
+        "AD-344"
       ],
       "spec": [
         ".specs/features/prospeccao-djen"
@@ -3104,6 +3106,12 @@
     {
       "id": "AD-343",
       "decisao": "\"Já trabalhamos juntos (N)\" vale para parte e advogado: N é o número de serviços do escritório em que o cadastro aparece, em qualquer polo e",
+      "data": "2026-12-05",
+      "status": "active"
+    },
+    {
+      "id": "AD-344",
+      "decisao": "A página do processo da Prospecção marca também as partes (não só os advogados) com quem o escritório já trabalhou: a parte do DJEN, que che",
       "data": "2026-12-05",
       "status": "active"
     }

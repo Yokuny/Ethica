@@ -126,3 +126,16 @@ export const findLawyersByOab = async (tenantId: string, oabs: string[]): Promis
       .lean();
     return docs.map((doc) => ({ id: doc._id.toString(), oab: doc.oab as string }));
   });
+
+// The parties (not lawyers) of the tenant with one of these name keys (no case, accent or extra space, PSV-05).
+export const findPartiesByNameKey = async (
+  tenantId: string,
+  keys: string[],
+): Promise<{ id: string; nameKey: string }[]> =>
+  withDbTiming('party.findPartiesByNameKey', async () => {
+    if (keys.length === 0) return [];
+    const docs = await Party.find(tenantScoped({ Tenant: tenantId, type: 'party' as const, nameKey: { $in: keys } }))
+      .select('nameKey')
+      .lean();
+    return docs.map((doc) => ({ id: doc._id.toString(), nameKey: doc.nameKey }));
+  });

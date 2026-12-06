@@ -1,7 +1,8 @@
 import type { ColumnDef } from '@tanstack/react-table';
 import { Briefcase, User } from 'lucide-react';
-import { TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
+import { TableIdentity, TableStack } from '@/components/data-table.js';
 import { partyIdentification } from '@/components/party-labels.js';
+import { WorkedTogether } from '@/components/worked-together.js';
 import type { TableExportColumn } from '@/lib/helpers/tableExport.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { PartyListItem } from '@/query/party.js';
@@ -15,7 +16,12 @@ export const partyColumns: ColumnDef<PartyListItem, unknown>[] = [
     cell: ({ row }) => (
       <TableIdentity
         icon={row.original.type === 'lawyer' ? Briefcase : User}
-        title={row.original.name}
+        title={
+          <span className="inline-flex items-center gap-2">
+            {row.original.name}
+            <WorkedTogether count={row.original.casesCount} />
+          </span>
+        }
         description={t(row.original.type)}
       />
     ),
@@ -33,17 +39,6 @@ export const partyColumns: ColumnDef<PartyListItem, unknown>[] = [
         {row.original.email ?? row.original.phone ?? '—'}
       </TableStack>
     ),
-  },
-  {
-    // AD-343: the office already has a service with this party or lawyer, on any side (impartiality).
-    id: 'casesCount',
-    header: t('expert_cases'),
-    cell: ({ row }) =>
-      row.original.casesCount ? (
-        <TableStatus variant="success">{`${t('worked_together_before')} (${row.original.casesCount})`}</TableStatus>
-      ) : (
-        <TableStack width="fit">—</TableStack>
-      ),
   },
 ];
 

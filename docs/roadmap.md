@@ -128,6 +128,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-05 — Possível impedimento também pelas partes na página do processo da Prospecção, e a marca de "já trabalhamos juntos" vira ponto com tooltip (AD-344) — `prospeccao-djen`, `partes-servico`
 - [x] 2026-12-05 — "Já trabalhamos juntos (N)" na lista e no detalhe de Partes e advogados, para parte e advogado em qualquer polo (AD-343) — `partes-servico`
 
 - [x] 2026-12-05 — Resumo do dia pula de uma vez quem já recebeu no dia (AD-342) — `central-notificacoes`

@@ -245,8 +245,9 @@ export type ProcessDetail = Omit<AssistanceItem, 'division' | 'stage'> & {
   division?: { id: string; name: string; city: string; state: BrazilianState };
   stage?: AssistanceItem['stage'];
   stages: ProspectProcessDoc['stages'];
-  parties: { name: string; side: Side }[];
-  // `workedWith`: services of the office with a lawyer of the same OAB.
+  // `workedWith`: services of the office with a party of the same name (no case or accent, AD-344) or a lawyer of
+  // the same OAB.
+  parties: { name: string; side: Side; workedWith: number }[];
   lawyers: { name: string; oab: string; state: string; side?: Side; workedWith: number }[];
   experts: { name: string; registration?: string; reserve: boolean }[];
   publications: ProcessPublication[];

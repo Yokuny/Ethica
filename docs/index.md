@@ -104,6 +104,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-344** (2026-12-05, active) — A página do processo da Prospecção marca também as partes (não só os advogados) com quem o escritório já trabalhou: a parte do DJEN, que che
 - **AD-343** (2026-12-05, active) — "Já trabalhamos juntos (N)" vale para parte e advogado: N é o número de serviços do escritório em que o cadastro aparece, em qualquer polo e
 - **AD-342** (2026-12-05, active) — A rodada de hora em hora do resumo do dia lê numa consulta só quem já recebeu o `digest:<dia>` (por canal, e-mail e push, `sentAt` gravado)
 - **AD-341** (2026-12-05, active) — Depois do estorno ou chargeback de uma cobrança (AD-232), a API lê as últimas cobranças do escritório no Asaas (a mesma leitura da tela de p
@@ -113,7 +114,6 @@ _Nenhum._
 - **AD-337** (2026-12-02, active) — "Registrar a entrega" do laudo (`fileDelivery` em `apps/api/src/modules/documents/report.service.ts`) continua chamada direta, não vira even
 - **AD-336** (2026-12-02, active) — O `Map` de clientes S3 por escritório em `apps/api/src/providers/file-storage.ts` guarda no máximo 100 clientes: ler move o escritório para
 - **AD-335** (2026-12-02, active) — No bucket `ethica-files-*` (`infra/aws/file-storage.yml`), versão sobrescrita ou apagada fica 14 dias (`NoncurrentDays: 14`), e o CORS vale
-- **AD-334** (2026-12-02, active) — Anexo do serviço, foto/áudio/assinatura da vistoria, foto do rascunho do laudo e PDF de laudo anexado passam a ir direto do navegador ao buc
 
 ## Outros documentos
 

@@ -2263,6 +2263,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-05
 - **Status**: active
 
+### AD-344
+- **Decision**: A página do processo da Prospecção marca também as partes (não só os advogados) com quem o escritório já trabalhou: a parte do DJEN, que chega sem CPF/CNPJ, casa com a parte cadastrada pela chave do nome (`partyNameKey`: sem caixa, acento nem espaço a mais). A marca de "já trabalhamos juntos", em todo lugar (Partes e advogados e Prospecção), é só um ponto amarelo ao lado do nome com tooltip "Possível impedimento · Já trabalhamos juntos (N)" (`apps/web/src/components/worked-together.tsx`), sem texto na linha e sem a coluna Serviços na lista (a exportação continua com ela).
+- **Reason**: pedido do usuário em 2026-12-05, seguindo a AD-343: a isenção do perito vale para as partes do processo (autor e réu, reclamante e reclamada), e a marca deve ser discreta.
+- **Trade-off**: casar pelo nome pode apontar um homônimo, por isso o texto diz "possível". Cadastro antigo sem `nameKey` não casa até "Juntar repetidos" regravá-lo. Supersede da **AD-343** a coluna Serviços e o selo com texto; o advogado do processo passa de selo verde (relação) a ponto amarelo (impedimento).
+- **Scope**: `apps/api/src/modules/case/party.{service,repository}.ts`, `apps/api/src/modules/prospecting/prospecting.{service,schema}.ts`, `apps/web/src/components/worked-together.tsx`, `apps/web/src/routes/_private/{parties,prospecting/details}/`.
+- **Date**: 2026-12-05
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.
