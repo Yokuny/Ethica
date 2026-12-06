@@ -32,6 +32,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Ir ao ar — você
 
+- [ ] Produção, escritório ETHICA: o rodapé está escrito "OS: [numero da OS]", que sai literal no PDF. Trocar por `[NUMERO_OS]` em Escritório > Cabeçalho e rodapé (ou no de quem assina) para a OS do serviço sair no rodapé — `documentos-pdf`
 - [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
 - [ ] Conferir na tela, depois do deploy, o cadastro com os quatro tipos de serviço, a fase por tipo e o filtro pronto "Serviços finalizados" (AD-310) — `servico-enums`
 - [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
@@ -128,6 +129,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-05 — Marcador `[NUMERO_OS]` no cabeçalho e rodapé dos PDFs e do Word do laudo — `documentos-pdf`
 - [x] 2026-12-05 — Possível impedimento também pelas partes na página do processo da Prospecção, e a marca de "já trabalhamos juntos" vira ponto com tooltip (AD-344) — `prospeccao-djen`, `partes-servico`
 - [x] 2026-12-05 — "Já trabalhamos juntos (N)" na lista e no detalhe de Partes e advogados, para parte e advogado em qualquer polo (AD-343) — `partes-servico`
 
