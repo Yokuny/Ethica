@@ -1,6 +1,6 @@
 # Disjuntor por tribunal no Datajud — Specification
 
-**Origem**: pedido do usuário em 2026-12-06 (`docs/roadmap.md`, "Circuit breaker por tribunal no cliente Datajud do worker"). Evolução de `automacao-datajud`; registro vivo em `docs/features/automacao-datajud/feature.md`. Decisão: AD-355 (proposta).
+**Origem**: pedido do usuário em 2026-12-06 (`docs/roadmap.md`, "Circuit breaker por tribunal no cliente Datajud do worker"). Evolução de `automacao-datajud`; registro vivo em `docs/features/automacao-datajud/feature.md`. Decisão: AD-355. Tabela de premissas confirmada pelo usuário em 2026-12-06 ("Sim, tudo"), depois de escrita.
 
 ## Problem Statement
 

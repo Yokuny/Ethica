@@ -61,6 +61,7 @@ A definir.
 ## Pendências
 
 - [ ] Conferir nos logs, depois do deploy, que nenhum `court_refresh_batch` termina `final: true` antes das 23:00 e quantas chamadas leva um dia com o tribunal fora (AD-355). `worker.court_held` só aparece com tribunal de mais de 50 processos.
+- [ ] Chave do CNJ recusada (401/403) agora encerra o lote como `done`, não `failed`: o sinal é `refused: true` no log e `datajud_requests_total{outcome="auth"}`; nenhum alerta olha isso ainda.
 - [ ] Com `WORKER_CONCURRENCY` maior que 1, a consulta de teste deixa de ser única (até uma por laço); hoje é 1.
 - [ ] Usuário: confirmar o estudo do pagamento (AD-274, `.specs/features/automacao-datajud/context.md`).
 - [ ] Conferir nos logs `datajud.request` as primeiras rodadas com TJ: quantas tentativas cada tribunal leva e se algum nunca responde (TJMS e TJPR só deram 504/429 em 2026-12-06).

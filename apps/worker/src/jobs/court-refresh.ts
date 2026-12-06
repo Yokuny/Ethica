@@ -366,15 +366,17 @@ export const runCourtBatch = async (
         { ...queuedOfCourt(batch.court), runAt: { $lt: until } },
         { $set: { runAt: until } },
       );
-      console.log(
-        JSON.stringify({
-          event: 'worker.court_held',
-          court: batch.court,
-          day: batch.day,
-          until: until.toISOString(),
-          batches: held.modifiedCount,
-        }),
-      );
+      if (held.modifiedCount > 0) {
+        console.log(
+          JSON.stringify({
+            event: 'worker.court_held',
+            court: batch.court,
+            day: batch.day,
+            until: until.toISOString(),
+            batches: held.modifiedCount,
+          }),
+        );
+      }
     } else if (e instanceof DatajudError) {
       console.error(JSON.stringify({ ...context, refused: true, message: e.message }));
       return;
