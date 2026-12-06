@@ -2,6 +2,40 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "cadastro-checkout",
+      "feature": "Cadastro com checkout",
+      "descricao": "Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso",
+      "data": "2026-12-06",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db",
+        "harness"
+      ],
+      "decisoes": [
+        "AD-230",
+        "AD-231",
+        "AD-232",
+        "AD-341",
+        "AD-244",
+        "AD-245",
+        "AD-246",
+        "AD-247",
+        "AD-155",
+        "AD-220",
+        "AD-098"
+      ],
+      "spec": [
+        ".specs/features/cadastro-checkout"
+      ],
+      "planos": [
+        ".specs/features/cadastro-checkout/plans/2026-11-21-pix-boleto-nativo.md"
+      ],
+      "doc": "features/cadastro-checkout/feature.md"
+    },
+    {
       "slug": "anexar-laudo",
       "feature": "Anexar laudo",
       "descricao": "Laudo feito fora do Ethica anexado em PDF no serviço, concluído com a entrega e salvável como modelo",
@@ -87,40 +121,6 @@
       ],
       "planos": [],
       "doc": "features/biblioteca-modelos/feature.md"
-    },
-    {
-      "slug": "cadastro-checkout",
-      "feature": "Cadastro com checkout",
-      "descricao": "Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso",
-      "data": "2026-12-05",
-      "status": "parcial",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db",
-        "harness"
-      ],
-      "decisoes": [
-        "AD-230",
-        "AD-231",
-        "AD-232",
-        "AD-341",
-        "AD-244",
-        "AD-245",
-        "AD-246",
-        "AD-247",
-        "AD-155",
-        "AD-220",
-        "AD-098"
-      ],
-      "spec": [
-        ".specs/features/cadastro-checkout"
-      ],
-      "planos": [
-        ".specs/features/cadastro-checkout/plans/2026-11-21-pix-boleto-nativo.md"
-      ],
-      "doc": "features/cadastro-checkout/feature.md"
     },
     {
       "slug": "campo-vistorias",

@@ -2,7 +2,7 @@
 feature: Cadastro com checkout
 slug: cadastro-checkout
 descricao: Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso
-data: 2026-12-05
+data: 2026-12-06
 status: parcial
 areas: [apps/api, apps/web, packages/contracts, packages/db, harness]
 decisoes: [AD-230, AD-231, AD-232, AD-341, AD-244, AD-245, AD-246, AD-247, AD-155, AD-220, AD-098]
@@ -11,7 +11,7 @@ spec: [.specs/features/cadastro-checkout]
 
 # Cadastro com checkout
 
-**Status**: parcial · **Atualizado**: 2026-11-20 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`, `harness`
+**Status**: parcial · **Atualizado**: 2026-12-06 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`, `harness`
 
 > Documento vivo. Requisitos e desenho em `.specs/features/cadastro-checkout/` (`spec.md`, `design.md`).
 > Correlação com o git: `git log --oneline -i --grep='cadastro-checkout'`.
@@ -39,7 +39,7 @@ O cadastro aberto e gratuito (AD-155) passa a acontecer junto do pagamento (AD-2
 ## Como testar
 
 - Automático: `pnpm vitest run apps/api/src/modules/identity/billing apps/api/src/providers/asaas-client apps/web/src/routes/_public`.
-- Manual (sandbox): `ASAAS_API_URL=https://api-sandbox.asaas.com/v3` e `ASAAS_API_KEY` do sandbox (`$aact_hmlg_…`) no `.env`, com a API reiniciada; sem a URL, a chave de sandbox vai à produção e o Asaas responde 401 `invalid_environment` (vira `billing_unavailable`). Uma `ASAAS_API_KEY` exportada no shell (a do MCP do Asaas) vence a do `.env`. Sem túnel: o acesso abre pela conferência da tela de planos (até 30 s depois do pagamento). Crie uma conta em `/auth` (CPF ou CNPJ válido), pague com cartão de teste ou boleto/PIX e confira que a tela entra no sistema sozinha. O QR Code do PIX exige a conta do sandbox aprovada e uma chave Pix cadastrada (sem ela, `pix_unavailable`).
+- Manual (sandbox): `ASAAS_API_URL=https://api-sandbox.asaas.com/v3` e `ASAAS_API_KEY` do sandbox (`$aact_hmlg_…`) no `.env`, com a API reiniciada; sem a URL, a chave de sandbox vai à produção e o Asaas responde 401 `invalid_environment` (vira `billing_unavailable`). Uma `ASAAS_API_KEY` exportada no shell (a do MCP do Asaas) vence a do `.env`. Sem túnel: o acesso abre pela conferência da tela de planos (até 30 s depois do pagamento). Crie uma conta em `/auth` (CPF ou CNPJ válido), pague com cartão de teste ou boleto/PIX e confira que a tela entra no sistema sozinha. O QR Code do PIX exige a conta do sandbox aprovada e uma chave Pix cadastrada (sem ela, `pix_unavailable`); a conta do sandbox se aprova por `POST /v3/sandbox/myAccount/approve`, sem enviar documento.
 
 ## Produção
 
@@ -48,11 +48,12 @@ Configurada em 2026-11-21: variáveis do Asaas na Railway (`.env.example`, retor
 ## Pendências
 
 - [ ] Conferir o webhook real chegando em produção e liberando o acesso (`.specs/features/cadastro-checkout/validation.md`).
-- [ ] Conferir o QR Code do PIX numa cobrança real (sandbox aprovado com chave Pix); se o Asaas recusar o QR Code na cobrança à escolha do cliente (`UNDEFINED`), criar a cobrança do PIX como `PIX`.
+- [x] QR Code do PIX conferido no sandbox numa cobrança `UNDEFINED` (2026-12-06); falta pagar pela tela do Ethica e ver o acesso abrir.
 - [ ] Trocar de plano, cancelar a assinatura e ver faturas pelo Ethica (fora desta entrega).
 
 ## Histórico
 
+- 2026-12-06 — Sandbox do Asaas aprovado pela API e com chave Pix; o QR Code sai na cobrança `UNDEFINED`, então a cobrança do PIX não precisa virar `PIX`.
 - 2026-12-05 — Estorno de um pagamento não fecha mais o acesso que outro pagamento ainda paga: a API relê as cobranças pagas no Asaas e reaplica (AD-341).
 - 2026-11-18 — Spec criada (`.specs/features/cadastro-checkout/spec.md`), AD-230 proposta.
 - 2026-11-18 — Implementado (AD-230 ativa). Divergências da spec: o plano é escolhido na tela de planos (`/suspended`), depois da passkey, e não no formulário do escritório; o pagamento usa a fatura do Asaas, não o checkout (`/v3/checkouts` não aceita boleto nem o cliente já cadastrado). A cobrança fica no módulo `identity`, dono do `Tenant`.
