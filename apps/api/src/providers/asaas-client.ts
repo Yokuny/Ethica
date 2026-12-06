@@ -21,12 +21,14 @@ export type AsaasClient = {
     successUrl?: string;
   }) => Promise<AsaasCharge>;
   // Card subscription: the first invoice takes the card, Asaas charges the next ones on it. Returns
-  // the id alone, so the caller saves it before asking for the invoice.
+  // the id alone, so the caller saves it before asking for the invoice. Every charge of the subscription carries
+  // its `externalReference`.
   createSubscription: (data: {
     customer: string;
     valueCents: number;
     cycle: 'MONTHLY' | 'YEARLY';
     nextDueDate: string;
+    externalReference: string;
     successUrl?: string;
   }) => Promise<string>;
   // The first charge of the subscription, with the invoice the card is taken on.
@@ -103,6 +105,7 @@ export const createAsaasClient = (options: {
           value: value(data.valueCents),
           cycle: data.cycle,
           nextDueDate: data.nextDueDate,
+          externalReference: data.externalReference,
           description: 'Assinatura do Ethica',
           ...(data.successUrl ? { callback: { successUrl: data.successUrl } } : {}),
         })

@@ -35,6 +35,7 @@ describe('createAsaasClient', () => {
       valueCents: 61200,
       cycle: 'YEARLY',
       nextDueDate: '2026-11-18',
+      externalReference: 'yearly',
       successUrl: 'https://app',
     });
 
@@ -43,6 +44,7 @@ describe('createAsaasClient', () => {
       billingType: 'CREDIT_CARD',
       value: 612,
       cycle: 'YEARLY',
+      externalReference: 'yearly',
     });
     expect(await client.firstPayment('sub_1')).toEqual({ id: 'pay_2', invoiceUrl: 'https://asaas/i/2' });
     expect(fetchImpl.mock.calls[1]?.[0]).toBe('https://asaas/v3/subscriptions/sub_1/payments');

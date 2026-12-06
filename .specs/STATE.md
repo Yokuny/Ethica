@@ -2319,6 +2319,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-05
 - **Status**: active
 
+### AD-351
+- **Decision**: A assinatura do escritório nasce no Asaas com o plano na `externalReference`, que toda cobrança dela herda. O pagamento, o estorno e o chargeback de uma cobrança de assinatura valem pelo plano que a própria cobrança traz, seja a assinatura a atual ou uma já trocada. Cobrança sem o plano (assinatura criada antes desta decisão) só vale enquanto a assinatura dela for a atual, pelo `subscriptionPlan` gravado, como antes.
+- **Reason**: escolha do usuário em 2026-12-06, depois da bateria no sandbox: com o Ethica lembrando só da assinatura atual, o completo pago e trocado antes da confirmação não liberava nada, e o anual estornado depois de um upgrade deixava um ano de acesso e Automação. A alternativa de bloquear a troca com pagamento pendente resolvia só o primeiro caso.
+- **Trade-off**: supersede a regra "cobrança de assinatura trocada é ignorada" (CHK-08 da `cadastro-checkout`) sem guardar a lista de assinaturas no banco: o plano vem do Asaas. Assinaturas que já existiam sem a referência seguem com a regra antiga até serem trocadas ou receberem a referência no Asaas.
+- **Scope**: `apps/api/src/providers/asaas-client.ts`, `apps/api/src/modules/identity/billing.service.ts`.
+- **Date**: 2026-12-06
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

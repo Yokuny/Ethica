@@ -15,6 +15,7 @@
         "harness"
       ],
       "decisoes": [
+        "AD-351",
         "AD-230",
         "AD-231",
         "AD-232",
@@ -3158,6 +3159,12 @@
       "id": "AD-350",
       "decisao": "Na busca das listas do `apps/web`, filtro de valor fechado (enum, sozinho ou em lista) que chega fora do formato pela URL vira \"sem filtro\"",
       "data": "2026-12-05",
+      "status": "active"
+    },
+    {
+      "id": "AD-351",
+      "decisao": "A assinatura do escritório nasce no Asaas com o plano na `externalReference`, que toda cobrança dela herda. O pagamento, o estorno e o charg",
+      "data": "2026-12-06",
       "status": "active"
     }
   ]

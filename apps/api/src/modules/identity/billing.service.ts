@@ -135,6 +135,7 @@ const charge = async (
       valueCents,
       cycle: YEARLY_PLANS.includes(plan) ? 'YEARLY' : 'MONTHLY',
       nextDueDate: today,
+      externalReference: plan,
       successUrl,
     });
     // Saved before the invoice is fetched: a failure there still leaves the live subscription known.
@@ -248,8 +249,15 @@ const periodOf = (
 ): { plan: BillingPlan; from?: string | null } | string => {
   const paidOn = payment.confirmedDate ?? payment.paymentDate;
   if (payment.subscription) {
-    if (payment.subscription !== billing.subscriptionId || !billing.subscriptionPlan) return 'replaced_subscription';
-    return { plan: billing.subscriptionPlan, from: payment.dueDate };
+    // AD-351: the charge carries the plan of its subscription, so one already replaced still grants and takes back
+    // what it paid. A subscription from before that is known only while it is the live one.
+    const plan = (SUBSCRIPTION_PLANS as readonly string[]).includes(payment.externalReference ?? '')
+      ? (payment.externalReference as SubscriptionPlan)
+      : payment.subscription === billing.subscriptionId
+        ? billing.subscriptionPlan
+        : undefined;
+    if (!plan) return 'unknown_subscription';
+    return { plan, from: payment.dueDate };
   }
   if (payment.id === billing.trialPaymentId) return { plan: 'trial', from: paidOn };
   if (payment.externalReference === 'single_month') return { plan: 'single_month', from: paidOn };

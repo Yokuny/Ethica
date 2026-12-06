@@ -104,6 +104,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-351** (2026-12-06, active) — A assinatura do escritório nasce no Asaas com o plano na `externalReference`, que toda cobrança dela herda. O pagamento, o estorno e o charg
 - **AD-350** (2026-12-05, active) — Na busca das listas do `apps/web`, filtro de valor fechado (enum, sozinho ou em lista) que chega fora do formato pela URL vira "sem filtro"
 - **AD-349** (2026-12-05, active) — A exportação de dados (DOC-04, AD-122) leva também o `historico-auditoria.csv`, o diário de bordo inteiro do escritório (AD-134), do mais no
 - **AD-348** (2026-12-05, active) — Toda exclusão que entra no diário de bordo (AD-134) responde com o nome do que apagou, numa das chaves que o middleware já lê (`processNumbe
@@ -113,7 +114,6 @@ _Nenhum._
 - **AD-344** (2026-12-05, active) — A página do processo da Prospecção marca também as partes (não só os advogados) com quem o escritório já trabalhou: a parte do DJEN, que che
 - **AD-343** (2026-12-05, active) — "Já trabalhamos juntos (N)" vale para parte e advogado: N é o número de serviços do escritório em que o cadastro aparece, em qualquer polo e
 - **AD-342** (2026-12-05, active) — A rodada de hora em hora do resumo do dia lê numa consulta só quem já recebeu o `digest:<dia>` (por canal, e-mail e push, `sentAt` gravado)
-- **AD-341** (2026-12-05, active) — Depois do estorno ou chargeback de uma cobrança (AD-232), a API lê as últimas cobranças do escritório no Asaas (a mesma leitura da tela de p
 
 ## Outros documentos
 

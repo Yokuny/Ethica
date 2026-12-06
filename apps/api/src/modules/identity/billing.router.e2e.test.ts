@@ -200,11 +200,12 @@ describe('billing routes (AD-230)', () => {
     const yearly = await pay('yearly');
     expect(yearly.body.data).toEqual({ paymentId: 'sub_2_pay', url: 'https://asaas/i/sub_2' });
     expect(asaas.deleteSubscription).toHaveBeenCalledWith('sub_1');
+    expect(asaas.createSubscription).toHaveBeenLastCalledWith(expect.objectContaining({ externalReference: 'yearly' }));
 
-    // A charge of the replaced subscription grants nothing, and is logged.
+    // A replaced subscription from before AD-351 (no plan in the charge) grants nothing, and is logged.
     await webhook(app, { id: 'pay_9', subscription: 'sub_1', dueDate: '2026-11-18' });
     expect((await Tenant.findById(tenant._id).lean())?.billing?.paidAt).toBeUndefined();
-    expect(String(logged.mock.calls.at(-1)?.[0])).toContain('replaced_subscription');
+    expect(String(logged.mock.calls.at(-1)?.[0])).toContain('unknown_subscription');
 
     await webhook(app, { id: 'pay_10', subscription: 'sub_2', dueDate: '2026-11-18' });
     // CONFIRMED then RECEIVED of the same charge: same date (idempotent).
@@ -214,6 +215,41 @@ describe('billing routes (AD-230)', () => {
 
     const open = await request(app).get('/closed-check').set('Cookie', cookie).set('User-Agent', DEVICE);
     expect(open.status).toBe(200);
+  });
+
+  it('AD-351: a replaced subscription still grants and takes back what its charge paid', async () => {
+    const { tenant, cookie } = await seed();
+    const app = buildTestApp(fakeAsaas());
+    const pay = (plan: string) =>
+      request(app).post('/billing/pay').set('Cookie', cookie).set('User-Agent', DEVICE).send({ plan });
+    const saved = async () => Tenant.findById(tenant._id).lean();
+
+    // Paid the complete plan, chose another before the confirmation: the R$ 120 still give the Prospecção.
+    await pay('complete_monthly');
+    await pay('monthly');
+    const complete = {
+      id: 'pay_c',
+      subscription: 'sub_1',
+      externalReference: 'complete_monthly',
+      dueDate: '2026-11-18',
+    };
+    await webhook(app, complete);
+    expect((await saved())?.prospectingUntil).toEqual(dayStart('2026-12-23'));
+
+    // Paid the yearly, upgraded, then the yearly was refunded: its year goes away.
+    await pay('automation_yearly');
+    const yearly = {
+      id: 'pay_y',
+      subscription: 'sub_3',
+      externalReference: 'automation_yearly',
+      dueDate: '2026-11-18',
+    };
+    await webhook(app, yearly);
+    await pay('complete_yearly');
+    expect((await saved())?.automationUntil).toEqual(dayStart('2027-11-23'));
+    await webhook(app, yearly, 'PAYMENT_REFUNDED');
+    expect((await saved())?.accessUntil).toEqual(dayStart('2026-11-18'));
+    expect((await saved())?.automationUntil).toEqual(dayStart('2026-11-18'));
   });
 
   it('premium (AD-275): troca o plano base, estende o acesso e o módulo; a sessão mostra o módulo; estorno tira os dois', async () => {
