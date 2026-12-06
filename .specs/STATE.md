@@ -2359,6 +2359,22 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-06
 - **Status**: proposed
 
+### AD-356
+- **Decision**: Os relatos do **Feedback** (AD-354) chegam ao endereço da variável `ADMIN_EMAIL`, a caixa de administração do Ethica, e não à caixa do Contato (`CONTACT_EMAIL`). O nome é genérico de propósito: outras mensagens internas ao Ethica podem usar a mesma caixa. O e-mail sai com "responder para" no endereço de quem relatou. Sem a variável, o envio responde `contact_not_configured` (503).
+- **Reason**: resposta do usuário em 2026-12-06 às perguntas de antes do design: o relato vai a um endereço de administração, e a variável segue o padrão de `CONTACT_EMAIL` sem levar o nome da feature.
+- **Trade-off**: mais uma variável para configurar na Railway; até lá o relato fica indisponível em produção. A spec `feedback-usuario` (congelada) ainda cita a caixa do Contato como padrão.
+- **Scope**: `apps/api/src/config/env.config.ts`, `apps/api/src/app.ts`, `apps/api/src/modules/feedback/`, `.env.example`.
+- **Date**: 2026-12-06
+- **Status**: active
+
+### AD-357
+- **Decision**: O menu "…" da página é do **cabeçalho**: o `CardHeader` de `apps/web/src/components/page-card.tsx` monta o `PageMenu` em toda rota sob `/_private` e recebe os itens próprios da página pela prop `menu`; nenhuma página importa `PageMenu`. O `PageMenu` acrescenta sempre "Reportar um problema" e "Sugerir melhoria". Todo aviso do front sai pelo `toast` de `apps/web/src/lib/helpers/toast.helper.ts` (ninguém importa `toast` do `sonner`): é ele que põe "Enviar erro" quando o cliente HTTP (`client.api.ts`) classificou a falha como do sistema (5xx `internal_error` ou servidor sem resposta). As imagens do relato vão em base64 dentro do JSON de `POST /feedback`, com leitor de 22 MB só nesse caminho.
+- **Reason**: "toda página, todo papel" (AD-354) precisa valer por construção: com o menu em cada página ele podia ficar atrás de uma condição (era só para admin em `parties`). O aviso de erro nasce em dezenas de telas com o texto já traduzido; um ponto único decide o botão sem tocar a lógica de cada tela. Base64 é o formato que o Resend pede e dispensa leitor de multipart.
+- **Trade-off**: página logada sem `CardHeader` fica sem menu (o teste estrutural trava); o botão "Enviar erro" depende de o texto do aviso ser o que o cliente HTTP devolveu segundos antes; o corpo de `/feedback` é lido antes da autenticação, como em `/expert-reports`, com teto maior.
+- **Scope**: `apps/web/src/components/{page-card,page-menu,feedback-dialog,error-screen}.tsx`, `apps/web/src/lib/{api/client.api.ts,helpers/toast.helper.ts}`, `apps/api/src/app.ts`, `.specs/features/feedback-usuario/design.md`.
+- **Date**: 2026-12-06
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.
