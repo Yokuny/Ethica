@@ -71,7 +71,7 @@ pnpm vitest run apps/api/src/modules/documentos apps/api/src/modules/identity pa
 
 ## Histórico
 
-- 2026-12-05 — Marcador `[NUMERO_OS]` no cabeçalho e no rodapé do Escritório e de quem assina: vira a OS do serviço na ficha, no checklist e no laudo (PDF e Word); fica vazio nos documentos de vários serviços e no termo de vistoria. A lista de marcadores da tela sai de `DOCUMENT_MARKERS` (`packages/contracts/src/schemas/document.schema.ts`). Conferido na ficha local.
+- 2026-12-05 — Marcador `[NUMERO_OS]` no cabeçalho e no rodapé do Escritório e de quem assina: vira a OS do serviço na ficha, no checklist e no laudo (PDF e Word); fica vazio nos documentos de vários serviços e no termo de vistoria. A lista de marcadores da tela sai de `DOCUMENT_MARKERS` (`packages/contracts/src/schemas/document.schema.ts`). Conferido na ficha local e, depois do deploy, em produção: o rodapé do escritório ETHICA passou a usar `[NUMERO_OS]` (com o OK do usuário) e a ficha sai com "OS: 024-2026-ETH".
 - 2026-12-05 — PDFs falam de serviço (AD-308): "Perícias paradas" vira "Serviços parados" (arquivo `servicos-parados.pdf`, "Nenhum serviço parado.") e "Ficha da perícia" vira "Ficha do serviço", como na tela.
 - 2026-12-05 — Número do processo não quebra mais nas colunas do cronograma de prazos e dos serviços parados (classe `nowrap` em `document.layout.ts`). Conferido na prévia local dos dois relatórios.
 - 2026-11-15 — Relatórios vira uma página só em etapas, no desenho do Escritório: cronograma de prazos, serviços parados e relatório financeiro (só para quem vê o Financeiro), cada um com prévia e PDF; saem os cartões e as páginas `/reports/*`, e o link de serviços parados no Início leva a `/reports` (AD-227, supersede AD-216).
