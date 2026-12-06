@@ -1,4 +1,4 @@
-import { nextDueByCases } from '@ethica/db';
+import { nextDueByCases, receivedOnCaseFee } from '@ethica/db';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { domainEventBus } from '../../events/event-bus.js';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
@@ -22,7 +22,11 @@ vi.mock('./service-order.repository.js', () => ({
   isRetired: vi.fn().mockResolvedValue(false),
   retire: vi.fn(),
 }));
-vi.mock('@ethica/db', async (original) => ({ ...(await original<object>()), nextDueByCases: vi.fn() }));
+vi.mock('@ethica/db', async (original) => ({
+  ...(await original<object>()),
+  nextDueByCases: vi.fn(),
+  receivedOnCaseFee: vi.fn(async () => 0),
+}));
 
 const legalCase: CaseRecord = {
   id: 'p1',
@@ -210,6 +214,19 @@ describe('case.service', () => {
       amountCents: 250_000,
       category: 'fixed_fees',
     });
+  });
+
+  it('honorário abaixo do já recebido é recusado antes de gravar e de emitir (AD-345)', async () => {
+    const emit = vi.spyOn(domainEventBus, 'emit');
+    vi.mocked(caseRepository.findById).mockResolvedValue({ ...legalCase, fixedFeesCents: 500_000 });
+    vi.mocked(receivedOnCaseFee).mockResolvedValueOnce(400_000);
+
+    await expect(updateCase('t1', 'p1', { fixedFeesCents: 300_000 })).rejects.toMatchObject({
+      message: 'amount_below_received',
+      status: 422,
+    });
+    expect(caseRepository.updateCase).not.toHaveBeenCalled();
+    expect(emit).not.toHaveBeenCalled();
   });
 
   it('updatePericia de id inexistente (ou de outro tenant) é 404', async () => {

@@ -2,6 +2,7 @@ export { connect, disconnect, isConnected } from './connection.js';
 export type { EncryptedSecret } from './crypto.helper.js';
 export { decrypt, encrypt, maskSecret, sha256 } from './crypto.helper.js';
 export { dailyTrend } from './dailyTrend.js';
+export { receivedOnCaseFee } from './financeReads.js';
 export { groupStats } from './groupStats.js';
 export type { AccessKeyDocument } from './models/access-key.model.js';
 export { AccessKey } from './models/access-key.model.js';

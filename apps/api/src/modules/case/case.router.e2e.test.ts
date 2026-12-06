@@ -173,6 +173,30 @@ describe('perícias — matriz, fase, contratante e paradas (GES-02/03/05/06)', 
     expect(expert.status).toBe(422);
   });
 
+  it('honorário abaixo do já recebido é recusado antes de gravar o serviço (AD-345)', async () => {
+    const tenant = await seedTenant();
+    const { as } = await seedSession(tenant._id, ['admin']);
+    const { body } = await as(request(app).post('/expert-cases')).send({
+      ...CASE,
+      fixedFeesCents: 500_000,
+      payment: { amountCents: 400_000, date: '2026-11-01' },
+    });
+    await expect
+      .poll(async () => (await as(request(app).get('/finance/entries'))).body.data?.items?.[0]?.receivedCents)
+      .toBe(400_000);
+
+    const res = await as(request(app).patch(`/expert-cases/${body.data.id}`)).send({ fixedFeesCents: 300_000 });
+    expect(res.status).toBe(422);
+    expect(res.body.message).toBe('amount_below_received');
+    expect((await Case.findById(body.data.id).lean())?.fixedFeesCents).toBe(500_000);
+
+    const ok = await as(request(app).patch(`/expert-cases/${body.data.id}`)).send({ fixedFeesCents: 400_000 });
+    expect(ok.status).toBe(200);
+    await expect
+      .poll(async () => (await as(request(app).get('/finance/entries'))).body.data?.items?.[0]?.amountCents)
+      .toBe(400_000);
+  });
+
   it('paradas do início: total e as mais antigas, sem as suspensas (GES-05)', async () => {
     const tenant = await seedTenant();
     const { as } = await seedSession(tenant._id, ['operator']);

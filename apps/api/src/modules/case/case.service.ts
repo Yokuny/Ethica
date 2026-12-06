@@ -21,6 +21,7 @@ import {
   dateInDisplayTz,
   listTrackedCases,
   nextDueByCases,
+  receivedOnCaseFee,
   shiftMonth,
   TextSearchUnavailableError,
 } from '@ethica/db';
@@ -207,6 +208,15 @@ export const updateCase = async (tenantId: string, id: string, data: UpdateCase)
     contractor: contracted ? next(rest.contractor, before.contractor) : undefined,
   };
   if (!validServiceType(final)) throw new CustomError('invalid_service_type', 422);
+  // The fee never goes below what was already received (AD-345): checked here, before saving and before
+  // `case:fixed_fees`, so the service and finance never disagree.
+  if (
+    rest.fixedFeesCents &&
+    rest.fixedFeesCents !== before.fixedFeesCents &&
+    rest.fixedFeesCents < (await receivedOnCaseFee(tenantId, id))
+  ) {
+    throw new CustomError('amount_below_received', 422);
+  }
   if (
     rest.serviceOrder &&
     rest.serviceOrder !== before.serviceOrder &&

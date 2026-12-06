@@ -2271,6 +2271,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-05
 - **Status**: active
 
+### AD-345
+- **Decision**: A edição do serviço confere o honorário novo contra o que já foi recebido **antes** de gravar e de emitir `case:fixed_fees`: abaixo do recebido, `CustomError('amount_below_received', 422)` e nada muda. O `case` lê o recebido pela função de leitura `receivedOnCaseFee` em `packages/db/src/financeReads.ts` (mesmo critério de `findFixedFee` e da soma das parcelas do Financeiro), no padrão da AD-265. A recusa do Financeiro em `postFixedFees` continua como segunda barreira.
+- **Reason**: pedido do usuário em 2026-12-05: a regra de negócio valida e devolve o erro antes de operar; só com tudo certo o serviço grava e emite o evento. Antes, o serviço gravava o valor novo, o assinante do Financeiro recusava e o erro ficava só no log (o evento é fire-and-forget, AD-039), com serviço e lançamento divergentes e a tela dizendo "salvo". Chamar o service de `finance` fecharia um ciclo (`finance` → `case`).
+- **Trade-off**: mais uma leitura entre módulos fora do service dono (exceção controlada da AD-265); a regra "só leitura" fica no código e na revisão.
+- **Scope**: `packages/db/src/{financeReads,index}.ts`, `apps/api/src/modules/case/{case.service,case.router.e2e.test}.ts`.
+- **Date**: 2026-12-05
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

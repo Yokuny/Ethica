@@ -118,7 +118,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Sumário do PDF do laudo com número de página — `laudos`
 - [ ] Cidade do escritório para "Itajaí/SC, …" no laudo — `biblioteca-modelos`, `novo-laudo`
 - [ ] Imagens do Word importado como modelo — `biblioteca-modelos`
-- [ ] Honorário fixado reduzido abaixo do recebido avisar na tela (hoje só no log). Pede AD: o serviço grava o valor e só depois emite `case:fixed_fees`, e conferir antes exigiria `case` → `finance`, que fecha um ciclo (`finance` já depende de `case`) — `prazos-recebimentos`
 - [ ] Relatório financeiro separar as categorias novas (hoje em "Outras despesas"); excluir e renomear tipo de serviço e categoria — `servicos`
 - [ ] Confirmar a busca de endereço no formato novo quando o OpenStreetMap voltar a aceitar (AD-214) — `custo-deslocamento`
 - [ ] Investigar o estouro de tempo esporádico dos testes de tela — `fundacao-ethica`
@@ -127,6 +126,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-05 — Honorário fixado abaixo do já recebido recusado na edição do serviço, antes de gravar (AD-345) — `prazos-recebimentos`
 - [x] 2026-12-05 — Rejeitar uma sugestão pede o motivo, opcional, guardado pela API; conferido na tela local (Notificações), motivo gravado no banco — `automacao-datajud`
 - [x] 2026-12-05 — Opções das quatro pendências que pedem decisão (honorário abaixo do recebido, filtro de categoria, cidade no laudo, nomes na auditoria) desenhadas em `.specs/plans/2026-12-05-pendencias-para-decidir.html`, aguardando a escolha do usuário
 - [x] 2026-12-05 — Produção, escritório ETHICA: rodapé trocado de "OS: [numero da OS]" para `[NUMERO_OS]` (com o OK do usuário); a ficha do serviço sai com "OS: 024-2026-ETH" — `documentos-pdf`
