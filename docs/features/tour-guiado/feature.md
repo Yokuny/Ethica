@@ -64,6 +64,7 @@ preferência `onboardingDismissed` que a API já guardava por pessoa (AD-233).
 
 ## Histórico
 
+- 2026-12-06 — Prospecção entra no tour, depois de Laudos, na ordem do menu (`apps/web/src/routes/_private/@consts/tour-steps.ts`); quem não vê a Prospecção no menu não vê a parada. Escolha do usuário depois da conferência na tela, que achou a seção fora do tour.
 - 2026-11-18 — Spec criada (`.specs/features/tour-guiado/spec.md`) e implementada (AD-233). Divergência da spec: as
   paradas das seções usam o título e o texto que o menu já tem (`HOME_SECTIONS`), em vez de textos próprios; por
   isso Campo aparece como "Logística" e Serviços sem a dica do PDF. O destaque é só o contorno do item, sem

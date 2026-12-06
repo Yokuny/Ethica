@@ -11,6 +11,7 @@ export const TOUR_SECTIONS: HomeSection['to'][] = [
   '/agenda',
   '/field',
   '/expert-reports',
+  '/prospecting',
   '/finance',
   '/automation',
 ];

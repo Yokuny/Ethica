@@ -115,11 +115,10 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Conferir nos temas Escuro e Azul a Conta e o celular (lista, serviço, agenda, dashboard e Escritório conferidos em 2026-12-06) — `temas`
 - [ ] Conferir a Logística no navegador e no celular (hub, Mapa com a faixa de dias, Planejamento de rota, Serviços agendados, intervalo de datas, assinaturas e termo em PDF) e confirmar observações internas fora do PDF — `logistica-paginas`
 - [ ] Conferir no navegador a aba "Para perito" com resultado de verdade ("vi", "Cadastrar serviço" e a linha abrindo a página do processo) e o "Fechar" da página do processo até o serviço salvo — `prospeccao-djen`
-- [ ] Conferir o tour guiado com o menu recolhido, no celular e como operador, e revisar os textos (menu aberto conferido em 2026-12-06: 10 paradas, sem Prospecção) — `tour-guiado`
+- [ ] Conferir o tour guiado com o menu recolhido, no celular e como operador, e revisar os textos (menu aberto conferido em 2026-12-06) — `tour-guiado`
 
 ### Código que ficou para trás — agente
 
-- [ ] Decidir com o usuário se o tour guiado ganha uma parada para Prospecção (hoje são 10 paradas e a Prospecção, que está no menu, fica de fora) — `tour-guiado`
 - [ ] No Histórico de auditoria, a linha "Criou" de um registro já excluído continua link e abre "não encontrado" — `gestao-escritorio`
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker`, o cadastro de serviço e os da Prospecção); sozinhos passam — `gestao-membros`
 - [ ] Conferir a tela de planos no celular (a emulação de celular do navegador do agente troca o aparelho e derruba a sessão local; precisa de um aparelho de verdade) — `prospeccao-djen`
@@ -143,6 +142,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Tour guiado com uma parada para Prospecção, depois de Laudos (escolha do usuário), conferida no navegador local — `tour-guiado`
 - [x] 2026-12-06 — Cidade "Itajaí/SC" preenchida em Escritório no escritório ETHICA de produção, pela tela (fica no histórico de auditoria) — `biblioteca-modelos`
 - [x] 2026-12-06 — Conferência na tela local (desktop, temas Claro, Escuro e Azul): Dashboard (faixa de cinco números, roscas, meta, mês no Mix), Início, Serviços (contratante da perícia cortado, filtros prontos, Visão completa, Importar planilha, linha da meta, detalhe com "Não preenchido"), Notificações (números nas abas, tooltip do Serviço, ações em ícone), Laudos (números nas abas), Logística (hub, "Editar" da rota abrindo o compromisso), Agenda (cores dos tipos novos, Recebimentos no diálogo), "Registrar recebimento" no serviço e no lançamento, Histórico de auditoria (filtros prontos), menu recolhido com ⌘B, meta em Escritório, painel da Automação (rosca filtrando a lista), Varas e "Visualizar PDF" na porta 18080 — `dashboard`, `filtros-lista`, `servicos`, `notificacoes-processo-unico`, `logistica-paginas`, `agenda-eventos`, `prazos-recebimentos`, `fundacao-ethica`, `meta-receita`, `painel-automacao`, `contatos-varas`, `documentos-pdf`, `temas`
 - [x] 2026-12-06 — Achados da conferência e corrigidos: coluna curta das listas (OS, data, valor) quebrava em duas linhas porque o `text-pretty` do título desfazia o `whitespace-nowrap`; eixo de valores do Fluxo de caixa e da Meta cortava o "R" de "R$ 13,5 mil" (eixo de 64 para 84 px) — `filtros-lista`, `dashboard`

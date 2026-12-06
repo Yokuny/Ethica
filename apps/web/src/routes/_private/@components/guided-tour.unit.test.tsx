@@ -53,7 +53,7 @@ describe('GuidedTour', () => {
 
   it('admin vê as seções, o escritório e a conta', () => {
     renderTour(['admin']);
-    expect(screen.getByText('1 de 10')).toBeInTheDocument();
+    expect(screen.getByText('1 de 11')).toBeInTheDocument();
     expect(walkTitles()).toEqual([
       'Boas-vindas ao Ethica',
       'Serviços',
@@ -61,6 +61,7 @@ describe('GuidedTour', () => {
       'Agenda',
       'Logística',
       'Laudos',
+      'Prospecção',
       'Financeiro',
       'Automação processual',
       'Seu escritório',
