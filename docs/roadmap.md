@@ -66,6 +66,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Conferir na tela (login local pede passkey): contratante cortado em uma linha em Serviços, "Visão completa" nos Filtros prontos, coluna Serviço com tooltip e ações em ícones em Notificações — `filtros-lista`, `notificacoes-processo-unico`
 - [ ] Rota de 16 a 22 dez: conferir se a vistoria de Viamão (-30.0700…, -51.0352…) já aparece no mapa; se ainda aparecer "Endereço não localizado", reescrever o local à mão (copiar pode trazer caractere invisível) — `logistica-paginas`
 - [ ] Conferir na tela os "Filtros prontos" do menu "…" de Serviços e do Histórico de auditoria (não renderizado nesta entrega: o login local pede passkey) — `filtros-lista`
+- [ ] Conferir na tela o diálogo do motivo ao rejeitar uma sugestão (Notificações e seção No tribunal do serviço) — `automacao-datajud`
 - [ ] Conferir na tela o botão "Registrar recebimento" no Financeiro do serviço e no diálogo do lançamento (não renderizado nesta entrega: o código de acesso sai no log da API) — `prazos-recebimentos`
 - [ ] Desfazer o lançamento avulso de "Honorários prévios" de R$ 1.110,00 do 5019106-45.2025.8.24.0064: anular o lançamento e registrar o valor como recebimento do honorário fixado — `prazos-recebimentos`
 - [ ] Perguntar à perita se os honorários prévios devem abater sozinhos o honorário fixado (hoje são lançamento à parte; só o recebimento registrado no honorário abate o saldo) — `prazos-recebimentos`
@@ -112,22 +113,22 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Criar a receita junto com o recebimento quando o serviço não tem honorário em aberto (hoje a tela manda lançar no Financeiro) — `automacao-datajud`
 - [ ] Circuit breaker por tribunal no cliente Datajud do worker — `automacao-datajud`
 - [ ] Resposta truncada do Datajud (`truncated`) refazer a busca em vez de virar "não encontrado", e juntar o mesmo número de escritórios diferentes no mesmo lote — `automacao-datajud`
-- [ ] Pedir o motivo ao rejeitar uma sugestão (a API já guarda) — `automacao-datajud`
 - [ ] Movimentação automática ao protocolar o laudo ou receber parcela (AD-121) — `documentos-pdf`
 - [ ] Rótulo legível no histórico de auditoria (permissões e exclusões) e histórico na exportação ZIP — `gestao-escritorio`
 - [ ] Excluir e mesclar partes duplicadas — `importacao-processos`
 - [ ] Sumário do PDF do laudo com número de página — `laudos`
 - [ ] Cidade do escritório para "Itajaí/SC, …" no laudo — `biblioteca-modelos`, `novo-laudo`
 - [ ] Imagens do Word importado como modelo — `biblioteca-modelos`
-- [ ] Honorário fixado reduzido abaixo do recebido avisar na tela (hoje só no log) — `prazos-recebimentos`
+- [ ] Honorário fixado reduzido abaixo do recebido avisar na tela (hoje só no log). Pede AD: o serviço grava o valor e só depois emite `case:fixed_fees`, e conferir antes exigiria `case` → `finance`, que fecha um ciclo (`finance` já depende de `case`) — `prazos-recebimentos`
 - [ ] Relatório financeiro separar as categorias novas (hoje em "Outras despesas"); excluir e renomear tipo de serviço e categoria — `servicos`
 - [ ] Confirmar a busca de endereço no formato novo quando o OpenStreetMap voltar a aceitar (AD-214) — `custo-deslocamento`
 - [ ] Investigar o estouro de tempo esporádico dos testes de tela — `fundacao-ethica`
-- [ ] Filtro de categoria na lista de lançamentos, para as categorias do Dashboard abrirem os lançamentos (AD-253) — `dashboard`
+- [ ] Filtro de categoria na lista de lançamentos, para as categorias do Dashboard abrirem os lançamentos (AD-253). A API já aceita `category`; falta decidir com o usuário, porque na rosca a linha com link perde o tooltip de ajuda das categorias de receita — `dashboard`
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
 
+- [x] 2026-12-05 — Rejeitar uma sugestão pede o motivo, opcional, guardado pela API — `automacao-datajud`
 - [x] 2026-12-05 — Produção, escritório ETHICA: rodapé trocado de "OS: [numero da OS]" para `[NUMERO_OS]` (com o OK do usuário); a ficha do serviço sai com "OS: 024-2026-ETH" — `documentos-pdf`
 - [x] 2026-12-05 — Marcador `[NUMERO_OS]` no cabeçalho e rodapé dos PDFs e do Word do laudo — `documentos-pdf`
 - [x] 2026-12-05 — Possível impedimento também pelas partes na página do processo da Prospecção, e a marca de "já trabalhamos juntos" vira ponto com tooltip (AD-344) — `prospeccao-djen`, `partes-servico`

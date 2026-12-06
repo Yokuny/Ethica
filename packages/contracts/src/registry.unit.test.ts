@@ -65,6 +65,7 @@ describe('schemaRegistry', () => {
         'completeReportSchema',
         'createNotificationSchema',
         'updateNotificationSchema',
+        'rejectSuggestionSchema',
         'notificationPreferencesSchema',
         'pushSubscriptionSchema',
         'pushUnsubscribeSchema',

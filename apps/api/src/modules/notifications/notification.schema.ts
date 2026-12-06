@@ -11,13 +11,15 @@ import {
   NOTIFICATION_KINDS,
   NOTIFICATION_STATES,
   queryListSchema,
+  type RejectSuggestion,
+  rejectSuggestionSchema,
   updateNotificationSchema,
 } from '@ethica/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 
-export type { CreateNotification, UpdateNotification };
-export { createNotificationSchema, updateNotificationSchema };
+export type { CreateNotification, RejectSuggestion, UpdateNotification };
+export { createNotificationSchema, rejectSuggestionSchema, updateNotificationSchema };
 
 export type NotificationRouterDeps = { validToken: RequestHandler };
 
@@ -50,12 +52,6 @@ export const acceptSuggestionSchema = z
   })
   .strict();
 export type AcceptSuggestion = z.infer<typeof acceptSuggestionSchema>;
-
-// Rejecting keeps the reason: the quality of each rule (plan, section 5).
-export const rejectSuggestionSchema = z
-  .object({ reason: z.string().trim().max(300, 'motivo inválido').optional() })
-  .strict();
-export type RejectSuggestion = z.infer<typeof rejectSuggestionSchema>;
 
 export type { DatedNotificationRecord as DatedNotification, NotificationRecord };
 

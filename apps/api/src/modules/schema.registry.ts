@@ -69,7 +69,6 @@ import {
   acceptSuggestionSchema,
   listNotificationsQuerySchema,
   notificationIdParamSchema,
-  rejectSuggestionSchema,
 } from './notifications/notification.schema.js';
 import {
   leadParamSchema,
@@ -131,7 +130,6 @@ export const apiSchemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }>
   { name: 'listPartiesQuerySchema', schema: listPartiesQuerySchema },
   { name: 'notificationIdParamSchema', schema: notificationIdParamSchema },
   { name: 'listNotificationsQuerySchema', schema: listNotificationsQuerySchema },
-  { name: 'rejectSuggestionSchema', schema: rejectSuggestionSchema },
   { name: 'acceptSuggestionSchema', schema: acceptSuggestionSchema },
   { name: 'automationCaseParamSchema', schema: automationCaseParamSchema },
   { name: 'courtLookupQuerySchema', schema: courtLookupQuerySchema },

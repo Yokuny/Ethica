@@ -2,7 +2,7 @@
 feature: Automação Datajud (premium)
 slug: automacao-datajud
 descricao: Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa
-data: 2026-12-02
+data: 2026-12-05
 status: parcial
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db]
 decisoes: [AD-268, AD-269, AD-270, AD-271, AD-274, AD-275, AD-276, AD-277, AD-278, AD-279, AD-280, AD-281, AD-286, AD-287, AD-303, AD-314]
@@ -11,7 +11,7 @@ spec: [.specs/features/automacao-datajud]
 
 # Automação Datajud (premium)
 
-**Status**: parcial · **Atualizado**: 2026-11-28 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`
+**Status**: parcial · **Atualizado**: 2026-12-05 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`
 
 > Documento vivo. A intenção está em `.specs/features/automacao-datajud/`.
 > Correlação com o git: `git log --oneline -i --grep='automacao-datajud'`.
@@ -21,7 +21,7 @@ spec: [.specs/features/automacao-datajud]
 - **Página Automação Datajud** (`/automation`, no lugar da Prospecção, que saiu inteira): painel do que a automação fez no período e a lista paginada dos processos acompanhados (feature `painel-automacao`, AD-314) e, no menu "…" do cabeçalho, a página **Regras** (`/automation/rules`) com o que cada movimento traz, em texto da perita. Sem o módulo, a oferta. Está no menu, no início, no tour e no celular pelo Menu.
 - **Pagamento no tribunal** (Fase 6): a requisição ou a ordem de pagamento vira o aviso "Pagamento em andamento no tribunal"; o alvará emitido ou a RPV/precatório paga vira a sugestão "Registrar o recebimento", com e-mail na hora. Aprovar abre o formulário com o honorário em aberto, o saldo e a data do movimento para a pessoa confirmar.
 - Depois de aprovar um acordo ou uma desistência, vem a sugestão de cancelar os prazos e alertas pendentes do serviço; a suspensão traz o aviso para revisar os prazos.
-- **Sugestões para aprovar** (Fase 5): suspensão, retomada, acordo, desistência ou extinção e sentença no tribunal viram uma sugestão de situação ou fase na aba **Para aprovar** da Central e na seção No tribunal do serviço. Nada muda até alguém com permissão de alterar serviços clicar em Aprovar; se o serviço já estiver assim, a sugestão se encerra sozinha.
+- **Sugestões para aprovar** (Fase 5): suspensão, retomada, acordo, desistência ou extinção e sentença no tribunal viram uma sugestão de situação ou fase na aba **Para aprovar** da Central e na seção No tribunal do serviço. Nada muda até alguém com permissão de alterar serviços clicar em Aprovar; se o serviço já estiver assim, a sugestão se encerra sozinha. Rejeitar abre um diálogo com o motivo, opcional, que a API guarda para medir cada regra (`apps/web/src/components/suggestions-list.tsx`).
 - **Acompanhamento no tribunal** (Fase 4, perícias trabalhistas e federais): uma vez por dia o worker consulta no Datajud os processos dos escritórios com o módulo. A primeira vez só registra o que viu; depois, toda movimentação nova vira um aviso "Movimentação nova no tribunal" no sino, com link para o serviço. A seção **No tribunal** do serviço mostra os movimentos mais recentes; sem o módulo, a oferta.
 - **Planos com Automação** (Fase 3): Mensal + Automação (R$ 80/mês) e Anual + Automação (R$ 816/ano) na mesma assinatura do Asaas; o pagamento libera o acesso e o módulo juntos. Quem já tem acesso assina por "Ver planos" na página Notificações ou na Automação Datajud (`/billing?upgrade=true`, só o admin; AD-282).
 - Faltando 7 dias para o módulo vencer, aviso no sino e e-mail na hora a quem vê o Financeiro.
@@ -64,6 +64,7 @@ A definir.
 
 ## Histórico
 
+- 2026-12-05 — Rejeitar uma sugestão pede o motivo (opcional) num diálogo e o envia à API, que já o guardava; o schema `rejectSuggestionSchema` passou para `packages/contracts` para a tela validar o mesmo limite de 300 caracteres.
 - 2026-12-02 — Excluir o serviço apaga o `CaseCourtSync` dele pelo assinante de `case:deleted` (`apps/api/src/events/subscribers/automation.subscriber.ts`, AD-338).
 - 2026-11-29 — A descoberta de nomeações pelo DJEN virou a feature `prospeccao-djen`: módulo pago à parte, vendido no pacote completo de R$ 120/mês junto com a Automação processual (AD-320). A Automação DJEN (intimações e nomeação do próprio escritório) vem depois, em spec própria.
 - 2026-11-28 — A página `/automation` virou o painel do que a automação fez no período, com a lista paginada no fim; detalhe na feature `painel-automacao` (AD-314).

@@ -110,6 +110,12 @@ const notificationFields = z.object({
   notes: z.string().trim().max(1000, 'observações inválidas').optional(),
 });
 
+// Rejecting a suggestion keeps the optional reason: the quality of each rule (AD-268).
+export const rejectSuggestionSchema = z
+  .object({ reason: z.string().trim().max(300, 'motivo inválido').optional() })
+  .strict();
+export type RejectSuggestion = z.infer<typeof rejectSuggestionSchema>;
+
 // The kind is chosen at creation only; without it, a deadline.
 export const createNotificationSchema = notificationFields
   .extend({ caseId: idSchema, kind: z.enum(USER_NOTIFICATION_KINDS).optional() })

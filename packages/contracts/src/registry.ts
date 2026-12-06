@@ -54,6 +54,7 @@ import {
   notificationPreferencesSchema,
   pushSubscriptionSchema,
   pushUnsubscribeSchema,
+  rejectSuggestionSchema,
   updateNotificationSchema,
 } from './schemas/notification.schema.js';
 import {
@@ -165,6 +166,7 @@ export const schemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }> = 
   { name: 'completeReportSchema', schema: completeReportSchema },
   { name: 'createNotificationSchema', schema: createNotificationSchema },
   { name: 'updateNotificationSchema', schema: updateNotificationSchema },
+  { name: 'rejectSuggestionSchema', schema: rejectSuggestionSchema },
   { name: 'notificationPreferencesSchema', schema: notificationPreferencesSchema },
   { name: 'pushSubscriptionSchema', schema: pushSubscriptionSchema },
   { name: 'pushUnsubscribeSchema', schema: pushUnsubscribeSchema },

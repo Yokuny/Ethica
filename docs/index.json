@@ -23,6 +23,46 @@
       "doc": "features/anexar-laudo/feature.md"
     },
     {
+      "slug": "automacao-datajud",
+      "feature": "Automação Datajud (premium)",
+      "descricao": "Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa",
+      "data": "2026-12-05",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "apps/worker",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-268",
+        "AD-269",
+        "AD-270",
+        "AD-271",
+        "AD-274",
+        "AD-275",
+        "AD-276",
+        "AD-277",
+        "AD-278",
+        "AD-279",
+        "AD-280",
+        "AD-281",
+        "AD-286",
+        "AD-287",
+        "AD-303",
+        "AD-314"
+      ],
+      "spec": [
+        ".specs/features/automacao-datajud"
+      ],
+      "planos": [
+        ".specs/features/automacao-datajud/plans/2026-11-22-pagina-automacao-fim-prospeccao.md",
+        ".specs/features/automacao-datajud/plans/2026-11-24-diagnostico-falhas-datajud.md"
+      ],
+      "doc": "features/automacao-datajud/feature.md"
+    },
+    {
       "slug": "cadastro-checkout",
       "feature": "Cadastro com checkout",
       "descricao": "Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso",
@@ -316,46 +356,6 @@
       ],
       "planos": [],
       "doc": "features/laudos/feature.md"
-    },
-    {
-      "slug": "automacao-datajud",
-      "feature": "Automação Datajud (premium)",
-      "descricao": "Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa",
-      "data": "2026-12-02",
-      "status": "parcial",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "apps/worker",
-        "packages/contracts",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-268",
-        "AD-269",
-        "AD-270",
-        "AD-271",
-        "AD-274",
-        "AD-275",
-        "AD-276",
-        "AD-277",
-        "AD-278",
-        "AD-279",
-        "AD-280",
-        "AD-281",
-        "AD-286",
-        "AD-287",
-        "AD-303",
-        "AD-314"
-      ],
-      "spec": [
-        ".specs/features/automacao-datajud"
-      ],
-      "planos": [
-        ".specs/features/automacao-datajud/plans/2026-11-22-pagina-automacao-fim-prospeccao.md",
-        ".specs/features/automacao-datajud/plans/2026-11-24-diagnostico-falhas-datajud.md"
-      ],
-      "doc": "features/automacao-datajud/feature.md"
     },
     {
       "slug": "prospeccao-djen",
