@@ -2343,6 +2343,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-06
 - **Status**: active
 
+### AD-354
+- **Decision**: O **Feedback** (relato de problema ou sugestão de melhoria feito por quem está logado) chega ao Ethica **só por e-mail**: não é guardado no banco nem no bucket, não gera notificação, e quem relatou não acompanha situação nem recebe resposta; o que for corrigido ou aceito aparece no sistema, sem garantia de atendimento. A entrada fica nos três pontinhos do cabeçalho de **toda** página da área logada ("Reportar um problema" e "Sugerir melhoria", uma janela só), e as falhas do sistema (página que quebra, aviso de erro inesperado) oferecem o envio do erro. Vão junto, sem digitar, quem enviou, o escritório, a tela e o aparelho, lidos da sessão no servidor; até 3 imagens seguem como anexo do e-mail. Limite de 10 relatos por pessoa a cada hora; na falha do envio a janela preserva o conteúdo. O termo `Feedback` evita `Report` (laudo) e `Suggestion` (Datajud).
+- **Reason**: respostas do usuário em 2026-12-06 às perguntas da spec `feedback-usuario`. O usuário quer só ser avisado por e-mail e decidir o que implementar, sem fila de atendimento dentro do produto.
+- **Trade-off**: sem relato guardado não há histórico, lista para o administrador da plataforma nem como evitar relato repetido; um e-mail que falha só não se perde enquanto a janela está aberta. Toda página passa a ter o menu "…", inclusive as cerca de 30 que hoje não têm. O relato pode levar dado de cliente do escritório (identificador e texto de busca no endereço da tela, print) para a caixa do Ethica: a Política de privacidade precisa citar.
+- **Scope**: `.specs/features/feedback-usuario/spec.md`, `docs/glossary.md`; a seguir `apps/web` (menu de página, janela, tela de erro), `apps/api` (módulo novo), `packages/contracts`, `packages/mail` (anexo).
+- **Date**: 2026-12-06
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

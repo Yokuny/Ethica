@@ -14,7 +14,6 @@ feature começam pela spec (`ethica-spec-driven`), com as perguntas respondidas 
 | Datajud também nos Tribunais de Justiça (TJ): acompanhamento e sugestões dos serviços cíveis | `automacao-datajud` | Em andamento em outra sessão (2026-12-06); hoje só TRT e TRF respondem e a seção No tribunal some nos serviços cíveis |
 | Temas novos, com cores complementares e mais tokens de cor para personalizar o sistema em mais detalhes | `temas` | Estende os três temas da AD-237; spec nova (quais temas, quais tokens novos e onde cada um aparece) |
 | Novo processo de intimação nos serviços já cadastrados | a criar | Sem spec. A intimação vem do DJEN (usuário, 2026-12-06). Definir com a perita o que ela gera no serviço (prazo, notificação, movimentação). É a parte de intimações da "Automação DJEN" de "Depois" (AD-320), puxada para a frente; cruza com as movimentações do serviço (`documentos-pdf`) |
-| Usuário reportar bug, erro ou divergência e sugerir ajuste ou funcionalidade, de dentro do sistema | a criar | Sem spec. Definir: onde fica o botão, o que vai junto (tela, escritório, anexo) e para onde chega (e-mail do Ethica, como o Contato da AD-249, ou lista própria) |
 
 ## Agora — spec pronta, aguardando design
 
@@ -22,6 +21,7 @@ feature começam pela spec (`ethica-spec-driven`), com as perguntas respondidas 
 | --- | --- | --- |
 | Fotos e anotações da vistoria no laudo; editar e excluir laudo | `laudo-vistoria` | AD-149 |
 | Rotas de vistoria com ponto de partida e serviço de rota próprio | `rotas-vistoria` | AD-150 |
+| Usuário reportar um problema ou sugerir melhoria pelos três pontinhos de toda página logada, por e-mail ao Ethica (prioridade pedida em 2026-12-06) | `feedback-usuario` | AD-354; spec com as respostas do usuário, faltam os padrões ainda não confirmados |
 | Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 5 prontas; leitura em produção pelo computador do usuário até a Hosteg (AD-328) |
 
 Em paralelo: validação do que já existe pela perita, com pequenas correções direto na `main` (AD-143).
@@ -89,6 +89,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a perita)
 
+- [ ] Confirmar os padrões ainda "No" da spec (caixa de destino igual à do Contato, "responder para", tamanho da descrição, o que conta como falha do sistema, páginas sem cabeçalho, quantidade e tamanho das imagens, endereço da tela com o texto da busca) antes do design — `feedback-usuario`
 - [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
 - [ ] Em espera (decisão do usuário em 2026-12-03: o leitor do DJEN no notebook basta por enquanto). Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324); até lá a leitura do DJEN roda no computador do usuário (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker — `prospeccao-djen`
 - [ ] Usuário: deixar o Docker Desktop abrindo no login do Mac (Settings → General → "Start Docker Desktop when you sign in"), para o leitor do DJEN (`docker-compose.djen.yml`) voltar sozinho — `prospeccao-djen`

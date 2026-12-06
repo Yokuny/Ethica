@@ -80,6 +80,27 @@
       "doc": "features/cadastro-checkout/feature.md"
     },
     {
+      "slug": "feedback-usuario",
+      "feature": "Feedback do usuário",
+      "descricao": "Relatar um problema ou sugerir melhoria pelos três pontinhos de toda página logada, com contexto e imagem, por e-mail ao Ethica",
+      "data": "2026-12-06",
+      "status": "planejado",
+      "areas": [
+        "apps/web",
+        "apps/api",
+        "packages/contracts",
+        "packages/mail"
+      ],
+      "decisoes": [
+        "AD-354"
+      ],
+      "spec": [
+        ".specs/features/feedback-usuario"
+      ],
+      "planos": [],
+      "doc": "features/feedback-usuario/feature.md"
+    },
+    {
       "slug": "anexar-laudo",
       "feature": "Anexar laudo",
       "descricao": "Laudo feito fora do Ethica anexado em PDF no serviço, concluído com a entrega e salvável como modelo",
@@ -3179,6 +3200,12 @@
     {
       "id": "AD-353",
       "decisao": "O acompanhamento no tribunal passa a incluir os processos de TJ (perícias cíveis e assistências com processo estadual): todo número de TRT,",
+      "data": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "AD-354",
+      "decisao": "O Feedback (relato de problema ou sugestão de melhoria feito por quem está logado) chega ao Ethica só por e-mail: não é guardado no banco ne",
       "data": "2026-12-06",
       "status": "active"
     }

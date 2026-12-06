@@ -22,6 +22,7 @@ Termos de domínio usados no código, na interface e nos documentos. A coluna **
 | Sugestão (de vara) | `CourtDivisionSuggestion` | Valor proposto para um campo da vara, com voto de um escritório cada; vence a maior pontuação (corretos − errados), no empate a mais recente (AD-321). |
 | Nota do escritório | `CourtDivisionNote` | Observação que cada escritório guarda sobre a vara; só ele a lê (AD-321). |
 | Mensagem de contato | `ContactMessage` (`contact` module), `POST /contact` | Mensagem que um visitante envia pela página Contato; vai por e-mail ao endereço do Ethica (`CONTACT_EMAIL`) e não é guardada (AD-249). |
+| Feedback (na tela, "relato") | `Feedback` | Relato de problema ou sugestão de melhoria que uma pessoa logada envia pelos três pontinhos de qualquer página; vai por e-mail ao Ethica com o contexto da sessão e da tela e não é guardado (AD-354). Não confundir com `Report` (laudo) nem com `Suggestion` (Datajud). |
 | Nomeação | `nominationDate` | Dia em que o juízo nomeou o perito. |
 | Prazo do laudo | `reportDueDate` (só no cadastro e na importação) | Dia limite de entrega; vira o prazo "Entrega do laudo" do serviço (AD-264). |
 | Notificação | `Notification` (`notifications`) | Tudo o que pede a atenção de alguém no escritório (AD-263), de quatro tipos (`kind`): **prazo** (`deadline`), **alerta** (`alert`), **sugestão** (`suggestion`) e **aviso** (`notice`). Lido é por pessoa (`readBy`). Toda notificação está **aberta** (pede alguém) ou **resolvida** (alguém agiu) e tem uma data (AD-282). |
