@@ -2,7 +2,7 @@
 feature: Dashboard
 slug: dashboard
 descricao: Seção com os totais de serviços e honorários, serviços por tipo e por mês e o financeiro do escritório
-data: 2026-12-05
+data: 2026-12-06
 status: concluido
 areas: [apps/api, apps/web]
 decisoes: [AD-200, AD-228, AD-235, AD-236, AD-253, AD-254, AD-255, AD-256, AD-313, AD-317, AD-346]
@@ -12,7 +12,7 @@ branches: [main]
 
 # Dashboard
 
-**Status**: concluido · **Atualizado**: 2026-12-05 · **Áreas**: `apps/api`, `apps/web`
+**Status**: concluido · **Atualizado**: 2026-12-06 · **Áreas**: `apps/api`, `apps/web`
 
 > Documento vivo. Onde divergir de `spec.md` (congelado), **o código é a fonte da verdade**.
 > Correlação com o git: `git log --oneline -i --grep='dashboard'`.
@@ -20,7 +20,7 @@ branches: [main]
 ## O que foi feito
 
 - Item **Dashboard** no menu, em Gestão, com o acesso de Serviços.
-- Um período (6 ou 12 meses completos; o mês em andamento fica de fora) no cabeçalho vale para a página toda; toda comparação é contra o período anterior de mesmo tamanho.
+- Um período (6 ou 12 meses completos; o mês em andamento fica de fora), escolhido nos três pontinhos da página, vale para a página toda; toda comparação é contra o período anterior de mesmo tamanho.
 - **Nível 1**: faixa do dinheiro com Saldo, Recebido (e o recebido desde o início), Despesas e A receber (com o vencido em linha própria); a seção Trabalho abre com a própria faixa, Serviços novos e Serviços em aberto (e os finalizados). Cada número com linha de tendência, variação e estado (despesa subindo é ruim). Alertas por regra: honorários vencidos e saldo negativo no período, com link para os lançamentos.
 - **Categorias** em rosca ("De onde vem o dinheiro", "Para onde vai o dinheiro"): passar o mouse numa fatia mostra o nome, o valor e o que a categoria é; cada linha da legenda abre o Financeiro filtrado pela categoria, como o Mix de serviços abre os serviços do tipo (AD-346).
 - **Dinheiro**: fluxo de caixa em linhas (recebido verde, despesas vermelho, a receber previsto roxo, eixo a partir de 0) e roscas de "De onde vem" e "Para onde vai" o dinheiro por categoria, com total, parcela e variação escritos; acima de 4 categorias, o resto em "Demais".
@@ -56,6 +56,7 @@ pnpm vitest run apps/api/src/modules/case/dashboard.router.e2e.test.ts
 
 ## Histórico
 
+- 2026-12-06 — O período (6 ou 12 meses) sai do cabeçalho e vai para os três pontinhos da página, como na Automação (`feedback-usuario`).
 - 2026-12-06 — Eixo de valores do Fluxo de caixa e da Meta do ano de 64 para 84 px: "R$ 13,5 mil" e "R$ 120 mil" saíam com o "R" cortado (`apps/web/src/components/cash-flow-chart.tsx`, `revenue-goal-chart.tsx`). Hierarquia da AD-313 e mês no Mix de serviços conferidos na tela local nos temas Claro, Escuro e Azul; falta o celular.
 - 2026-12-05 — Categoria, natureza ou status inválidos na URL do Financeiro abrem a lista sem o filtro, em vez da tela de erro. Validação `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-12-05 — O filtro Categoria do Financeiro sai da barra (era um select solto) e vai para o botão "Filtros" da tabela, como o Tipo em Partes; as barras de Natureza e Status continuam como filtros rápidos. Diverge do plano, que pedia o filtro visível na barra (AD-346).

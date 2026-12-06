@@ -18,13 +18,11 @@ afterEach(() => {
 });
 
 describe('FeedbackDialog (AD-354)', () => {
-  it('opens on the chosen type, empty, saying what goes along', () => {
+  it('opens on the chosen type, empty', () => {
     render(<FeedbackDialog draft={{ type: 'suggestion' }} onClose={vi.fn()} />);
 
     expect(screen.getByRole('heading', { name: 'Sugerir melhoria' })).toBeInTheDocument();
     expect(description()).toHaveValue('');
-    expect(screen.getByText(/vão junto com o relato/)).toBeInTheDocument();
-    expect(screen.getByText(/enviada ao Ethica como está/)).toBeInTheDocument();
   });
 
   it('refuses a description that is too short without sending', async () => {

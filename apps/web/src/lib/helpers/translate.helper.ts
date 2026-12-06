@@ -1834,10 +1834,7 @@ const translations: Record<string, string> = {
   images: 'Imagens',
   add_image: 'Adicionar imagem',
   feedback_sent: 'Relato enviado.',
-  account_and_screen_data_go_along:
-    'Seu nome, e-mail, papel e escritório, o endereço desta tela e os dados do aparelho vão junto com o relato.',
-  up_to_3_images_hint:
-    'Até 3 imagens PNG ou JPG, de até 5 MB cada. Você pode colar um print. A imagem é enviada ao Ethica como está.',
+  up_to_3_images_hint: 'Até 3 imagens PNG ou JPG, de até 5 MB cada. Você pode colar um print.',
   image_limit_reached: 'O relato aceita até 3 imagens.',
   what_happened_and_what_you_expected: 'O que aconteceu e o que você esperava que acontecesse',
   what_you_would_like_ethica_to_do: 'O que você gostaria que o Ethica fizesse',

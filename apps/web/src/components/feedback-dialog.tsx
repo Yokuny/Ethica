@@ -95,7 +95,7 @@ export function FeedbackDialog({ draft, onClose }: { draft: FeedbackDraft; onClo
   }
 
   return (
-    <FormDialog title={t(TITLE_KEYS[draft.type])} description={t('account_and_screen_data_go_along')} onClose={onClose}>
+    <FormDialog title={t(TITLE_KEYS[draft.type])} onClose={onClose}>
       <Form {...form}>
         <form noValidate onSubmit={form.handleSubmit(onSubmit)} onPaste={handlePaste} className="flex flex-col gap-4">
           {draft.error && (

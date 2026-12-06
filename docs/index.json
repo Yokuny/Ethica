@@ -46,6 +46,32 @@
       "doc": "features/automacao-datajud/feature.md"
     },
     {
+      "slug": "biblioteca-modelos",
+      "feature": "Biblioteca de modelos",
+      "descricao": "Modelos de laudo em Biblioteca padrão e Biblioteca do escritório por área de atuação, importar PDF ou Word e layout da perita como padrão",
+      "data": "2026-12-06",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-203",
+        "AD-204",
+        "AD-205",
+        "AD-206",
+        "AD-207",
+        "AD-347"
+      ],
+      "spec": [
+        ".specs/features/biblioteca-modelos"
+      ],
+      "planos": [],
+      "doc": "features/biblioteca-modelos/feature.md"
+    },
+    {
       "slug": "cadastro-checkout",
       "feature": "Cadastro com checkout",
       "descricao": "Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso",
@@ -80,6 +106,40 @@
         ".specs/features/cadastro-checkout/plans/2026-11-21-pix-boleto-nativo.md"
       ],
       "doc": "features/cadastro-checkout/feature.md"
+    },
+    {
+      "slug": "dashboard",
+      "feature": "Dashboard",
+      "descricao": "Seção com os totais de serviços e honorários, serviços por tipo e por mês e o financeiro do escritório",
+      "data": "2026-12-06",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web"
+      ],
+      "decisoes": [
+        "AD-200",
+        "AD-228",
+        "AD-235",
+        "AD-236",
+        "AD-253",
+        "AD-254",
+        "AD-255",
+        "AD-256",
+        "AD-313",
+        "AD-317",
+        "AD-346"
+      ],
+      "spec": [
+        ".specs/features/dashboard"
+      ],
+      "planos": [
+        ".specs/features/dashboard/plans/2026-11-19-valores-escritos.md",
+        ".specs/features/dashboard/plans/2026-11-22-dashboard-graficos.md",
+        ".specs/features/dashboard/plans/2026-11-22-graficos-com-contexto.md",
+        ".specs/features/dashboard/plans/2026-11-28-hierarquia-tipografica.md"
+      ],
+      "doc": "features/dashboard/feature.md"
     },
     {
       "slug": "feedback-usuario",
@@ -124,32 +184,6 @@
       ],
       "planos": [],
       "doc": "features/anexar-laudo/feature.md"
-    },
-    {
-      "slug": "biblioteca-modelos",
-      "feature": "Biblioteca de modelos",
-      "descricao": "Modelos de laudo em Biblioteca padrão e Biblioteca do escritório por área de atuação, importar PDF ou Word e layout da perita como padrão",
-      "data": "2026-12-05",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-203",
-        "AD-204",
-        "AD-205",
-        "AD-206",
-        "AD-207",
-        "AD-347"
-      ],
-      "spec": [
-        ".specs/features/biblioteca-modelos"
-      ],
-      "planos": [],
-      "doc": "features/biblioteca-modelos/feature.md"
     },
     {
       "slug": "campo-vistorias",
@@ -221,40 +255,6 @@
         ".specs/features/central-notificacoes/plans/2026-11-22-automacao-datajud-notificacoes.md"
       ],
       "doc": "features/central-notificacoes/feature.md"
-    },
-    {
-      "slug": "dashboard",
-      "feature": "Dashboard",
-      "descricao": "Seção com os totais de serviços e honorários, serviços por tipo e por mês e o financeiro do escritório",
-      "data": "2026-12-05",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web"
-      ],
-      "decisoes": [
-        "AD-200",
-        "AD-228",
-        "AD-235",
-        "AD-236",
-        "AD-253",
-        "AD-254",
-        "AD-255",
-        "AD-256",
-        "AD-313",
-        "AD-317",
-        "AD-346"
-      ],
-      "spec": [
-        ".specs/features/dashboard"
-      ],
-      "planos": [
-        ".specs/features/dashboard/plans/2026-11-19-valores-escritos.md",
-        ".specs/features/dashboard/plans/2026-11-22-dashboard-graficos.md",
-        ".specs/features/dashboard/plans/2026-11-22-graficos-com-contexto.md",
-        ".specs/features/dashboard/plans/2026-11-28-hierarquia-tipografica.md"
-      ],
-      "doc": "features/dashboard/feature.md"
     },
     {
       "slug": "documentos-pdf",

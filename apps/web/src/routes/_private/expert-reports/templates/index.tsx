@@ -1,6 +1,7 @@
 import { TEMPLATE_AREAS, type TemplateArea } from '@ethica/contracts';
 import { Badge } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
+import { DropdownMenuItem } from '@ethica/ui/components/dropdown-menu';
 import { ItemTitle } from '@ethica/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
 import { Tabs, TabsList, TabsTrigger } from '@ethica/ui/components/tabs';
@@ -90,12 +91,18 @@ export function TemplatesPage() {
 
   return (
     <Card asPage>
-      <CardHeader title={t('report_templates')} description={t('report_templates_description')}>
+      <CardHeader
+        title={t('report_templates')}
+        description={t('report_templates_description')}
+        menu={
+          canCreate &&
+          library === 'office' && (
+            <DropdownMenuItem onClick={() => setDialog('import')}>{t('import_template')}</DropdownMenuItem>
+          )
+        }
+      >
         {canCreate && library === 'office' && (
           <CardAction>
-            <Button variant="outline" onClick={() => setDialog('import')}>
-              {t('import_template')}
-            </Button>
             <Button onClick={() => setDialog('create')}>{t('new_template')}</Button>
           </CardAction>
         )}

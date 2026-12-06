@@ -2,7 +2,7 @@
 feature: Biblioteca de modelos
 slug: biblioteca-modelos
 descricao: Modelos de laudo em Biblioteca padrão e Biblioteca do escritório por área de atuação, importar PDF ou Word e layout da perita como padrão
-data: 2026-12-05
+data: 2026-12-06
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
 decisoes: [AD-203, AD-204, AD-205, AD-206, AD-207, AD-347]
@@ -12,7 +12,7 @@ branches: [main]
 
 # Biblioteca de modelos
 
-**Status**: concluido · **Atualizado**: 2026-12-05 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
+**Status**: concluido · **Atualizado**: 2026-12-06 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Onde divergir de `spec.md`/`design.md` (congelados), **o código é a fonte da verdade**.
 > Correlação com o git: `git log --oneline -i --grep='biblioteca-modelos'`.
@@ -73,6 +73,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-06 — "Importar modelo" sai do cabeçalho e vai para os três pontinhos da página; "Novo modelo" segue como ação principal (`feedback-usuario`).
 - 2026-12-05 — Cidade do escritório (`Tenant.city`, campo Cidade em Escritório) antes da data por extenso no fecho e na capa, sem migrar modelos salvos: o próprio `[DATA_EXTENSO]` passa a trazer a cidade; novo marcador `[CIDADE]` (AD-347).
 - 2026-11-28 — Tabelas de modelos com as colunas finais (Tipo, Seções, selo Padrão) em largura mínima fixa e o nome do modelo com o resto: as tabelas de cada área do escritório e a da biblioteca padrão ficam alinhadas. Pedido do usuário.
 - 2026-11-28 — Abas Biblioteca padrão e Biblioteca do escritório com selo da quantidade de modelos, como as abas das Notificações (selo neutro: a aba não é um estado). A contagem sai da mesma lista de modelos, sem chamada nova. Pedido do usuário.

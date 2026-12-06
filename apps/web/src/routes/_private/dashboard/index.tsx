@@ -1,8 +1,13 @@
 import type { TransactionKind } from '@ethica/contracts';
 import { Button } from '@ethica/ui/components/button';
+import {
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+} from '@ethica/ui/components/dropdown-menu';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
-import { ToggleGroup, ToggleGroupItem } from '@ethica/ui/components/toggle-group';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { serviceTypeLabel } from '@/components/case-labels.js';
@@ -12,7 +17,7 @@ import { CompositionDonut } from '@/components/composition-donut.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { MonthDetails } from '@/components/month-details.js';
-import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
+import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
 import { PERIOD_LABEL, PERIOD_SCOPE, PERIODS, percentChange } from '@/lib/helpers/period.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
@@ -112,26 +117,30 @@ export function DashboardPage() {
 
   return (
     <Card asPage>
-      <CardHeader title={t('dashboard')} description={t(PERIOD_SCOPE[search.months])}>
-        <CardAction>
-          <ToggleGroup
-            aria-label={t('period')}
-            value={String(months)}
-            onValueChange={(value) =>
-              navigate({
-                search: { ...search, months: Number(value) as DashboardSearch['months'] },
-                replace: true,
-              })
-            }
-          >
-            {PERIODS.map((value) => (
-              <ToggleGroupItem key={value} value={String(value)}>
-                {t(PERIOD_LABEL[value])}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </CardAction>
-      </CardHeader>
+      <CardHeader
+        title={t('dashboard')}
+        description={t(PERIOD_SCOPE[search.months])}
+        menu={
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>{t('period')}</DropdownMenuLabel>
+            <DropdownMenuRadioGroup
+              value={String(months)}
+              onValueChange={(value) =>
+                navigate({
+                  search: { ...search, months: Number(value) as DashboardSearch['months'] },
+                  replace: true,
+                })
+              }
+            >
+              {PERIODS.map((value) => (
+                <DropdownMenuRadioItem key={value} value={String(value)}>
+                  {t(PERIOD_LABEL[value])}
+                </DropdownMenuRadioItem>
+              ))}
+            </DropdownMenuRadioGroup>
+          </DropdownMenuGroup>
+        }
+      />
       {cases.data && (
         <DashboardKpis
           months={months}
