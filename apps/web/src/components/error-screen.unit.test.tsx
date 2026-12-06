@@ -14,7 +14,11 @@ vi.mock('@tanstack/react-router', async (importOriginal) => ({
 
 const renderScreen = (session: boolean, reset = vi.fn()) => {
   const queryClient = new QueryClient();
-  if (session) queryClient.setQueryData(sessionQuery.queryKey, { user: { id: 'u1', name: 'Ana', email: 'ana@perita.com' }, role: ['operator'] });
+  if (session)
+    queryClient.setQueryData(sessionQuery.queryKey, {
+      user: { id: 'u1', name: 'Ana', email: 'ana@perita.com' },
+      role: ['operator'],
+    });
   render(
     <QueryClientProvider client={queryClient}>
       <ErrorScreen error={new Error("Cannot read properties of undefined (reading 'name')")} reset={reset} />
