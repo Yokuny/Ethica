@@ -89,7 +89,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a perita)
 
-- [ ] Confirmar os padrões ainda "No" da spec (caixa de destino igual à do Contato, "responder para", tamanho da descrição, o que conta como falha do sistema, páginas sem cabeçalho, quantidade e tamanho das imagens, endereço da tela com o texto da busca) antes do design — `feedback-usuario`
+- [ ] Confirmar os padrões ainda "No" da spec (caixa de destino igual à do Contato, "responder para", tamanho da descrição, o que conta como falha do sistema, páginas sem cabeçalho, quantidade e tamanho das imagens) antes do design — `feedback-usuario`
 - [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
 - [ ] Em espera (decisão do usuário em 2026-12-03: o leitor do DJEN no notebook basta por enquanto). Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324); até lá a leitura do DJEN roda no computador do usuário (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker — `prospeccao-djen`
 - [ ] Usuário: deixar o Docker Desktop abrindo no login do Mac (Settings → General → "Start Docker Desktop when you sign in"), para o leitor do DJEN (`docker-compose.djen.yml`) voltar sozinho — `prospeccao-djen`
@@ -152,6 +152,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Usuário confirmou que o endereço da tela vai inteiro no relato, com filtros e texto da busca — `feedback-usuario`
 - [x] 2026-12-06 — Processos de TJ (perícias cíveis) no acompanhamento do Datajud, com fixture real do TJRS e o índice do DF corrigido para `TJDFT` (AD-353) — `automacao-datajud`
 - [x] 2026-12-06 — Cobrança testada pela tela no sandbox (PIX, boleto, operador, período vencido, upgrade); corrigidos o upgrade sem webhook (AD-352) e a tela de planos sem sessão, que agora leva ao login — `cadastro-checkout`
 - [x] 2026-12-06 — Conferido no banco de produção (só leitura): nenhum escritório tem assinatura nem cliente no Asaas (o ETHICA tem o plano gravado à mão), então não há assinatura antiga sem o plano para gravar (AD-351) — `cadastro-checkout`

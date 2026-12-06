@@ -35,13 +35,14 @@ A definir no `tasks.md`.
 
 ## Pendências
 
-- [ ] Confirmar os padrões ainda "No" da tabela "Assumptions & Open Questions" da spec (caixa de destino, responder para, tamanho da descrição, o que é falha do sistema, páginas sem cabeçalho, quantidade e tamanho das imagens, endereço da tela com o texto da busca).
+- [ ] Confirmar os padrões ainda "No" da tabela "Assumptions & Open Questions" da spec (caixa de destino, responder para, tamanho da descrição, o que é falha do sistema, páginas sem cabeçalho, quantidade e tamanho das imagens)..
 - [ ] `design.md` e `tasks.md` (skill `ethica-spec-driven`).
 - [ ] Implementação, validação e UAT.
 - [ ] Política de privacidade citar os dados do relato (texto com o advogado, junto com o de `paginas-publicas`).
 
 ## Histórico
 
+- 2026-12-06 — Usuário confirmou: o endereço da tela vai inteiro no e-mail, com filtros e o texto digitado na busca (linha "Dado de cliente no relato" da spec, que fica congelada como "No"). A Política de privacidade continua precisando citar o relato.
 - 2026-12-06 — Spec criada com as respostas do usuário; termo `Feedback` no glossário e AD-354.
 
 ## Referências
