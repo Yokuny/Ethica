@@ -6,7 +6,7 @@ data: 2026-12-06
 status: parcial
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db]
 decisoes: [AD-268, AD-269, AD-270, AD-271, AD-274, AD-275, AD-276, AD-277, AD-278, AD-279, AD-280, AD-281, AD-286, AD-287, AD-303, AD-314, AD-353]
-spec: [.specs/features/automacao-datajud]
+spec: [.specs/features/automacao-datajud, .specs/features/disjuntor-datajud]
 ---
 
 # Automação Datajud (premium)
@@ -58,12 +58,13 @@ A definir.
 
 ## Pendências
 
-- [ ] Conferir nos logs `datajud.request` que a rodada das 05:00 (AD-303) passa nas primeiras tentativas; se não passar, espalhar os lotes pela manhã ou criar o disjuntor por tribunal (plano de 2026-11-24, AD-287). Só o TRT16 roda hoje: observar também quando houver mais tribunais.
+- [ ] Usuário: confirmar o desenho do disjuntor por tribunal (AD-355, proposta; `.specs/features/disjuntor-datajud/spec.md`). Os logs de 28/11 a 06/12 mostram que a rodada das 05:00 não passa nas primeiras tentativas: o lote do TRT16 desistiu em 01/12 e 02/12.
 - [ ] Usuário: confirmar o estudo do pagamento (AD-274, `.specs/features/automacao-datajud/context.md`).
 - [ ] Conferir nos logs `datajud.request` as primeiras rodadas com TJ: quantas tentativas cada tribunal leva e se algum nunca responde (TJMS e TJPR só deram 504/429 em 2026-12-06).
 
 ## Histórico
 
+- 2026-12-06 — Spec do disjuntor por tribunal (`.specs/features/disjuntor-datajud/`, AD-355 proposta, sem código). Logs da Railway e fila de produção de 28/11 a 06/12 (um tribunal, um lote, um processo): o lote do TRT16 gastou as 12 tentativas e desistiu em 01/12 (última às 08:47) e 02/12 (09:03); nos outros sete dias passou entre a 1ª e a 6ª. A perda é o limite de tentativas acabar cedo, não lotes irmãos insistindo. Proposta: o lote tenta até o dia acabar e, na recusa do Datajud, os outros lotes do tribunal têm o `runAt` empurrado 30 minutos; sem estado novo. Aguarda a confirmação do usuário.
 - 2026-12-06 — Processos de TJ entram no acompanhamento (AD-353, supersede o item 1 da AD-277): os TJ respondem no mesmo formato e com os mesmos códigos das regras; fixture real do TJRS; o tribunal do DF passa a `TJDFT`, porque o índice `api_publica_tjdf` não existe. Medição do dia (taxa de resposta por tribunal e atraso do índice do CNJ, de 4 a 7 semanas) em `.specs/features/automacao-datajud/plans/2026-12-06-acompanhamento-tj.md`.
 - 2026-12-05 — Motivo da rejeição acima de 300 caracteres mostra "motivo muito longo (até 300 caracteres)" no lugar de "motivo inválido". Validação `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-12-05 — Rejeitar uma sugestão pede o motivo (opcional) num diálogo e o envia à API, que já o guardava; o schema `rejectSuggestionSchema` passou para `packages/contracts` para a tela validar o mesmo limite de 300 caracteres.

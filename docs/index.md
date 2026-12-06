@@ -32,7 +32,7 @@ _Nenhum._
 
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Automação Datajud (premium)](features/automacao-datajud/feature.md) | Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa | parcial | 2026-12-06 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/automacao-datajud) | 3 |
+| [Automação Datajud (premium)](features/automacao-datajud/feature.md) | Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa | parcial | 2026-12-06 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/automacao-datajud) [spec](../.specs/features/disjuntor-datajud) | 3 |
 | [Cadastro com checkout](features/cadastro-checkout/feature.md) | Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso | parcial | 2026-12-06 | `apps/api` `apps/web` `packages/contracts` `packages/db` `harness` | [spec](../.specs/features/cadastro-checkout) | 1 |
 | [Feedback do usuário](features/feedback-usuario/feature.md) | Relatar um problema ou sugerir melhoria pelos três pontinhos de toda página logada, com contexto e imagem, por e-mail ao Ethica | planejado | 2026-12-06 | `apps/web` `apps/api` `packages/contracts` `packages/mail` | [spec](../.specs/features/feedback-usuario) | — |
 | [Anexar laudo](features/anexar-laudo/feature.md) | Laudo feito fora do Ethica anexado em PDF no serviço, concluído com a entrega e salvável como modelo | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/db` | [spec](../.specs/features/anexar-laudo) | — |
@@ -106,6 +106,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-355** (2026-12-06, proposed) — Disjuntor por tribunal no Datajud feito na fila que já existe, sem estado novo: (1) o lote `court_refresh_batch` tenta até o dia dele acabar
 - **AD-354** (2026-12-06, active) — O Feedback (relato de problema ou sugestão de melhoria feito por quem está logado) chega ao Ethica só por e-mail: não é guardado no banco ne
 - **AD-353** (2026-12-06, active) — O acompanhamento no tribunal passa a incluir os processos de TJ (perícias cíveis e assistências com processo estadual): todo número de TRT,
 - **AD-352** (2026-12-06, active) — A conferência das cobranças no Asaas pela tela de planos (CHK-14, AD-251) roda também com o acesso aberto enquanto houver uma cobrança criad
@@ -115,7 +116,6 @@ _Nenhum._
 - **AD-348** (2026-12-05, active) — Toda exclusão que entra no diário de bordo (AD-134) responde com o nome do que apagou, numa das chaves que o middleware já lê (`processNumbe
 - **AD-347** (2026-12-05, active) — O escritório ganha o campo Cidade (`Tenant.city`, até 80 caracteres, em Escritório junto do cabeçalho e do rodapé, `updateOfficeSchema.city`
 - **AD-346** (2026-12-05, active) — Na rosca de composição (`apps/web/src/components/composition-donut.tsx`), a explicação de cada parte (`hint`) passa do ícone "?" ao lado do
-- **AD-345** (2026-12-05, active) — A edição do serviço confere o honorário novo contra o que já foi recebido antes de gravar e de emitir `case:fixed_fees`: abaixo do recebido,
 
 ## Outros documentos
 

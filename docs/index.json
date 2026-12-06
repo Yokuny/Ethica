@@ -34,7 +34,8 @@
         "AD-353"
       ],
       "spec": [
-        ".specs/features/automacao-datajud"
+        ".specs/features/automacao-datajud",
+        ".specs/features/disjuntor-datajud"
       ],
       "planos": [
         ".specs/features/automacao-datajud/plans/2026-11-22-pagina-automacao-fim-prospeccao.md",
@@ -3208,6 +3209,12 @@
       "decisao": "O Feedback (relato de problema ou sugestão de melhoria feito por quem está logado) chega ao Ethica só por e-mail: não é guardado no banco ne",
       "data": "2026-12-06",
       "status": "active"
+    },
+    {
+      "id": "AD-355",
+      "decisao": "Disjuntor por tribunal no Datajud feito na fila que já existe, sem estado novo: (1) o lote `court_refresh_batch` tenta até o dia dele acabar",
+      "data": "2026-12-06",
+      "status": "proposed"
     }
   ]
 }

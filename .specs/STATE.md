@@ -2351,6 +2351,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-06
 - **Status**: active
 
+### AD-355
+- **Decision**: Disjuntor por tribunal no Datajud feito na fila que já existe, sem estado novo: (1) o lote `court_refresh_batch` tenta até o dia dele acabar (`BATCH_MAX_ATTEMPTS` 48, uma a cada 30 minutos por 24 horas) e, retirado da fila com o dia vencido, termina sem chamar o Datajud; (2) quando um lote falha com `DatajudRetryableError`, os outros lotes do mesmo tribunal que estão na fila têm o `runAt` empurrado 30 minutos, sem serem retirados e sem gastar tentativa; o lote que falhou é a consulta de teste, na espera crescente que a fila já tem; (3) abre na primeira falha, sem contador nem estados; (4) a busca na hora da API fica fora; (5) log `worker.court_held` e `expired: true`, sem métrica nova e sem mudança na tela. Supersede o limite de 12 tentativas da AD-286 (o `maxAttempts` por job segue) e fecha o trade-off da AD-277 quanto ao disjuntor. Spec: `.specs/features/disjuntor-datajud/spec.md`.
+- **Reason**: logs da Railway e fila de produção de 28/11 a 06/12: em 2 de 9 dias (01/12 e 02/12) o único lote do TRT16 gastou as 12 tentativas antes das 09:05 de Brasília e o processo ficou sem consulta; a perda é o limite acabar cedo, não lotes irmãos insistindo (não há tribunal com dois lotes). O estado no `runAt` sobrevive aos reinícios do worker (17 em 7 dias) e não pede collection, contador nem caminho novo na fila.
+- **Trade-off**: não há "N falhas seguidas" nem período que cresce para os irmãos (30 minutos fixos); com `WORKER_CONCURRENCY` maior que 1 a consulta de teste deixa de ser única; um erro de código no lote passa a tentar 48 vezes no dia em vez de 12; o estado do tribunal não vira métrica, lê-se na fila e no log. Não foi verificado se o TRT16 teria respondido mais tarde em 01/12 e 02/12.
+- **Scope**: `apps/worker/src/jobs/{court-refresh,index}.ts`.
+- **Date**: 2026-12-06
+- **Status**: proposed
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.
