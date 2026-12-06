@@ -17,16 +17,16 @@ const MONDAY = currentDisplayWeekStart();
 const DAYS = [-1, 0, 1, 2, 3].map((offset) => addDaysToDisplayDate(MONDAY, offset));
 
 type Tone = 'done' | 'scheduled' | 'deadline';
-// Washed-out tones: done green, scheduled neutral, deadline yellow.
+// Washed-out tones of the theme: done green, scheduled neutral, deadline yellow.
 const TONE: Record<Tone, string> = {
-  done: 'border-emerald-200/70 bg-emerald-50/70 dark:border-emerald-400/25 dark:bg-emerald-400/10',
+  done: 'border-status-success-border bg-status-success/60',
   scheduled: 'border-border bg-muted/50',
-  deadline: 'border-amber-200/70 bg-amber-50/70 dark:border-amber-400/25 dark:bg-amber-400/10',
+  deadline: 'border-status-warning-border bg-status-warning/60',
 };
 const BADGE: Record<Tone, string> = {
-  done: 'bg-emerald-100/70 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-200',
+  done: 'tone-success',
   scheduled: 'bg-background text-muted-foreground',
-  deadline: 'bg-amber-100/70 text-amber-800 dark:bg-amber-400/15 dark:text-amber-200',
+  deadline: 'tone-warning',
 };
 const LABEL: Record<Tone, string> = { done: t('done'), scheduled: t('scheduled'), deadline: t('deadline') };
 

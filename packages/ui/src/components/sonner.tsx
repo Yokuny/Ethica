@@ -1,16 +1,12 @@
 'use client';
 
 import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon } from 'lucide-react';
-import { useTheme } from 'next-themes';
 import { Toaster as Sonner, type ToasterProps } from 'sonner';
 
+// The toast reads the tokens of the theme (AD-358); Sonner's own light/dark is not used.
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme } = useTheme();
-
   return (
     <Sonner
-      // Sonner knows only light/dark: the dark and blue themes (AD-237) have a dark surface.
-      theme={theme === 'dark' || theme === 'blue' ? 'dark' : 'light'}
       className="toaster group"
       icons={{
         success: <CircleCheckIcon className="size-4" />,

@@ -58,7 +58,7 @@ export function FeedbackDialog({ draft, onClose }: { draft: FeedbackDraft; onClo
         url: window.location.href.slice(0, 2000),
         userAgent: navigator.userAgent.slice(0, 500),
         screen: `${window.innerWidth}x${window.innerHeight}`,
-        theme: theme ?? 'light',
+        theme: theme ?? 'system',
         textSize: document.documentElement.dataset.textSize ?? 'md',
         version: (import.meta.env.VITE_APP_VERSION as string | undefined) ?? 'dev',
       },

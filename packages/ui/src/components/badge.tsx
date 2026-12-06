@@ -4,21 +4,16 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type { ReactNode } from 'react';
 import { cn } from '../lib/utils.js';
 
-// Status badge: 50 background, 900 text and inner ring per tone (Tailwind palette); on the
-// dark-surfaced themes (AD-237), a translucent 400 background with 200 text.
+// Status badge: the pastel pair and inner ring of a tone, derived from the theme in theme.css (`tone-*`).
 const tone = {
-  success:
-    'bg-emerald-50 text-emerald-900 ring-emerald-600/30 dark:bg-emerald-400/15 dark:text-emerald-200 dark:ring-emerald-400/30',
-  warning:
-    'bg-yellow-50 text-yellow-900 ring-yellow-600/30 dark:bg-yellow-400/15 dark:text-yellow-200 dark:ring-yellow-400/30',
-  error: 'bg-red-50 text-red-900 ring-red-600/20 dark:bg-red-400/15 dark:text-red-200 dark:ring-red-400/30',
-  info: 'bg-blue-50 text-blue-900 ring-blue-500/30 dark:bg-blue-400/15 dark:text-blue-200 dark:ring-blue-400/30',
-  neutral: 'bg-gray-50 text-gray-900 ring-gray-500/30 dark:bg-gray-400/15 dark:text-gray-200 dark:ring-gray-400/30',
-  orange:
-    'bg-orange-50 text-orange-900 ring-orange-500/30 dark:bg-orange-400/15 dark:text-orange-200 dark:ring-orange-400/30',
-  cyan: 'bg-cyan-50 text-cyan-900 ring-cyan-500/30 dark:bg-cyan-400/15 dark:text-cyan-200 dark:ring-cyan-400/30',
-  violet:
-    'bg-violet-50 text-violet-900 ring-violet-500/30 dark:bg-violet-400/15 dark:text-violet-200 dark:ring-violet-400/30',
+  success: 'tone-success',
+  warning: 'tone-warning',
+  error: 'tone-error',
+  info: 'tone-info',
+  neutral: 'tone-neutral',
+  orange: 'tone-orange',
+  cyan: 'tone-cyan',
+  violet: 'tone-violet',
 } as const;
 
 const badgeVariants = cva(
@@ -76,14 +71,14 @@ function Badge({
 
 // Status dot. The domain states use the same tone map as Badge.
 const dotTone: Record<keyof typeof tone, string> = {
-  success: 'bg-emerald-500',
-  warning: 'bg-yellow-500',
-  error: 'bg-red-500',
-  info: 'bg-blue-500',
-  neutral: 'bg-gray-500',
-  orange: 'bg-orange-500',
-  cyan: 'bg-cyan-500',
-  violet: 'bg-violet-500',
+  success: 'bg-tone-success',
+  warning: 'bg-tone-warning',
+  error: 'bg-tone-error',
+  info: 'bg-tone-info',
+  neutral: 'bg-subtle-foreground',
+  orange: 'bg-tone-orange',
+  cyan: 'bg-tone-cyan',
+  violet: 'bg-tone-violet',
 };
 
 const variantTone: Partial<Record<BadgeVariant, keyof typeof tone>> = {

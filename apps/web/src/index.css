@@ -23,7 +23,15 @@
   border: 1.5px solid transparent;
   background:
     linear-gradient(var(--background), var(--background)) padding-box,
-    conic-gradient(from var(--suggestion-angle), #a855f7, #ec4899, #8b5cf6, #ec4899, #a855f7) border-box;
+    conic-gradient(
+      from var(--suggestion-angle),
+      var(--tone-violet),
+      var(--tone-fuchsia),
+      var(--tone-indigo),
+      var(--tone-fuchsia),
+      var(--tone-violet)
+    )
+    border-box;
   animation: suggestion-turn 3s linear infinite;
 }
 @keyframes suggestion-turn {

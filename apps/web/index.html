@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#f7f7f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f4" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1b2d" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -12,21 +13,24 @@
     <link rel="preload" href="/fonts/geist/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/geist-mono/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <title>Ethica</title>
-    <!-- Tema (AD-237) e tamanho do texto salvos no aparelho, aplicados antes do React
-         para a tela não piscar no claro nem mudar de escala no primeiro paint. -->
+    <!-- Tema (AD-358) e tamanho do texto salvos no aparelho, aplicados antes do React para a tela
+         não piscar em outro tema nem mudar de escala no primeiro paint. Sem tema escolhido, segue o
+         aparelho: as classes light e dark são os temas padrão de cada modo em theme.css. -->
     <script>
       (() => {
         try {
-          const theme = localStorage.getItem('theme');
-          const background = { dark: '#18181b', blue: '#0f1d31' }[theme];
-          if (background) {
-            document.documentElement.classList.add(theme);
-            document.querySelector('meta[name="theme-color"]').setAttribute('content', background);
+          const theme = localStorage.getItem('ethica-theme');
+          const followsDevice = !theme || theme === 'system';
+          const deviceTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.classList.add(followsDevice ? deviceTheme : theme);
+          const themeColor = localStorage.getItem('ethica-theme-color');
+          if (themeColor && !followsDevice) {
+            for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.setAttribute('content', themeColor);
           }
           const textSize = localStorage.getItem('text-size');
           if (textSize === 'sm' || textSize === 'lg') document.documentElement.setAttribute('data-text-size', textSize);
         } catch {
-          // Sem storage: mantém o tema claro e a escala padrão até o React montar.
+          // Sem storage: mantém o tema e a escala padrão até o React montar.
         }
       })();
     </script>

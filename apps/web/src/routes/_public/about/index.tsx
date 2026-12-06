@@ -1,6 +1,7 @@
 import { Badge } from '@ethica/ui/components/badge';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { createFileRoute } from '@tanstack/react-router';
+import type { CSSProperties } from 'react';
 import { Card, CardContent } from '@/components/page-card.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { PublicNav } from '../@components/public-nav.js';
@@ -59,12 +60,9 @@ export function AboutPage() {
           <ItemDescription className="line-clamp-none max-w-2xl text-sm font-medium sm:text-base">
             {t('about_audience_text')}
           </ItemDescription>
-          <div className="mt-10 grid w-full grid-cols-1 border-[0.5px] border-border/70 sm:grid-cols-2 lg:grid-cols-3 dark:border-border">
+          <div className="mt-10 grid w-full grid-cols-1 border-[0.5px] border-border/70 sm:grid-cols-2 lg:grid-cols-3">
             {audience.map((profile) => (
-              <div
-                key={profile.title}
-                className="flex flex-col gap-2 border-[0.5px] border-border/70 p-10 lg:p-16 dark:border-border"
-              >
+              <div key={profile.title} className="flex flex-col gap-2 border-[0.5px] border-border/70 p-10 lg:p-16">
                 <ItemTitle // biome-ignore lint/a11y/useHeadingContent: the title arrives as the ItemTitle children
                   render={<h3 />}
                   className="text-lg font-medium sm:text-xl md:text-3xl"
@@ -89,13 +87,19 @@ export function AboutPage() {
           <ItemDescription className="line-clamp-none text-center text-sm font-medium sm:text-base">
             {t('about_partners_text')}
           </ItemDescription>
-          <div className="mt-10 grid w-full grid-cols-3 border-[0.5px] border-border/70 lg:grid-cols-4 dark:border-border">
+          <div className="mt-10 grid w-full grid-cols-3 border-[0.5px] border-border/70 lg:grid-cols-4">
             {PARTNERS.map((partner) => (
               <div
                 key={partner.name}
-                className="flex border-[0.5px] border-border/70 px-6 py-4 sm:px-10 sm:py-6 md:px-12 md:py-8 dark:border-border"
+                className="flex border-[0.5px] border-border/70 px-6 py-4 sm:px-10 sm:py-6 md:px-12 md:py-8"
               >
-                <img alt={partner.name} src={partner.logo} className="h-full w-full object-contain dark:invert" />
+                {/* The logo is drawn as a mask, in the text color of the theme. */}
+                <span
+                  role="img"
+                  aria-label={partner.name}
+                  className="aspect-4/1 w-full bg-foreground mask-(--logo) mask-contain mask-center mask-no-repeat"
+                  style={{ '--logo': `url(${partner.logo})` } as CSSProperties}
+                />
               </div>
             ))}
           </div>

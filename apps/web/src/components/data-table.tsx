@@ -161,7 +161,7 @@ function TableFilterChecklist({
                   aria-hidden
                   className={cn(
                     'flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input',
-                    checked && 'border-primary bg-primary text-primary-foreground',
+                    checked && 'border-highlight bg-primary text-primary-foreground',
                   )}
                 >
                   {checked && <Check className="size-3.5" />}

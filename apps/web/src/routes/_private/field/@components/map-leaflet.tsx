@@ -23,8 +23,9 @@ const stopNumber = (number: number): HTMLElement => {
     width: '28px',
     height: '28px',
     borderRadius: '999px',
-    background: '#1d1c20',
-    color: '#ffffff',
+    background: 'var(--primary)',
+    color: 'var(--primary-foreground)',
+    boxShadow: 'inset 0 0 0 1px var(--highlight)',
     font: '600 13px system-ui',
   });
   return marker;
@@ -70,7 +71,11 @@ export function MapLeaflet({ stops, origin, row, center, places, children }: Map
     if (!group || !map.current) return;
     group.clearLayers();
     if (origin) {
-      L.circleMarker([origin.lat, origin.lng], { radius: 7, color: '#1d1c20', fillOpacity: 1 })
+      L.circleMarker([origin.lat, origin.lng], {
+        radius: 7,
+        className: 'fill-primary stroke-highlight',
+        fillOpacity: 1,
+      })
         .bindTooltip(t('starting_point'))
         .addTo(group);
     }
@@ -86,14 +91,18 @@ export function MapLeaflet({ stops, origin, row, center, places, children }: Map
       }).addTo(group);
     }
     for (const place of places ?? []) {
-      L.circleMarker([place.point.lat, place.point.lng], { radius: 6, color: '#ea580c', fillOpacity: 0.9 })
+      L.circleMarker([place.point.lat, place.point.lng], {
+        radius: 6,
+        className: 'fill-tone-orange stroke-tone-orange',
+        fillOpacity: 0.9,
+      })
         .bindTooltip(place.name)
         .addTo(group);
     }
     if (row.length > 1)
       L.polyline(
         row.map((p) => [p.lat, p.lng]),
-        { color: '#2563eb', weight: 4 },
+        { className: 'stroke-tone-info', weight: 4 },
       ).addTo(group);
     // Always open on the next inspection (AD-194); without one, on the default place.
     const focus = center ?? DEFAULT_CENTER;

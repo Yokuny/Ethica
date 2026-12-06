@@ -75,7 +75,7 @@ export function MonthView({
             <ItemDescription
               className={cn(
                 'line-clamp-none inline-flex size-6 items-center justify-center rounded-full text-xs',
-                day === today && 'bg-primary font-semibold text-primary-foreground',
+                day === today && 'bg-primary font-semibold text-primary-foreground ring-1 ring-highlight ring-inset',
               )}
             >
               {Number(day.slice(-2))}

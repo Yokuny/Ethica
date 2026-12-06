@@ -121,7 +121,7 @@ export function BillingPlans({ options, paying, onPay }: BillingPlansProps) {
                           <feature.icon
                             className={cn(
                               'mt-0.5 size-4 shrink-0',
-                              centered ? 'text-primary' : 'text-muted-foreground',
+                              centered ? 'text-highlight' : 'text-muted-foreground',
                             )}
                             aria-hidden
                           />

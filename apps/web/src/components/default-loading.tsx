@@ -8,7 +8,7 @@ import { Spinner } from '@ethica/ui/components/spinner';
 export function DefaultLoading() {
   return (
     <Skeleton className="flex h-48 w-full items-center justify-center">
-      <Spinner className="text-primary" />
+      <Spinner className="text-highlight" />
     </Skeleton>
   );
 }

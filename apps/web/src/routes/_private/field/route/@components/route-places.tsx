@@ -71,7 +71,7 @@ export function RoutePlaces({ path, onSearch, places, searched, isLoading, isErr
                 variant="outline"
                 size="sm"
                 aria-pressed={on}
-                className={cn('rounded-full', on ? 'border-primary text-foreground' : 'text-muted-foreground')}
+                className={cn('rounded-full', on ? 'border-highlight text-foreground' : 'text-muted-foreground')}
                 onClick={() => toggle(kind)}
               >
                 <Icon />

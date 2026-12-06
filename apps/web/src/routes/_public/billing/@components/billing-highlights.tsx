@@ -14,7 +14,7 @@ export function BillingHighlights() {
     <div className="grid divide-y rounded-xl border md:grid-cols-3 md:divide-x md:divide-y-0">
       {HIGHLIGHTS.map((highlight) => (
         <div key={highlight.title} className="flex flex-col gap-3 p-6">
-          <highlight.icon className="size-5 text-primary" aria-hidden />
+          <highlight.icon className="size-5 text-highlight" aria-hidden />
           <ItemTitle className="text-base font-semibold">{highlight.title}</ItemTitle>
           <ItemDescription className="line-clamp-none">{highlight.text}</ItemDescription>
         </div>

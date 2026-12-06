@@ -1,25 +1,41 @@
-import { DropdownMenuRadioGroup, DropdownMenuRadioItem } from '@ethica/ui/components/dropdown-menu';
+import {
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+} from '@ethica/ui/components/dropdown-menu';
 import { useTheme } from 'next-themes';
 import { t } from '@/lib/helpers/translate.helper.js';
 
-// Theme options of the user menu (AD-237). next-themes saves the choice on the device and puts the
-// class on html; the phone status bar (theme-color) follows the new background on the next frame.
+// The themes (AD-358), by group of the menu. Each name is the class of its block in theme.css and its
+// key in the dictionary; this is the only list of themes in the code.
+export const THEMES = {
+  lights: ['snow', 'stone', 'cream', 'linen', 'sky'],
+  darks: ['navy', 'charcoal'],
+} as const;
+
+// Theme options of the user menu. "Automatic" follows the device; next-themes saves the choice on the
+// device and puts the class on html. The swatch reads the source colors inside the scope of each theme.
 export function ThemeOptions() {
   const { theme, setTheme } = useTheme();
   return (
-    <DropdownMenuRadioGroup
-      value={theme}
-      onValueChange={(value) => {
-        setTheme(value);
-        requestAnimationFrame(() => {
-          const background = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
-          document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
-        });
-      }}
-    >
-      <DropdownMenuRadioItem value="light">{t('light')}</DropdownMenuRadioItem>
-      <DropdownMenuRadioItem value="dark">{t('dark')}</DropdownMenuRadioItem>
-      <DropdownMenuRadioItem value="blue">{t('blue')}</DropdownMenuRadioItem>
+    <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
+      <DropdownMenuRadioItem value="system">{t('automatic')}</DropdownMenuRadioItem>
+      {(['lights', 'darks'] as const).map((group) => (
+        <DropdownMenuGroup key={group}>
+          <DropdownMenuLabel>{t(group)}</DropdownMenuLabel>
+          {THEMES[group].map((name) => (
+            <DropdownMenuRadioItem key={name} value={name}>
+              <span className={`${name} flex gap-0.5`} aria-hidden>
+                <span className="size-3 rounded-full border border-border bg-(--theme-main)" />
+                <span className="size-3 rounded-full bg-(--theme-support)" />
+                <span className="size-3 rounded-full bg-(--theme-accent)" />
+              </span>
+              {t(name)}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuGroup>
+      ))}
     </DropdownMenuRadioGroup>
   );
 }

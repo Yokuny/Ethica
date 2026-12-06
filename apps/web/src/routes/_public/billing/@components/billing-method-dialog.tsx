@@ -29,7 +29,7 @@ export function BillingMethodDialog({ planName, disabled, onClose, onChoose }: B
               onClick={() => onChoose(option.method)}
               className="flex items-center gap-3 rounded-lg border p-3 text-left transition-colors hover:bg-muted/50 disabled:opacity-50"
             >
-              <option.icon className="size-5 shrink-0 text-primary" aria-hidden />
+              <option.icon className="size-5 shrink-0 text-highlight" aria-hidden />
               <div className="flex flex-1 flex-col gap-0.5">
                 <ItemTitle>{option.name}</ItemTitle>
                 <ItemDescription className="line-clamp-none">{option.help}</ItemDescription>

@@ -124,7 +124,7 @@ export function BillingCompare({ options, paying, onPay }: BillingCompareProps) 
                           ) : value ? (
                             <ItemDescription className="line-clamp-none text-foreground">{value}</ItemDescription>
                           ) : (
-                            <CheckIcon className="size-5 text-primary" aria-label={t('yes')} />
+                            <CheckIcon className="size-5 text-highlight" aria-label={t('yes')} />
                           )}
                         </td>
                       );

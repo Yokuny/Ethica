@@ -24,8 +24,8 @@ const FIGURES = [
 ];
 
 // Each column has its own soft tone: green where more is good, amber where more is a warning.
-const GREEN = '#22c55e';
-const AMBER = '#eab308';
+const GREEN = 'var(--tone-success)';
+const AMBER = 'var(--tone-warning)';
 const COLUMNS = [
   { label: t('receivable'), tone: GREEN },
   { label: t('overdue'), tone: AMBER },
@@ -56,7 +56,7 @@ export function ShowcaseFinance() {
               <ItemDescription className="text-[10px] uppercase tracking-wide">{figure.label}</ItemDescription>
               {figure.note && (
                 <ItemDescription
-                  className={`text-[10px] tabular-nums ${figure.note.startsWith('-') ? 'text-[crimson]' : 'text-green-600'}`}
+                  className={`text-[10px] tabular-nums ${figure.note.startsWith('-') ? 'text-status-error-foreground' : 'text-status-success-foreground'}`}
                 >
                   {figure.note}
                 </ItemDescription>

@@ -10,12 +10,23 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 // Geist and Geist Mono are served locally through theme.css.
 import './index.css';
+import { THEMES } from './components/user-menu.theme.js';
 import { queryClient, router } from './router.js';
 
 // PWA (AD-128): the service worker only in the production build; the Vite dev server does not use it.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => void navigator.serviceWorker.register('/sw.js'));
 }
+
+// The phone status bar follows the canvas of the theme on html; the color is kept for index.html to apply
+// before the first paint on the next visit.
+const syncThemeColor = () => {
+  const background = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.setAttribute('content', background);
+  localStorage.setItem('ethica-theme-color', background);
+};
+new MutationObserver(syncThemeColor).observe(document.documentElement, { attributeFilter: ['class'] });
+syncThemeColor();
 
 const rootElement = document.getElementById('root');
 if (!rootElement) throw new Error('Elemento #root não encontrado.');
@@ -27,13 +38,13 @@ if (!rootElement) throw new Error('Elemento #root não encontrado.');
 // bundle by itself, without an import.meta.env.DEV guard here.
 createRoot(rootElement).render(
   <StrictMode>
-    {/* Themes (AD-237): class on html, saved on the device; index.html applies it before the first paint. */}
+    {/* Themes (AD-358): class on html, saved on the device; index.html applies it before the first paint.
+        Following the device, next-themes uses the classes `light` and `dark`, which theme.css answers. */}
     <ThemeProvider
       attribute="class"
-      themes={['light', 'dark', 'blue']}
-      defaultTheme="light"
-      enableSystem={false}
-      // color-scheme comes from theme.css: next-themes would write "light" inline for the blue theme.
+      themes={[...THEMES.lights, ...THEMES.darks, 'light', 'dark']}
+      storageKey="ethica-theme"
+      // color-scheme comes from the block of each theme in theme.css.
       enableColorScheme={false}
       disableTransitionOnChange
     >

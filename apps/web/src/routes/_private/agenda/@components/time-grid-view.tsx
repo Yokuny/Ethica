@@ -90,7 +90,7 @@ export function TimeGridView({
               <ItemTitle
                 className={cn(
                   'size-7 justify-center rounded-full text-xs',
-                  day === today && 'bg-primary text-primary-foreground',
+                  day === today && 'bg-primary text-primary-foreground ring-1 ring-highlight ring-inset',
                 )}
               >
                 {Number(day.slice(-2))}
@@ -162,8 +162,8 @@ export function TimeGridView({
                 ))}
                 {day === today && nowTop >= 0 && (
                   <div className="pointer-events-none absolute inset-x-0 z-30" style={{ top: nowTop }}>
-                    <div className="absolute -top-[3px] -left-[3px] size-1.5 rounded-full bg-primary" />
-                    <div className="h-0.5 bg-primary" />
+                    <div className="absolute -top-[3px] -left-[3px] size-1.5 rounded-full bg-highlight" />
+                    <div className="h-0.5 bg-highlight" />
                   </div>
                 )}
               </div>

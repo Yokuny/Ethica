@@ -21,7 +21,7 @@ export function StepList({
           <ItemTitle className="block text-6xl leading-none font-semibold tracking-tight text-foreground">
             {title}
           </ItemTitle>
-          <Asterisk aria-hidden className="absolute -top-2 -right-2 size-5 text-primary md:size-10 lg:-right-14" />
+          <Asterisk aria-hidden className="absolute -top-2 -right-2 size-5 text-highlight md:size-10 lg:-right-14" />
         </div>
         <ItemDescription className="line-clamp-none text-base text-foreground/50">{description}</ItemDescription>
       </div>
@@ -69,7 +69,7 @@ function StepCorner() {
       height="20"
       viewBox="0 0 22 20"
       fill="none"
-      className="absolute top-4 right-0 text-primary"
+      className="absolute top-4 right-0 text-highlight"
     >
       <line x1="0.607422" y1="2.57422" x2="21.5762" y2="2.57422" stroke="currentColor" strokeWidth="4" />
       <line x1="19.5762" y1="19.624" x2="19.5762" y2="4.57422" stroke="currentColor" strokeWidth="4" />

@@ -62,7 +62,7 @@ function Choice({
   children?: ReactNode;
 }) {
   return (
-    <div className={cn('rounded-lg border p-4 transition-colors', selected && 'border-primary bg-muted/30')}>
+    <div className={cn('rounded-lg border p-4 transition-colors', selected && 'border-highlight bg-muted/30')}>
       <ItemDescription
         render={
           // biome-ignore lint/a11y/noLabelWithoutControl: the radio is inside the label

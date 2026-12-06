@@ -16,201 +16,212 @@
   font-display: swap;
 }
 
-/* Themes (AD-237): light (:root, default), dark and blue, chosen in the user menu; next-themes puts
-   the class on html. The sidebar sits behind the work surface; the interface colors are born
-   here, without per-page variants. --primary is the action color of each theme: the primary
-   button and the highlight details (StepList, today in the agenda, progress, selection). */
+/* Themes (AD-358). Each theme is one block with its source colors in the 60/30/10 rule: main (the
+   background), support (text) and accent (action). Everything else is derived once, in :root below,
+   so a color changes in one place. next-themes puts the theme class on html; `light` and `dark`
+   are the classes it uses while following the device, answered by the default theme of each mode.
+   A new theme is one block here plus one option in user-menu.theme.tsx. */
 
-/* `dark:` follows both dark-surfaced themes, never the operating system. */
-@custom-variant dark (&:is(.dark *, .blue *));
+/* Snow: also the fallback and the default of a device in light mode. */
+:root,
+.light,
+.snow {
+  color-scheme: light;
+  --theme-main: #f8f7f4;
+  --theme-support: #1f2a44;
+  --theme-accent: #7c3aed;
+  --primary-foreground: #ffffff;
+  --highlight: var(--theme-accent);
+  --link: #6d2fd9;
+}
 
+.stone {
+  color-scheme: light;
+  --theme-main: #ecebe6;
+  --theme-support: #2a2d34;
+  --theme-accent: #2f5bff;
+  --primary-foreground: #ffffff;
+  --highlight: var(--theme-accent);
+  --link: var(--theme-support);
+}
+
+.cream {
+  color-scheme: light;
+  --theme-main: #f6f1e7;
+  --theme-support: #5a3a22;
+  --theme-accent: #0fa3a3;
+  --primary-foreground: #1b110a;
+  --highlight: oklch(from var(--theme-accent) 0.57 calc(c * 0.85) h);
+  --link: var(--theme-support);
+}
+
+.linen {
+  color-scheme: light;
+  --theme-main: #f1ece3;
+  --theme-support: #14213d;
+  --theme-accent: #ffb020;
+  --primary-foreground: #0a111f;
+  --highlight: oklch(from var(--theme-accent) 0.57 calc(c * 0.85) h);
+  --link: var(--theme-support);
+}
+
+.sky {
+  color-scheme: light;
+  --theme-main: #eaf4fb;
+  --theme-support: #0b4a6f;
+  --theme-accent: #ff6b5a;
+  --primary-foreground: #031621;
+  --highlight: oklch(from var(--theme-accent) 0.57 calc(c * 0.85) h);
+  --link: var(--theme-support);
+}
+
+/* Navy: also the default of a device in dark mode. */
+.dark,
+.navy {
+  color-scheme: dark;
+  --theme-main: #0f1b2d;
+  --theme-support: #b8c4d6;
+  --theme-accent: #37e0d0;
+  --primary-foreground: var(--theme-main);
+  --highlight: var(--theme-accent);
+  --link: var(--theme-accent);
+}
+
+.charcoal {
+  color-scheme: dark;
+  --theme-main: #1d1e22;
+  --theme-support: #94a3bb;
+  --theme-accent: #5ef0b8;
+  --primary-foreground: var(--theme-main);
+  --highlight: var(--theme-accent);
+  --link: var(--theme-accent);
+}
+
+/* Derivation: written once, recomputed from the source colors of the theme on html. Where the
+   light and dark formulas differ, light-dark() follows the color-scheme the theme declares. */
 :root {
   --radius: 0.625rem;
 
-  /* Surfaces: the canvas sits inside the sidebar background. */
-  --background: #f7f7f7;
-  --surface-secondary: #f2f2f2;
-  --surface-raised: #ffffff;
+  /* 60%: the canvas and the surfaces around it, the main color tinted with the support. */
+  --background: var(--theme-main);
+  --surface-secondary: color-mix(in oklab, var(--theme-main), var(--theme-support) 5%);
+  --surface-raised: light-dark(
+    color-mix(in oklab, var(--theme-main), white 60%),
+    color-mix(in oklab, var(--theme-main), var(--theme-support) 9%)
+  );
   --card: var(--background);
   --popover: var(--surface-raised);
   --secondary: var(--surface-secondary);
   --muted: var(--surface-secondary);
-  --accent: #e8e7ec;
-  --selection: #e8e7ec;
-  --disabled: #e8e7ec;
+  --accent: color-mix(in oklab, var(--theme-main), var(--theme-support) 10%);
+  --disabled: var(--accent);
+  --selection: light-dark(
+    color-mix(in oklab, var(--theme-main), var(--theme-accent) 15%),
+    color-mix(in oklab, var(--theme-main), var(--theme-accent) 9%)
+  );
+  --border: color-mix(in oklab, var(--theme-main), var(--theme-support) 12%);
+  --input: color-mix(in oklab, var(--theme-main), var(--theme-support) 20%);
 
-  /* #9594a0 is the reference tone, reserved for non-essential cues.
-     #66656f keeps small secondary text readable over the canvas. */
-  --foreground: #4b4b54;
-  --impact: #1d1c1f;
-  /* Desaturated dark blue, pulled towards black: solid link color. */
-  --link: #1c2638;
-  --text-secondary: #66656f;
+  /* 30%: text. Impact pulls the support to the far end; secondary and subtle pull it to the canvas.
+     Subtle is for non-essential cues only. */
+  --foreground: var(--theme-support);
+  --impact: light-dark(
+    color-mix(in oklab, var(--theme-support), black 30%),
+    color-mix(in oklab, var(--theme-support), white 50%)
+  );
+  --text-secondary: light-dark(
+    color-mix(in oklab, var(--theme-support), var(--theme-main) 15%),
+    color-mix(in oklab, var(--theme-support), var(--theme-main) 10%)
+  );
+  --subtle-foreground: color-mix(in oklab, var(--theme-support), var(--theme-main) 45%);
   --muted-foreground: var(--text-secondary);
-  --subtle-foreground: #9594a0;
   --card-foreground: var(--foreground);
   --popover-foreground: var(--foreground);
   --secondary-foreground: var(--foreground);
   --accent-foreground: var(--impact);
   --disabled-foreground: var(--subtle-foreground);
 
-  /* Action and interaction states follow graphite, without a brand blue. */
-  --primary: #1d1c20;
-  --primary-hover: #38373d;
-  --primary-foreground: #ffffff;
-  --destructive: #a64b4f;
-  --border: #e5e4e8;
-  --input: #d8d7dd;
-  --ring: #4b4b54;
+  /* 10%: action. --primary is the accent as a fill, with --primary-foreground over it; --highlight is
+     the accent drawn over the canvas (active icon, focus ring, outline of the fills). */
+  --primary: var(--theme-accent);
+  /* Hover moves the fill away from the text over it, so the label gains contrast. */
+  --primary-hover: color-mix(in oklab, var(--theme-accent), oklch(from var(--primary-foreground) calc(1 - l) 0 0) 14%);
+  --ring: var(--highlight);
+  --destructive: light-dark(#8f3038, #ec8d92);
 
-  /* Operational statuses in pastel tones; small text keeps contrast. */
-  --status-success: #dcefdc;
-  --status-success-foreground: #245b38;
-  --status-success-border: #bedfc4;
-  --status-success-indicator: #5aa872;
-  --status-warning: #f3efd4;
-  --status-warning-foreground: #6d6025;
-  --status-warning-border: #e6ddad;
-  --status-warning-indicator: #a89236;
-  --status-error: #f4e3e1;
-  --status-error-foreground: #7d3d42;
-  --status-error-border: #e9c7c4;
-  --status-error-indicator: #b46166;
-  --status-info: #e1edf2;
-  --status-info-foreground: #365e6d;
-  --status-info-border: #c8dce3;
-  --status-info-indicator: #6c9cae;
-  --status-neutral: #ebe9eb;
-  --status-neutral-foreground: #4b4b54;
-  --status-neutral-border: #d9d7da;
-  --status-neutral-indicator: #93919a;
+  /* Tones: the hues that carry meaning (status, type, series), the same in every theme. Badge, agenda
+     chip, status and chart mix them with the canvas and the text of the theme. */
+  --tone-success: #16a34a;
+  --tone-warning: #b98a08;
+  --tone-error: #dc4a4a;
+  --tone-info: #3b82f6;
+  --tone-neutral: var(--theme-support);
+  --tone-orange: #ea6a0c;
+  --tone-amber: #c98d0c;
+  --tone-teal: #0d9488;
+  --tone-cyan: #0891b2;
+  --tone-sky: #0284c7;
+  --tone-indigo: #6366f1;
+  --tone-violet: #8b5cf6;
+  --tone-fuchsia: #d946ef;
+  --tone-rose: #f43f5e;
+
+  --status-success: color-mix(in oklab, var(--background), var(--tone-success) 14%);
+  --status-success-foreground: color-mix(in oklab, var(--impact), var(--tone-success) 45%);
+  --status-success-border: color-mix(in oklab, var(--background), var(--tone-success) 35%);
+  --status-success-indicator: var(--tone-success);
+  --status-warning: color-mix(in oklab, var(--background), var(--tone-warning) 14%);
+  --status-warning-foreground: color-mix(in oklab, var(--impact), var(--tone-warning) 45%);
+  --status-warning-border: color-mix(in oklab, var(--background), var(--tone-warning) 35%);
+  --status-warning-indicator: var(--tone-warning);
+  --status-error: color-mix(in oklab, var(--background), var(--tone-error) 14%);
+  --status-error-foreground: color-mix(in oklab, var(--impact), var(--tone-error) 45%);
+  --status-error-border: color-mix(in oklab, var(--background), var(--tone-error) 35%);
+  --status-error-indicator: var(--tone-error);
+  --status-info: color-mix(in oklab, var(--background), var(--tone-info) 14%);
+  --status-info-foreground: color-mix(in oklab, var(--impact), var(--tone-info) 45%);
+  --status-info-border: color-mix(in oklab, var(--background), var(--tone-info) 35%);
+  --status-info-indicator: var(--tone-info);
+  --status-neutral: color-mix(in oklab, var(--background), var(--tone-neutral) 10%);
+  --status-neutral-foreground: var(--foreground);
+  --status-neutral-border: color-mix(in oklab, var(--background), var(--tone-neutral) 22%);
+  --status-neutral-indicator: var(--subtle-foreground);
+
+  /* Chart series: tones softened into the canvas; real data decides their use. */
+  --chart-1: color-mix(in oklab, var(--tone-info) 70%, var(--background));
+  --chart-2: color-mix(in oklab, var(--tone-success) 70%, var(--background));
+  --chart-3: color-mix(in oklab, var(--tone-warning) 70%, var(--background));
+  --chart-4: color-mix(in oklab, var(--tone-sky) 45%, var(--background));
+  --chart-5: color-mix(in oklab, var(--tone-violet) 60%, var(--background));
+
+  /* The sidebar sits behind the work surface. */
+  --sidebar: light-dark(
+    color-mix(in oklab, var(--theme-main), var(--theme-support) 4%),
+    color-mix(in oklab, var(--theme-main), black 22%)
+  );
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--impact);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
 
   --font-fallback-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-fallback-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Light, desaturated pastel series (blue, sage, sand, pale blue, lilac); real data decides its use. */
-  --chart-1: #8eaacb;
-  --chart-2: #9fbfa6;
-  --chart-3: #d6c38f;
-  --chart-4: #c9d7e6;
-  --chart-5: #cbbfdc;
-
-  --sidebar: #f1f1f3;
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e8e7ec;
-  --sidebar-accent-foreground: var(--impact);
-  --sidebar-border: #e5e4e8;
-  --sidebar-ring: var(--ring);
-
   /* Short offset and low opacity; elevation does not become a halo. */
-  --shadow-2xs: 0 1px 1px 0 rgb(29 28 32 / 0.03);
-  --shadow-xs: 0 1px 2px 0 rgb(29 28 32 / 0.04);
-  --shadow-sm: 0 1px 2px 0 rgb(29 28 32 / 0.04), 0 2px 5px -2px rgb(29 28 32 / 0.04);
-  --shadow: 0 1px 3px 0 rgb(29 28 32 / 0.05), 0 2px 6px -2px rgb(29 28 32 / 0.04);
-  --shadow-md: 0 4px 10px -3px rgb(29 28 32 / 0.08), 0 2px 4px -2px rgb(29 28 32 / 0.04);
-  --shadow-lg: 0 12px 24px -8px rgb(29 28 32 / 0.11), 0 4px 10px -4px rgb(29 28 32 / 0.05);
-  --shadow-xl: 0 18px 36px -10px rgb(29 28 32 / 0.14);
-  --shadow-2xl: 0 28px 48px -12px rgb(29 28 32 / 0.18);
-}
-
-/* Shared by the dark-surfaced themes: statuses, shadows and native controls. */
-.dark,
-.blue {
-  color-scheme: dark;
-
-  --status-success: #16301f;
-  --status-success-foreground: #a7dcb5;
-  --status-success-border: #24492f;
-  --status-success-indicator: #5aa872;
-  --status-warning: #2f2a14;
-  --status-warning-foreground: #e3d18a;
-  --status-warning-border: #4a4220;
-  --status-warning-indicator: #c4aa45;
-  --status-error: #36191b;
-  --status-error-foreground: #eab0b3;
-  --status-error-border: #55282b;
-  --status-error-indicator: #c96a70;
-  --status-info: #142a33;
-  --status-info-foreground: #a5cddc;
-  --status-info-border: #1f414e;
-  --status-info-indicator: #6c9cae;
-
-  --destructive: #e5858a;
-  --primary-foreground: var(--background);
-  --sidebar-primary-foreground: var(--primary-foreground);
-
-  --shadow-2xs: 0 1px 1px 0 rgb(0 0 0 / 0.2);
-  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.25);
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.25), 0 2px 5px -2px rgb(0 0 0 / 0.2);
-  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 2px 6px -2px rgb(0 0 0 / 0.2);
-  --shadow-md: 0 4px 10px -3px rgb(0 0 0 / 0.35), 0 2px 4px -2px rgb(0 0 0 / 0.2);
-  --shadow-lg: 0 12px 24px -8px rgb(0 0 0 / 0.4), 0 4px 10px -4px rgb(0 0 0 / 0.2);
-  --shadow-xl: 0 18px 36px -10px rgb(0 0 0 / 0.45);
-  --shadow-2xl: 0 28px 48px -12px rgb(0 0 0 / 0.5);
-}
-
-/* Dark: graphite surfaces, near-white action. */
-.dark {
-  --background: #18181b;
-  --surface-secondary: #202024;
-  --surface-raised: #26262b;
-  --accent: #2e2e34;
-  --selection: #34343b;
-  --disabled: #2a2a2f;
-
-  --foreground: #d4d4d8;
-  --impact: #f4f4f5;
-  --link: #a9c1e8;
-  --text-secondary: #a1a1aa;
-  --subtle-foreground: #71717a;
-
-  --primary: #ededef;
-  --primary-hover: #d4d4d8;
-  --border: #2e2e34;
-  --input: #3a3a41;
-  --ring: #a1a1aa;
-
-  --status-neutral: #27272b;
-  --status-neutral-foreground: #d4d4d8;
-  --status-neutral-border: #3a3a40;
-  --status-neutral-indicator: #93919a;
-
-  --sidebar: #111113;
-  --sidebar-accent: #26262b;
-  --sidebar-border: #26262b;
-}
-
-/* Blue: navy surfaces, mustard gold action and details; text on the gold is the navy. */
-.blue {
-  --background: #0f1d31;
-  --surface-secondary: #15263e;
-  --surface-raised: #1a2d48;
-  --accent: #213656;
-  --selection: #263d60;
-  --disabled: #1d304b;
-
-  --foreground: #cdd6e4;
-  --impact: #f1f4f9;
-  --link: #a9c6ef;
-  --text-secondary: #94a3bb;
-  --subtle-foreground: #6b7b95;
-
-  --primary: #d4a72c;
-  --primary-hover: #e0b847;
-  --border: #22375a;
-  --input: #2d4468;
-  --ring: #d4a72c;
-
-  --status-neutral: #1d2f49;
-  --status-neutral-foreground: #cdd6e4;
-  --status-neutral-border: #2d4468;
-  --status-neutral-indicator: #8393ad;
-
-  --sidebar: #0b1626;
-  --sidebar-accent: #1a2d48;
-  --sidebar-border: #1a2d48;
+  --shadow-soft: light-dark(rgb(29 28 32 / 0.04), rgb(0 0 0 / 0.22));
+  --shadow-mid: light-dark(rgb(29 28 32 / 0.08), rgb(0 0 0 / 0.35));
+  --shadow-deep: light-dark(rgb(29 28 32 / 0.14), rgb(0 0 0 / 0.45));
+  --shadow-2xs: 0 1px 1px 0 var(--shadow-soft);
+  --shadow-xs: 0 1px 2px 0 var(--shadow-soft);
+  --shadow-sm: 0 1px 2px 0 var(--shadow-soft), 0 2px 5px -2px var(--shadow-soft);
+  --shadow: 0 1px 3px 0 var(--shadow-soft), 0 2px 6px -2px var(--shadow-soft);
+  --shadow-md: 0 4px 10px -3px var(--shadow-mid), 0 2px 4px -2px var(--shadow-soft);
+  --shadow-lg: 0 12px 24px -8px var(--shadow-mid), 0 4px 10px -4px var(--shadow-soft);
+  --shadow-xl: 0 18px 36px -10px var(--shadow-deep);
+  --shadow-2xl: 0 28px 48px -12px var(--shadow-deep);
 }
 
 @theme inline {
@@ -227,6 +238,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-highlight: var(--highlight);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -261,6 +273,21 @@
   --color-status-neutral-foreground: var(--status-neutral-foreground);
   --color-status-neutral-border: var(--status-neutral-border);
   --color-status-neutral-indicator: var(--status-neutral-indicator);
+
+  --color-tone-success: var(--tone-success);
+  --color-tone-warning: var(--tone-warning);
+  --color-tone-error: var(--tone-error);
+  --color-tone-info: var(--tone-info);
+  --color-tone-neutral: var(--tone-neutral);
+  --color-tone-orange: var(--tone-orange);
+  --color-tone-amber: var(--tone-amber);
+  --color-tone-teal: var(--tone-teal);
+  --color-tone-cyan: var(--tone-cyan);
+  --color-tone-sky: var(--tone-sky);
+  --color-tone-indigo: var(--tone-indigo);
+  --color-tone-violet: var(--tone-violet);
+  --color-tone-fuchsia: var(--tone-fuchsia);
+  --color-tone-rose: var(--tone-rose);
 
   --color-primary-hover: var(--primary-hover);
   --color-secondary-hover: var(--accent);
@@ -307,7 +334,6 @@
   }
 
   html {
-    color-scheme: light;
     scrollbar-color: var(--border) transparent;
     scrollbar-width: thin;
     /* Phone (AD-128, field screen): without the gray tap flash and without inflating the font. */
@@ -326,7 +352,7 @@
 
   body {
     @apply font-sans bg-background text-foreground;
-    caret-color: var(--primary);
+    caret-color: var(--highlight);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -339,7 +365,7 @@
 
   input,
   textarea {
-    caret-color: var(--primary);
+    caret-color: var(--highlight);
   }
 
   code {
@@ -358,7 +384,15 @@
   }
 }
 
-/* Link: dark blue text with a permanent dashed underline. */
+/* Tone: the pastel pair of a hue (badge, agenda chip). The fill leans on the canvas and the text on
+   the impact tone of the theme, so the pair holds its contrast in every theme. */
+@utility tone-* {
+  background-color: color-mix(in oklab, var(--background), --value(--color-tone-*) 14%);
+  color: color-mix(in oklab, var(--impact), --value(--color-tone-*) 45%);
+  --tw-ring-color: color-mix(in oklab, var(--background), --value(--color-tone-*) 38%);
+}
+
+/* Link: the link color of the theme with a permanent dashed underline. */
 @utility link {
   cursor: pointer;
   color: var(--color-link);
