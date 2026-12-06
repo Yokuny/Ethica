@@ -6,11 +6,12 @@ import { toast } from 'sonner';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { type OfficeView, updateOfficeMutation } from '../@query/office.js';
 
-const textsOf = ({ header, footer, headerStyle, footerStyle }: OfficeView): UpdateOffice => ({
+const textsOf = ({ header, footer, headerStyle, footerStyle, city }: OfficeView): UpdateOffice => ({
   header,
   footer,
   headerStyle,
   footerStyle,
+  city,
 });
 
 export function useOfficeForm(office: OfficeView) {

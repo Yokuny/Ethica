@@ -6,7 +6,7 @@ import type { TenantLogo, UpdateOffice } from './office.schema.js';
 export const findOffice = async (tenantId: string) =>
   withDbTiming('office.findOffice', async () =>
     Tenant.findById(tenantId)
-      .select('name header footer headerStyle footerStyle logo storageBytes scheduleNotice revenueGoals')
+      .select('name header footer headerStyle footerStyle city logo storageBytes scheduleNotice revenueGoals')
       .lean(),
   );
 

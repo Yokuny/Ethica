@@ -63,6 +63,32 @@
       "doc": "features/automacao-datajud/feature.md"
     },
     {
+      "slug": "biblioteca-modelos",
+      "feature": "Biblioteca de modelos",
+      "descricao": "Modelos de laudo em Biblioteca padrão e Biblioteca do escritório por área de atuação, importar PDF ou Word e layout da perita como padrão",
+      "data": "2026-12-05",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-203",
+        "AD-204",
+        "AD-205",
+        "AD-206",
+        "AD-207",
+        "AD-347"
+      ],
+      "spec": [
+        ".specs/features/biblioteca-modelos"
+      ],
+      "planos": [],
+      "doc": "features/biblioteca-modelos/feature.md"
+    },
+    {
       "slug": "cadastro-checkout",
       "feature": "Cadastro com checkout",
       "descricao": "Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso",
@@ -268,6 +294,36 @@
         ".specs/features/gestao-escritorio/plans/2026-11-28-listas-em-tabela.md"
       ],
       "doc": "features/gestao-escritorio/feature.md"
+    },
+    {
+      "slug": "novo-laudo",
+      "feature": "Novo laudo",
+      "descricao": "OS por serviço, responsável técnico do laudo, modelo trabalhista da perita, editor em rolagem com itens novos e layout do laudo",
+      "data": "2026-12-05",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-161",
+        "AD-162",
+        "AD-163",
+        "AD-170",
+        "AD-171",
+        "AD-172",
+        "AD-347"
+      ],
+      "spec": [
+        ".specs/features/novo-laudo"
+      ],
+      "planos": [
+        ".specs/features/novo-laudo/plans/2026-11-03-ajustes-escritorio-e-laudo.md",
+        ".specs/features/novo-laudo/plans/2026-11-03-titulos-exclusao-e-fontes.md"
+      ],
+      "doc": "features/novo-laudo/feature.md"
     },
     {
       "slug": "partes-servico",
@@ -923,31 +979,6 @@
       "doc": "features/acesso-aparelho/feature.md"
     },
     {
-      "slug": "biblioteca-modelos",
-      "feature": "Biblioteca de modelos",
-      "descricao": "Modelos de laudo em Biblioteca padrão e Biblioteca do escritório por área de atuação, importar PDF ou Word e layout da perita como padrão",
-      "data": "2026-11-09",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-203",
-        "AD-204",
-        "AD-205",
-        "AD-206",
-        "AD-207"
-      ],
-      "spec": [
-        ".specs/features/biblioteca-modelos"
-      ],
-      "planos": [],
-      "doc": "features/biblioteca-modelos/feature.md"
-    },
-    {
       "slug": "custo-deslocamento",
       "feature": "Custo de deslocamento",
       "descricao": "Custo de deslocamento da rota do Campo lançado como despesa numa OS ou dividido entre OS, e lugares no trajeto",
@@ -1082,35 +1113,6 @@
       ],
       "planos": [],
       "doc": "features/esfera-servico/feature.md"
-    },
-    {
-      "slug": "novo-laudo",
-      "feature": "Novo laudo",
-      "descricao": "OS por serviço, responsável técnico do laudo, modelo trabalhista da perita, editor em rolagem com itens novos e layout do laudo",
-      "data": "2026-11-03",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-161",
-        "AD-162",
-        "AD-163",
-        "AD-170",
-        "AD-171",
-        "AD-172"
-      ],
-      "spec": [
-        ".specs/features/novo-laudo"
-      ],
-      "planos": [
-        ".specs/features/novo-laudo/plans/2026-11-03-ajustes-escritorio-e-laudo.md",
-        ".specs/features/novo-laudo/plans/2026-11-03-titulos-exclusao-e-fontes.md"
-      ],
-      "doc": "features/novo-laudo/feature.md"
     },
     {
       "slug": "rotina-servico",
@@ -3131,6 +3133,12 @@
     {
       "id": "AD-346",
       "decisao": "Na rosca de composição (`apps/web/src/components/composition-donut.tsx`), a explicação de cada parte (`hint`) passa do ícone \"?\" ao lado do",
+      "data": "2026-12-05",
+      "status": "active"
+    },
+    {
+      "id": "AD-347",
+      "decisao": "O escritório ganha o campo Cidade (`Tenant.city`, até 80 caracteres, em Escritório junto do cabeçalho e do rodapé, `updateOfficeSchema.city`",
       "data": "2026-12-05",
       "status": "active"
     }

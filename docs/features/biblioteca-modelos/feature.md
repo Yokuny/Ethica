@@ -2,23 +2,24 @@
 feature: Biblioteca de modelos
 slug: biblioteca-modelos
 descricao: Modelos de laudo em Biblioteca padrão e Biblioteca do escritório por área de atuação, importar PDF ou Word e layout da perita como padrão
-data: 2026-11-09
+data: 2026-12-05
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
-decisoes: [AD-203, AD-204, AD-205, AD-206, AD-207]
+decisoes: [AD-203, AD-204, AD-205, AD-206, AD-207, AD-347]
 spec: [.specs/features/biblioteca-modelos]
 branches: [main]
 ---
 
 # Biblioteca de modelos
 
-**Status**: concluido · **Atualizado**: 2026-12-01 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
+**Status**: concluido · **Atualizado**: 2026-12-05 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Onde divergir de `spec.md`/`design.md` (congelados), **o código é a fonte da verdade**.
 > Correlação com o git: `git log --oneline -i --grep='biblioteca-modelos'`.
 
 ## O que foi feito
 
+- O fecho e a capa do laudo saem com a cidade do escritório antes da data ("Itajaí/SC, 5 de dezembro de 2026.") quando o campo Cidade de Escritório está preenchido; o marcador `[DATA_EXTENSO]` já traz a cidade, e `[CIDADE]` sai sozinho (AD-347).
 - **Modelos** (`/expert-reports/templates`) em duas abas: **Biblioteca padrão** (Laudo pericial trabalhista, Parecer técnico e Laudo pericial NR-15/NR-16, só leitura) e **Biblioteca do escritório**, agrupada por área de atuação.
 - **Área de atuação** = tipo de serviço: Perícia trabalhista, cível, federal, Assistência técnica, Parceria, Serviço particular e os tipos próprios. Escolhida ao criar, importar ou "Usar no escritório"; muda em "Editar nome e detalhes". Salvar um laudo como modelo usa a área do serviço. No "Novo laudo", os modelos da área do serviço aparecem primeiro.
 - **Visualizar PDF** no modelo aberto (padrão ou do escritório): o PDF no layout do modelo, com os dados do escritório e de quem está logado; os dados do serviço aparecem como marcadores (AD-207).
@@ -68,11 +69,11 @@ pnpm run check && (cd apps/web && pnpm run build)
 ## Pendências
 
 - [ ] Conferir em produção o PDF com a fonte Source Sans (o Mac de desenvolvimento cai para Arial).
-- [ ] Cidade antes da data ("Itajaí/SC, ...") precisa de um campo de cidade do escritório (AD-203).
 - [ ] Imagens do Word importado (AD-205).
 
 ## Histórico
 
+- 2026-12-05 — Cidade do escritório (`Tenant.city`, campo Cidade em Escritório) antes da data por extenso no fecho e na capa, sem migrar modelos salvos: o próprio `[DATA_EXTENSO]` passa a trazer a cidade; novo marcador `[CIDADE]` (AD-347).
 - 2026-11-28 — Tabelas de modelos com as colunas finais (Tipo, Seções, selo Padrão) em largura mínima fixa e o nome do modelo com o resto: as tabelas de cada área do escritório e a da biblioteca padrão ficam alinhadas. Pedido do usuário.
 - 2026-11-28 — Abas Biblioteca padrão e Biblioteca do escritório com selo da quantidade de modelos, como as abas das Notificações (selo neutro: a aba não é um estado). A contagem sai da mesma lista de modelos, sem chamada nova. Pedido do usuário.
 - 2026-11-21 — Modelo aberto no mesmo padrão do laudo aberto: seções na lista numerada com expandir/recolher (os textos "sim" e "não" aparecem ao abrir a seção, no lugar do diálogo de leitura), setas e "…" (Editar seção, Remover seção) em cada linha; Layout e Remover foram para o "…" do topo. Sai `template-section-view.tsx`; o texto sem tags (`plainText`) passou para `apps/web/src/components/report-labels.ts`, usado pelas duas listas.

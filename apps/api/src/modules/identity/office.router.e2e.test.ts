@@ -80,11 +80,13 @@ describe('identidade do escritório (DOC-01)', () => {
       footer: 'Página [PAGINA_ATUAL] de [TOTAL_PAGINAS]',
       headerStyle: { font: 'calibri', fontSize: 11, align: 'left' },
       footerStyle: DOCUMENT_TEXT_STYLE_DEFAULT,
+      city: 'Itajaí/SC',
     });
     expect(saved.status).toBe(200);
     expect(saved.body.data).toMatchObject({
       header: 'Laudos [NOME_PERITO]',
       headerStyle: { font: 'calibri', fontSize: 11, align: 'left' },
+      city: 'Itajaí/SC',
       storageBytes: 0,
     });
 
@@ -100,9 +102,11 @@ describe('identidade do escritório (DOC-01)', () => {
       footer: '',
       headerStyle: DOCUMENT_TEXT_STYLE_DEFAULT,
       footerStyle: DOCUMENT_TEXT_STYLE_DEFAULT,
+      city: '',
     });
-    expect(cleared.body.data).toMatchObject({ header: '', footer: '' });
+    expect(cleared.body.data).toMatchObject({ header: '', footer: '', city: '' });
     expect((await Tenant.findById(admin.tenant).lean())?.header).toBeUndefined();
+    expect((await Tenant.findById(admin.tenant).lean())?.city).toBeUndefined();
   });
 
   it('logo PNG vai para o storage, conta na cota, troca apaga o anterior e entra no cabeçalho', async () => {

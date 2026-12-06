@@ -2,23 +2,24 @@
 feature: Novo laudo
 slug: novo-laudo
 descricao: OS por serviço, responsável técnico do laudo, modelo trabalhista da perita, editor em rolagem com itens novos e layout do laudo
-data: 2026-11-03
+data: 2026-12-05
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
-decisoes: [AD-161, AD-162, AD-163, AD-170, AD-171, AD-172]
+decisoes: [AD-161, AD-162, AD-163, AD-170, AD-171, AD-172, AD-347]
 spec: [.specs/features/novo-laudo]
 branches: [main]
 ---
 
 # Novo laudo
 
-**Status**: concluido · **Atualizado**: 2026-11-03 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
+**Status**: concluido · **Atualizado**: 2026-12-05 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Onde divergir de `spec.md` (congelado), **o código é a fonte da verdade**.
 > Correlação com o git: `git log --oneline -i --grep='novo-laudo'`.
 
 ## O que foi feito
 
+- O fecho e a capa do laudo saem com a cidade do escritório antes da data ("Itajaí/SC, 5 de dezembro de 2026.") quando o campo Cidade de Escritório está preenchido; o marcador `[DATA_EXTENSO]` já traz a cidade, e `[CIDADE]` sai sozinho (AD-347).
 - **Controle de OS** no Escritório, depois de logo, cabeçalho e rodapé: "O escritório já tem número de controle de OS?" (sigla, ano e último número) ou "Criar sequência de OS". "Personalizar padrão da OS" troca o formato (marcadores `[SIGLA]`, `[ANO]`, `[NUMERO]` e dígitos do número; "Usar o padrão sugerido" volta ao ETH-2026-001). Cada serviço novo recebe o próximo número (ETH-2026-009), que volta a 001 em janeiro quando o padrão tem o ano; a OS aparece e se edita no serviço e sai na capa do laudo (`[NUMERO_OS]`).
 - **Responsável técnico**: cadastro de quem assina laudos além da dona da conta (nome, CPF, registro, formação, telefone, logo, cabeçalho e rodapé), sem acesso ao Ethica, no Escritório e no "Novo laudo". O laudo dele sai com os dados e a identidade dele (vazio cai no do escritório).
 - **Novo laudo** (botão no hub e na lista de Laudos): serviço (por número ou nome), OS vinculada (digitável se o serviço não tiver), responsável técnico com os dados pessoais e modelo com os itens. Sair para outra tela com o serviço escolhido pergunta "Salvar como rascunho?" (salvar e seguir, descartar e sair ou ficar).
@@ -74,11 +75,11 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 - [ ] Conferência visual das telas novas no navegador (não feita nesta entrega).
 - [ ] Textos-base dos itens novos do modelo trabalhista ficam vazios para a perita escrever (só os que o processo/vistoria preenchem vêm com texto).
-- [ ] A cidade antes da data ("Itajaí/SC, …") não sai: o Ethica não guarda a cidade do escritório.
 - [ ] Responsável técnico excluído: o laudo dele volta a sair com quem gera o arquivo.
 
 ## Histórico
 
+- 2026-12-05 — Cidade do escritório (`Tenant.city`, campo Cidade em Escritório) antes da data por extenso no fecho e na capa, sem migrar modelos salvos: o próprio `[DATA_EXTENSO]` passa a trazer a cidade; novo marcador `[CIDADE]` (AD-347).
 - 2026-11-15 — Responsáveis técnicos do Escritório (`apps/web/src/routes/_private/_admin/office/@components/office-signatories.tsx`) passa ao `InfoCard`/`InfoCardList` (`apps/web/src/components/info-card.tsx`, AD-225): moldura cinza com cartões que crescem até ocupar toda a largura da linha, valor em destaque, linha de apoio e ações no rodapé; o `LinkList` sai dessa lista. Ajuste (AD-226): um cartão por linha, cada um com toda a largura; antes os cartões dividiam a linha.
 - 2026-11-09 — Campos do Controle de OS na ordem do padrão escolhido e botões para os padrões [SIGLA]-[ANO]-[NUMERO] e [NUMERO]-[ANO]-[SIGLA] (AD-210).
 - 2026-11-03 — Lista de laudos: no rascunho, lápis (abrir), baixar PDF e lixeira lado a lado na última coluna (substitui a lixeira no início da linha); colunas Tribunal e vara; "Atualizado em" com o nome de quem gravou por último (AD-175).

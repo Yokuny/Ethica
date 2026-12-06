@@ -15,6 +15,7 @@ export type OfficeView = {
   footer: string;
   headerStyle: DocumentTextStyle;
   footerStyle: DocumentTextStyle;
+  city: string;
   logo?: string;
   storageBytes: number;
   storageQuotaBytes: number;
@@ -36,5 +37,6 @@ export type DocumentIdentity = {
   footer?: string;
   headerStyle: DocumentTextStyle;
   footerStyle: DocumentTextStyle;
+  city?: string;
   logoDataUrl?: string;
 };

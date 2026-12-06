@@ -47,6 +47,7 @@ export const getOffice = async (tenantId: string, now: Date = new Date()): Promi
     footer: tenant.footer ?? '',
     headerStyle: tenant.headerStyle ?? DOCUMENT_TEXT_STYLE_DEFAULT,
     footerStyle: tenant.footerStyle ?? DOCUMENT_TEXT_STYLE_DEFAULT,
+    city: tenant.city ?? '',
     ...(tenant.logo ? { logo: `/tenant/office/logo?v=${tenant.logo.updatedAt?.getTime() ?? 0}` } : {}),
     storageBytes: tenant.storageBytes ?? 0,
     storageQuotaBytes: TENANT_STORAGE_QUOTA_BYTES,
@@ -109,6 +110,7 @@ export const getDocumentIdentity = async (
     ...(tenant.footer ? { footer: tenant.footer } : {}),
     headerStyle: tenant.headerStyle ?? DOCUMENT_TEXT_STYLE_DEFAULT,
     footerStyle: tenant.footerStyle ?? DOCUMENT_TEXT_STYLE_DEFAULT,
+    ...(tenant.city ? { city: tenant.city } : {}),
     ...(bytes ? { logoDataUrl: `data:image/png;base64,${bytes.toString('base64')}` } : {}),
   };
 };

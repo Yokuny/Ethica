@@ -38,6 +38,8 @@ export interface TenantDocument {
   // Font, size and alignment of each one (AD-172); without them the default applies.
   headerStyle?: DocumentTextStyle;
   footerStyle?: DocumentTextStyle;
+  // City/UF before the date of the report ("Itajaí/SC, 5 de dezembro de 2026", AD-347).
+  city?: string;
   // Files in S3 storage (AD-120). `storageBytes` is the total used, reserved in the same
   // update that saves the file reference, to respect the tenant quota.
   logo?: { key: string; bytes: number; updatedAt: Date };
@@ -95,6 +97,7 @@ const tenantSchema = new Schema<TenantDocument>(
     footer: { type: String, maxlength: 1000 },
     headerStyle: textStyleSchema,
     footerStyle: textStyleSchema,
+    city: { type: String, maxlength: 80 },
     logo: {
       type: new Schema(
         { key: { type: String, required: true }, bytes: { type: Number, required: true }, updatedAt: Date },

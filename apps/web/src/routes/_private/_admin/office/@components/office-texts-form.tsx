@@ -21,6 +21,7 @@ import { ItemDescription } from '@ethica/ui/components/item';
 import { Textarea } from '@ethica/ui/components/textarea';
 import { ALargeSmall, AlignCenter, AlignLeft, AlignRight, type LucideIcon, Type } from 'lucide-react';
 import { type Control, useController } from 'react-hook-form';
+import { TextField } from '@/components/form-fields.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { useOfficeForm } from '../@hooks/use-office-form.js';
 import type { OfficeView } from '../@query/office.js';
@@ -48,6 +49,10 @@ export function OfficeTextsForm({ office }: { office: OfficeView }) {
           <ItemDescription className="line-clamp-none">
             {t('document_markers_hint')} {DOCUMENT_MARKERS.join(' · ')}
           </ItemDescription>
+          <div className="grid gap-1.5 sm:max-w-sm">
+            <TextField control={control} name="city" label={t('city')} placeholder={t('office_city_placeholder')} />
+            <ItemDescription className="line-clamp-none">{t('office_city_hint')}</ItemDescription>
+          </div>
         </div>
         <Button type="submit" disabled={isPending || !form.formState.isDirty}>
           {t('save')}

@@ -154,7 +154,9 @@ export const reportValues = ({
     '[DATA_ADMISSAO]': day(legalCase.hireDate),
     '[DATA_DEMISSAO]': day(legalCase.terminationDate),
     '[PERIODO_IMPRESCRITO]': start && end ? `${day(start)} a ${day(end)}` : undefined,
-    '[DATA_EXTENSO]': byWords(today),
+    // With the office city, the place comes before the date, as in the closing and the cover (AD-347).
+    '[DATA_EXTENSO]': identity.city ? `${identity.city}, ${byWords(today)}` : byWords(today),
+    '[CIDADE]': identity.city,
     '[PERITO_NOME]': expert.name,
     '[PERITO_REGISTRO]': expert.professionalRegistration,
     '[PERITO_FORMACAO]': expert.education,

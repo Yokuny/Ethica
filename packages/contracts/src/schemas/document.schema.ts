@@ -76,6 +76,8 @@ export const updateOfficeSchema = z
     footer: z.string().trim().max(1000, 'rodapé muito longo'),
     headerStyle: documentTextStyleSchema,
     footerStyle: documentTextStyleSchema,
+    // Before the date of the report (AD-347); empty clears it.
+    city: z.string().trim().max(80, 'cidade muito longa').optional(),
   })
   .strict();
 export type UpdateOffice = z.infer<typeof updateOfficeSchema>;

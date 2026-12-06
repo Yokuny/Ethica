@@ -148,6 +148,16 @@ describe('variáveis (AD-126)', () => {
     });
     expect(values['[VARA]']).toBe('1ª Vara');
     expect(values['[ADVOGADOS_AUTOR]']).toBe('');
+    // With the office city, the place comes before the date (AD-347).
+    const withCity = reportValues({
+      legalCase,
+      expert: { name: 'X' },
+      identity: { ...STYLES, name: 'E', city: 'Itajaí/SC' },
+      appointments: [],
+      today: '2026-10-31',
+    });
+    expect(withCity['[DATA_EXTENSO]']).toBe('Itajaí/SC, 31 de outubro de 2026');
+    expect(withCity['[CIDADE]']).toBe('Itajaí/SC');
     const civil = reportValues({
       legalCase: { ...legalCase, courtType: 'civil' },
       expert: { name: 'X' },

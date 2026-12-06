@@ -32,6 +32,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Ir ao ar — você
 
+- [ ] Preencher a Cidade em Escritório no escritório de produção (ex.: "Itajaí/SC") para o fecho e a capa do laudo saírem com ela (AD-347) — `biblioteca-modelos`
 - [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
 - [ ] Conferir na tela, depois do deploy, o cadastro com os quatro tipos de serviço, a fase por tipo e o filtro pronto "Serviços finalizados" (AD-310) — `servico-enums`
 - [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
@@ -115,7 +116,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Rótulo legível no histórico de auditoria (permissões e exclusões) e histórico na exportação ZIP — `gestao-escritorio`
 - [ ] Excluir e mesclar partes duplicadas — `importacao-processos`
 - [ ] Sumário do PDF do laudo com número de página — `laudos`
-- [ ] Cidade do escritório para "Itajaí/SC, …" no laudo — `biblioteca-modelos`, `novo-laudo`
 - [ ] Imagens do Word importado como modelo — `biblioteca-modelos`
 - [ ] Relatório financeiro separar as categorias novas (hoje em "Outras despesas"); excluir e renomear tipo de serviço e categoria — `servicos`
 - [ ] Confirmar a busca de endereço no formato novo quando o OpenStreetMap voltar a aceitar (AD-214) — `custo-deslocamento`
@@ -124,6 +124,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-05 — Cidade do escritório antes da data no fecho e na capa do laudo, campo Cidade em Escritório (AD-347); campo conferido no navegador local — `biblioteca-modelos`, `novo-laudo`
 - [x] 2026-12-05 — Categorias do Dashboard: explicação no tooltip da fatia, linha da legenda abrindo o Financeiro filtrado e filtro Categoria no Financeiro (AD-346), conferido no navegador local — `dashboard`
 - [x] 2026-12-05 — Honorário fixado abaixo do já recebido recusado na edição do serviço, antes de gravar (AD-345) — `prazos-recebimentos`
 - [x] 2026-12-05 — Rejeitar uma sugestão pede o motivo, opcional, guardado pela API; conferido na tela local (Notificações), motivo gravado no banco — `automacao-datajud`

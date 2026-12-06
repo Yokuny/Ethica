@@ -31,6 +31,7 @@ const VARIABLE_KEY: Record<ReportVariable, string> = {
   '[DATA_DEMISSAO]': 'variable_dismissal_date',
   '[PERIODO_IMPRESCRITO]': 'variable_claim_period',
   '[DATA_EXTENSO]': 'variable_date_in_full',
+  '[CIDADE]': 'variable_office_city',
   '[PERITO_NOME]': 'variable_expert_name',
   '[PERITO_REGISTRO]': 'variable_expert_registration',
   '[PERITO_FORMACAO]': 'variable_expert_degree',

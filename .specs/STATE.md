@@ -2287,6 +2287,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-05
 - **Status**: active
 
+### AD-347
+- **Decision**: O escritório ganha o campo **Cidade** (`Tenant.city`, até 80 caracteres, em Escritório junto do cabeçalho e do rodapé, `updateOfficeSchema.city`). Preenchido, o marcador `[DATA_EXTENSO]` passa a sair "Itajaí/SC, 5 de dezembro de 2026" — no fecho do laudo e na capa, que já usam esse marcador —, e o novo marcador `[CIDADE]` sai sozinho. Em branco, tudo como antes. Supersede a parte "a cidade antes da data não existe no cadastro" da AD-203.
+- **Reason**: escolha do usuário em 2026-12-05 (opção A da página `.specs/plans/2026-12-05-pendencias-para-decidir.html`): o modelo da perita (AD-203) fecha com o local e a data da assinatura. Pôr a cidade no próprio `[DATA_EXTENSO]` alcança os modelos e laudos já salvos, que guardam o texto `[DATA_EXTENSO].`, sem migrar nada em produção.
+- **Trade-off**: o nome `[DATA_EXTENSO]` passa a trazer também o local; um modelo que escreva `[CIDADE], [DATA_EXTENSO]` repete a cidade. Uma cidade só por escritório, mesmo com peritos em cidades diferentes.
+- **Scope**: `packages/db/src/models/tenant.model.ts`, `packages/contracts/src/schemas/{document,report}.schema.ts`, `apps/api/src/modules/identity/office.{schema,repository,service}.ts`, `apps/api/src/modules/documents/report.variables.ts`, `apps/web/src/routes/_private/_admin/office/`, `apps/web/src/components/report-labels.ts`, `docs/glossary.md`.
+- **Date**: 2026-12-05
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.
