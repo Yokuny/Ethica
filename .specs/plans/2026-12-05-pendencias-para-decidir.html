@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendências para decidir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: a decision memo, four questions, one recommendation each
+   IDEA the Ethica screen itself: each item drawn as the screen or the path the data takes today, then the options side by side
+   PICTURE per item a small diagram in the app's own look (cards, rows, badges), the problem marked in red, the recommended option in green
+   COLOUR Ethica: ground #f7f7f7, ink #1d1c20, text #4b4b54, ok green, problem red, warning amber; night #18181b
+   TYPE Geist 700 for titles + Geist for text
+   LAYOUT laptop: summary table first, then one band per item with picture left and options right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f7,#18181b);--card:light-dark(#fff,#222226);--ink:light-dark(#1d1c20,#ededef);--txt:light-dark(#4b4b54,#c4c4cc);--mut:light-dark(#8a8a93,#8f8f99);--line:light-dark(#e4e4e7,#33333a);--ok:light-dark(#15803d,#4ade80);--okbg:light-dark(#ecfdf3,#12301f);--bad:light-dark(#b42318,#f87171);--badbg:light-dark(#fef3f2,#3a1717);--warn:light-dark(#b54708,#fbbf24);--warnbg:light-dark(#fffaeb,#3a2a0c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 Geist,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:700;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;text-wrap:balance}
+h3{font-size:17px;font-weight:600;line-height:1.3}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+.lead{font-size:18px;max-width:62ch;margin-top:14px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:15px}
+.nav a:hover{border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{color:var(--mut);font-weight:500;font-size:14px}
+tr:last-child td{border-bottom:0}
+td b{color:var(--ink);font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:500;white-space:nowrap}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.ok{color:var(--ok);background:var(--okbg)}
+.bad{color:var(--bad);background:var(--badbg)}
+.warn{color:var(--warn);background:var(--warnbg)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:22px;align-items:start}
+.why{margin-top:10px;max-width:62ch}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.shot figcaption{font-size:14px;color:var(--mut);margin-top:12px}
+.shot svg{width:100%;height:auto;display:block;color:var(--ink)}
+.opts{display:grid;gap:12px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.opt.rec{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+.opt h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.opt p{margin-top:6px;font-size:15px}
+.opt .pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px;font-size:14px}
+.opt .pc span{display:block;color:var(--mut);font-size:13px}
+.ask{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--warnbg);color:var(--ink);font-size:15px}
+svg text{font-family:Geist,ui-sans-serif,system-ui,sans-serif}
+.note{font-size:14px;color:var(--mut);margin-top:22px}
+@media(max-width:820px){.item{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 14px}.stack td::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px}.opt .pc{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="band"><div class="wrap">
+<h1>Quatro pendências que precisam de uma decisão sua</h1>
+<p class="lead">Na triagem de 5 de dezembro, nenhum destes itens era um ajuste rápido. Em cada um há uma escolha que muda o sistema. Esta página desenha o que acontece hoje, as opções e a que eu recomendo.</p>
+<nav class="nav scroll"><a href="#honorario">Honorário abaixo do recebido</a><a href="#categoria">Filtro de categoria</a><a href="#cidade">Cidade no laudo</a><a href="#auditoria">Nomes na auditoria</a></nav>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Pendência</th><th>O que acontece hoje</th><th>Recomendação</th><th>Tamanho</th></tr></thead>
+<tbody>
+<tr><td data-l="Pendência"><b>Honorário abaixo do recebido</b></td><td data-l="Hoje">A tela diz "salvo", mas o Financeiro recusa sem avisar ninguém</td><td data-l="Recomendação">A API confere o recebido antes de salvar e mostra o erro na hora</td><td data-l="Tamanho"><span class="tag ok">Pequeno</span></td></tr>
+<tr><td data-l="Pendência"><b>Filtro de categoria</b></td><td data-l="Hoje">As categorias do Dashboard mostram o total, mas não abrem os lançamentos</td><td data-l="Recomendação">Categoria vira link e o "?" de ajuda fica ao lado, fora do link</td><td data-l="Tamanho"><span class="tag ok">Pequeno</span></td></tr>
+<tr><td data-l="Pendência"><b>Cidade no laudo</b></td><td data-l="Hoje">O fecho sai "5 de dezembro de 2026." sem a cidade</td><td data-l="Recomendação">Campo Cidade/UF no Escritório, usado antes da data</td><td data-l="Tamanho"><span class="tag warn">Médio</span></td></tr>
+<tr><td data-l="Pendência"><b>Nomes na auditoria</b></td><td data-l="Hoje">Exclusões e permissões aparecem sem o nome do registro</td><td data-l="Recomendação">A exclusão devolve o nome do que apagou, e o diário o guarda</td><td data-l="Tamanho"><span class="tag warn">Médio</span></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="honorario"><div class="wrap">
+<h2>Honorário abaixo do recebido: hoje a tela diz "salvo" e os valores ficam diferentes</h2>
+<p class="why">Exemplo: o juiz fixa R$ 5.000 e você já recebeu R$ 4.000. Depois alguém edita o serviço e põe R$ 3.000, menos do que já entrou. O serviço grava R$ 3.000. O Financeiro recusa, mas a recusa fica só no log do servidor. O serviço mostra R$ 3.000 e o Financeiro continua com R$ 5.000.</p>
+<div class="item">
+<figure class="shot" style="margin:0">
+<svg viewBox="0 0 520 330" role="img" aria-label="Fluxo atual: o serviço grava o valor novo e o Financeiro recusa depois, sem aviso na tela">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="10" y="20" width="150" height="80" rx="10" fill="none" stroke="currentColor" opacity=".35"/>
+<text x="24" y="46" font-size="13" fill="currentColor" opacity=".6">Editar serviço</text>
+<text x="24" y="70" font-size="13.5" font-weight="600" fill="currentColor">Honorário R$ 3.000</text>
+<rect x="24" y="80" width="62" height="14" rx="7" fill="var(--okbg)"/><text x="32" y="91" font-size="10.5" fill="var(--ok)">Salvo ✓</text>
+<rect x="190" y="20" width="150" height="80" rx="10" fill="none" stroke="currentColor" opacity=".35"/>
+<text x="204" y="46" font-size="13" fill="currentColor" opacity=".6">Serviço (API)</text>
+<text x="204" y="70" font-size="15" font-weight="600" fill="currentColor">grava R$ 3.000</text>
+<rect x="370" y="20" width="140" height="80" rx="10" fill="var(--badbg)" stroke="var(--bad)"/>
+<text x="384" y="46" font-size="13" fill="var(--bad)">Financeiro</text>
+<text x="384" y="68" font-size="14" font-weight="600" fill="var(--bad)">recebido 4.000</text>
+<text x="384" y="88" font-size="13" fill="var(--bad)">recusa → só log</text>
+<line x1="160" y1="60" x2="186" y2="60" stroke="currentColor" marker-end="url(#a1)"/>
+<line x1="340" y1="60" x2="366" y2="60" stroke="currentColor" stroke-dasharray="4 3" marker-end="url(#a1)"/>
+<text x="344" y="118" font-size="11" fill="currentColor" opacity=".6">evento, depois</text>
+<text x="10" y="168" font-size="13" fill="currentColor" opacity=".6">Resultado</text>
+<rect x="10" y="180" width="240" height="62" rx="10" fill="none" stroke="currentColor" opacity=".35"/>
+<text x="24" y="204" font-size="13" fill="currentColor" opacity=".6">Tela do serviço</text>
+<text x="24" y="228" font-size="16" font-weight="600" fill="currentColor">R$ 3.000</text>
+<rect x="270" y="180" width="240" height="62" rx="10" fill="none" stroke="currentColor" opacity=".35"/>
+<text x="284" y="204" font-size="13" fill="currentColor" opacity=".6">Lançamento no Financeiro</text>
+<text x="284" y="228" font-size="16" font-weight="600" fill="currentColor">R$ 5.000</text>
+<text x="252" y="217" font-size="18" font-weight="700" fill="var(--bad)">≠</text>
+<rect x="10" y="262" width="500" height="54" rx="10" fill="var(--okbg)" stroke="var(--ok)"/>
+<text x="24" y="285" font-size="13" font-weight="600" fill="var(--ok)">Com a opção A</text>
+<text x="24" y="305" font-size="13" fill="var(--ok)">"O honorário não pode ficar abaixo do já recebido (R$ 4.000)." Nada é gravado.</text>
+</svg>
+<figcaption>A seta tracejada é o evento: o serviço não espera a resposta do Financeiro, então não fica sabendo da recusa.</figcaption>
+</figure>
+<div class="opts">
+<div class="opt rec"><h3>A. A API confere antes de salvar <span class="tag ok">Recomendado</span></h3>
+<p>Antes de gravar o serviço, a API lê quanto já foi recebido daquele honorário. Se o valor novo for menor, devolve o erro na hora e nada é gravado. É o mesmo atalho que o serviço já usa para ler os prazos (AD-265).</p>
+<div class="pc"><div><span>A favor</span>Aviso na hora, nada fica diferente, vale para tela, planilha e importação</div><div><span>Contra</span>Mais uma leitura entre módulos, que precisa de uma AD nova</div></div></div>
+<div class="opt"><h3>B. Só na tela</h3>
+<p>O formulário mostra quanto já foi recebido e não deixa salvar abaixo disso.</p>
+<div class="pc"><div><span>A favor</span>Simples, só no front</div><div><span>Contra</span>A API continua aceitando: a importação e outros caminhos ainda geram a diferença</div></div></div>
+<div class="opt"><h3>C. O serviço espera o Financeiro</h3>
+<p>O evento passa a esperar a resposta do Financeiro e devolve o erro dele.</p>
+<div class="pc"><div><span>A favor</span>A regra fica toda no Financeiro</div><div><span>Contra</span>Muda o funcionamento dos eventos do sistema inteiro (AD-039)</div></div></div>
+<div class="opt"><h3>D. Aceitar e avisar depois</h3>
+<p>Quando recusa, o Financeiro cria um aviso no sino: "Honorário do serviço ficou abaixo do recebido".</p>
+<div class="pc"><div><span>A favor</span>Ninguém fica sem saber</div><div><span>Contra</span>Os valores ficam diferentes até alguém corrigir à mão</div></div></div>
+</div></div>
+</div></section>
+
+<section class="band" id="categoria"><div class="wrap">
+<h2>Filtro de categoria: clicar numa categoria do Dashboard e ver os lançamentos dela</h2>
+<p class="why">Em "De onde vem o dinheiro" e "Para onde vai", cada categoria mostra o total do período. Hoje não dá para saber quais lançamentos formam esse número. A ideia (AD-253) é que a linha vire um link para o Financeiro já filtrado, como "Serviços por tipo" já faz. O Financeiro também ganharia um filtro "Categoria". A API já aceita esse filtro; o que falta é a tela.</p>
+<div class="item">
+<figure class="shot" style="margin:0">
+<svg viewBox="0 0 520 300" role="img" aria-label="Linha da legenda da rosca: hoje com o ícone de ajuda; com link, o ícone ficaria dentro do link">
+<circle cx="70" cy="80" r="52" fill="none" stroke="#8eaacb" stroke-width="22"/>
+<circle cx="70" cy="80" r="52" fill="none" stroke="#c9a46a" stroke-width="22" stroke-dasharray="90 400" transform="rotate(-90 70 80)"/>
+<circle cx="70" cy="80" r="52" fill="none" stroke="#9cc5a1" stroke-width="22" stroke-dasharray="40 400" stroke-dashoffset="-90" transform="rotate(-90 70 80)"/>
+<text x="150" y="30" font-size="13" fill="currentColor" opacity=".6">Hoje</text>
+<circle cx="158" cy="56" r="5" fill="#8eaacb"/><text x="172" y="61" font-size="14" fill="currentColor">Honorários fixados</text>
+<circle cx="312" cy="56" r="8" fill="none" stroke="currentColor" opacity=".6"/><text x="309" y="60.5" font-size="11" fill="currentColor" opacity=".7">?</text>
+<text x="440" y="61" font-size="14" font-weight="600" fill="currentColor" text-anchor="end">R$ 18.400</text>
+<circle cx="158" cy="86" r="5" fill="#c9a46a"/><text x="172" y="91" font-size="14" fill="currentColor">Honorários prévios</text>
+<circle cx="312" cy="86" r="8" fill="none" stroke="currentColor" opacity=".6"/><text x="309" y="90.5" font-size="11" fill="currentColor" opacity=".7">?</text>
+<text x="440" y="91" font-size="14" font-weight="600" fill="currentColor" text-anchor="end">R$ 4.200</text>
+<text x="10" y="172" font-size="13" fill="currentColor" opacity=".6">Recomendado: a linha é o link, o "?" fica ao lado, fora dele</text>
+<rect x="10" y="184" width="440" height="34" rx="8" fill="var(--okbg)" stroke="var(--ok)"/>
+<circle cx="26" cy="201" r="5" fill="#8eaacb"/><text x="40" y="206" font-size="14" fill="currentColor">Honorários fixados</text>
+<text x="400" y="206" font-size="14" font-weight="600" fill="currentColor" text-anchor="end">R$ 18.400</text>
+<text x="420" y="206" font-size="15" fill="currentColor">›</text>
+<circle cx="476" cy="201" r="8" fill="none" stroke="currentColor" opacity=".6"/><text x="473" y="205.5" font-size="11" fill="currentColor" opacity=".7">?</text>
+<line x1="230" y1="222" x2="230" y2="252" stroke="currentColor" marker-end="url(#a1)"/>
+<rect x="110" y="256" width="300" height="34" rx="8" fill="none" stroke="currentColor" opacity=".35"/>
+<text x="124" y="278" font-size="13" fill="currentColor">Financeiro · Categoria: Honorários fixados</text>
+</svg>
+<figcaption>O "?" explica a categoria. Se ele ficasse dentro do link, clicar nele abriria o Financeiro em vez de mostrar a explicação.</figcaption>
+</figure>
+<div class="opts">
+<div class="opt rec"><h3>A. Link na linha, "?" ao lado <span class="tag ok">Recomendado</span></h3>
+<p>A linha inteira abre o Financeiro filtrado, e o ícone de ajuda vira um botão separado, à direita. O Financeiro ganha o filtro Categoria.</p>
+<div class="pc"><div><span>A favor</span>Mantém a explicação e ganha o caminho até os lançamentos</div><div><span>Contra</span>Um ajuste no componente da rosca</div></div></div>
+<div class="opt"><h3>B. Link e sem o "?"</h3>
+<p>A explicação some da rosca.</p>
+<div class="pc"><div><span>A favor</span>Mais simples</div><div><span>Contra</span>Perde a explicação de "fixados", "contratados" e "prévios"</div></div></div>
+<div class="opt"><h3>C. Só o filtro no Financeiro</h3>
+<p>O Dashboard fica como está; a categoria é escolhida no próprio Financeiro.</p>
+<div class="pc"><div><span>A favor</span>Não mexe no Dashboard</div><div><span>Contra</span>Sem o atalho do número até os lançamentos</div></div></div>
+<p class="ask">Atenção em qualquer opção: o Dashboard soma pelo dia em que o dinheiro entrou nos últimos 6 ou 12 meses, e a lista do Financeiro filtra pelo vencimento. Ao abrir pelo link, a soma da lista pode não bater centavo a centavo com o número da rosca.</p>
+</div></div>
+</div></section>
+
+<section class="band" id="cidade"><div class="wrap">
+<h2>Cidade no laudo: o fecho e a capa sairiam "Itajaí/SC, 5 de dezembro de 2026."</h2>
+<p class="why">Laudos e pareceres terminam com o local e a data de assinatura, como no modelo que a perita mandou em 9 de novembro (AD-203). O Ethica não guarda a cidade do escritório, então hoje sai só a data. Isso afeta o fecho do laudo, a capa, o PDF e o Word.</p>
+<div class="item">
+<figure class="shot" style="margin:0">
+<svg viewBox="0 0 520 260" role="img" aria-label="Fecho do laudo hoje, só com a data, e com a cidade do escritório antes da data">
+<text x="10" y="24" font-size="13" fill="currentColor" opacity=".6">Hoje</text>
+<rect x="10" y="34" width="235" height="200" rx="8" fill="none" stroke="currentColor" opacity=".35"/>
+<rect x="28" y="54" width="190" height="6" rx="3" fill="currentColor" opacity=".15"/><rect x="28" y="68" width="170" height="6" rx="3" fill="currentColor" opacity=".15"/><rect x="28" y="82" width="180" height="6" rx="3" fill="currentColor" opacity=".15"/>
+<rect x="74" y="108" width="156" height="24" rx="4" fill="var(--badbg)"/>
+<text x="226" y="125" font-size="12.5" fill="var(--bad)" text-anchor="end">5 de dezembro de 2026.</text>
+<line x1="110" y1="182" x2="226" y2="182" stroke="currentColor" opacity=".5"/>
+<text x="226" y="200" font-size="12" fill="currentColor" text-anchor="end">Nome da perita</text>
+<text x="275" y="24" font-size="13" fill="currentColor" opacity=".6">Com a cidade do escritório</text>
+<rect x="275" y="34" width="235" height="200" rx="8" fill="none" stroke="currentColor" opacity=".35"/>
+<rect x="293" y="54" width="190" height="6" rx="3" fill="currentColor" opacity=".15"/><rect x="293" y="68" width="170" height="6" rx="3" fill="currentColor" opacity=".15"/><rect x="293" y="82" width="180" height="6" rx="3" fill="currentColor" opacity=".15"/>
+<rect x="291" y="108" width="204" height="24" rx="4" fill="var(--okbg)"/>
+<text x="491" y="125" font-size="12.5" fill="var(--ok)" text-anchor="end">Itajaí/SC, 5 de dezembro de 2026.</text>
+<line x1="375" y1="182" x2="491" y2="182" stroke="currentColor" opacity=".5"/>
+<text x="491" y="200" font-size="12" fill="currentColor" text-anchor="end">Nome da perita</text>
+</svg>
+<figcaption>Itajaí/SC é a cidade do modelo da perita e serve só de exemplo.</figcaption>
+</figure>
+<div class="opts">
+<div class="opt rec"><h3>A. Cidade/UF no Escritório <span class="tag ok">Recomendado</span></h3>
+<p>Um campo "Cidade" em Escritório, preenchido uma vez. O laudo põe a cidade antes da data; sem cidade, sai só a data, como hoje. Também vira o marcador <code>[CIDADE]</code> para os modelos.</p>
+<div class="pc"><div><span>A favor</span>Um campo só, serve para todos os laudos</div><div><span>Contra</span>Escritório com peritos em cidades diferentes usa a mesma cidade</div></div></div>
+<div class="opt"><h3>B. Cidade por pessoa</h3>
+<p>Cada perito informa a sua cidade na Conta, e o laudo usa a de quem assina.</p>
+<div class="pc"><div><span>A favor</span>Certo para escritório com gente em várias cidades</div><div><span>Contra</span>Mais um campo por pessoa; hoje o escritório é de uma perita</div></div></div>
+<div class="opt"><h3>C. Comarca do serviço</h3>
+<p>Usa a cidade da vara do processo.</p>
+<div class="pc"><div><span>A favor</span>Nenhum campo novo</div><div><span>Contra</span>O local da assinatura é onde a perita está, não onde corre o processo; serviço particular não tem comarca</div></div></div>
+<div class="opt"><h3>D. Deixar como está</h3>
+<p>A perita digita a cidade no Word quando precisar.</p>
+<div class="pc"><div><span>A favor</span>Zero trabalho</div><div><span>Contra</span>No PDF gerado pelo Ethica não dá para digitar</div></div></div>
+</div></div>
+</div></section>
+
+<section class="band" id="auditoria"><div class="wrap">
+<h2>Nomes na auditoria: exclusões e permissões aparecem sem dizer o quê</h2>
+<p class="why">O Histórico de auditoria pega o nome do registro (número do processo, título, nome) da resposta da API. Na criação e na edição, a resposta traz o registro e o nome aparece. Na exclusão a resposta vem vazia, e na mudança de permissões vem a matriz, que não tem nome. Por isso essas linhas mostram só a ação.</p>
+<div class="item">
+<figure class="shot" style="margin:0">
+<svg viewBox="0 0 520 250" role="img" aria-label="Linhas do histórico de auditoria: criação com nome; exclusão e permissões sem nome hoje, e com nome na proposta">
+<text x="10" y="22" font-size="13" fill="currentColor" opacity=".6">Histórico de auditoria · hoje</text>
+<rect x="10" y="32" width="500" height="36" rx="8" fill="none" stroke="currentColor" opacity=".3"/>
+<text x="24" y="55" font-size="13.5" fill="currentColor">Criou serviço</text><text x="150" y="55" font-size="13.5" font-weight="600" fill="currentColor">1186849-35.2017.5.15.8848</text>
+<rect x="10" y="74" width="500" height="36" rx="8" fill="var(--badbg)" stroke="var(--bad)"/>
+<text x="24" y="97" font-size="13.5" fill="currentColor">Excluiu serviço</text><text x="150" y="97" font-size="13.5" fill="var(--bad)">— sem nome —</text>
+<rect x="10" y="116" width="500" height="36" rx="8" fill="var(--badbg)" stroke="var(--bad)"/>
+<text x="24" y="139" font-size="13.5" fill="currentColor">Alterou permissões</text><text x="170" y="139" font-size="13.5" fill="var(--bad)">— sem nome —</text>
+<text x="10" y="180" font-size="13" fill="currentColor" opacity=".6">Com a proposta</text>
+<rect x="10" y="190" width="500" height="36" rx="8" fill="var(--okbg)" stroke="var(--ok)"/>
+<text x="24" y="213" font-size="13.5" fill="currentColor">Excluiu serviço</text><text x="150" y="213" font-size="13.5" font-weight="600" fill="var(--ok)">5446763-04.2024.5.15.2960</text>
+</svg>
+<figcaption>Sem o nome, não dá para saber depois qual serviço, parte ou lançamento foi apagado: o registro já não existe para consultar.</figcaption>
+</figure>
+<div class="opts">
+<div class="opt rec"><h3>A. A exclusão devolve o nome <span class="tag ok">Recomendado</span></h3>
+<p>Cada rota de exclusão (são 22) responde com o nome do que apagou, e o diário guarda esse nome. A mudança de permissões responde com o papel ("Permissões do Gestor").</p>
+<div class="pc"><div><span>A favor</span>Usa o caminho que o diário já tem; o nome fica salvo mesmo depois de o registro sumir</div><div><span>Contra</span>Toca em muitas rotas, uma a uma</div></div></div>
+<div class="opt"><h3>B. Texto fixo por ação</h3>
+<p>"Excluiu um serviço", "Alterou as permissões", sem dizer qual.</p>
+<div class="pc"><div><span>A favor</span>Rápido</div><div><span>Contra</span>Continua sem dizer qual registro</div></div></div>
+<p class="ask">O mesmo item pede incluir o diário de bordo na exportação ZIP do escritório (AD-122). Essa parte é independente e pequena: posso fazer junto ou separado.</p>
+</div></div>
+<p class="note">Página feita em 5 de dezembro de 2026, a partir do roadmap e do código. Os valores em reais são exemplos.</p>
+</div></section>
+
+</body>
+</html>

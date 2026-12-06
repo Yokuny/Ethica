@@ -66,7 +66,6 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Conferir na tela (login local pede passkey): contratante cortado em uma linha em Serviços, "Visão completa" nos Filtros prontos, coluna Serviço com tooltip e ações em ícones em Notificações — `filtros-lista`, `notificacoes-processo-unico`
 - [ ] Rota de 16 a 22 dez: conferir se a vistoria de Viamão (-30.0700…, -51.0352…) já aparece no mapa; se ainda aparecer "Endereço não localizado", reescrever o local à mão (copiar pode trazer caractere invisível) — `logistica-paginas`
 - [ ] Conferir na tela os "Filtros prontos" do menu "…" de Serviços e do Histórico de auditoria (não renderizado nesta entrega: o login local pede passkey) — `filtros-lista`
-- [ ] Conferir na tela o diálogo do motivo ao rejeitar uma sugestão (Notificações e seção No tribunal do serviço) — `automacao-datajud`
 - [ ] Conferir na tela o botão "Registrar recebimento" no Financeiro do serviço e no diálogo do lançamento (não renderizado nesta entrega: o código de acesso sai no log da API) — `prazos-recebimentos`
 - [ ] Desfazer o lançamento avulso de "Honorários prévios" de R$ 1.110,00 do 5019106-45.2025.8.24.0064: anular o lançamento e registrar o valor como recebimento do honorário fixado — `prazos-recebimentos`
 - [ ] Perguntar à perita se os honorários prévios devem abater sozinhos o honorário fixado (hoje são lançamento à parte; só o recebimento registrado no honorário abate o saldo) — `prazos-recebimentos`
@@ -128,7 +127,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
-- [x] 2026-12-05 — Rejeitar uma sugestão pede o motivo, opcional, guardado pela API — `automacao-datajud`
+- [x] 2026-12-05 — Rejeitar uma sugestão pede o motivo, opcional, guardado pela API; conferido na tela local (Notificações), motivo gravado no banco — `automacao-datajud`
+- [x] 2026-12-05 — Opções das quatro pendências que pedem decisão (honorário abaixo do recebido, filtro de categoria, cidade no laudo, nomes na auditoria) desenhadas em `.specs/plans/2026-12-05-pendencias-para-decidir.html`, aguardando a escolha do usuário
 - [x] 2026-12-05 — Produção, escritório ETHICA: rodapé trocado de "OS: [numero da OS]" para `[NUMERO_OS]` (com o OK do usuário); a ficha do serviço sai com "OS: 024-2026-ETH" — `documentos-pdf`
 - [x] 2026-12-05 — Marcador `[NUMERO_OS]` no cabeçalho e rodapé dos PDFs e do Word do laudo — `documentos-pdf`
 - [x] 2026-12-05 — Possível impedimento também pelas partes na página do processo da Prospecção, e a marca de "já trabalhamos juntos" vira ponto com tooltip (AD-344) — `prospeccao-djen`, `partes-servico`
