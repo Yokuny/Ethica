@@ -193,7 +193,13 @@ export const PDF_FONTS: Record<ReportFont, string> = {
 
 // Tenant header and footer (AD-121): each text line becomes a line in the office font, size and
 // alignment (AD-172) and the markers are replaced. A line left empty (only `[LOGO]` without a logo) is dropped.
-const template = (text: string, style: DocumentTextStyle, identity: DocumentIdentity, expertName: string): string => {
+const template = (
+  text: string,
+  style: DocumentTextStyle,
+  identity: DocumentIdentity,
+  expertName: string,
+  serviceOrder = '',
+): string => {
   const rows = text
     .split('\n')
     .map((row) =>
@@ -203,6 +209,7 @@ const template = (text: string, style: DocumentTextStyle, identity: DocumentIden
           identity.logoDataUrl ? `<img src="${identity.logoDataUrl}" style="max-height:12mm;max-width:60mm;">` : '',
         )
         .replaceAll('[NOME_PERITO]', esc(expertName))
+        .replaceAll('[NUMERO_OS]', esc(serviceOrder))
         .replaceAll('[PAGINA_ATUAL]', '<span class="pageNumber"></span>')
         .replaceAll('[TOTAL_PAGINAS]', '<span class="totalPages"></span>')
         .trim(),
@@ -226,11 +233,12 @@ export const textsHeaderFooter = (identity: DocumentIdentity): { header: string;
 export const headerFooter = (
   identity: DocumentIdentity,
   expertName: string,
+  serviceOrder?: string,
 ): Pick<PdfDocument, 'headerTemplate' | 'footerTemplate'> => {
   const { header, footer } = textsHeaderFooter(identity);
   return {
-    headerTemplate: template(header, identity.headerStyle, identity, expertName),
-    footerTemplate: template(footer, identity.footerStyle, identity, expertName),
+    headerTemplate: template(header, identity.headerStyle, identity, expertName, serviceOrder),
+    footerTemplate: template(footer, identity.footerStyle, identity, expertName, serviceOrder),
   };
 };
 
@@ -241,9 +249,10 @@ export const buildDocument = (input: {
   identity: DocumentIdentity;
   expertName: string;
   generatedAt: Date;
+  serviceOrder?: string;
 }): PdfDocument => ({
   html: `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(input.title)}</title><style>${CSS}</style></head><body><h1>${esc(input.title)}</h1>${
     input.subtitle ? `<p class="subtitulo">${esc(input.subtitle)}</p>` : ''
   }${input.body}<p class="gerado">Gerado por ${esc(input.expertName)} em ${esc(dateTime(input.generatedAt))}.</p></body></html>`,
-  ...headerFooter(input.identity, input.expertName),
+  ...headerFooter(input.identity, input.expertName, input.serviceOrder),
 });

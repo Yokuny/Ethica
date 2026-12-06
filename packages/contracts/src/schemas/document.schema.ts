@@ -2,8 +2,15 @@ import { z } from 'zod';
 import { calendarDateSchema } from './date.schema.js';
 import { REPORT_FONTS } from './report.schema.js';
 
-// Document header and footer markers (AD-121), replaced when the PDF is generated.
-export const DOCUMENT_MARKERS = ['[LOGO]', '[NOME_PERITO]', '[PAGINA_ATUAL]', '[TOTAL_PAGINAS]'] as const;
+// Document header and footer markers (AD-121), replaced when the PDF is generated; `[NUMERO_OS]` is the service
+// order of the document's service (empty in a document of many services).
+export const DOCUMENT_MARKERS = [
+  '[LOGO]',
+  '[NOME_PERITO]',
+  '[NUMERO_OS]',
+  '[PAGINA_ATUAL]',
+  '[TOTAL_PAGINAS]',
+] as const;
 
 // Logo already shrunk in the browser to a PNG of up to 600 px (AD-120).
 export const TENANT_LOGO_MAX_BYTES = 512 * 1024;

@@ -19,6 +19,7 @@ const STYLES = { headerStyle: DOCUMENT_TEXT_STYLE_DEFAULT, footerStyle: DOCUMENT
 const legalCase = {
   id: 'p1',
   processNumber: '0007777-11.2026.5.15.0001',
+  serviceOrder: '024-2026-ETH',
   courtType: 'labor',
   serviceType: 'expert_examination',
   court: 'TRT15',
@@ -271,7 +272,7 @@ const data = (): ReportExportData => ({
     ],
   },
   legalCase,
-  identity: { ...STYLES, name: 'Escritório', footer: 'Página [PAGINA_ATUAL] de [TOTAL_PAGINAS]' },
+  identity: { ...STYLES, name: 'Escritório', footer: 'OS [NUMERO_OS] · Página [PAGINA_ATUAL] de [TOTAL_PAGINAS]' },
   expert: { name: 'Eng. Paula', professionalRegistration: 'CREA 1' },
   values: { '[DENOMINACAO_AUTOR]': 'Reclamante', '[NOME_AUTOR]': 'Ana', '[DATA_EXTENSO]': '31 de outubro de 2026' },
   photos: { [PHOTO]: { body: JPEG, mime: 'image/jpeg' } },
@@ -290,8 +291,9 @@ describe('exportação (LAU-03.2)', () => {
     expect(own.headerTemplate).toContain('Perito(a) do Juízo');
     expect(own.headerTemplate).toContain('Engenheira (CREA 1)');
     expect(own.headerTemplate).toContain('data:image/png;base64,AAAA');
-    // The fixture office wrote its own footer: it stays.
+    // The fixture office wrote its own footer: it stays, with the service order of the case.
     expect(own.footerTemplate).toContain('totalPages');
+    expect(own.footerTemplate).toContain('OS 024-2026-ETH · Página');
 
     const office = reportHtml({
       ...base,
@@ -350,6 +352,7 @@ describe('exportação (LAU-03.2)', () => {
     expect(imageDimensions(JPEG)).toEqual({ width: 320, height: 240 });
     const footer = Object.entries(files).find(([name]) => name.startsWith('word/footer'));
     expect(strFromU8(footer?.[1] as Uint8Array)).toContain('PAGE');
+    expect(strFromU8(footer?.[1] as Uint8Array)).toContain('024-2026-ETH');
   });
 
   it('Word: foto no quadro de fotos sai com meia largura (LMO-05)', async () => {

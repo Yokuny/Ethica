@@ -35,16 +35,26 @@ describe('documentos (DOC-02, DOC-03)', () => {
         ...STYLES,
         name: 'X',
         header: '[LOGO]\nPerito <b>[NOME_PERITO]</b>',
-        footer: 'Pág. [PAGINA_ATUAL]/[TOTAL_PAGINAS]',
+        footer: 'OS: [NUMERO_OS] · Pág. [PAGINA_ATUAL]/[TOTAL_PAGINAS]',
       },
-      legalCase,
+      legalCase: { ...legalCase, serviceOrder: '024-2026-ETH' },
       deadlines: [],
       appointments: [],
     });
     expect(doc.headerTemplate).not.toContain('<img');
     expect(doc.headerTemplate).toContain('Perito &lt;b&gt;Ana Perita&lt;/b&gt;');
     expect(doc.headerTemplate.match(/<div>/g)).toHaveLength(1);
-    expect(doc.footerTemplate).toContain('Pág. <span class="pageNumber"></span>/<span class="totalPages"></span>');
+    expect(doc.footerTemplate).toContain(
+      'OS: 024-2026-ETH · Pág. <span class="pageNumber"></span>/<span class="totalPages"></span>',
+    );
+    // A document of many services has no service order: the marker goes empty.
+    const schedule = scheduleHtml({
+      ...base,
+      identity: { ...STYLES, name: 'X', footer: 'OS: [NUMERO_OS]' },
+      deadlines: [],
+      today: '2026-10-31',
+    });
+    expect(schedule.footerTemplate).toContain('<div>OS:</div>');
   });
 
   it('logo presente vira imagem; sem texto configurado o cabeçalho é o logo e o nome do escritório', () => {

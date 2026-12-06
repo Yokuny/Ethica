@@ -77,7 +77,7 @@ const reportHeaderFooter = ({
   expert,
 }: ReportExportData): Pick<PdfDocument, 'headerTemplate' | 'footerTemplate'> => {
   const { layout } = report;
-  const office = headerFooter(identity, expert.name);
+  const office = headerFooter(identity, expert.name, legalCase.serviceOrder);
   // Chromium draws these apart from the page CSS: everything inline, aligned with the page margins.
   const frame = (inner: string, style: string): string =>
     `<div style="width:100%;box-sizing:border-box;padding:0 ${cm(layout.marginRight)} 0 ${cm(layout.marginLeft)};font-family:${PDF_FONTS[layout.font]};color:#444;line-height:1.3;-webkit-print-color-adjust:exact;"><div style="display:flex;justify-content:space-between;${style}">${inner}</div></div>`;

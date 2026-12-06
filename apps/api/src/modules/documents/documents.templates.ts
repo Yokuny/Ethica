@@ -44,7 +44,13 @@ const sideNames = (legalCase: Case, side: 'plaintiff' | 'defendant') =>
     .map((party) => party.name)
     .join(', ');
 
-const document = (base: DocumentBase, title: string, subtitle: string | undefined, body: string): PdfDocument =>
+const document = (
+  base: DocumentBase,
+  title: string,
+  subtitle: string | undefined,
+  body: string,
+  serviceOrder?: string,
+): PdfDocument =>
   buildDocument({
     title,
     subtitle,
@@ -52,6 +58,7 @@ const document = (base: DocumentBase, title: string, subtitle: string | undefine
     identity: base.identity,
     expertName: base.expert.name,
     generatedAt: base.generatedAt,
+    serviceOrder,
   });
 
 const processData = (legalCase: Case) =>
@@ -174,6 +181,7 @@ export const sheetHtml = (data: SheetData): PdfDocument => {
         ]),
       ),
     ].join(''),
+    legalCase.serviceOrder,
   );
 };
 
@@ -242,6 +250,7 @@ export const checklistHtml = (data: ChecklistData): PdfDocument => {
       ),
       section('Anotações', '<div class="anotacoes"></div>'),
     ].join(''),
+    legalCase.serviceOrder,
   );
 };
 

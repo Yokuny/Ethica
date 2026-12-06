@@ -182,7 +182,13 @@ const FONTS: Record<ReportFont, string> = {
 const ALIGNMENT = { left: AlignmentType.LEFT, center: AlignmentType.CENTER, right: AlignmentType.RIGHT } as const;
 
 // Header or footer of the office in its font, size and alignment (AD-172).
-const templateRows = (text: string, style: DocumentTextStyle, logo: Buffer | undefined, expertName: string) => {
+const templateRows = (
+  text: string,
+  style: DocumentTextStyle,
+  logo: Buffer | undefined,
+  expertName: string,
+  serviceOrder = '',
+) => {
   const run = { font: FONTS[style.font], size: Math.round(style.fontSize * 2), color: '57606A' };
   return text
     .split('\n')
@@ -193,7 +199,7 @@ const templateRows = (text: string, style: DocumentTextStyle, logo: Buffer | und
         new Paragraph({
           alignment: ALIGNMENT[style.align],
           children: row
-            .split(/(\[LOGO\]|\[NOME_PERITO\]|\[PAGINA_ATUAL\]|\[TOTAL_PAGINAS\])/)
+            .split(/(\[LOGO\]|\[NOME_PERITO\]|\[NUMERO_OS\]|\[PAGINA_ATUAL\]|\[TOTAL_PAGINAS\])/)
             .filter(Boolean)
             .map((party) => {
               if (party === '[LOGO]') {
@@ -207,6 +213,7 @@ const templateRows = (text: string, style: DocumentTextStyle, logo: Buffer | und
                 });
               }
               if (party === '[NOME_PERITO]') return new TextRun({ ...run, text: expertName });
+              if (party === '[NUMERO_OS]') return new TextRun({ ...run, text: serviceOrder });
               if (party === '[PAGINA_ATUAL]') return new TextRun({ ...run, children: [PageNumber.CURRENT] });
               if (party === '[TOTAL_PAGINAS]') return new TextRun({ ...run, children: [PageNumber.TOTAL_PAGES] });
               return new TextRun({ ...run, text: party });
@@ -537,7 +544,7 @@ export const reportDocx = async ({
             children:
               identity.header === undefined
                 ? [expertHeader]
-                : templateRows(header, identity.headerStyle, logo, expert.name),
+                : templateRows(header, identity.headerStyle, logo, expert.name, legalCase.serviceOrder),
           }),
         },
         footers: {
@@ -545,7 +552,7 @@ export const reportDocx = async ({
             children:
               identity.footer === undefined
                 ? [expertFooter]
-                : templateRows(footer, identity.footerStyle, logo, expert.name),
+                : templateRows(footer, identity.footerStyle, logo, expert.name, legalCase.serviceOrder),
           }),
         },
         children: [
