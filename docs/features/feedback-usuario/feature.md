@@ -42,6 +42,7 @@ A definir no `tasks.md`.
 
 ## Histórico
 
+- 2026-12-06 — Usuário confirmou: os três pontinhos ficam só nas páginas de `apps/web/src/routes/_private`; fora delas (tela de planos com acesso vencido, páginas públicas) não há relato, quem precisar usa o Contato (linha "Escritório com acesso vencido" da spec).
 - 2026-12-06 — Usuário confirmou: o endereço da tela vai inteiro no e-mail, com filtros e o texto digitado na busca (linha "Dado de cliente no relato" da spec, que fica congelada como "No"). A Política de privacidade continua precisando citar o relato.
 - 2026-12-06 — Spec criada com as respostas do usuário; termo `Feedback` no glossário e AD-354.
 

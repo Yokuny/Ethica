@@ -152,6 +152,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Usuário confirmou que os três pontinhos do relato ficam só nas páginas logadas; com acesso vencido, na tela de planos, vale o Contato — `feedback-usuario`
 - [x] 2026-12-06 — Usuário confirmou que o endereço da tela vai inteiro no relato, com filtros e texto da busca — `feedback-usuario`
 - [x] 2026-12-06 — Processos de TJ (perícias cíveis) no acompanhamento do Datajud, com fixture real do TJRS e o índice do DF corrigido para `TJDFT` (AD-353) — `automacao-datajud`
 - [x] 2026-12-06 — Cobrança testada pela tela no sandbox (PIX, boleto, operador, período vencido, upgrade); corrigidos o upgrade sem webhook (AD-352) e a tela de planos sem sessão, que agora leva ao login — `cadastro-checkout`
