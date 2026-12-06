@@ -59,8 +59,8 @@ para pastel, `bg-status-*` para estado).
 
 ## Pendências
 
-- [ ] Decidir se a borda de campo, caixa e chave sobe para 3:1 (hoje discreta) e se as séries de gráfico deixam de
-  ser pastel.
+- [ ] Comparar a borda de controle em 3:1 com a discreta de antes e dizer se fica (não gostou, reverte-se o commit).
+- [ ] Decidir se as séries de gráfico deixam de ser pastel e se a bolinha de tom dos selos escurece.
 - [ ] Olhar cada tema nas telas que só passaram pela varredura automática de contraste (tabela em
   `.specs/features/temas-tokens/validation.md`): a conta do texto está feita, falta o olho na composição.
 - [ ] Céu: o Coral do acento fica perto do vermelho de erro e de atraso.
@@ -71,6 +71,9 @@ ao padrão do aparelho.
 
 ## Histórico
 
+- 2026-12-06 — Borda de controle (`--input`: campo, caixa, chave, botão de contorno, grupo de botões) sobe para 3:1
+  a pedido do usuário, para comparar com a discreta: de 3,0 a 5,1:1 sobre o fundo, o popover e o cinza de destaque
+  nos sete temas. A bolinha da chave desligada passa à cor do fundo e a busca dentro do seletor ao cinza de destaque.
 - 2026-12-06 — Sete temas 60/30/10 e tokens derivados (AD-358, supersede AD-237); spec, design e validação em
   `.specs/features/temas-tokens/`. Saíram Claro, Escuro e Azul, a variante `dark:` e toda cor fixa de componente.
   Divergências do plano: `--highlight` de Creme, Linho e Céu passou de hexadecimal fixo a derivado do acento (a prova

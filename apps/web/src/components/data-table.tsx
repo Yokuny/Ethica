@@ -113,7 +113,7 @@ function TableFilterChecklist({
     <>
       {items.length >= SEARCHABLE_FROM && (
         <div className="p-1 pb-0">
-          <InputGroup className="h-8 rounded-lg border-input/30 bg-input/30 shadow-none">
+          <InputGroup className="h-8 rounded-lg border-transparent bg-muted shadow-none">
             <Search aria-hidden />
             <InputGroupInput
               autoFocus
