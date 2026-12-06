@@ -1,4 +1,4 @@
-import { SORT_ORDERS, TRANSACTION_KINDS, TRANSACTION_LIST_SORTS } from '@ethica/contracts';
+import { ALL_TRANSACTION_CATEGORIES, SORT_ORDERS, TRANSACTION_KINDS, TRANSACTION_LIST_SORTS } from '@ethica/contracts';
 import { z } from 'zod';
 import type { TransactionRecord } from '@/query/transaction.js';
 
@@ -8,6 +8,8 @@ export const transactionsSearchSchema = z.object({
   kind: z.enum(TRANSACTION_KINDS).optional(),
   state: z.enum(['expected', 'partial', 'settled', 'canceled', 'overdue']).optional(),
   caseId: z.string().optional(),
+  // The Dashboard categories open the list filtered by one (AD-346).
+  category: z.enum(ALL_TRANSACTION_CATEGORIES).optional(),
   sort: z.enum(TRANSACTION_LIST_SORTS).optional(),
   order: z.enum(SORT_ORDERS).optional(),
 });

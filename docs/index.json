@@ -168,6 +168,40 @@
       "doc": "features/central-notificacoes/feature.md"
     },
     {
+      "slug": "dashboard",
+      "feature": "Dashboard",
+      "descricao": "Seção com os totais de serviços e honorários, serviços por tipo e por mês e o financeiro do escritório",
+      "data": "2026-12-05",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web"
+      ],
+      "decisoes": [
+        "AD-200",
+        "AD-228",
+        "AD-235",
+        "AD-236",
+        "AD-253",
+        "AD-254",
+        "AD-255",
+        "AD-256",
+        "AD-313",
+        "AD-317",
+        "AD-346"
+      ],
+      "spec": [
+        ".specs/features/dashboard"
+      ],
+      "planos": [
+        ".specs/features/dashboard/plans/2026-11-19-valores-escritos.md",
+        ".specs/features/dashboard/plans/2026-11-22-dashboard-graficos.md",
+        ".specs/features/dashboard/plans/2026-11-22-graficos-com-contexto.md",
+        ".specs/features/dashboard/plans/2026-11-28-hierarquia-tipografica.md"
+      ],
+      "doc": "features/dashboard/feature.md"
+    },
+    {
       "slug": "documentos-pdf",
       "feature": "Base de documentos",
       "descricao": "Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP",
@@ -934,39 +968,6 @@
       ],
       "planos": [],
       "doc": "features/custo-deslocamento/feature.md"
-    },
-    {
-      "slug": "dashboard",
-      "feature": "Dashboard",
-      "descricao": "Seção com os totais de serviços e honorários, serviços por tipo e por mês e o financeiro do escritório",
-      "data": "2026-11-06",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web"
-      ],
-      "decisoes": [
-        "AD-200",
-        "AD-228",
-        "AD-235",
-        "AD-236",
-        "AD-253",
-        "AD-254",
-        "AD-255",
-        "AD-256",
-        "AD-313",
-        "AD-317"
-      ],
-      "spec": [
-        ".specs/features/dashboard"
-      ],
-      "planos": [
-        ".specs/features/dashboard/plans/2026-11-19-valores-escritos.md",
-        ".specs/features/dashboard/plans/2026-11-22-dashboard-graficos.md",
-        ".specs/features/dashboard/plans/2026-11-22-graficos-com-contexto.md",
-        ".specs/features/dashboard/plans/2026-11-28-hierarquia-tipografica.md"
-      ],
-      "doc": "features/dashboard/feature.md"
     },
     {
       "slug": "servico-pasta-anexos",
@@ -3124,6 +3125,12 @@
     {
       "id": "AD-345",
       "decisao": "A edição do serviço confere o honorário novo contra o que já foi recebido antes de gravar e de emitir `case:fixed_fees`: abaixo do recebido,",
+      "data": "2026-12-05",
+      "status": "active"
+    },
+    {
+      "id": "AD-346",
+      "decisao": "Na rosca de composição (`apps/web/src/components/composition-donut.tsx`), a explicação de cada parte (`hint`) passa do ícone \"?\" ao lado do",
       "data": "2026-12-05",
       "status": "active"
     }

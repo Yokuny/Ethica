@@ -2,17 +2,17 @@
 feature: Dashboard
 slug: dashboard
 descricao: Seção com os totais de serviços e honorários, serviços por tipo e por mês e o financeiro do escritório
-data: 2026-11-06
+data: 2026-12-05
 status: concluido
 areas: [apps/api, apps/web]
-decisoes: [AD-200, AD-228, AD-235, AD-236, AD-253, AD-254, AD-255, AD-256, AD-313, AD-317]
+decisoes: [AD-200, AD-228, AD-235, AD-236, AD-253, AD-254, AD-255, AD-256, AD-313, AD-317, AD-346]
 spec: [.specs/features/dashboard]
 branches: [main]
 ---
 
 # Dashboard
 
-**Status**: concluido · **Atualizado**: 2026-11-28 · **Áreas**: `apps/api`, `apps/web`
+**Status**: concluido · **Atualizado**: 2026-12-05 · **Áreas**: `apps/api`, `apps/web`
 
 > Documento vivo. Onde divergir de `spec.md` (congelado), **o código é a fonte da verdade**.
 > Correlação com o git: `git log --oneline -i --grep='dashboard'`.
@@ -22,6 +22,7 @@ branches: [main]
 - Item **Dashboard** no menu, em Gestão, com o acesso de Serviços.
 - Um período (6 ou 12 meses completos; o mês em andamento fica de fora) no cabeçalho vale para a página toda; toda comparação é contra o período anterior de mesmo tamanho.
 - **Nível 1**: faixa do dinheiro com Saldo, Recebido (e o recebido desde o início), Despesas e A receber (com o vencido em linha própria); a seção Trabalho abre com a própria faixa, Serviços novos e Serviços em aberto (e os finalizados). Cada número com linha de tendência, variação e estado (despesa subindo é ruim). Alertas por regra: honorários vencidos e saldo negativo no período, com link para os lançamentos.
+- **Categorias** em rosca ("De onde vem o dinheiro", "Para onde vai o dinheiro"): passar o mouse numa fatia mostra o nome, o valor e o que a categoria é; cada linha da legenda abre o Financeiro filtrado pela categoria, como o Mix de serviços abre os serviços do tipo (AD-346).
 - **Dinheiro**: fluxo de caixa em linhas (recebido verde, despesas vermelho, a receber previsto roxo, eixo a partir de 0) e roscas de "De onde vem" e "Para onde vai" o dinheiro por categoria, com total, parcela e variação escritos; acima de 4 categorias, o resto em "Demais".
 - **Trabalho**: entrada de serviços em área empilhada por tipo e mix de serviços em rosca, com a mesma cor por tipo; cada tipo abre a lista filtrada.
 - O mês a mês exato (tabelas de calor de fluxo e de serviços) fica recolhido em "Ver mês a mês".
@@ -49,13 +50,13 @@ pnpm vitest run apps/api/src/modules/case/dashboard.router.e2e.test.ts
 
 ## Pendências
 
-- [ ] Conferir no navegador o tooltip das categorias em "De onde vem o dinheiro" (passar o mouse e focar pelo teclado).
 - [ ] Conferir no celular os 12 rótulos de mês do gráfico de serviços.
 - [ ] Conferir no navegador a hierarquia tipográfica da AD-313: Dashboard em 6 e 12 meses, Início e Serviços (faixa de números), temas Claro, Escuro e Azul e 390px; cinco números seguem numa linha (AD-300) e o total cabe no centro da rosca.
 - [x] Conferido no navegador em 2026-11-22 (Dashboard 6 e 12 meses, Início, temas Claro, Escuro e Azul, 390px).
 
 ## Histórico
 
+- 2026-12-05 — A explicação de cada categoria sai do ícone "?" da legenda e vai para o tooltip da fatia da rosca; a linha da legenda vira link para `/finance?kind=…&category=…`, e o Financeiro ganha o filtro Categoria (AD-346). Conferido no navegador local.
 - 2026-11-28 — Faixa de números alinhada em todas as telas (AD-317): as células dividem as linhas por `subgrid`, então valores e linhas de tendência ficam na mesma altura mesmo com rótulo longo ou selo embaixo; cabeçalho no topo e valor um tamanho menor na faixa estreita. No Início, o vencido do A receber vai para a descrição. Medido com Playwright numa prévia isolada do Início e de Serviços a 1280, 1024 e 390px.
 - 2026-11-28 — O período (6/12 meses, divisão e variação) foi para `apps/web/src/lib/helpers/period.helper.ts` e o "Ver mês a mês" para `apps/web/src/components/month-details.tsx`, compartilhados com a Automação (`painel-automacao`); sem mudança na tela. Na faixa de números, o selo de tendência desce para baixo do rótulo quando não cabe, em vez de quebrar a palavra.
 - 2026-11-28 — Hierarquia pelo tamanho e peso do texto, como no detalhe do serviço e em Relatórios (AD-313): títulos das seções em `text-xl` semibold, faixa de números com rótulo em caixa alta e valor em `text-2xl` semibold (vale também para Início e Serviços), totais das legendas e centro da rosca maiores em `text-impact`, e o ritmo da meta escrito em tom legível. Nova skill `dashboard-design`; os pontos em que ela contraria decisões ativas (barras, rosca até 3 partes, âmbar no a receber) ficaram de fora. Não conferido no navegador nesta sessão. Plano: `.specs/features/dashboard/plans/2026-11-28-hierarquia-tipografica.md`.

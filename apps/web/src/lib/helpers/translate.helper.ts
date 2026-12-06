@@ -521,6 +521,7 @@ const translations: Record<string, string> = {
   see_entries: 'Ver lançamentos',
   needs_action: 'Pede ação',
   category: 'Categoria',
+  all_categories: 'Todas as categorias',
   change_filters_or_add_data: 'Altere a filtragem ou adicione novos dados.',
   changes_saved: 'Alterações salvas.',
   choose_day: 'Escolha o dia',

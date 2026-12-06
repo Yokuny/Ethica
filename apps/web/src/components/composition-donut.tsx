@@ -1,9 +1,8 @@
 import { useRender } from '@base-ui/react/use-render';
-import { ChartContainer } from '@ethica/ui/components/chart';
+import { ChartContainer, ChartTooltip } from '@ethica/ui/components/chart';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@ethica/ui/components/tooltip';
 import { cn } from 'cn';
-import { ChevronRight, CircleHelp } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import type { ReactElement } from 'react';
 import { Cell, Pie, PieChart } from 'recharts';
 import { t } from '@/lib/helpers/translate.helper.js';
@@ -20,7 +19,7 @@ export type DonutSlice = {
   value: string;
   // Context after the share: change against the previous period, recent count…
   detail?: string;
-  // What the part means, in a tooltip beside the label (not for linked rows: a button inside a link).
+  // What the part means, in the tooltip of its slice of the donut (AD-346).
   hint?: string;
   // Fixed color (e.g. gray for "without court type"); otherwise the palette by position.
   color?: string;
@@ -41,7 +40,8 @@ type CompositionDonutProps = {
 const percent = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 0 });
 
 // Parts of one whole (AD-255): a donut with the total in the center and, beside it, the legend written with
-// value, share and context, so nothing depends on hovering. Small parts are grouped in "Others".
+// value, share and context, so nothing depends on hovering. Small parts are grouped in "Others". Hovering a slice
+// shows its name, value and what it means (AD-346).
 export function CompositionDonut({ label, slices, format, centerDetail, limit = 4 }: CompositionDonutProps) {
   const sorted = [...slices].filter((slice) => slice.amount > 0).sort((a, b) => b.amount - a.amount);
   const fixed = sorted.filter((slice) => slice.color);
@@ -72,6 +72,7 @@ export function CompositionDonut({ label, slices, format, centerDetail, limit = 
         <div className="relative mx-auto size-44">
           <ChartContainer config={{}} className="aspect-square size-44" role="img" aria-label={label}>
             <PieChart>
+              <ChartTooltip content={<SliceTooltip />} wrapperStyle={{ zIndex: 10 }} />
               <Pie
                 data={parts}
                 dataKey="amount"
@@ -107,6 +108,21 @@ export function CompositionDonut({ label, slices, format, centerDetail, limit = 
   );
 }
 
+function SliceTooltip({ active, payload }: { active?: boolean; payload?: readonly { payload?: DonutSlice }[] }) {
+  const part = payload?.[0]?.payload;
+  if (!active || !part) return null;
+  return (
+    <div className="grid max-w-64 gap-1 rounded-lg border border-border/50 bg-background px-2.5 py-1.5 text-xs shadow-xl">
+      <div className="flex items-center gap-2">
+        <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: part.color }} />
+        <ItemTitle className="flex-1 text-xs font-medium">{part.label}</ItemTitle>
+        <ItemTitle className="text-xs font-medium tabular-nums">{part.value}</ItemTitle>
+      </div>
+      {part.hint && <ItemDescription className="line-clamp-none text-xs">{part.hint}</ItemDescription>}
+    </div>
+  );
+}
+
 function LegendRow({ part, share, linked }: { part: DonutSlice; share: string; linked: boolean }) {
   return useRender({
     defaultTagName: 'div',
@@ -121,21 +137,7 @@ function LegendRow({ part, share, linked }: { part: DonutSlice; share: string; l
         <>
           <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: part.color }} />
           <div className="flex min-w-0 flex-1 flex-col">
-            <div className="flex min-w-0 items-center gap-1.5">
-              <ItemDescription className="truncate text-foreground">{part.label}</ItemDescription>
-              {part.hint && (
-                <Tooltip>
-                  <TooltipTrigger
-                    type="button"
-                    aria-label={part.hint}
-                    className="inline-flex shrink-0 text-muted-foreground hover:text-foreground focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <CircleHelp aria-hidden className="size-3.5" />
-                  </TooltipTrigger>
-                  <TooltipContent>{part.hint}</TooltipContent>
-                </Tooltip>
-              )}
-            </div>
+            <ItemDescription className="truncate text-foreground">{part.label}</ItemDescription>
             {part.detail && <ItemDescription className="text-xs tabular-nums">{part.detail}</ItemDescription>}
           </div>
           <ItemTitle className="font-medium tabular-nums text-impact">{part.value}</ItemTitle>

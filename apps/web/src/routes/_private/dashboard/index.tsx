@@ -1,3 +1,4 @@
+import type { TransactionKind } from '@ethica/contracts';
 import { Button } from '@ethica/ui/components/button';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
@@ -50,7 +51,7 @@ const CATEGORY_HINTS: Partial<Record<CategoryTotal['category'], string>> = {
   advance_fees: 'advance_fees_hint',
 };
 
-const categorySlices = (rows: CategoryTotal[]) =>
+const categorySlices = (rows: CategoryTotal[], kind: TransactionKind) =>
   rows.map((row) => {
     const hint = CATEGORY_HINTS[row.category];
     return {
@@ -60,6 +61,8 @@ const categorySlices = (rows: CategoryTotal[]) =>
       value: formatMoney(row.totalCents),
       detail: changeText(row.totalCents, row.previousCents),
       hint: hint && t(hint),
+      // Opens the entries of the category, like the services mix opens the services of a type (AD-346).
+      render: <Link to="/finance" search={{ kind, category: row.category }} />,
     };
   });
 
@@ -232,7 +235,7 @@ export function DashboardPage() {
                     ) : (
                       <CompositionDonut
                         label={t('where_money_comes_from')}
-                        slices={categorySlices(income.data)}
+                        slices={categorySlices(income.data, 'income')}
                         format={formatMoney}
                         centerDetail={changeText(sumOf(income.data, 'totalCents'), sumOf(income.data, 'previousCents'))}
                       />
@@ -256,7 +259,7 @@ export function DashboardPage() {
                     ) : (
                       <CompositionDonut
                         label={t('where_money_goes')}
-                        slices={categorySlices(expenses.data)}
+                        slices={categorySlices(expenses.data, 'expense')}
                         format={formatMoney}
                         centerDetail={changeText(
                           sumOf(expenses.data, 'totalCents'),

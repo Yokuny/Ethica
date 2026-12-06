@@ -122,6 +122,11 @@ describe('Dashboard (DSH, AD-255)', () => {
     expect(screen.getByText('Novo no período')).toBeInTheDocument();
     // One expense category: the center and its legend row have the same change.
     expect(screen.getAllByText('-50%')).toHaveLength(2);
+    // Each category opens its entries, like the services mix (AD-346).
+    expect(screen.getByRole('link', { name: /Honorários fixados/ })).toHaveAttribute(
+      'href',
+      '/finance?{"kind":"income","category":"fixed_fees"}',
+    );
   });
 
   it('trabalho: o mix de serviços abre a lista filtrada pelo tipo', () => {

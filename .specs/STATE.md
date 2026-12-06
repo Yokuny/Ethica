@@ -2279,6 +2279,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-05
 - **Status**: active
 
+### AD-346
+- **Decision**: Na rosca de composição (`apps/web/src/components/composition-donut.tsx`), a explicação de cada parte (`hint`) passa do ícone "?" ao lado do rótulo da legenda para o tooltip da fatia: passar o mouse numa parte mostra nome, valor e o que ela é. As categorias de "De onde vem o dinheiro" e "Para onde vai o dinheiro" viram link na legenda, no mesmo molde do Mix de serviços (`render: <Link …/>`), para `/finance?kind=…&category=…`. O Financeiro aceita `category` na busca e mostra o filtro Categoria na barra da tabela (as categorias da natureza escolhida, ou as duas em grupos; trocar a natureza tira a categoria da outra). Supersede a parte "categorias sem drill-down" da AD-253.
+- **Reason**: escolha do usuário em 2026-12-05: a explicação vai para a fatia e o link segue o padrão já estabelecido pelo Mix de serviços. O "?" dentro da linha com link seria um botão dentro de um link.
+- **Trade-off**: a explicação passa a depender do mouse sobre a fatia e deixa de ser alcançável pelo teclado. O Dashboard soma pela data do recebimento no período e a lista filtra pela categoria, sem o período: a soma da lista pode não bater com o número da rosca.
+- **Scope**: `apps/web/src/components/composition-donut.tsx`, `apps/web/src/routes/_private/dashboard/index.tsx`, `apps/web/src/routes/_private/finance/{@interface,@hooks,@components}/`, `apps/web/src/lib/helpers/translate.helper.ts`.
+- **Date**: 2026-12-05
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

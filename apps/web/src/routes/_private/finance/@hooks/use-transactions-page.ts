@@ -38,7 +38,7 @@ export function useTransactionsPage() {
     );
   }
 
-  const activeFilters = [search.kind, search.state, search.caseId].filter(Boolean).length;
+  const activeFilters = [search.kind, search.state, search.caseId, search.category].filter(Boolean).length;
 
   return {
     search,
@@ -50,6 +50,6 @@ export function useTransactionsPage() {
     handleSortingChange,
     setStatus,
     activeFilters,
-    clearFilters: () => update({ kind: undefined, state: undefined, caseId: undefined, page: 1 }),
+    clearFilters: () => update({ kind: undefined, state: undefined, caseId: undefined, category: undefined, page: 1 }),
   };
 }
