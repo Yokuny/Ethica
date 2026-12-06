@@ -5,7 +5,7 @@ import { z } from 'zod';
 // default.
 export const notificationsSearchSchema = z.object({
   state: z.enum(NOTIFICATION_STATES).optional().default('open'),
-  kind: z.array(z.enum(NOTIFICATION_KINDS)).optional(),
+  kind: z.array(z.enum(NOTIFICATION_KINDS)).optional().catch(undefined),
   from: calendarDateSchema.optional(),
   to: calendarDateSchema.optional(),
   page: z.coerce.number().int().min(1).optional().default(1),

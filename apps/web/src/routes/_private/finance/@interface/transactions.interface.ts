@@ -5,11 +5,12 @@ import type { TransactionRecord } from '@/query/transaction.js';
 export const transactionsSearchSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
   limit: z.coerce.number().int().min(1).optional().default(20),
-  kind: z.enum(TRANSACTION_KINDS).optional(),
-  state: z.enum(['expected', 'partial', 'settled', 'canceled', 'overdue']).optional(),
+  kind: z.enum(TRANSACTION_KINDS).optional().catch(undefined),
+  state: z.enum(['expected', 'partial', 'settled', 'canceled', 'overdue']).optional().catch(undefined),
   caseId: z.string().optional(),
-  // The Dashboard categories open the list filtered by one (AD-346).
-  category: z.enum(ALL_TRANSACTION_CATEGORIES).optional(),
+  // The Dashboard categories open the list filtered by one (AD-346). An unknown value in the link opens the list
+  // without that filter, never the error screen.
+  category: z.enum(ALL_TRANSACTION_CATEGORIES).optional().catch(undefined),
   sort: z.enum(TRANSACTION_LIST_SORTS).optional(),
   order: z.enum(SORT_ORDERS).optional(),
 });

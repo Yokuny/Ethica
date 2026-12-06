@@ -2311,6 +2311,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-05
 - **Status**: active
 
+### AD-350
+- **Decision**: Na busca das listas do `apps/web`, filtro de valor fechado (enum, sozinho ou em lista) que chega fora do formato pela URL vira "sem filtro" (`.catch(undefined)`), como já faziam Dashboard e Prospecção. Vale para Financeiro (natureza, status, categoria), Serviços, Notificações, Varas, Automação e Histórico de auditoria.
+- **Reason**: na validação de 2026-12-05, `/finance?category=xyz` e `/activity-log?action=delete` derrubavam a tela inteira com "Something went wrong!". Um link velho, colado ou escrito à mão não pode tirar a pessoa da lista.
+- **Trade-off**: o valor errado some em silêncio, sem aviso; a pessoa vê a lista sem aquele filtro.
+- **Scope**: `apps/web/src/routes/_private/{finance,expert-cases,notifications,court-divisions,automation,_admin/activity-log}/@interface/*.interface.ts`.
+- **Date**: 2026-12-05
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

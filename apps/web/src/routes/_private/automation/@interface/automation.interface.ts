@@ -9,7 +9,7 @@ export const automationSearchSchema = z.object({
   page: z.coerce.number().int().min(1).optional().default(1),
   limit: z.coerce.number().int().min(1).optional().default(20),
   q: z.string().optional().default(''),
-  state: z.array(z.enum(TRACKED_CASE_STATUSES)).optional(),
+  state: z.array(z.enum(TRACKED_CASE_STATUSES)).optional().catch(undefined),
   sort: z.enum(TRACKED_CASE_SORTS).optional(),
   order: z.enum(SORT_ORDERS).optional(),
 });

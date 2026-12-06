@@ -39,7 +39,7 @@ _Nenhum._
 | [Central de notificações](features/central-notificacoes/feature.md) | Notification única (prazo, alerta, sugestão, aviso) no lugar do Deadline, Central no app e worker de lembretes e entrega | concluido | 2026-12-05 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/mail` `docs` | [spec](../.specs/features/central-notificacoes) | 1 |
 | [Dashboard](features/dashboard/feature.md) | Seção com os totais de serviços e honorários, serviços por tipo e por mês e o financeiro do escritório | concluido | 2026-12-05 | `apps/api` `apps/web` | [spec](../.specs/features/dashboard) | 4 |
 | [Base de documentos](features/documentos-pdf/feature.md) | Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/contracts` `packages/db` `infra` | [spec](../.specs/features/documentos-pdf) | — |
-| [Gestão do escritório](features/gestao-escritorio/feature.md) | Matriz de permissões por membro, diário de bordo, fase e situação da perícia, honorário do assistente técnico e início configurável | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/contracts` `packages/db` `harness` | [spec](../.specs/features/gestao-escritorio) | 3 |
+| [Gestão do escritório](features/gestao-escritorio/feature.md) | Matriz de permissões por membro, diário de bordo, fase e situação da perícia, honorário do assistente técnico e início configurável | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/contracts` `packages/db` `harness` | [spec](../.specs/features/gestao-escritorio) | 4 |
 | [Novo laudo](features/novo-laudo/feature.md) | OS por serviço, responsável técnico do laudo, modelo trabalhista da perita, editor em rolagem com itens novos e layout do laudo | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/novo-laudo) | 2 |
 | [Partes do serviço](features/partes-servico/feature.md) | Partes com advogados no serviço, sem repetição, com CREA e contatos do PDF; data da perícia opcional; laudo com qualquer modelo | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/partes-servico) | — |
 | [Prazos e recebimentos](features/prazos-recebimentos/feature.md) | Vários prazos por perícia com protocolo, recebimento parcial de honorários, feed iCal e aviso de prazo por e-mail | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/prazos-recebimentos) | — |
@@ -104,6 +104,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-350** (2026-12-05, active) — Na busca das listas do `apps/web`, filtro de valor fechado (enum, sozinho ou em lista) que chega fora do formato pela URL vira "sem filtro"
 - **AD-349** (2026-12-05, active) — A exportação de dados (DOC-04, AD-122) leva também o `historico-auditoria.csv`, o diário de bordo inteiro do escritório (AD-134), do mais no
 - **AD-348** (2026-12-05, active) — Toda exclusão que entra no diário de bordo (AD-134) responde com o nome do que apagou, numa das chaves que o middleware já lê (`processNumbe
 - **AD-347** (2026-12-05, active) — O escritório ganha o campo Cidade (`Tenant.city`, até 80 caracteres, em Escritório junto do cabeçalho e do rodapé, `updateOfficeSchema.city`
@@ -113,7 +114,6 @@ _Nenhum._
 - **AD-343** (2026-12-05, active) — "Já trabalhamos juntos (N)" vale para parte e advogado: N é o número de serviços do escritório em que o cadastro aparece, em qualquer polo e
 - **AD-342** (2026-12-05, active) — A rodada de hora em hora do resumo do dia lê numa consulta só quem já recebeu o `digest:<dia>` (por canal, e-mail e push, `sentAt` gravado)
 - **AD-341** (2026-12-05, active) — Depois do estorno ou chargeback de uma cobrança (AD-232), a API lê as últimas cobranças do escritório no Asaas (a mesma leitura da tela de p
-- **AD-340** (2026-12-03, active) — Todo arquivo de um serviço fica em `tenants/<tenantId>/cases/<caseId>/` (`attachments/`, `inspections/<appointmentId>/`, `reports/<reportId>
 
 ## Outros documentos
 

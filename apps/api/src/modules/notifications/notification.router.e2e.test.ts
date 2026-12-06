@@ -367,10 +367,16 @@ describe('Notificações num processo só (AD-263, AD-282)', () => {
     const again = await suggestion({ target: 'case_phase', value: 'settlement' }, 's3');
     expect((await accept(again._id)).body.data).toMatchObject({ status: 'superseded' });
 
-    const rejected = await as(request(app).post(`/notifications/${late._id}/reject`)).send({
-      reason: 'Era de outro processo',
-    });
+    const reject = (id: unknown, body: object) => as(request(app).post(`/notifications/${id}/reject`)).send(body);
+    // The reason has at most 300 characters; past that nothing changes.
+    expect((await reject(late._id, { reason: 'x'.repeat(301) })).status).toBe(400);
+    expect((await Notification.findById(late._id).lean())?.status).toBe('pending');
+
+    const rejected = await reject(late._id, { reason: 'Era de outro processo' });
     expect(rejected.body.data).toMatchObject({ status: 'rejected', rejectReason: 'Era de outro processo' });
+    // A suggestion already decided is not decided again.
+    expect((await reject(late._id, { reason: 'Outro motivo' })).status).toBe(404);
+    expect((await Notification.findById(late._id).lean())?.rejectReason).toBe('Era de outro processo');
   });
 
   it('preencher com os dados do tribunal (SGD-07): aceitar grava só o que continua vazio', async () => {

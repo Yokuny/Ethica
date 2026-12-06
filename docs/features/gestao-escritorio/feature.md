@@ -76,6 +76,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-05 — Validação das entregas do dia com casos de uso e falhas, no teste e na tela: `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-12-05 — O diário de bordo vai na exportação ZIP, em `historico-auditoria.csv` (AD-349, `documentos-pdf`).
 - 2026-12-05 — Exclusões com nome no Histórico de auditoria: cada exclusão responde com o nome do que apagou (serviço, anexo, compromisso, lançamento, laudo, modelo, responsável técnico, prazo) e a linha da exclusão não vira link. A troca de permissões já saía com o nome do membro desde a `gestao-membros` (AD-348). Plano: `.specs/features/gestao-escritorio/plans/2026-12-05-quatro-decisoes.md`.
 - 2026-11-28 — Toda lista de itens vira tabela (`DataTable` + `Table*`, no formato do Mapa do campo): Início (próximos compromissos, serviços parados), blocos do serviço (prazos, No tribunal, vistorias, laudos, financeiro, movimentações), serviços da parte, modelos de laudo, regras da Automação, escolha do serviço, recebimentos (agenda e lançamento), importação de planilha, assinaturas da vistoria, apoio no trajeto e despesa de deslocamento repetida. Saem `ItemGroup`, `ItemMedia`, `ItemSeparator`, `ItemHeader` e `ItemFooter` do `@ethica/ui`; a skill `ethica-web-standards` e o `DESIGN.md` passam a ter um formato só de lista (AD-319). Plano: `.specs/features/gestao-escritorio/plans/2026-11-28-listas-em-tabela.md`.

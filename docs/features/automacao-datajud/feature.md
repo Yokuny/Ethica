@@ -64,6 +64,7 @@ A definir.
 
 ## Histórico
 
+- 2026-12-05 — Motivo da rejeição acima de 300 caracteres mostra "motivo muito longo (até 300 caracteres)" no lugar de "motivo inválido". Validação `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-12-05 — Rejeitar uma sugestão pede o motivo (opcional) num diálogo e o envia à API, que já o guardava; o schema `rejectSuggestionSchema` passou para `packages/contracts` para a tela validar o mesmo limite de 300 caracteres.
 - 2026-12-02 — Excluir o serviço apaga o `CaseCourtSync` dele pelo assinante de `case:deleted` (`apps/api/src/events/subscribers/automation.subscriber.ts`, AD-338).
 - 2026-11-29 — A descoberta de nomeações pelo DJEN virou a feature `prospeccao-djen`: módulo pago à parte, vendido no pacote completo de R$ 120/mês junto com a Automação processual (AD-320). A Automação DJEN (intimações e nomeação do próprio escritório) vem depois, em spec própria.

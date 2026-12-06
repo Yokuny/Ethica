@@ -16,13 +16,13 @@ export const casesSearchSchema = z.object({
   limit: z.coerce.number().int().min(1).optional().default(20),
   q: z.string().optional().default(''),
   // Option filters with several values (FIL-03).
-  phase: z.array(z.enum(CASE_PHASES)).optional(),
-  status: z.array(z.enum(CASE_STATUS)).optional(),
-  courtType: z.array(z.enum(COURTTYPES)).optional(),
+  phase: z.array(z.enum(CASE_PHASES)).optional().catch(undefined),
+  status: z.array(z.enum(CASE_STATUS)).optional().catch(undefined),
+  courtType: z.array(z.enum(COURTTYPES)).optional().catch(undefined),
   // Open or closed (AD-308).
-  situation: z.array(z.enum(CASE_SITUATIONS)).optional(),
+  situation: z.array(z.enum(CASE_SITUATIONS)).optional().catch(undefined),
   // "Tipo de serviço" filter (AD-310).
-  serviceType: z.array(z.enum(SERVICE_TYPES)).optional(),
+  serviceType: z.array(z.enum(SERVICE_TYPES)).optional().catch(undefined),
   serviceOrder: z.string().optional(),
   sort: z.enum(CASE_LIST_SORTS).optional(),
   order: z.enum(SORT_ORDERS).optional(),

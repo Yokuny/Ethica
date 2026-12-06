@@ -83,6 +83,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-05 — Zerar o honorário fixado com valor já recebido também é recusado (o `0` pulava a checagem da AD-345). Achado na validação `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-12-05 — Honorário abaixo do recebido recusado na edição do serviço, antes de gravar e de emitir `case:fixed_fees`; antes o serviço gravava e a recusa do Financeiro ficava só no log, com os valores diferentes (AD-345).
 - 2026-11-26 — Pedido da perita: o recebimento lançado como receita nova somava ao honorário em vez de abater. "Registrar recebimento" passa a aparecer no Financeiro do serviço, ao lado de "Lançar despesa" (honorário fixado ou contratado em aberto, quem tem `finance` update), e no diálogo do lançamento, na seção Recebimentos (troca o diálogo pelo do recebimento); antes só existia no menu da linha da tabela. O formulário sai de `finance/@components/` para `apps/web/src/components/receipt-form.tsx` (hook junto, sai `use-receipt-form.ts`). Honorários prévios seguem lançamento à parte (pergunta à perita no roadmap).
 - 2026-11-24 — Recebimentos do serviço na agenda (`apps/web/src/components/case-receipts.tsx`): valor em destaque com a descrição abaixo, Recebido e Saldo a receber como rótulo sobre valor, e cada parcela com o valor em destaque e data e conta em tom fraco.

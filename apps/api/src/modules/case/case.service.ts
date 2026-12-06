@@ -211,7 +211,7 @@ export const updateCase = async (tenantId: string, id: string, data: UpdateCase)
   // The fee never goes below what was already received (AD-345): checked here, before saving and before
   // `case:fixed_fees`, so the service and finance never disagree.
   if (
-    rest.fixedFeesCents &&
+    rest.fixedFeesCents !== undefined &&
     rest.fixedFeesCents !== before.fixedFeesCents &&
     rest.fixedFeesCents < (await receivedOnCaseFee(tenantId, id))
   ) {

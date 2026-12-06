@@ -56,6 +56,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Validar e confirmar — você (e a perita)
 
+- [ ] Reiniciar a API local da porta 18080 para ela ler o `CHROMIUM_PATH` novo do `.env` (sem isso o Visualizar PDF segue com erro nessa porta) — `documentos-pdf`
 - [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
 - [ ] Em espera (decisão do usuário em 2026-12-03: o leitor do DJEN no notebook basta por enquanto). Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324); até lá a leitura do DJEN roda no computador do usuário (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker — `prospeccao-djen`
 - [ ] Usuário: deixar o Docker Desktop abrindo no login do Mac (Settings → General → "Start Docker Desktop when you sign in"), para o leitor do DJEN (`docker-compose.djen.yml`) voltar sozinho — `prospeccao-djen`
@@ -102,6 +103,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ### Código que ficou para trás — agente
 
+- [ ] No Histórico de auditoria, a linha "Criou" de um registro já excluído continua link e abre "não encontrado" — `gestao-escritorio`
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker`, o cadastro de serviço e os da Prospecção); sozinhos passam — `gestao-membros`
 - [ ] Conferir a tela de planos no celular (a emulação de celular do navegador do agente troca o aparelho e derruba a sessão local; precisa de um aparelho de verdade) — `prospeccao-djen`
 - [ ] Aviso no sino quando o pacote completo está para vencer, como o da Automação — `prospeccao-djen`
@@ -124,6 +126,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-05 — Validação das entregas do dia com casos de uso e falhas, no teste e na tela; corrigidos o honorário zerado, a mensagem do motivo longo e as URLs com filtro inválido (AD-350) — `gestao-escritorio`, `prazos-recebimentos`, `automacao-datajud`, `filtros-lista`
 - [x] 2026-12-05 — Histórico de auditoria na exportação ZIP, `historico-auditoria.csv` (AD-349), conferido na API local — `documentos-pdf`, `gestao-escritorio`
 - [x] 2026-12-05 — Filtro Categoria do Financeiro no botão "Filtros" da tabela, conferido no navegador local — `dashboard`
 - [x] 2026-12-05 — "Visualizar PDF" com erro no ambiente local: faltava `CHROMIUM_PATH` apontando para o Chrome do Mac no `.env` (o padrão `/usr/bin/chromium` só existe no Docker); exemplo no `.env.example` — `documentos-pdf`

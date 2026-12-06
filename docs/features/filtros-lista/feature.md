@@ -5,7 +5,7 @@ descricao: Botão "Filtros" das listas com opções marcáveis, várias por filt
 data: 2026-11-28
 status: concluido
 areas: [apps/api, apps/web, packages/contracts]
-decisoes: [AD-193, AD-218, AD-223, AD-241, AD-307, AD-308]
+decisoes: [AD-193, AD-218, AD-223, AD-241, AD-307, AD-308, AD-350]
 spec: [.specs/features/filtros-lista]
 branches: [main]
 ---
@@ -70,6 +70,7 @@ pnpm vitest run packages/contracts/src/schemas/query-list.schema.unit.test.ts ap
 
 ## Histórico
 
+- 2026-12-05 — Filtros em lista na URL (Serviços, Notificações, Varas, Automação, Histórico de auditoria) com valor fora do formato abrem a lista sem aquele filtro, em vez de "Something went wrong!" (AD-350). Validação `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-11-28 — "Visão completa" no fim dos "Filtros prontos" de Serviços: limpa todos os filtros e a busca (o `clearFilters` de `use-cases-search`). Correção: nome cortado em uma linha no título de uma célula (contratante em Serviços) passava por cima da coluna seguinte porque o `ItemTitle` é `w-fit`; o `TableStack` limita o título a `max-w-full` (`apps/web/src/components/data-table.tsx`).
 - 2026-11-27 — Filtro "Tipo de serviço" com um parâmetro só, `serviceType` (AD-310, `servico-enums`); "Serviços finalizados" passa a trazer as Parcerias finalizadas.
 - 2026-11-27 — Filtros prontos de Serviços falam só de serviço (AD-308): "Serviços em andamento" e "Serviços finalizados" no lugar de "Ocultar finalizados", "Perícias em andamento" e "Assistências técnicas em andamento". Ambos usam o filtro novo **Situação** (Em andamento / Finalizados) do "Filtros", com `situation` na API (`apps/api/src/modules/case/case.repository.ts`).

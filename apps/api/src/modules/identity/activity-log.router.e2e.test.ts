@@ -115,6 +115,57 @@ describe('diário de bordo (GES-01, AD-134)', () => {
     });
   });
 
+  it('cada exclusão grava o nome do que apagou; exclusão recusada não entra (AD-348)', async () => {
+    const tenant = await seedTenant();
+    const admin = await seedSession(tenant._id, ['admin']);
+    const post = async (path: string, body: object) => {
+      const res = await admin.as(request(app).post(path)).send(body);
+      expect(res.status, path).toBe(201);
+      return res.body.data.id as string;
+    };
+    const caseId = await post('/expert-cases', {
+      processNumber: '0007777-56.2026.5.02.0001',
+      courtType: 'labor',
+      serviceType: 'expert_examination',
+      court: 'TRT2',
+      subject: 'Ruído',
+      fixedFeesCents: 100_000,
+    });
+    const template = (await admin.as(request(app).get('/expert-reports/templates/standard-report'))).body.data;
+    const section = template.sections[0].id as string;
+    const deleted = {
+      [`/agenda/${await post('/agenda', { type: 'meeting', title: 'Reunião com a parte', date: '2026-12-10', time: '14:00', durationMinutes: 30 })}`]:
+        'Reunião com a parte',
+      [`/finance/entries/${await post('/finance/entries', { kind: 'expense', category: 'travel', description: 'Pedágio; "ida"', amountCents: 1_000, dueDate: '2026-12-05' })}`]:
+        'Pedágio; "ida"',
+      [`/notifications/${await post('/notifications', { caseId, title: 'Esclarecimentos', dueDate: '2026-12-20' })}`]:
+        'Esclarecimentos',
+      [`/expert-reports/templates/${await post('/expert-reports/templates', { name: 'Modelo do escritório', type: 'report' })}`]:
+        'Modelo do escritório',
+      [`/expert-reports/signatories/${await post('/expert-reports/signatories', { name: 'Eng. Carla Souza', cpf: '', professionalRegistration: '', education: '', phone: '', header: '', footer: '' })}`]:
+        'Eng. Carla Souza',
+      [`/expert-reports/${await post('/expert-reports', { caseId, templateId: 'standard-report', sections: [{ id: section, variant: 'no' }] })}`]:
+        'Laudo pericial',
+    };
+    // Refused deletions: a missing record and the case fee (AD-106).
+    expect((await admin.as(request(app).delete('/agenda/6650f1a2b3c4d5e6f7a8b9c0'))).status).toBe(404);
+    await expect.poll(async () => (await admin.as(request(app).get('/finance/entries'))).body.data?.total).toBe(2);
+    const fee = (await admin.as(request(app).get('/finance/entries?kind=income'))).body.data.items[0];
+    expect((await admin.as(request(app).delete(`/finance/entries/${fee.id}`))).status).toBe(409);
+
+    for (const path of Object.keys(deleted)) {
+      expect((await admin.as(request(app).delete(path))).status, path).toBe(200);
+    }
+    expect((await admin.as(request(app).delete(`/expert-cases/${caseId}`))).status).toBe(200);
+
+    const labels = async () =>
+      (await admin.as(request(app).get('/tenant/activity-log?action=delete&limit=50'))).body.data?.items.map(
+        (item: { label?: string }) => item.label,
+      );
+    await expect.poll(async () => (await labels())?.length).toBe(Object.keys(deleted).length + 1);
+    expect((await labels()).sort()).toEqual([...Object.values(deleted), '0007777-56.2026.5.02.0001'].sort());
+  });
+
   it('não grava ação recusada nem mistura escritórios', async () => {
     const tenant = await seedTenant();
     const other = await seedTenant();

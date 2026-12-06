@@ -56,6 +56,7 @@ pnpm vitest run apps/api/src/modules/case/dashboard.router.e2e.test.ts
 
 ## Histórico
 
+- 2026-12-05 — Categoria, natureza ou status inválidos na URL do Financeiro abrem a lista sem o filtro, em vez da tela de erro. Validação `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-12-05 — O filtro Categoria do Financeiro sai da barra (era um select solto) e vai para o botão "Filtros" da tabela, como o Tipo em Partes; as barras de Natureza e Status continuam como filtros rápidos. Diverge do plano, que pedia o filtro visível na barra (AD-346).
 - 2026-12-05 — A explicação de cada categoria sai do ícone "?" da legenda e vai para o tooltip da fatia da rosca; a linha da legenda vira link para `/finance?kind=…&category=…`, e o Financeiro ganha o filtro Categoria (AD-346). Conferido no navegador local.
 - 2026-11-28 — Faixa de números alinhada em todas as telas (AD-317): as células dividem as linhas por `subgrid`, então valores e linhas de tendência ficam na mesma altura mesmo com rótulo longo ou selo embaixo; cabeçalho no topo e valor um tamanho menor na faixa estreita. No Início, o vencido do A receber vai para a descrição. Medido com Playwright numa prévia isolada do Início e de Serviços a 1280, 1024 e 390px.

@@ -107,6 +107,17 @@ describe('identidade do escritório (DOC-01)', () => {
     expect(cleared.body.data).toMatchObject({ header: '', footer: '', city: '' });
     expect((await Tenant.findById(admin.tenant).lean())?.header).toBeUndefined();
     expect((await Tenant.findById(admin.tenant).lean())?.city).toBeUndefined();
+
+    // A city longer than 80 characters is refused and nothing changes.
+    const long = await admin.as(request(app).put('/tenant/office')).send({
+      header: '',
+      footer: '',
+      headerStyle: DOCUMENT_TEXT_STYLE_DEFAULT,
+      footerStyle: DOCUMENT_TEXT_STYLE_DEFAULT,
+      city: 'x'.repeat(81),
+    });
+    expect(long.status).toBe(400);
+    expect((await Tenant.findById(admin.tenant).lean())?.city).toBeUndefined();
   });
 
   it('logo PNG vai para o storage, conta na cota, troca apaga o anterior e entra no cabeçalho', async () => {

@@ -2,9 +2,9 @@ import { BRAZILIAN_STATES, COURTTYPES } from '@ethica/contracts';
 import { z } from 'zod';
 
 export const courtDivisionsSearchSchema = z.object({
-  state: z.array(z.enum(BRAZILIAN_STATES)).optional(),
-  city: z.array(z.string()).optional(),
-  courtType: z.array(z.enum(COURTTYPES)).optional(),
+  state: z.array(z.enum(BRAZILIAN_STATES)).optional().catch(undefined),
+  city: z.array(z.string()).optional().catch(undefined),
+  courtType: z.array(z.enum(COURTTYPES)).optional().catch(undefined),
   q: z.string().optional().default(''),
 });
 export type CourtDivisionsSearch = z.infer<typeof courtDivisionsSearchSchema>;

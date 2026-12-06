@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { Case, connect, disconnect, hashToken, PendingUpload, Session, Tenant, User } from '@ethica/db';
+import { Activity, Case, connect, disconnect, hashToken, PendingUpload, Session, Tenant, User } from '@ethica/db';
 import * as jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -113,7 +113,13 @@ describe('link da pasta e anexos do serviço (SPA)', () => {
     expect(file.status).toBe(200);
     expect(file.body.data).toEqual({ url: expect.stringContaining('?name=A%C3%A7%C3%A3o.pdf'), name: 'Ação.pdf' });
 
-    expect((await as(request(app).delete(path))).status).toBe(200);
+    const removed = await as(request(app).delete(path));
+    expect(removed.status).toBe(200);
+    expect(removed.body.data).toEqual({ id, name: 'Ação.pdf' });
+    // The audit log names the deleted file (AD-348).
+    await expect
+      .poll(async () => Activity.findOne({ Tenant: tenant._id, action: 'delete' }).lean())
+      .toMatchObject({ resource: 'attachments', recordId: id, label: 'Ação.pdf' });
     expect((await as(request(app).get(path))).status).toBe(404);
     expect(objects.size).toBe(0);
     expect((await Tenant.findById(tenant._id).lean())?.storageBytes).toBe(0);
