@@ -160,6 +160,8 @@ describe('partes e advogados (IMP-03) e dados trabalhistas (IMP-04)', () => {
     );
     const lawyers = await as(request(app).get('/parties').query({ type: 'lawyer' }));
     expect(lawyers.body.data.items.map((p: { name: string }) => p.name)).toEqual(['Ana Souza']);
+    // AD-343: each record says how many services of the office it appears in.
+    expect(lawyers.body.data.items[0].casesCount).toBe(1);
     // Column click (AD-192): the name A-Z by default, Z-A when asked.
     const names = async (order?: string) =>
       (

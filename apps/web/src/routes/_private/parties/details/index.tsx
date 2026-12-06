@@ -1,3 +1,4 @@
+import { Badge } from '@ethica/ui/components/badge';
 import { Button } from '@ethica/ui/components/button';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
@@ -9,7 +10,7 @@ import { Card, CardAction, CardContent, CardHeader } from '@/components/page-car
 import { partyIdentification } from '@/components/party-labels.js';
 import { RecordHeader, RecordHeading, RecordStat, RecordStats } from '@/components/record.js';
 import { t } from '@/lib/helpers/translate.helper.js';
-import { partyQuery } from '@/query/party.js';
+import { partyProcessesQuery, partyQuery } from '@/query/party.js';
 import { PartyForm } from '../@components/party-form.js';
 import { PartyCases } from './@components/party-cases.js';
 import { type PartyDetailsSearch, partyDetailsSearchSchema } from './@interface/party-details.interface.js';
@@ -18,6 +19,9 @@ export function PartyDetailsPage() {
   const search = useSearch({ strict: false }) as PartyDetailsSearch;
   const query = useQuery({ ...partyQuery(search.id), retry: false });
   const party = query.data;
+  // The same request as the services block below (shared cache): the office already worked with them (AD-343).
+  const cases = useQuery({ ...partyProcessesQuery(search.id), enabled: Boolean(party) });
+  const casesCount = cases.data?.length ?? 0;
   const [editing, setEditing] = useState(false);
   // The main data in the strip, as on the service page: filled ones first, the empty ones dimmed (AD-238).
   const stats = party
@@ -54,6 +58,9 @@ export function PartyDetailsPage() {
               icon={party.type === 'lawyer' ? <Briefcase /> : <User />}
               label={t(party.type)}
               title={party.name}
+              badge={
+                casesCount > 0 && <Badge variant="success">{`${t('worked_together_before')} (${casesCount})`}</Badge>
+              }
             />
           </RecordHeader>
           <RecordStats>

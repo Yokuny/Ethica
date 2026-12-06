@@ -33,9 +33,16 @@ export const updateParty = async (tenantId: string, id: string, data: UpdatePart
   return updated;
 };
 
+// Each record with how many services of the office it appears in, on any side (AD-343): the office
+// already worked with that party or lawyer, which the expert weighs before taking a case (impartiality).
 export const listParties = async (tenantId: string, query: ListPartiesQuery) => {
   try {
-    return await partyRepository.listParties(tenantId, query);
+    const { items, total } = await partyRepository.listParties(tenantId, query);
+    const casesByParty = await caseRepository.caseIdsByParty(
+      tenantId,
+      items.map(({ id }) => id),
+    );
+    return { items: items.map((party) => ({ ...party, casesCount: casesByParty[party.id]?.length ?? 0 })), total };
   } catch (error) {
     if (error instanceof TextSearchUnavailableError) throw new CustomError('search_unavailable', 503);
     throw error;

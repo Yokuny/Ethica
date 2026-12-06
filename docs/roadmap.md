@@ -128,6 +128,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-05 — "Já trabalhamos juntos (N)" na lista e no detalhe de Partes e advogados, para parte e advogado em qualquer polo (AD-343) — `partes-servico`
+
 - [x] 2026-12-05 — Resumo do dia pula de uma vez quem já recebeu no dia (AD-342) — `central-notificacoes`
 - [x] 2026-12-05 — Índice `{ status, dueDate }` em `Transaction` para os lançamentos a vencer do worker — `central-notificacoes`
 - [x] 2026-12-05 — PDF de serviços parados e ficha do serviço com o termo serviço (AD-308) — `documentos-pdf`

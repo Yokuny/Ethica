@@ -27,7 +27,9 @@ export type PartiesQueryParams = {
   sort?: PartyListSort;
   order?: SortOrder;
 };
-export type PartiesListResult = { items: PartyRecord[]; total: number };
+// The list brings how many services of the office each record appears in (AD-343).
+export type PartyListItem = PartyRecord & { casesCount: number };
+export type PartiesListResult = { items: PartyListItem[]; total: number };
 
 export const partyKeys = {
   all: ['party'] as const,

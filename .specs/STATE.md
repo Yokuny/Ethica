@@ -2255,6 +2255,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-05
 - **Status**: active
 
+### AD-343
+- **Decision**: "Já trabalhamos juntos (N)" vale para parte e advogado: N é o número de serviços do escritório em que o cadastro aparece, em qualquer polo e de qualquer tipo de serviço, contado na hora (sem marca gravada). Aparece na lista `/parties` (coluna Serviços, também na exportação) e no detalhe `/parties/details` (selo ao lado do tipo), além da página do processo da Prospecção (pela OAB). A conta é do escritório, não da pessoa: o serviço não tem perito responsável gravado.
+- **Reason**: pedido do usuário em 2026-12-05. O perito ou prestador precisa ser isento: quem já teve contato com uma empresa, pessoa ou advogado (em qualquer lado) não deve periciar ou prestar serviço envolvendo esse nome. Por isso conta qualquer polo, e não só o contratante. Advogado do DJEN só entra na base quando a oportunidade fecha e vira serviço (confirmado pelo usuário).
+- **Trade-off**: sem campo gravado, a lista faz uma agregação a mais por página (só os ids da página). A conta é do escritório inteiro; por pessoa exigiria ligar o serviço ao perito.
+- **Scope**: `apps/api/src/modules/case/party.service.ts`, `apps/web/src/query/party.ts`, `apps/web/src/routes/_private/parties/`.
+- **Date**: 2026-12-05
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

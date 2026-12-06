@@ -2,17 +2,17 @@
 feature: Partes do serviço
 slug: partes-servico
 descricao: Partes com advogados no serviço, sem repetição, com CREA e contatos do PDF; data da perícia opcional; laudo com qualquer modelo
-data: 2026-11-03
+data: 2026-12-05
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
-decisoes: [AD-164, AD-165]
+decisoes: [AD-164, AD-165, AD-343]
 spec: [.specs/features/partes-servico]
 branches: [main]
 ---
 
 # Partes do serviço
 
-**Status**: concluido · **Atualizado**: 2026-11-03 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
+**Status**: concluido · **Atualizado**: 2026-12-05 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Onde divergir de `spec.md` (congelado), **o código é a fonte da verdade**.
 > Correlação com o git: `git log --oneline -i --grep='partes-servico'`.
@@ -24,6 +24,7 @@ branches: [main]
 - **Data e hora da perícia** não são mais obrigatórias: em branco, o serviço salva sem compromisso; com data, a hora é pedida.
 - **Iniciar laudo pelo serviço**: a lista de modelos mostra todos os cadastrados (laudo e parecer); o documento segue o tipo do modelo escolhido.
 - **Seção Partes**: o mesmo nome não se repete (o Ethica reaproveita o cadastro sem diferença de maiúscula, acento ou espaço); botão **"Juntar repetidos"** (admin) junta os antigos; campo **CREA**; a coluna "Registro" mostra CPF/CNPJ, OAB e CREA, e a de contato, e-mail e telefone.
+- **Já trabalhamos juntos (N)** (AD-343): a lista de Partes e advogados (coluna Serviços, também na exportação) e o detalhe mostram em quantos serviços do escritório o cadastro aparece, em qualquer polo, para o perito conferir a isenção antes de aceitar um serviço.
 - **PDF do processo** lê CPF/CNPJ, OAB, CREA, e-mail e telefone ao lado do nome e completa o cadastro da parte sem apagar o que já existe.
 
 ## Por que
@@ -70,6 +71,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-05 — "Já trabalhamos juntos (N)" na lista e no detalhe de Partes e advogados (AD-343): `listParties` devolve `casesCount` por cadastro (`caseRepository.caseIdsByParty`), e o detalhe conta os serviços do bloco que já carregava. Vale para parte e advogado, em qualquer polo, porque o ponto é a isenção do perito. Conferido no navegador (lista em 1280 px e detalhe); em tela estreita a coluna nova fica no rolamento horizontal da tabela.
 - 2026-11-15 — "Mesclar duplicadas" (só admin) sai do cabeçalho de Partes e vai para o menu "…" (`PageMenu`); "Adicionar" continua fora.
 - 2026-11-03 — Implementado PSV-01 a PSV-06 (AD-164, AD-165). Divergência da spec: sem achar pelo documento, a parte também é reaproveitada pelo nome quando o cadastro existente não tem outro documento (antes, documento novo criava outro cadastro).
 - 2026-11-03 — Spec criada (`.specs/features/partes-servico/spec.md`).

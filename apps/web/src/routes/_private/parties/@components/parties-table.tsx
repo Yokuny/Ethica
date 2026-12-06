@@ -2,18 +2,18 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import type { OnChangeFn, PaginationState, SortingState } from '@tanstack/react-table';
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
 import { TablePagination } from '@/components/table-pagination.js';
-import type { PartyRecord } from '@/query/party.js';
+import type { PartyListItem } from '@/query/party.js';
 import { partyColumns } from '../@utils/party-columns.js';
 
 type PartiesTableProps = {
-  data: PartyRecord[];
+  data: PartyListItem[];
   pageCount: number;
   pageIndex: number;
   pageSize: number;
   onPaginationChange: OnChangeFn<PaginationState>;
   sorting: SortingState;
   onSortingChange: OnChangeFn<SortingState>;
-  onRowClick: (row: PartyRecord) => void;
+  onRowClick: (row: PartyListItem) => void;
 };
 
 // Server-driven table (pagination, sort and filters come from the URL), the row opens the detail.
