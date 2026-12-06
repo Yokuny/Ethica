@@ -159,6 +159,13 @@ describe('BillingPage (AD-230)', () => {
     expect(assign).toHaveBeenCalledWith('https://asaas/i/2');
   });
 
+  it('without a session: goes to the sign-in, not to the suspended notice', async () => {
+    getMock.mockResolvedValue({ success: false, message: 'Sessão inválida.' });
+    renderPage();
+
+    await waitFor(() => expect(navigateMock).toHaveBeenCalledWith({ to: '/auth' }));
+  });
+
   it('paid before: no trial; a member who is not admin only reads the notice', async () => {
     getMock.mockResolvedValue({ success: true, data: { firstPayment: false, trialAvailable: false, canPay: false } });
     renderPage();

@@ -2327,6 +2327,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-06
 - **Status**: active
 
+### AD-352
+- **Decision**: A conferência das cobranças no Asaas pela tela de planos (CHK-14, AD-251) roda também com o acesso aberto enquanto houver uma cobrança criada nos últimos 7 dias à espera (`billing.pendingSince`), que é o caso do upgrade para a Automação ou a Prospecção. Com o acesso fechado segue como antes (primeiro pagamento ou renovação do cartão). O limite de uma consulta a cada 30 s por escritório continua.
+- **Reason**: teste pela tela em 2026-12-06: o upgrade pago com o acesso aberto só entrava pelo webhook. Sem ele (dev, ou webhook atrasado em produção) a tela seguia oferecendo o mesmo plano, convidando a pagar de novo.
+- **Trade-off**: amplia a regra de quando a tela consulta o Asaas, sem mudar o que ela aplica (só estende, como o webhook). Uma cobrança abandonada faz a tela consultar o Asaas por até 7 dias enquanto alguém a mantiver aberta.
+- **Scope**: `apps/api/src/modules/identity/billing.service.ts`.
+- **Date**: 2026-12-06
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

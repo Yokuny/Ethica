@@ -104,6 +104,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-352** (2026-12-06, active) — A conferência das cobranças no Asaas pela tela de planos (CHK-14, AD-251) roda também com o acesso aberto enquanto houver uma cobrança criad
 - **AD-351** (2026-12-06, active) — A assinatura do escritório nasce no Asaas com o plano na `externalReference`, que toda cobrança dela herda. O pagamento, o estorno e o charg
 - **AD-350** (2026-12-05, active) — Na busca das listas do `apps/web`, filtro de valor fechado (enum, sozinho ou em lista) que chega fora do formato pela URL vira "sem filtro"
 - **AD-349** (2026-12-05, active) — A exportação de dados (DOC-04, AD-122) leva também o `historico-auditoria.csv`, o diário de bordo inteiro do escritório (AD-134), do mais no
@@ -113,7 +114,6 @@ _Nenhum._
 - **AD-345** (2026-12-05, active) — A edição do serviço confere o honorário novo contra o que já foi recebido antes de gravar e de emitir `case:fixed_fees`: abaixo do recebido,
 - **AD-344** (2026-12-05, active) — A página do processo da Prospecção marca também as partes (não só os advogados) com quem o escritório já trabalhou: a parte do DJEN, que che
 - **AD-343** (2026-12-05, active) — "Já trabalhamos juntos (N)" vale para parte e advogado: N é o número de serviços do escritório em que o cadastro aparece, em qualquer polo e
-- **AD-342** (2026-12-05, active) — A rodada de hora em hora do resumo do dia lê numa consulta só quem já recebeu o `digest:<dia>` (por canal, e-mail e push, `sentAt` gravado)
 
 ## Outros documentos
 

@@ -5,7 +5,7 @@ descricao: Criar conta termina na assinatura paga no Asaas; sem pagamento ou men
 data: 2026-12-06
 status: parcial
 areas: [apps/api, apps/web, packages/contracts, packages/db, harness]
-decisoes: [AD-351, AD-230, AD-231, AD-232, AD-341, AD-244, AD-245, AD-246, AD-247, AD-155, AD-220, AD-098]
+decisoes: [AD-352, AD-351, AD-230, AD-231, AD-232, AD-341, AD-244, AD-245, AD-246, AD-247, AD-155, AD-220, AD-098]
 spec: [.specs/features/cadastro-checkout]
 ---
 
@@ -48,12 +48,13 @@ Configurada em 2026-11-21: variáveis do Asaas na Railway (`.env.example`, retor
 ## Pendências
 
 - [ ] Conferir o webhook real chegando em produção e liberando o acesso (`.specs/features/cadastro-checkout/validation.md`).
-- [x] QR Code do PIX conferido no sandbox numa cobrança `UNDEFINED` (2026-12-06); falta pagar pela tela do Ethica e ver o acesso abrir.
+- [x] QR Code do PIX conferido no sandbox e pago pela tela do Ethica, com o acesso abrindo sozinho (2026-12-06).
 - [ ] Estorno de outro pagamento não devolve o período do teste ainda pago (a regra do teste velho barra a reaplicação na conferência do Asaas); caso raro, anotado.
 - [ ] Trocar de plano, cancelar a assinatura e ver faturas pelo Ethica (fora desta entrega).
 
 ## Histórico
 
+- 2026-12-06 — Teste pela tela (web e API locais, sandbox): Teste por PIX e por boleto entram sozinhos depois da confirmação; operador vê os planos sem botão de pagar; período vencido volta à tela de planos sem o Teste; upgrade para o Completo pago no cartão. Corrigido: o upgrade com o acesso aberto só entrava pelo webhook (AD-352), e a tela de planos sem sessão mostrava "conta suspensa" em vez de levar ao login. A fatura do Asaas tem reCAPTCHA: o cartão foi pago pela API do sandbox.
 - 2026-12-06 — Assinatura trocada deixa de ser ignorada (AD-351): o plano vai na referência da assinatura no Asaas e cada cobrança vale pelo plano que traz. Conferido no sandbox: o completo pago e trocado antes da confirmação libera a Prospecção, e o anual estornado depois do upgrade tira o ano e volta ao que o completo ainda paga.
 - 2026-12-06 — Bateria no sandbox (50 casos: papéis, PIX, boleto, cartão aprovado, webhook sem token e com lixo, conferência sem webhook, troca de assinatura, estorno e chargeback). Corrigido: o teste confirmado de novo (o cartão manda CONFIRMED e depois RECEIVED) ia ao log como `trial_after_payment`, falso alarme de dinheiro sem acesso; a regra do teste velho passou a valer só depois de conferir que o período não está aplicado. Achado: cobrança de uma assinatura já trocada era ignorada nos dois sentidos, resolvido na AD-351.
 - 2026-12-06 — Sandbox do Asaas aprovado pela API e com chave Pix; o QR Code sai na cobrança `UNDEFINED`, então a cobrança do PIX não precisa virar `PIX`.

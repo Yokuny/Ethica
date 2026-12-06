@@ -15,6 +15,7 @@
         "harness"
       ],
       "decisoes": [
+        "AD-352",
         "AD-351",
         "AD-230",
         "AD-231",
@@ -3164,6 +3165,12 @@
     {
       "id": "AD-351",
       "decisao": "A assinatura do escritório nasce no Asaas com o plano na `externalReference`, que toda cobrança dela herda. O pagamento, o estorno e o charg",
+      "data": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "AD-352",
+      "decisao": "A conferência das cobranças no Asaas pela tela de planos (CHK-14, AD-251) roda também com o acesso aberto enquanto houver uma cobrança criad",
       "data": "2026-12-06",
       "status": "active"
     }

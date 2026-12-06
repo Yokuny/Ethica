@@ -448,6 +448,39 @@ describe('billing routes (AD-230)', () => {
     expect(asaas.listPayments).toHaveBeenCalledWith('cus_1');
   });
 
+  it('AD-352: with the access open, an upgrade paid without the webhook is found by the plans screen too', async () => {
+    const { tenant, cookie } = await seed();
+    await Tenant.updateOne({ _id: tenant._id }, { accessUntil: dayStart('2099-01-01'), 'billing.customerId': 'cus_1' });
+    const asaas = fakeAsaas();
+    const app = buildTestApp(asaas);
+    const view = () => request(app).get('/billing').set('Cookie', cookie).set('User-Agent', DEVICE);
+
+    // Open and nothing pending: no Asaas call.
+    await view();
+    expect(asaas.listPayments).not.toHaveBeenCalled();
+
+    await request(app)
+      .post('/billing/pay')
+      .set('Cookie', cookie)
+      .set('User-Agent', DEVICE)
+      .send({ plan: 'complete_monthly' });
+    asaas.listPayments.mockResolvedValue([
+      {
+        id: 'pay_c',
+        customer: 'cus_1',
+        status: 'CONFIRMED',
+        subscription: 'sub_1',
+        externalReference: 'complete_monthly',
+        dueDate: '2099-02-10',
+      },
+    ]);
+    vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 31_000);
+    const upgraded = await view();
+    vi.mocked(Date.now).mockRestore();
+    expect(upgraded.body.data.prospectingUntil).toBe(dayStart('2099-03-15').toISOString());
+    expect((await Tenant.findById(tenant._id).lean())?.billing?.pendingSince).toBeUndefined();
+  });
+
   it('PIX and boleto of a charge of the office for the Ethica screen; another office or no Pix key refused (CHK-12, CHK-13)', async () => {
     const { cookie } = await seed();
     const asaas = fakeAsaas();

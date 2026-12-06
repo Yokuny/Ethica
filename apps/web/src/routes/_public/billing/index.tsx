@@ -78,6 +78,12 @@ export function BillingPage() {
     navigate({ to: '/' });
   }, [open, queryClient, navigate]);
 
+  // No session (expired, or back from the invoice in another browser): the plans are behind the sign-in, not the
+  // notice of an office suspended by the platform.
+  useEffect(() => {
+    if (billing.error?.message === t('invalid_session')) navigate({ to: '/auth' });
+  }, [billing.error, navigate]);
+
   const signOutButton = (
     <Button variant="outline" onClick={() => void signOut()}>
       {t('sign_out')}

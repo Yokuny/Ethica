@@ -47,20 +47,20 @@ const findTenant = async (tenantId: string): Promise<BillingTenant> => {
 const PAID_STATUSES = ['CONFIRMED', 'RECEIVED', 'RECEIVED_IN_CASH'];
 
 // CHK-14: when the plans screen may be waiting on a payment the webhook did not bring (dev has no public URL;
-// production may have it late). Only with the access closed and something to wait for: the office never paid,
-// created a charge in the last days, or has a card subscription (its renewal). At most one Asaas call per office
-// every 30 s.
+// production may have it late). Something to wait for: a charge created in the last days (also with the access
+// open: the upgrade to a module, AD-352), or, with the access closed, the first payment or the renewal of the card
+// subscription. At most one Asaas call per office every 30 s.
 const CHECK_EVERY_MS = 30_000;
 const PENDING_MS = 7 * 24 * 3600_000;
 const lastCheck = new Map<string, number>();
 
 const shouldCheck = (tenant: BillingTenant, now: number): boolean => {
   const billing = tenant.billing;
-  if (!billing?.customerId || (tenant.accessUntil && tenant.accessUntil.getTime() > now)) return false;
+  if (!billing?.customerId) return false;
+  const closed = !tenant.accessUntil || tenant.accessUntil.getTime() <= now;
   const waiting =
-    !billing.paidAt ||
-    billing.subscriptionId ||
-    (billing.pendingSince && now - billing.pendingSince.getTime() < PENDING_MS);
+    (billing.pendingSince && now - billing.pendingSince.getTime() < PENDING_MS) ||
+    (closed && (!billing.paidAt || billing.subscriptionId));
   if (!waiting || now - (lastCheck.get(tenant.id) ?? 0) < CHECK_EVERY_MS) return false;
   lastCheck.set(tenant.id, now);
   return true;

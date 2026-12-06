@@ -139,6 +139,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Cobrança testada pela tela no sandbox (PIX, boleto, operador, período vencido, upgrade); corrigidos o upgrade sem webhook (AD-352) e a tela de planos sem sessão, que agora leva ao login — `cadastro-checkout`
 - [x] 2026-12-06 — Conferido no banco de produção (só leitura): nenhum escritório tem assinatura nem cliente no Asaas (o ETHICA tem o plano gravado à mão), então não há assinatura antiga sem o plano para gravar (AD-351) — `cadastro-checkout`
 - [x] 2026-12-06 — Assinatura trocada passa a valer pelo plano da cobrança (AD-351): pagamento dela libera, estorno dela tira; conferido no sandbox — `cadastro-checkout`
 - [x] 2026-12-06 — Assinatura Mensal + Automação testada no sandbox: cartão de teste, acesso e módulo liberados juntos; bateria de cobrança no sandbox e falso alarme do teste no log corrigido — `cadastro-checkout`, `automacao-datajud`
