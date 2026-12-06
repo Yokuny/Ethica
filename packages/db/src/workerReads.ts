@@ -10,7 +10,6 @@ import {
   type Permissions,
   type Role,
   type ServiceType,
-  TRACKED_COURT_TYPES,
 } from '@ethica/contracts';
 import { Case } from './models/case.model.js';
 import { Notification } from './models/notification.model.js';
@@ -192,8 +191,8 @@ export const incomeOfCases = async (caseIds: string[]): Promise<Map<string, Case
 export const hasPendingSuggestion = async (caseId: string, ruleKey: string): Promise<boolean> =>
   Boolean(await Notification.exists({ Case: toObjectId(caseId), kind: 'suggestion', status: 'pending', ruleKey }));
 
-// Cases followed in court (ADT-02, PAC-03): offices with the module on, a valid CNJ number of a tracked court
-// type, a judicial type (perícia or technical assistance) and the case not closed. Derived on every run; the worker reads every office, the api
+// Cases followed in court (ADT-02, PAC-03): offices with the module on, a valid CNJ number of a labor,
+// federal or state court, a judicial type (perícia or technical assistance) and the case not closed. Derived on every run; the worker reads every office, the api
 // one office (the Automação page).
 export const listTrackedCases = async (now = new Date(), tenantId?: string): Promise<TrackedCase[]> => {
   const tenants = await Tenant.find({
@@ -215,7 +214,7 @@ export const listTrackedCases = async (now = new Date(), tenantId?: string): Pro
     .lean();
   return cases.flatMap((doc) => {
     const unit = doc.processNumber ? courtUnitFromNumber(doc.processNumber) : undefined;
-    if (!unit || !TRACKED_COURT_TYPES.includes(unit.courtType)) return [];
+    if (!unit) return [];
     return [
       {
         tenantId: String(doc.Tenant),

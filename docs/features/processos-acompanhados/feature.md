@@ -41,7 +41,7 @@ spec: [.specs/features/processos-acompanhados]
 - `pnpm vitest run --project integration workerReads court-refresh` — regra com e sem escritório; não encontrado → linha de base sem aviso; falha não grava nada.
 - `pnpm vitest run --project e2e automation.router` — os três status e o serviço encerrado ou cancelado fora.
 - `pnpm vitest run --project unit automation case-court` — situação, texto e ordem na lista; seção No tribunal.
-- Manual: com o plano com Automação, `/automation` mostra todo serviço trabalhista ou federal; depois da rodada das 03:00 o "Aguardando" vira "Consultado" ou "Não encontrado".
+- Manual: com o plano com Automação, `/automation` mostra todo serviço com processo trabalhista, cível ou federal; depois da rodada das 03:00 o "Aguardando" vira "Consultado" ou "Não encontrado".
 
 ## Pendências
 

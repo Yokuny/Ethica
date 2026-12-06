@@ -136,6 +136,7 @@ describe('orgaoDoNumero e parseData', () => {
     expect(courtUnitFromNumber('0001234-56.2026.5.15.0001')).toEqual({ courtType: 'labor', court: 'TRT15' });
     expect(courtUnitFromNumber('0001234-56.2026.4.03.6100')).toEqual({ courtType: 'federal', court: 'TRF3' });
     expect(courtUnitFromNumber('0001234-56.2026.8.26.0100')).toEqual({ courtType: 'civil', court: 'TJSP' });
+    expect(courtUnitFromNumber('0001234-56.2026.8.07.0001')).toEqual({ courtType: 'civil', court: 'TJDFT' });
     expect(courtUnitFromNumber('0001234-56.2026.6.26.0100')).toBeUndefined();
   });
 

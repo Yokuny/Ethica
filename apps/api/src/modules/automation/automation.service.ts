@@ -2,7 +2,6 @@ import {
   courtDivisionName,
   courtUnitFromNumber,
   hasPermission,
-  isTrackedNumber,
   type Permissions,
   type TrackedCaseStatus,
 } from '@ethica/contracts';
@@ -131,7 +130,7 @@ export const lookupCourtProcess = async (
   now = new Date(),
 ): Promise<CourtLookup> => {
   const unit = courtUnitFromNumber(processNumber);
-  if (!unit || !isTrackedNumber(processNumber)) throw new CustomError('court_process_not_found', 404);
+  if (!unit) throw new CustomError('court_process_not_found', 404);
   let found = await automationRepository.findCourtFill(unit.court, processNumber);
   if (!found || dateInDisplayTz(found.fetchedAt) !== dateInDisplayTz(now)) {
     if (!datajud) throw new CustomError('court_unavailable', 503);

@@ -71,7 +71,7 @@ describe('acompanhamento no tribunal (ADT-02)', () => {
     return { tenant, legalCase };
   };
 
-  it('só os serviços de escritório com o módulo entram no lote, por tribunal; TJ fica de fora por enquanto', async () => {
+  it('só os serviços de escritório com o módulo entram no lote, por tribunal, TJ incluído (AD-353)', async () => {
     const premium = await seed('11222333000181', true);
     await seed('11444777000161', false);
     await Case.create({
@@ -84,8 +84,8 @@ describe('acompanhamento no tribunal (ADT-02)', () => {
       subject: 'Avaliação',
     });
 
-    expect(await enqueueCourtRefresh(now)).toEqual({ batches: 1, courts: { TRT24: 1 } });
-    const [job] = await WorkerJob.find({ kind: 'court_refresh_batch' }).lean();
+    expect(await enqueueCourtRefresh(now)).toEqual({ batches: 2, courts: { TRT24: 1, TJSP: 1 } });
+    const [job] = await WorkerJob.find({ kind: 'court_refresh_batch', 'payload.court': 'TRT24' }).lean();
     expect(job?.maxAttempts).toBe(BATCH_MAX_ATTEMPTS);
     expect(job?.payload).toMatchObject({
       court: 'TRT24',

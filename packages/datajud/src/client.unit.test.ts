@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { createDatajudClient, DatajudError, DatajudRetryableError, parseAnswer } from './client.js';
 
-// Real answers of the Datajud (2026-11-22): packages/datajud/src/fixtures/.
+// Real answers of the Datajud (2026-11-22; TJRS in 2026-12-06): packages/datajud/src/fixtures/.
 const fixture = (name: string) => JSON.parse(readFileSync(join(import.meta.dirname, 'fixtures', name), 'utf8'));
 
 describe('parseAnswer (Datajud, AD-271)', () => {
@@ -20,6 +20,21 @@ describe('parseAnswer (Datajud, AD-271)', () => {
     expect(parseAnswer('TRT24', fixture('trt24-process-alvara.json'))[0]?.movements[0]?.key).toBe(
       process?.movements[0]?.key,
     );
+  });
+
+  it('lê o processo real de um TJ (TJRS, 2026-12-06): mesmo formato, alvará no movimento 60 com o complemento 73', () => {
+    const processes = parseAnswer('TJRS', fixture('tjrs-batch-by-number.json'));
+    expect(processes.map((process) => process.processNumber)).toEqual([
+      '5026563-83.2020.8.21.0001',
+      '5028061-83.2021.8.21.0001',
+    ]);
+    expect(processes[0]).toMatchObject({ court: 'TJRS', degree: 'G1', filedAt: '2020-05-08' });
+    expect(processes[0]?.courtUnitName).toBe('3ª Vara de Sucessões do Foro Central da Comarca de Porto Alegre');
+    expect(
+      processes[0]?.movements.some(
+        (movement) => movement.code === 60 && movement.complements.some((item) => item.value === 73),
+      ),
+    ).toBe(true);
   });
 
   it('processo sigiloso é descartado', () => {

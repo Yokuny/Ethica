@@ -33,14 +33,16 @@ describe('listTrackedCases (PAC-03)', () => {
     const other = await seedTenant('11444777000161', true);
     const withoutModule = await seedTenant('22333444000105', false);
     const tracked = await seedCase(office, '0017068-93.2025.5.16.0008');
-    await seedCase(office, '0000002-00.2026.8.26.0100', { courtType: 'civil' });
+    const civil = await seedCase(other, '0000002-00.2026.8.26.0100', { courtType: 'civil' });
+    // Electoral justice (J = 6): no court the automation follows.
+    await seedCase(office, '0000006-00.2026.6.26.0100');
     await seedCase(office, '0000003-00.2026.5.16.0001', { phase: 'settlement' });
     await seedCase(office, '0000004-00.2026.5.16.0001', { status: 'canceled' });
     const otherTracked = await seedCase(other, '0024364-65.2020.5.24.0091');
     await seedCase(withoutModule, '0000005-00.2026.5.16.0001');
 
     const all = await listTrackedCases(now);
-    expect(all.map((item) => item.caseId).sort()).toEqual([tracked.id, otherTracked.id].sort());
+    expect(all.map((item) => item.caseId).sort()).toEqual([tracked.id, otherTracked.id, civil.id].sort());
 
     const mine = await listTrackedCases(now, office.id);
     expect(mine).toEqual([

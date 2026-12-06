@@ -2335,6 +2335,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-06
 - **Status**: active
 
+### AD-353
+- **Decision**: O acompanhamento no tribunal passa a incluir os processos de TJ (perícias cíveis e assistências com processo estadual): todo número de TRT, TRF ou TJ é acompanhado, e `TRACKED_COURT_TYPES` sai do código. O tribunal do Distrito Federal é `TJDFT` (o índice `api_publica_tjdf` não existe). Supersede o item (1) da AD-277; o resto dela segue.
+- **Reason**: pedido do usuário em 2026-12-06. A condição da AD-277 foi cumprida: os TJ respondem, no mesmo formato e com os mesmos códigos da TPU das regras (12548, 12165, 12176, 12169, 848, 466, 898; o alvará 60 + 73 visto no TJRS), e há fixture real do TJRS. Medição em `.specs/features/automacao-datajud/plans/2026-12-06-acompanhamento-tj.md`.
+- **Trade-off**: as regras não foram revistas pela perita para o cível (o 12548, alvará de levantamento, comum nos TJ, só gera o aviso da AD-274); TJSP, TJSC, TJMS e TJPR recusam boa parte das consultas (504/429) e dependem das 12 tentativas do dia (AD-286), sem disjuntor por tribunal; o índice do CNJ estava de 4 a 7 semanas atrasado na medição, e o aviso chega com esse atraso. Serviço já gravado com o tribunal `TJDF` mantém o rótulo antigo (o acompanhamento usa o número, não o rótulo).
+- **Scope**: `packages/contracts/src/schemas/court-process.schema.ts`, `packages/db/src/workerReads.ts`, `apps/api/src/modules/automation/automation.service.ts`, `packages/datajud/src/fixtures/tjrs-batch-by-number.json`.
+- **Date**: 2026-12-06
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

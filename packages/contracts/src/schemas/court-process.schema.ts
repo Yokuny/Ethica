@@ -13,19 +13,14 @@ export const courtUnitFromNumber = (number: string): { courtType: CourtType; cou
   if (j === '5' && code >= 1 && code <= 24) return { courtType: 'labor', court: `TRT${code}` };
   if (j === '4' && code >= 1 && code <= 6) return { courtType: 'federal', court: `TRF${code}` };
   const uf = STATE_BY_COURT[code - 1];
-  if (j === '8' && uf) return { courtType: 'civil', court: `TJ${uf}` };
+  // The court of the Federal District is the TJDFT (its Datajud index is `api_publica_tjdft`).
+  if (j === '8' && uf) return { courtType: 'civil', court: uf === 'DF' ? 'TJDFT' : `TJ${uf}` };
   return undefined;
 };
 
-// AD-277: the state courts (TJ) refused every Datajud query in 2026-11-22; the tracking starts with the labor
-// (TRT) and federal (TRF) ones and the civil enter when a TJ fixture is recorded.
-export const TRACKED_COURT_TYPES: readonly CourtType[] = ['labor', 'federal'];
-
-// Whether the case number belongs to a court the automation follows today.
-export const isTrackedNumber = (number?: string): boolean => {
-  const unit = number ? courtUnitFromNumber(number) : undefined;
-  return Boolean(unit && TRACKED_COURT_TYPES.includes(unit.courtType));
-};
+// Whether the case number belongs to a court the automation follows: labor (TRT), federal (TRF) and state (TJ)
+// ones (AD-353).
+export const isTrackedNumber = (number?: string): boolean => Boolean(number && courtUnitFromNumber(number));
 
 // Datajud index of a court: `TRT2` → `api_publica_trt2`.
 export const datajudIndexOf = (court: string): string => `api_publica_${court.toLowerCase()}`;

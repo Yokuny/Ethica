@@ -107,7 +107,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Entrar de novo pelo e-mail no seu navegador: a passkey de teste do Playwright (2026-11-24) substituiu a do seu computador (APA-05) — `gestao-escritorio`
 - [ ] Nos próximos dias, ler os logs `datajud.request` da rodada das 05:00 (AD-303) e conferir se passa nas primeiras tentativas; se não, ajustar pelo plano `.specs/features/automacao-datajud/plans/2026-11-24-diagnostico-falhas-datajud.md` — `automacao-datajud`
 - [ ] Conferir com a perita a lista única de Notificações: Abertas/Resolvidas no lugar das cinco situações e o número do menu contando prazos vencidos, sugestões e avisos (AD-282) — `notificacoes-processo-unico`
-- [ ] Perita: conferir as regras das sugestões (suspensão, retomada, acordo, desistência, sentença → qual situação ou fase) — `automacao-datajud`
+- [ ] Perita: conferir as regras das sugestões (suspensão, retomada, acordo, desistência, sentença → qual situação ou fase) e, nos processos cíveis (AD-353), se o alvará de levantamento (12548) deve sugerir o recebimento em vez de só avisar e se o trânsito em julgado é a hora de cobrar — `automacao-datajud`
+- [ ] Depois do deploy, conferir nos logs `datajud.request` as primeiras rodadas com TJ (tentativas por tribunal; o índice do CNJ estava de 4 a 7 semanas atrasado em 2026-12-06) e a seção No tribunal de um serviço cível — `automacao-datajud`
 - [ ] Conferir a seção No tribunal num serviço real com o plano com Automação e o aviso de movimentação no dia seguinte — `automacao-datajud`
 - [ ] Conferir a meta do ano sem meta cadastrada e com o papel gestor (com meta e admin conferido em 2026-12-06) — `meta-receita`
 
@@ -135,7 +136,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Aviso no sino no dia do retorno de uma oportunidade (`Lead.followUpOn`): exige o módulo `prospecting` nas notificações e um aviso sem serviço — `prospeccao-djen`
 - [ ] Linha clicável de tabela sem acesso por teclado (Tab + Enter): escolha do serviço, prazos e movimentações do serviço eram botões antes da AD-319, e nenhuma listagem tem; decidir com o usuário entre foco na linha ou link na `TableIdentity` — `gestao-escritorio`
 - [ ] Sugestões expiradas legíveis sem o módulo (D2) e evidência da sugestão no diário de bordo — `automacao-datajud`
-- [ ] Acompanhamento das perícias cíveis (TJ) quando o Datajud do TJ responder e houver fixture — `automacao-datajud`
 - [ ] Criar a receita junto com o recebimento quando o serviço não tem honorário em aberto (hoje a tela manda lançar no Financeiro) — `automacao-datajud`
 - [ ] Circuit breaker por tribunal no cliente Datajud do worker — `automacao-datajud`
 - [ ] Resposta truncada do Datajud (`truncated`) refazer a busca em vez de virar "não encontrado", e juntar o mesmo número de escritórios diferentes no mesmo lote — `automacao-datajud`
@@ -151,6 +151,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Processos de TJ (perícias cíveis) no acompanhamento do Datajud, com fixture real do TJRS e o índice do DF corrigido para `TJDFT` (AD-353) — `automacao-datajud`
 - [x] 2026-12-06 — Cobrança testada pela tela no sandbox (PIX, boleto, operador, período vencido, upgrade); corrigidos o upgrade sem webhook (AD-352) e a tela de planos sem sessão, que agora leva ao login — `cadastro-checkout`
 - [x] 2026-12-06 — Conferido no banco de produção (só leitura): nenhum escritório tem assinatura nem cliente no Asaas (o ETHICA tem o plano gravado à mão), então não há assinatura antiga sem o plano para gravar (AD-351) — `cadastro-checkout`
 - [x] 2026-12-06 — Assinatura trocada passa a valer pelo plano da cobrança (AD-351): pagamento dela libera, estorno dela tira; conferido no sandbox — `cadastro-checkout`

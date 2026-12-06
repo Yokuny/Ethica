@@ -2,16 +2,16 @@
 feature: Automação Datajud (premium)
 slug: automacao-datajud
 descricao: Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa
-data: 2026-12-05
+data: 2026-12-06
 status: parcial
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db]
-decisoes: [AD-268, AD-269, AD-270, AD-271, AD-274, AD-275, AD-276, AD-277, AD-278, AD-279, AD-280, AD-281, AD-286, AD-287, AD-303, AD-314]
+decisoes: [AD-268, AD-269, AD-270, AD-271, AD-274, AD-275, AD-276, AD-277, AD-278, AD-279, AD-280, AD-281, AD-286, AD-287, AD-303, AD-314, AD-353]
 spec: [.specs/features/automacao-datajud]
 ---
 
 # Automação Datajud (premium)
 
-**Status**: parcial · **Atualizado**: 2026-12-05 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`
+**Status**: parcial · **Atualizado**: 2026-12-06 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`
 
 > Documento vivo. A intenção está em `.specs/features/automacao-datajud/`.
 > Correlação com o git: `git log --oneline -i --grep='automacao-datajud'`.
@@ -22,7 +22,7 @@ spec: [.specs/features/automacao-datajud]
 - **Pagamento no tribunal** (Fase 6): a requisição ou a ordem de pagamento vira o aviso "Pagamento em andamento no tribunal"; o alvará emitido ou a RPV/precatório paga vira a sugestão "Registrar o recebimento", com e-mail na hora. Aprovar abre o formulário com o honorário em aberto, o saldo e a data do movimento para a pessoa confirmar.
 - Depois de aprovar um acordo ou uma desistência, vem a sugestão de cancelar os prazos e alertas pendentes do serviço; a suspensão traz o aviso para revisar os prazos.
 - **Sugestões para aprovar** (Fase 5): suspensão, retomada, acordo, desistência ou extinção e sentença no tribunal viram uma sugestão de situação ou fase na aba **Para aprovar** da Central e na seção No tribunal do serviço. Nada muda até alguém com permissão de alterar serviços clicar em Aprovar; se o serviço já estiver assim, a sugestão se encerra sozinha. Rejeitar abre um diálogo com o motivo, opcional, que a API guarda para medir cada regra (`apps/web/src/components/suggestions-list.tsx`).
-- **Acompanhamento no tribunal** (Fase 4, perícias trabalhistas e federais): uma vez por dia o worker consulta no Datajud os processos dos escritórios com o módulo. A primeira vez só registra o que viu; depois, toda movimentação nova vira um aviso "Movimentação nova no tribunal" no sino, com link para o serviço. A seção **No tribunal** do serviço mostra os movimentos mais recentes; sem o módulo, a oferta.
+- **Acompanhamento no tribunal** (Fase 4; processos de TRT, TRF e, desde a AD-353, TJ): uma vez por dia o worker consulta no Datajud os processos dos escritórios com o módulo. A primeira vez só registra o que viu; depois, toda movimentação nova vira um aviso "Movimentação nova no tribunal" no sino, com link para o serviço. A seção **No tribunal** do serviço mostra os movimentos mais recentes; sem o módulo, a oferta.
 - **Planos com Automação** (Fase 3): Mensal + Automação (R$ 80/mês) e Anual + Automação (R$ 816/ano) na mesma assinatura do Asaas; o pagamento libera o acesso e o módulo juntos. Quem já tem acesso assina por "Ver planos" na página Notificações ou na Automação Datajud (`/billing?upgrade=true`, só o admin; AD-282).
 - Faltando 7 dias para o módulo vencer, aviso no sino e e-mail na hora a quem vê o Financeiro.
 - Fase 0: consultas reais ao Datajud e fixtures (`packages/datajud/src/fixtures/`); spec, design e tasks; AD-268 a AD-271.
@@ -50,7 +50,7 @@ A perita descobre tarde que o processo foi suspenso, acabou em acordo ou teve al
 
 - Métrica `automation_suggestions_decided_total` por regra e decisão, com painel em `ops/grafana/api-dashboard.json`.
 
-Fica para depois: descoberta de nomeações pelo DJEN (feature `prospeccao-djen`, AD-320), perícias cíveis (TJ), criar a receita junto com o recebimento, circuit breaker por tribunal.
+Fica para depois: descoberta de nomeações pelo DJEN (feature `prospeccao-djen`, AD-320), criar a receita junto com o recebimento, circuit breaker por tribunal.
 
 ## Como testar
 
@@ -60,10 +60,11 @@ A definir.
 
 - [ ] Conferir nos logs `datajud.request` que a rodada das 05:00 (AD-303) passa nas primeiras tentativas; se não passar, espalhar os lotes pela manhã ou criar o disjuntor por tribunal (plano de 2026-11-24, AD-287). Só o TRT16 roda hoje: observar também quando houver mais tribunais.
 - [ ] Usuário: confirmar o estudo do pagamento (AD-274, `.specs/features/automacao-datajud/context.md`).
-- [ ] Fixture de TJ para incluir as perícias cíveis (TJMS e TJSP recusaram em 2026-11-22).
+- [ ] Conferir nos logs `datajud.request` as primeiras rodadas com TJ: quantas tentativas cada tribunal leva e se algum nunca responde (TJMS e TJPR só deram 504/429 em 2026-12-06).
 
 ## Histórico
 
+- 2026-12-06 — Processos de TJ entram no acompanhamento (AD-353, supersede o item 1 da AD-277): os TJ respondem no mesmo formato e com os mesmos códigos das regras; fixture real do TJRS; o tribunal do DF passa a `TJDFT`, porque o índice `api_publica_tjdf` não existe. Medição do dia (taxa de resposta por tribunal e atraso do índice do CNJ, de 4 a 7 semanas) em `.specs/features/automacao-datajud/plans/2026-12-06-acompanhamento-tj.md`.
 - 2026-12-05 — Motivo da rejeição acima de 300 caracteres mostra "motivo muito longo (até 300 caracteres)" no lugar de "motivo inválido". Validação `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-12-05 — Rejeitar uma sugestão pede o motivo (opcional) num diálogo e o envia à API, que já o guardava; o schema `rejectSuggestionSchema` passou para `packages/contracts` para a tela validar o mesmo limite de 300 caracteres.
 - 2026-12-02 — Excluir o serviço apaga o `CaseCourtSync` dele pelo assinante de `case:deleted` (`apps/api/src/events/subscribers/automation.subscriber.ts`, AD-338).
