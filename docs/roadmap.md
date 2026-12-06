@@ -13,7 +13,7 @@ feature começam pela spec (`ethica-spec-driven`), com as perguntas respondidas 
 | --- | --- | --- |
 | Datajud também nos Tribunais de Justiça (TJ): acompanhamento e sugestões dos serviços cíveis | `automacao-datajud` | Em andamento em outra sessão (2026-12-06); hoje só TRT e TRF respondem e a seção No tribunal some nos serviços cíveis |
 | Temas novos, com cores complementares e mais tokens de cor para personalizar o sistema em mais detalhes | `temas` | Estende os três temas da AD-237; spec nova (quais temas, quais tokens novos e onde cada um aparece) |
-| Novo processo de intimação nos serviços já cadastrados | a criar | Sem spec. Definir com a perita: de onde vem a intimação (lançada à mão, DJEN ou Datajud) e o que ela gera no serviço (prazo, notificação, movimentação). Cruza com a "Automação DJEN" de "Depois" (AD-320) e com as movimentações do serviço (`documentos-pdf`) |
+| Novo processo de intimação nos serviços já cadastrados | a criar | Sem spec. A intimação vem do DJEN (usuário, 2026-12-06). Definir com a perita o que ela gera no serviço (prazo, notificação, movimentação). É a parte de intimações da "Automação DJEN" de "Depois" (AD-320), puxada para a frente; cruza com as movimentações do serviço (`documentos-pdf`) |
 | Usuário reportar bug, erro ou divergência e sugerir ajuste ou funcionalidade, de dentro do sistema | a criar | Sem spec. Definir: onde fica o botão, o que vai junto (tela, escritório, anexo) e para onde chega (e-mail do Ethica, como o Contato da AD-249, ou lista própria) |
 
 ## Agora — spec pronta, aguardando design
