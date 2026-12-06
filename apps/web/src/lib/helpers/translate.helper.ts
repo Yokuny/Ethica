@@ -1827,6 +1827,28 @@ const translations: Record<string, string> = {
   cancel_invite: 'Cancelar convite',
   cancel_invite_question: 'Cancelar o convite?',
   cancel_invite_description: 'O link enviado deixa de valer.',
+  // Feedback (AD-354)
+  report_a_problem: 'Reportar um problema',
+  suggest_improvement: 'Sugerir melhoria',
+  send: 'Enviar',
+  images: 'Imagens',
+  add_image: 'Adicionar imagem',
+  feedback_sent: 'Relato enviado.',
+  feedback_context_notice:
+    'Seu nome, e-mail, papel e escritório, o endereço desta tela e os dados do aparelho vão junto com o relato.',
+  feedback_images_hint:
+    'Até 3 imagens PNG ou JPG, de até 5 MB cada. Você pode colar um print. A imagem é enviada ao Ethica como está.',
+  feedback_image_type: 'A imagem precisa ser PNG ou JPG.',
+  feedback_image_too_large: 'A imagem passa de 5 MB.',
+  feedback_image_limit: 'O relato aceita até 3 imagens.',
+  feedback_problem_placeholder: 'O que aconteceu e o que você esperava que acontecesse',
+  feedback_suggestion_placeholder: 'O que você gostaria que o Ethica fizesse',
+  feedback_error_placeholder: 'Se quiser, conte o que estava fazendo',
+  error_data: 'Dados do erro',
+  send_error: 'Enviar erro',
+  send_this_error: 'Enviar este erro',
+  page_error_title: 'Esta página não pôde ser exibida',
+  page_error_text: 'Algo deu errado ao abrir a página. Tente de novo; se continuar, envie o erro para o Ethica.',
 };
 
 // Languages supported by the app — today only pt-BR (the default). A new language

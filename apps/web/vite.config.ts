@@ -44,6 +44,10 @@ export default defineConfig({
     tailwindcss(),
   ],
   envDir: '../../',
+  // Version that goes with a feedback (AD-354): the commit of the Vercel build.
+  define: {
+    'import.meta.env.VITE_APP_VERSION': JSON.stringify(process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? 'dev'),
+  },
   // The prebundle changes the devtools-ui import.meta.url to .vite/deps and
   // breaks the relative font paths (the request gets HTML).
   // Keep the original module so Vite resolves the package assets.

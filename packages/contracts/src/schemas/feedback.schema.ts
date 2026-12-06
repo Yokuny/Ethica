@@ -53,7 +53,7 @@ export const feedbackSchema = z
   // The description is optional only when a system failure already says what happened.
   .refine((feedback) => feedback.error !== undefined || feedback.description.length >= FEEDBACK_DESCRIPTION_MIN, {
     path: ['description'],
-    message: 'descreva em pelo menos 10 caracteres',
+    message: 'Descreva em pelo menos 10 caracteres.',
   });
 export type Feedback = z.infer<typeof feedbackSchema>;
 export type FeedbackInput = z.input<typeof feedbackSchema>;
