@@ -78,7 +78,7 @@ export function CashFlowChart({ data }: { data: MonthlyFlow[] }) {
             tickFormatter={(month: string) => monthShort.format(asDate(month)).replace('.', '')}
           />
           <YAxis
-            width={64}
+            width={84}
             tickLine={false}
             axisLine={false}
             domain={[0, 'auto']}

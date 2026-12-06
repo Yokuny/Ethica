@@ -56,6 +56,7 @@ pnpm vitest run apps/api/src/modules/case/dashboard.router.e2e.test.ts
 
 ## Histórico
 
+- 2026-12-06 — Eixo de valores do Fluxo de caixa e da Meta do ano de 64 para 84 px: "R$ 13,5 mil" e "R$ 120 mil" saíam com o "R" cortado (`apps/web/src/components/cash-flow-chart.tsx`, `revenue-goal-chart.tsx`). Hierarquia da AD-313 e mês no Mix de serviços conferidos na tela local nos temas Claro, Escuro e Azul; falta o celular.
 - 2026-12-05 — Categoria, natureza ou status inválidos na URL do Financeiro abrem a lista sem o filtro, em vez da tela de erro. Validação `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-12-05 — O filtro Categoria do Financeiro sai da barra (era um select solto) e vai para o botão "Filtros" da tabela, como o Tipo em Partes; as barras de Natureza e Status continuam como filtros rápidos. Diverge do plano, que pedia o filtro visível na barra (AD-346).
 - 2026-12-05 — A explicação de cada categoria sai do ícone "?" da legenda e vai para o tooltip da fatia da rosca; a linha da legenda vira link para `/finance?kind=…&category=…`, e o Financeiro ganha o filtro Categoria (AD-346). Conferido no navegador local.

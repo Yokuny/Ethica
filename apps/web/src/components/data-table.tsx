@@ -500,10 +500,12 @@ function TableStack({
         className,
       )}
     >
-      {/* `max-w-full`: a value cut to one line (`truncate`) stays inside the column instead of over the next one. */}
+      {/* `max-w-full`: a value cut to one line (`truncate`) stays inside the column instead of over the next one.
+          `text-pretty` sets `text-wrap`, which would undo the `whitespace-nowrap` of a `fit` value. */}
       <ItemTitle
         className={cn(
-          'block max-w-full font-normal text-pretty',
+          'block max-w-full font-normal',
+          width === 'fit' ? 'text-nowrap' : 'text-pretty',
           tone === 'muted' && 'text-muted-foreground',
           tone === 'error' && 'text-destructive',
         )}

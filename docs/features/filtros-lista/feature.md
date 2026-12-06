@@ -63,13 +63,14 @@ pnpm vitest run packages/contracts/src/schemas/query-list.schema.unit.test.ts ap
 
 ## Pendências
 
-- [ ] Conferir na tela os "Filtros prontos" de Serviços e do Histórico de auditoria (menu, endereço e resumo do "Filtros").
+- [x] Conferir na tela os "Filtros prontos" de Serviços e do Histórico de auditoria (2026-12-06).
 - [ ] Conferir as telas no celular (não foi possível abrir o sistema local nesta sessão).
 - [ ] Conferir a exportação na tela real (botão, menu e os três arquivos) — a sessão de 2026-11-14 não conseguiu
   entrar no sistema local; o componente tem teste e os arquivos foram gerados à parte.
 
 ## Histórico
 
+- 2026-12-06 — Coluna `fit` das listas (OS, data, valor, tipo) volta a ficar em uma linha: o `text-pretty` do título do `TableStack` define `text-wrap` e desfazia o `whitespace-nowrap`; agora o título leva `text-nowrap` quando a coluna é `fit` (`apps/web/src/components/data-table.tsx`). Achado na conferência na tela local, junto com os filtros prontos de Serviços e do Histórico, a "Visão completa" e o tooltip da coluna Serviço em Notificações, conferidos.
 - 2026-12-05 — Filtros em lista na URL (Serviços, Notificações, Varas, Automação, Histórico de auditoria) com valor fora do formato abrem a lista sem aquele filtro, em vez de "Something went wrong!" (AD-350). Validação `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-11-28 — "Visão completa" no fim dos "Filtros prontos" de Serviços: limpa todos os filtros e a busca (o `clearFilters` de `use-cases-search`). Correção: nome cortado em uma linha no título de uma célula (contratante em Serviços) passava por cima da coluna seguinte porque o `ItemTitle` é `w-fit`; o `TableStack` limita o título a `max-w-full` (`apps/web/src/components/data-table.tsx`).
 - 2026-11-27 — Filtro "Tipo de serviço" com um parâmetro só, `serviceType` (AD-310, `servico-enums`); "Serviços finalizados" passa a trazer as Parcerias finalizadas.

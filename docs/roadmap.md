@@ -57,7 +57,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Preencher a Cidade em Escritório no escritório de produção (ex.: "Itajaí/SC") para o fecho e a capa do laudo saírem com ela (AD-347) — `biblioteca-modelos`
 - [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
 - [ ] Conferir na tela, depois do deploy, o cadastro com os quatro tipos de serviço, a fase por tipo e o filtro pronto "Serviços finalizados" (AD-310) — `servico-enums`
 - [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
@@ -81,53 +80,46 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a perita)
 
-- [ ] Reiniciar a API local da porta 18080 para ela ler o `CHROMIUM_PATH` novo do `.env` (sem isso o Visualizar PDF segue com erro nessa porta) — `documentos-pdf`
 - [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
 - [ ] Em espera (decisão do usuário em 2026-12-03: o leitor do DJEN no notebook basta por enquanto). Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324); até lá a leitura do DJEN roda no computador do usuário (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker — `prospeccao-djen`
 - [ ] Usuário: deixar o Docker Desktop abrindo no login do Mac (Settings → General → "Start Docker Desktop when you sign in"), para o leitor do DJEN (`docker-compose.djen.yml`) voltar sozinho — `prospeccao-djen`
 - [ ] Usuário: antes de ligar a leitura do DJEN na Hosteg, confirmar o plano do Atlas e medir o tamanho das collections de `DjenPublication` e `ProspectProcess` depois de alguns dias de leitura (a base cresce até a retenção de 90 dias, AD-326) — `prospeccao-djen`
 
-- [ ] Conferir na tela o painel da Automação: faixa de cinco números numa linha, fileira de consultas alinhada aos meses em 6 e 12 meses, roscas filtrando a lista, "contados desde", temas e celular (não renderizado nesta entrega: o código de acesso sai no log da API) — `painel-automacao`
-- [ ] Conferir na tela a hierarquia nova do Dashboard (AD-313): títulos de seção, faixa de números com rótulo em caixa alta (também no Início e em Serviços: cinco números seguem numa linha), centro da rosca sem quebrar e o ritmo da meta legível, nos temas Claro, Escuro e Azul e no celular (não renderizado nesta entrega: o código de acesso sai no log da API) — `dashboard`
+- [ ] Conferir no celular o painel da Automação (no computador conferido em 2026-12-06) — `painel-automacao`
+- [ ] Conferir no celular a hierarquia nova do Dashboard, do Início e de Serviços (AD-313; no computador, nos três temas, conferido em 2026-12-06) — `dashboard`
 - [ ] Decidir os pontos da skill `dashboard-design` que contrariam o Dashboard atual: barras no lugar da área empilhada da Entrada de serviços (AD-255 recusou barras), rosca só até 3 partes (hoje 4 + "Demais") e âmbar no a receber (hoje roxo "previsto") — `dashboard`
-- [ ] Conferir na tela (login local pede passkey): contratante cortado em uma linha em Serviços, "Visão completa" nos Filtros prontos, coluna Serviço com tooltip e ações em ícones em Notificações — `filtros-lista`, `notificacoes-processo-unico`
 - [ ] Rota de 16 a 22 dez: conferir se a vistoria de Viamão (-30.0700…, -51.0352…) já aparece no mapa; se ainda aparecer "Endereço não localizado", reescrever o local à mão (copiar pode trazer caractere invisível) — `logistica-paginas`
-- [ ] Conferir na tela os "Filtros prontos" do menu "…" de Serviços e do Histórico de auditoria (não renderizado nesta entrega: o login local pede passkey) — `filtros-lista`
-- [ ] Conferir na tela o botão "Registrar recebimento" no Financeiro do serviço e no diálogo do lançamento (não renderizado nesta entrega: o código de acesso sai no log da API) — `prazos-recebimentos`
 - [ ] Desfazer o lançamento avulso de "Honorários prévios" de R$ 1.110,00 do 5019106-45.2025.8.24.0064: anular o lançamento e registrar o valor como recebimento do honorário fixado — `prazos-recebimentos`
 - [ ] Perguntar à perita se os honorários prévios devem abater sozinhos o honorário fixado (hoje são lançamento à parte; só o recebimento registrado no honorário abate o saldo) — `prazos-recebimentos`
-- [ ] Conferir na tela (não renderizado nesta entrega; o login exige passkey): números ao lado das abas de Notificações e Laudos, cartão de Serviços agendados mais baixo, "Editar" da rota abrindo o compromisso na Agenda, diálogo "Deslocamento já lançado", cores dos tipos novos na Agenda e o mês no Mix de serviços — `logistica-paginas`, `custo-deslocamento`, `agenda-eventos`, `dashboard`
+- [ ] Conferir na tela o diálogo "Deslocamento já lançado" ao lançar duas vezes o deslocamento dos mesmos dias (o resto do item foi conferido em 2026-12-06) — `custo-deslocamento`
 - [ ] Apagar à mão no Financeiro as despesas de deslocamento duplicadas que já existem (lançadas antes da AD-301, vencem no dia do lançamento e a tela nova não as acha) — `custo-deslocamento`
 - [ ] Perguntar à perita se o compromisso automático da data da perícia do serviço deve passar de "Vistoria" para o tipo novo "Perícia" (hoje segue Vistoria, AD-302) — `agenda-eventos`
-- [ ] Conferir na tela o menu lateral recolhido mostrando `⌘B` no botão de abrir/fechar (o Playwright não entrou: sessão de teste expirada) — `fundacao-ethica`
 - [ ] Rodar `/impeccable init` para trazer o `PRODUCT.md` ao formato atual do impeccable (faltam Positioning, Operating Context, Evidence on Hand e Product Principles; o init preserva o que já está lá e pergunta o resto) — `gestao-escritorio`
 - [ ] Entrar de novo pelo e-mail no seu navegador: a passkey de teste do Playwright (2026-11-24) substituiu a do seu computador (APA-05) — `gestao-escritorio`
-- [ ] Conferir na tela os Recebimentos no diálogo de um compromisso ou prazo da agenda (novo desenho com Recebido e Saldo como rótulo sobre valor); o Playwright não achou um evento com recebimento lançado — `prazos-recebimentos`
 - [ ] Nos próximos dias, ler os logs `datajud.request` da rodada das 05:00 (AD-303) e conferir se passa nas primeiras tentativas; se não, ajustar pelo plano `.specs/features/automacao-datajud/plans/2026-11-24-diagnostico-falhas-datajud.md` — `automacao-datajud`
 - [ ] Conferir com a perita a lista única de Notificações: Abertas/Resolvidas no lugar das cinco situações e o número do menu contando prazos vencidos, sugestões e avisos (AD-282) — `notificacoes-processo-unico`
 - [ ] Perita: conferir as regras das sugestões (suspensão, retomada, acordo, desistência, sentença → qual situação ou fase) — `automacao-datajud`
 - [ ] Conferir a seção No tribunal num serviço real com o plano com Automação e o aviso de movimentação no dia seguinte — `automacao-datajud`
-- [ ] Conferir no navegador a meta do ano: etapa em Escritório, painel no Dashboard (com e sem meta, admin e gestor) e a linha em Serviços ligada pelo menu "…" (o login local exige passkey, não conferido pelo agente) — `meta-receita`
+- [ ] Conferir a meta do ano sem meta cadastrada e com o papel gestor (com meta e admin conferido em 2026-12-06) — `meta-receita`
 
 - [ ] Confirmar as perguntas em aberto das specs: `central-notificacoes`, `automacao-datajud`, `laudo-vistoria`, `rotas-vistoria`
 - [ ] Ativar e entrar com digital/PIN de verdade num computador e num celular — `acesso-aparelho`
 - [ ] Conferir as telas no navegador: `agenda-eventos`, `anexar-laudo`, `fase-assistencia`, `novo-laudo`, `partes-servico`, `preencher-pdfs`, `rotina-servico`, `servicos`, listas em tabela no celular (Início, serviço aberto, parte, modelos, Automação e regras — AD-319); ainda não renderizados pelo agente: apoio no trajeto (busca de lugares), aviso de despesa de deslocamento repetida e movimentações com dados; UAT geral com o seed — `fundacao-ethica`
 - [ ] Conferir no celular: gráfico de serviços (`dashboard`), telas e exportação das listas (`filtros-lista`)
-- [ ] Conferir o menu "…" com Importar planilha em Serviços e Varas — `dashboard`
 - [ ] PDF com a fonte Source Sans em produção — `biblioteca-modelos`
 - [ ] Revisar os textos das fases (`fase-servico`) e os textos-base do laudo e da biblioteca NR-15/NR-16 (`laudo-montagem`, `laudos`, `novo-laudo`)
 - [ ] Testar a leitura com atas e processos reais de outros tribunais — `importacao-processos`, `laudo-montagem`
 - [ ] Assinar o feed num Google Agenda de verdade — `prazos-recebimentos`
-- [ ] Conferir no navegador `/court-divisions` (criar, sugerir, votar, nota do escritório) — `contatos-varas`
+- [ ] Conferir em `/court-divisions` criar uma vara, votar numa sugestão e salvar a nota (tela, botões Correto/Errado e formulários conferidos em 2026-12-06) — `contatos-varas`
 - [ ] Voto concorrente em sugestão de vara pode se perder e a gravação sugestão + vencedor não é atômica (baixo risco) — `contatos-varas`
-- [ ] Conferir no navegador a lista e o detalhe de Serviços após a AD-238 (linha da OS, tabela em uma linha, "Não preenchido") — `servicos`
-- [ ] Conferir as telas logadas nos temas Escuro e Azul (lista, serviço, agenda, dashboard, Conta/Escritório, celular) — `temas`
+- [ ] Conferir nos temas Escuro e Azul a Conta e o celular (lista, serviço, agenda, dashboard e Escritório conferidos em 2026-12-06) — `temas`
 - [ ] Conferir a Logística no navegador e no celular (hub, Mapa com a faixa de dias, Planejamento de rota, Serviços agendados, intervalo de datas, assinaturas e termo em PDF) e confirmar observações internas fora do PDF — `logistica-paginas`
 - [ ] Conferir no navegador a aba "Para perito" com resultado de verdade ("vi", "Cadastrar serviço" e a linha abrindo a página do processo) e o "Fechar" da página do processo até o serviço salvo — `prospeccao-djen`
-- [ ] Conferir o tour guiado no navegador (menu aberto e recolhido, celular, operador) e revisar os textos — `tour-guiado`
+- [ ] Conferir o tour guiado com o menu recolhido, no celular e como operador, e revisar os textos (menu aberto conferido em 2026-12-06: 10 paradas, sem Prospecção) — `tour-guiado`
 
 ### Código que ficou para trás — agente
 
+- [ ] Decidir com o usuário se o tour guiado ganha uma parada para Prospecção (hoje são 10 paradas e a Prospecção, que está no menu, fica de fora) — `tour-guiado`
 - [ ] No Histórico de auditoria, a linha "Criou" de um registro já excluído continua link e abre "não encontrado" — `gestao-escritorio`
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker`, o cadastro de serviço e os da Prospecção); sozinhos passam — `gestao-membros`
 - [ ] Conferir a tela de planos no celular (a emulação de celular do navegador do agente troca o aparelho e derruba a sessão local; precisa de um aparelho de verdade) — `prospeccao-djen`
@@ -151,6 +143,9 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Cidade "Itajaí/SC" preenchida em Escritório no escritório ETHICA de produção, pela tela (fica no histórico de auditoria) — `biblioteca-modelos`
+- [x] 2026-12-06 — Conferência na tela local (desktop, temas Claro, Escuro e Azul): Dashboard (faixa de cinco números, roscas, meta, mês no Mix), Início, Serviços (contratante da perícia cortado, filtros prontos, Visão completa, Importar planilha, linha da meta, detalhe com "Não preenchido"), Notificações (números nas abas, tooltip do Serviço, ações em ícone), Laudos (números nas abas), Logística (hub, "Editar" da rota abrindo o compromisso), Agenda (cores dos tipos novos, Recebimentos no diálogo), "Registrar recebimento" no serviço e no lançamento, Histórico de auditoria (filtros prontos), menu recolhido com ⌘B, meta em Escritório, painel da Automação (rosca filtrando a lista), Varas e "Visualizar PDF" na porta 18080 — `dashboard`, `filtros-lista`, `servicos`, `notificacoes-processo-unico`, `logistica-paginas`, `agenda-eventos`, `prazos-recebimentos`, `fundacao-ethica`, `meta-receita`, `painel-automacao`, `contatos-varas`, `documentos-pdf`, `temas`
+- [x] 2026-12-06 — Achados da conferência e corrigidos: coluna curta das listas (OS, data, valor) quebrava em duas linhas porque o `text-pretty` do título desfazia o `whitespace-nowrap`; eixo de valores do Fluxo de caixa e da Meta cortava o "R" de "R$ 13,5 mil" (eixo de 64 para 84 px) — `filtros-lista`, `dashboard`
 - [x] 2026-12-05 — Validação das entregas do dia com casos de uso e falhas, no teste e na tela; corrigidos o honorário zerado, a mensagem do motivo longo e as URLs com filtro inválido (AD-350) — `gestao-escritorio`, `prazos-recebimentos`, `automacao-datajud`, `filtros-lista`
 - [x] 2026-12-05 — Histórico de auditoria na exportação ZIP, `historico-auditoria.csv` (AD-349), conferido na API local — `documentos-pdf`, `gestao-escritorio`
 - [x] 2026-12-05 — Filtro Categoria do Financeiro no botão "Filtros" da tabela, conferido no navegador local — `dashboard`
