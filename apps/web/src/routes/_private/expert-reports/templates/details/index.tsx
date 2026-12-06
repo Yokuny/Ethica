@@ -19,7 +19,6 @@ import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { NumberedList } from '@/components/numbered-list.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
-import { PageMenu } from '@/components/page-menu.js';
 import { PdfPreviewDialog } from '@/components/pdf-preview-dialog.js';
 import { RecordHeader, RecordHeading } from '@/components/record.js';
 import { plainText, TEMPLATE_AREA_ITEMS, templateAreaLabel } from '@/components/report-labels.js';
@@ -72,7 +71,28 @@ export function TemplateDetailsPage() {
 
   return (
     <Card asPage>
-      <CardHeader title={t('details')}>
+      <CardHeader
+        title={t('details')}
+        // Secondary actions in the "…", like the report (only preview and the main action stay outside).
+        menu={
+          template &&
+          canEdit && (
+            <>
+              <DropdownMenuItem onClick={() => setPanel({ kind: 'edit' })}>
+                {t('edit_name_and_details')}
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setPanel({ kind: 'layout' })}>{t('report_layout')}</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setPanel({ kind: 'duplicate' })}>
+                {t('duplicate_template')}
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem variant="destructive" onClick={() => setPanel({ kind: 'removal' })}>
+                {t('remove')}
+              </DropdownMenuItem>
+            </>
+          )
+        }
+      >
         {template && (
           <CardAction>
             <Button variant="outline" onClick={() => setPanel({ kind: 'pdf' })}>
@@ -82,22 +102,6 @@ export function TemplateDetailsPage() {
               <Button onClick={() => setPanel({ kind: 'duplicate' })}>{t('use_in_office')}</Button>
             )}
             {canEdit && <Button onClick={() => setPanel({ kind: 'section' })}>{t('new_section')}</Button>}
-            {canEdit && (
-              // Secondary actions in the "…", like the report (only preview and the main action stay outside).
-              <PageMenu>
-                <DropdownMenuItem onClick={() => setPanel({ kind: 'edit' })}>
-                  {t('edit_name_and_details')}
-                </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setPanel({ kind: 'layout' })}>{t('report_layout')}</DropdownMenuItem>
-                <DropdownMenuItem onClick={() => setPanel({ kind: 'duplicate' })}>
-                  {t('duplicate_template')}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem variant="destructive" onClick={() => setPanel({ kind: 'removal' })}>
-                  {t('remove')}
-                </DropdownMenuItem>
-              </PageMenu>
-            )}
           </CardAction>
         )}
       </CardHeader>

@@ -87,8 +87,8 @@ export function XPage() {                       // exportada: o teste renderiza 
   const query = useQuery(xQuery(search));
   return (
     <Card asPage>                               // @/components/page-card.js — sem faixa superior; o breadcrumb é o título do CardHeader
-      <CardHeader title={t('x')} description={t('...')}>
-        <CardAction>{/* ação primária + <PageMenu> com as secundárias */}</CardAction>
+      <CardHeader title={t('x')} description={t('...')} menu={/* ações secundárias: <DropdownMenuItem> */}>
+        <CardAction>{/* ação primária */}</CardAction>
       </CardHeader>
       {/* listagem: abas (Tabs variant="line" ou SavedViews) e <RecordStats variant="band"> de GET /x/stats entre o header e o DataTable */}
       <CardContent>
@@ -107,6 +107,9 @@ export const Route = createFileRoute('/_private/x/')({
 });
 ```
 
+- O "…" é do cabeçalho (AD-357): em toda página de `_private` o `CardHeader` monta o menu com
+  "Reportar um problema" e "Sugerir melhoria" (AD-354); a página só passa os itens próprios em `menu`
+  e nunca importa `PageMenu`. Página logada sem `CardHeader` quebra `tests/structural/private-pages.structural.test.ts`.
 - `Card` sempre montado: loading/erro/vazio resolvidos **dentro** do `CardContent` (early-return
   antes do `Card` some com o breadcrumb). Early-return (`if (isLoading) return <DefaultLoading/>`)
   só em componente comum.

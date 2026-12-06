@@ -15,7 +15,7 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   return {
     ...actual,
     useLocation: () => ({ pathname: '/automation' }),
-    useMatches: () => [],
+    useMatches: () => [{ routeId: '/_private' }],
     useSearch: () => automationSearchSchema.parse({}),
     useNavigate: () => vi.fn(),
     useRouter: () => ({ history: { back: vi.fn() } }),

@@ -12,7 +12,6 @@ import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { HeatTilesLegend } from '@/components/heat-tiles.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
-import { PageMenu } from '@/components/page-menu.js';
 import { UpcomingAppointments } from '@/components/upcoming-appointments.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { upcomingAppointmentsQuery } from '@/query/appointment.js';
@@ -65,7 +64,10 @@ export function PrivateIndexPage() {
 
   return (
     <Card asPage>
-      <CardHeader title={t('home')}>
+      <CardHeader
+        title={t('home')}
+        menu={<DropdownMenuItem onClick={() => setCustomizing(true)}>{t('customize')}</DropdownMenuItem>}
+      >
         <CardAction>
           {canCreate && (
             <Button
@@ -74,9 +76,6 @@ export function PrivateIndexPage() {
               render={<Link to="/expert-cases/add">{t('new_expert_case')}</Link>}
             />
           )}
-          <PageMenu>
-            <DropdownMenuItem onClick={() => setCustomizing(true)}>{t('customize')}</DropdownMenuItem>
-          </PageMenu>
         </CardAction>
       </CardHeader>
       {show('overview') && <HomeOverview stats={stats.data} summary={canSeeFinance ? summary.data : undefined} />}

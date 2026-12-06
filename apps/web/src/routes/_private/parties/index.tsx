@@ -8,7 +8,6 @@ import { DataTable } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
-import { PageMenu } from '@/components/page-menu.js';
 import { PARTY_TYPE_ITEMS } from '@/components/party-labels.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { mergeDuplicatePartiesMutation, partiesQuery } from '@/query/party.js';
@@ -42,26 +41,30 @@ export function PartiesIndexPage() {
 
   return (
     <Card asPage>
-      <CardHeader title={t('parties_and_lawyers')} description={t('parties_page_description')}>
-        {session && (isAdminSession(session) || can(session, 'parties', 'create')) && (
+      <CardHeader
+        title={t('parties_and_lawyers')}
+        description={t('parties_page_description')}
+        menu={
+          session &&
+          isAdminSession(session) && (
+            <DropdownMenuItem
+              disabled={merge.isPending}
+              onClick={() =>
+                merge.mutate(undefined, {
+                  onSuccess: ({ merged }) =>
+                    toast.success(merged ? `${merged} ${t('duplicates_merged')}` : t('no_duplicates_found')),
+                  onError: (error) => toast.error(error.message),
+                })
+              }
+            >
+              {t('merge_duplicates')}
+            </DropdownMenuItem>
+          )
+        }
+      >
+        {session && can(session, 'parties', 'create') && (
           <CardAction>
-            {can(session, 'parties', 'create') && <Button onClick={() => setCreating(true)}>{t('add')}</Button>}
-            {isAdminSession(session) && (
-              <PageMenu>
-                <DropdownMenuItem
-                  disabled={merge.isPending}
-                  onClick={() =>
-                    merge.mutate(undefined, {
-                      onSuccess: ({ merged }) =>
-                        toast.success(merged ? `${merged} ${t('duplicates_merged')}` : t('no_duplicates_found')),
-                      onError: (error) => toast.error(error.message),
-                    })
-                  }
-                >
-                  {t('merge_duplicates')}
-                </DropdownMenuItem>
-              </PageMenu>
-            )}
+            <Button onClick={() => setCreating(true)}>{t('add')}</Button>
           </CardAction>
         )}
       </CardHeader>

@@ -7,7 +7,6 @@ import { useEffect, useState } from 'react';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from '@/components/page-card.js';
-import { PageMenu } from '@/components/page-menu.js';
 import {
   SuggestionButton,
   scrollToSuggestion,
@@ -50,7 +49,7 @@ export function CaseDetailsPage() {
   const { download, pending } = useFileDownload();
   // DOC-02: sheet and checklist as PDF; the sheet only carries amounts for admin/manager (the API decides).
   const documentsMenu = legalCase && (
-    <PageMenu>
+    <>
       <DropdownMenuItem
         disabled={Boolean(pending)}
         onClick={() => download(`/documents/expert-cases/${legalCase.id}/sheet`)}
@@ -63,7 +62,7 @@ export function CaseDetailsPage() {
       >
         {t('field_checklist_pdf')}
       </DropdownMenuItem>
-    </PageMenu>
+    </>
   );
   const editAction = can(session, 'expert_cases', 'update') && (
     <Button variant="outline" onClick={() => setIsEditing(true)}>
@@ -79,12 +78,11 @@ export function CaseDetailsPage() {
   return (
     <Card asPage>
       {!isEditing && (
-        <CardHeader title={t('details')}>
+        <CardHeader title={t('details')} menu={documentsMenu}>
           {legalCase && (
             <CardAction>
               <SuggestionButton suggestions={suggestions} count onClick={() => showSuggestions()} />
               {editAction}
-              {documentsMenu}
             </CardAction>
           )}
         </CardHeader>

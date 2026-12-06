@@ -21,8 +21,7 @@ import { DataTable } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { MonthDetails } from '@/components/month-details.js';
-import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
-import { PageMenu } from '@/components/page-menu.js';
+import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { PlanOffer } from '@/components/plan-offer.js';
 import { TRACKED_CASE_VARIANT, trackedCaseLabel } from '@/components/tracked-case-labels.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
@@ -103,10 +102,9 @@ export function AutomationPage() {
       <CardHeader
         title={t('automation_offer_title')}
         description={active ? t(PERIOD_SCOPE[months]) : t('automation_page_description')}
-      >
-        {active && (
-          <CardAction>
-            <PageMenu>
+        menu={
+          active && (
+            <>
               <DropdownMenuGroup>
                 <DropdownMenuLabel>{t('period')}</DropdownMenuLabel>
                 <DropdownMenuRadioGroup
@@ -124,10 +122,10 @@ export function AutomationPage() {
               <DropdownMenuItem onClick={() => navigate({ to: '/automation/rules' })}>
                 {t('automation_rules')}
               </DropdownMenuItem>
-            </PageMenu>
-          </CardAction>
-        )}
-      </CardHeader>
+            </>
+          )
+        }
+      ></CardHeader>
       {active && dashboard.data && <AutomationKpis dashboard={dashboard.data} complete={complete} months={months} />}
       <CardContent className="gap-10 pb-16">
         {!active ? (

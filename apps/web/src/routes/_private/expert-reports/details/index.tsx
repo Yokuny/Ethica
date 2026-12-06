@@ -12,7 +12,6 @@ import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
-import { PageMenu } from '@/components/page-menu.js';
 import { RecordHeader, RecordHeading, RecordStatus } from '@/components/record.js';
 import { REPORT_STATUS_VARIANT, reportStatusLabel } from '@/components/report-labels.js';
 import { useFileDownload } from '@/hooks/useFileDownload.js';
@@ -141,7 +140,7 @@ export function ReportDetailsPage() {
     dialog && 'sectionId' in dialog ? report?.sections.find((item) => item.id === dialog.sectionId) : undefined;
   // Secondary actions in the "…" (the expert asked for a cleaner header): only preview and complete stay outside.
   const menu = report && (
-    <PageMenu>
+    <>
       {openDraft && (
         <>
           <DropdownMenuItem
@@ -181,12 +180,12 @@ export function ReportDetailsPage() {
           </DropdownMenuItem>
         </>
       )}
-    </PageMenu>
+    </>
   );
 
   return (
     <Card asPage>
-      <CardHeader title={t('details')}>
+      <CardHeader title={t('details')} menu={menu}>
         {report && (
           <CardAction>
             <Button
@@ -214,7 +213,6 @@ export function ReportDetailsPage() {
                 {t('complete')}
               </Button>
             )}
-            {menu}
           </CardAction>
         )}
       </CardHeader>

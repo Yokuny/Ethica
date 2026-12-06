@@ -14,7 +14,6 @@ import { DataTable } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
-import { PageMenu } from '@/components/page-menu.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { casesQuery, serviceOrderPreviewQuery } from '@/query/case.js';
 import { listStatsQuery } from '@/query/listStats.js';
@@ -72,12 +71,11 @@ export function CasesIndexPage() {
 
   return (
     <Card asPage>
-      <CardHeader title={t('expert_cases')} description={t('track_each_expert_case_from_appointment_to_report')}>
-        <CardAction>
-          {canCreate && (
-            <Button nativeButton={false} role="link" render={<Link to="/expert-cases/add">{t('add')}</Link>} />
-          )}
-          <PageMenu>
+      <CardHeader
+        title={t('expert_cases')}
+        description={t('track_each_expert_case_from_appointment_to_report')}
+        menu={
+          <>
             <DropdownMenuGroup>
               <DropdownMenuLabel>{t('ready_made_filters')}</DropdownMenuLabel>
               {CASES_PRESETS.map((preset) => (
@@ -98,7 +96,13 @@ export function CasesIndexPage() {
                 </DropdownMenuItem>
               </>
             )}
-          </PageMenu>
+          </>
+        }
+      >
+        <CardAction>
+          {canCreate && (
+            <Button nativeButton={false} role="link" render={<Link to="/expert-cases/add">{t('add')}</Link>} />
+          )}
         </CardAction>
       </CardHeader>
       <CasesOverview stats={statsQuery.data} />

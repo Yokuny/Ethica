@@ -12,6 +12,7 @@ import { Link, useLocation, useMatches } from '@tanstack/react-router';
 import { cn } from 'cn';
 import { HouseIcon, type LucideIcon } from 'lucide-react';
 import * as React from 'react';
+import { PageMenu } from '@/components/page-menu.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { HOME_SECTIONS } from '@/routes/_private/@consts/home-sections.js';
 
@@ -51,20 +52,24 @@ function Card({
 
 // Single header line: the breadcrumb is the title (the last item is the current
 // page) and the actions (`CardAction`) sit on the right. No back button — the
-// way back is the breadcrumb itself.
+// way back is the breadcrumb itself. On every signed-in page the header itself mounts the "…" menu at the far right
+// (AD-357): `menu` brings the secondary actions of the page, and the feedback items are always there (AD-354).
 function CardHeader({
   className,
   title,
   description,
+  menu,
   children,
   ...props
 }: React.ComponentProps<'div'> & {
   title?: string;
   description?: string;
+  menu?: React.ReactNode;
 }) {
   const location = useLocation();
   const matches = useMatches();
   const pathnames = location.pathname.split('/').filter(Boolean);
+  const signedIn = matches.some((match) => match.routeId === '/_private');
 
   // Route folders are kebab-case (AD-138); dictionary keys are snake_case.
   const titleOf = (pathname: string, segment: string) =>
@@ -85,6 +90,8 @@ function CardHeader({
         // Below sm the actions move to their own line, left-aligned
         // and wrapping: several buttons do not push the page sideways.
         'max-sm:has-data-[slot=card-action]:grid-cols-1 max-sm:*:data-[slot=card-action]:col-start-1 max-sm:*:data-[slot=card-action]:row-span-1 max-sm:*:data-[slot=card-action]:row-start-auto max-sm:*:data-[slot=card-action]:mt-2 max-sm:*:data-[slot=card-action]:flex-wrap max-sm:*:data-[slot=card-action]:justify-self-start',
+        // The "…" menu takes a third column, after the actions; below sm it stays on the title line.
+        'has-data-[slot=page-menu]:grid-cols-[1fr_auto_auto]! max-sm:has-data-[slot=page-menu]:grid-cols-[1fr_auto]! max-sm:*:data-[slot=card-action]:col-span-full',
         // View filter (toggle) and indicator strip take the full width, below the title.
         '*:data-[slot=toggle-group]:col-span-full *:data-[slot=toggle-group]:mt-2 *:data-[slot=record-stats]:col-span-full *:data-[slot=record-stats]:mt-2',
         className,
@@ -143,6 +150,11 @@ function CardHeader({
         </ItemDescription>
       )}
       {children}
+      {signedIn && (
+        <div data-slot="page-menu" className="col-start-3 row-start-1 self-start justify-self-end max-sm:col-start-2">
+          <PageMenu>{menu}</PageMenu>
+        </div>
+      )}
     </SharedCardHeader>
   );
 }
