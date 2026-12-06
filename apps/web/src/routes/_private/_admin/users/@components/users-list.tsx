@@ -20,7 +20,7 @@ import { deleteMemberMutation, memberActiveMutation, type UserDirectoryEntry } f
 import { MemberDialog } from './member-dialog.js';
 
 // REG-08: the team as a portrait grid (editorial team page). A single grid, managers first; each
-// person has the 3:4 portrait (account photo in grayscale or initials, ACC-09), the name, the role
+// person has the 3:4 portrait (account photo or initials, ACC-09), the name, the role
 // in small caps with the member menu (edit, deactivate or reactivate, delete) and, under a rule, the details: practice
 // (AD-322) and e-mail with a copy button.
 // With no user detail screen, the blocks are static.
@@ -149,14 +149,10 @@ function UserCard({ user, featured, self }: { user: UserDirectoryEntry; featured
   const [action, setAction] = useState<MemberAction | null>(null);
   const roles = [...user.role.map((role) => t(role)), ...(user.active ? [] : [t('inactive')])].join(' · ');
   return (
-    <li className="group min-w-0" data-testid={featured ? 'featured-user' : undefined}>
+    <li className="min-w-0" data-testid={featured ? 'featured-user' : undefined}>
       <div className="bg-muted flex aspect-[3/4] items-center justify-center overflow-hidden rounded-md">
         {user.avatar ? (
-          <img
-            src={apiUrl(user.avatar)}
-            alt={user.name}
-            className="size-full object-cover object-top contrast-110 grayscale transition duration-500 group-hover:contrast-125 motion-reduce:transition-none"
-          />
+          <img src={apiUrl(user.avatar)} alt={user.name} className="size-full object-cover object-top" />
         ) : (
           <ItemDescription className="text-5xl font-medium tracking-tight">{initials(user.name)}</ItemDescription>
         )}

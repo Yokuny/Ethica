@@ -11,7 +11,7 @@ spec: [.specs/features/gestao-membros]
 
 # Gestão de membros pelo admin
 
-**Status**: concluido · **Atualizado**: 2026-12-01 · **Áreas**: `apps/api`,`` `apps/web`,`` `packages/contracts`
+**Status**: concluido · **Atualizado**: 2026-12-06 · **Áreas**: `apps/api`,`` `apps/web`,`` `packages/contracts`
 
 > Documento vivo. Spec, respostas, design e tasks em `.specs/features/gestao-membros/`.
 > Correlação com o git: `git log --oneline -i --grep='gestao-membros'`.
@@ -52,6 +52,7 @@ Trocar o perfil ou tirar o acesso de um membro só se fazia direto no banco. A A
 - 2026-11-30 — Atuação da pessoa (`practice`, AD-322) obrigatória no model, no cadastro, no aceite de convite e no perfil; sessão, perfil e diretório de usuários devolvem o campo (a tela vem na etapa seguinte).
 - 2026-11-30 — Telas da atuação: escolha obrigatória (começa vazia) no cadastro do escritório e no aceite do convite; em /account é o tópico 2, com o próprio Salvar; em /users aparece no cartão entre o papel e a foto ("Atuação" e o valor, `ItemDescription`/`ItemTitle`). Produção e banco local: todas as pessoas marcadas como "Perito e assistente técnico" (`both`), direto no banco, por decisão do usuário.
 - 2026-11-30 — /users redesenhado como grade de retratos (referência de página de equipe editorial): foto 3:4 em tons de cinza ou iniciais, nome, papel em versalete monoespaçado e, abaixo de uma linha, os detalhes Atuação, E-mail (com copiar) ; as permissões se editam por um lápis (mesmo estilo do botão de copiar) ao lado do papel no escritório, e o admin não tem lápis porque já tem tudo. Duas colunas no celular, três e quatro em telas maiores; no celular o rótulo fica acima do valor.
+- 2026-12-06 — /users: a foto do membro aparece colorida; saiu o filtro preto e branco (e o contraste no hover) dos retratos.
 
 ## Referências
 
