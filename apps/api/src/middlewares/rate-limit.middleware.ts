@@ -11,10 +11,16 @@ const emailAndIpKeyGenerator = (req: Request): string => {
 
 // The client always gets the same key (`too_many_attempts`); `scope` only
 // identifies the limiter in the errorHandler log.
-const rejectWithTooManyRequests = (scope: string, keyGenerator = emailAndIpKeyGenerator, limit = 5) => {
+const rejectWithTooManyRequests = (
+  scope: string,
+  keyGenerator = emailAndIpKeyGenerator,
+  limit = 5,
+  { windowMs = 15 * 60 * 1000, skipFailedRequests = false } = {},
+) => {
   return rateLimit({
-    windowMs: 15 * 60 * 1000,
+    windowMs,
     limit,
+    skipFailedRequests,
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     keyGenerator,
@@ -36,6 +42,14 @@ export const inviteRateLimit = rejectWithTooManyRequests('invite');
 // Contact page (AD-249): public, the e-mail of the form is the visitor's to change — the key is the IP alone.
 const ipKeyOnly = (req: Request): string => `contact:${ipKeyGenerator(req.ip ?? 'unknown')}`;
 export const contactRateLimit = rejectWithTooManyRequests('contact', ipKeyOnly);
+
+// Feedback (AD-354): 10 per person each hour, after `validToken`. A send that failed does not count, so trying
+// again never spends the limit.
+const feedbackKeyGenerator = (req: Request): string => `feedback:${req.tenantUser?.user ?? 'sem-usuario'}`;
+export const feedbackRateLimit = rejectWithTooManyRequests('feedback', feedbackKeyGenerator, 10, {
+  windowMs: 60 * 60 * 1000,
+  skipFailedRequests: true,
+});
 
 // iCal feed (PRZ-03): public route queried by Google/Outlook/Apple servers, which
 // share an IP among thousands of subscribers — the key is the link token itself.

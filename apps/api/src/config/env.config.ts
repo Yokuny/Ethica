@@ -46,6 +46,9 @@ export const envSchema = z.object({
   ASAAS_RETURN_URL: optionalSecret,
   // Inbox of the Contact page (AD-249). Without it, sending answers `contact_not_configured`.
   CONTACT_EMAIL: optionalSecret,
+  // Administration inbox of the Ethica: gets the feedback of who is signed in (AD-356). Without it, sending
+  // answers `contact_not_configured`.
+  ADMIN_EMAIL: optionalSecret,
   // Push (AVS-03): the public VAPID key goes to the browser; the private one is the worker's. Empty = no push.
   VAPID_PUBLIC_KEY: optionalSecret,
 });

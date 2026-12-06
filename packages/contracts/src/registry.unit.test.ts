@@ -30,6 +30,7 @@ describe('schemaRegistry', () => {
         'billingPaySchema',
         'billingPaymentQuerySchema',
         'contactMessageSchema',
+        'feedbackSchema',
         'idSchema',
         'inviteTokenParamSchema',
         'listStatsSchema',

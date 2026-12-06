@@ -16,6 +16,7 @@ export * from './schemas/court-process.schema.js';
 export * from './schemas/createInvite.schema.js';
 export * from './schemas/date.schema.js';
 export * from './schemas/document.schema.js';
+export * from './schemas/feedback.schema.js';
 export * from './schemas/id.schema.js';
 export * from './schemas/import.schema.js';
 export * from './schemas/inspection.schema.js';

@@ -63,7 +63,7 @@ Vão no relato: mensagem, chamada e código. Nunca o corpo enviado nem recebido.
 
 É o formato que o Resend já pede e dispensa leitor de multipart. `app.ts` ganha `express.json({ limit: '22mb' })` só em `/feedback`, como já faz em `/expert-reports`; esse leitor roda antes da autenticação (igual aos outros), e quem não tem sessão recebe 401 em seguida.
 
-O service decodifica cada imagem, confere o tamanho (5 MB) e os primeiros bytes (`matchesFileSignature`): tipo falso é `unsupported_file_type` (400), tamanho é `file_too_large` (413).
+O tamanho (5 MB) é limitado no schema pelo comprimento do base64 (400). O service decodifica cada imagem e confere os primeiros bytes (`matchesFileSignature`): tipo falso é `unsupported_file_type` (400).
 
 ### Módulo `feedback` na API
 

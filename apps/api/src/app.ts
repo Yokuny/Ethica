@@ -20,6 +20,7 @@ import { createPartyRouter } from './modules/case/party.router.js';
 import { createContactRouter } from './modules/contact/contact.router.js';
 import { createDocumentsRouter } from './modules/documents/documents.router.js';
 import { createReportRouter } from './modules/documents/report.router.js';
+import { createFeedbackRouter } from './modules/feedback/feedback.router.js';
 import { createFinanceRouter } from './modules/finance/transaction.router.js';
 import { createAccountRouter } from './modules/identity/account.router.js';
 import { createActivityLogRouter } from './modules/identity/activity-log.router.js';
@@ -53,6 +54,7 @@ export const buildApp = (
     asaas?: AsaasClient | null;
     datajud?: DatajudClient | null;
     contactInbox?: string;
+    adminInbox?: string;
   } = {},
 ): Express => {
   // Idempotent — several buildApp() calls in the same process (tests) do not duplicate handlers.
@@ -76,6 +78,8 @@ export const buildApp = (
   app.use('/expert-reports', express.json({ limit: '1mb' }));
   // Inspection record with many jobs and activities (AD-130).
   app.use('/inspections', express.json({ limit: '1mb' }));
+  // Feedback with up to 3 images of 5 MB in Base64 (AD-357).
+  app.use('/feedback', express.json({ limit: '22mb' }));
   app.use(express.json());
   app.use(responseTime);
   // Activity log (AD-134): records every successful tenant write when the response ends.
@@ -160,6 +164,10 @@ export const buildApp = (
     }),
   );
   app.use('/contact', createContactRouter({ mailProvider, inbox: options.contactInbox ?? env.CONTACT_EMAIL }));
+  app.use(
+    '/feedback',
+    createFeedbackRouter({ validToken, mailProvider, inbox: options.adminInbox ?? env.ADMIN_EMAIL }),
+  );
   app.use('/me', createPreferencesRouter({ validToken }));
   app.use('/me', createPushRouter({ validToken, publicKey: env.VAPID_PUBLIC_KEY }));
   app.use('/me', createAccountRouter({ validToken }));

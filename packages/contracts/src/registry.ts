@@ -40,6 +40,7 @@ import {
   updateRevenueGoalSchema,
   updateScheduleNoticeSchema,
 } from './schemas/document.schema.js';
+import { feedbackSchema } from './schemas/feedback.schema.js';
 import { idSchema } from './schemas/id.schema.js';
 import {
   inspectionDataSchema,
@@ -119,6 +120,7 @@ export const schemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }> = 
   { name: 'billingPaySchema', schema: billingPaySchema },
   { name: 'billingPaymentQuerySchema', schema: billingPaymentQuerySchema },
   { name: 'contactMessageSchema', schema: contactMessageSchema },
+  { name: 'feedbackSchema', schema: feedbackSchema },
   { name: 'idSchema', schema: idSchema },
   { name: 'inviteTokenParamSchema', schema: inviteTokenParamSchema },
   { name: 'listStatsSchema', schema: listStatsSchema },
