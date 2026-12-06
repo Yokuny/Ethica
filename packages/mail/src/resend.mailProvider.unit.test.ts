@@ -19,6 +19,21 @@ describe('createResendMailProvider', () => {
     });
   });
 
+  it('sends the reply address and each attachment as Base64', async () => {
+    const fetchFn = vi.fn().mockResolvedValue(new Response('{"id":"1"}', { status: 200 }));
+    const provider = createResendMailProvider('re_key', 'noreply@ethica.com', fetchFn);
+
+    await provider.send('a@b.com', 'Relato', 'body', {
+      replyTo: 'ana@perita.com',
+      attachments: [{ filename: 'tela.png', content: Buffer.from('png') }],
+    });
+
+    expect(JSON.parse(fetchFn.mock.calls[0][1].body as string)).toMatchObject({
+      reply_to: 'ana@perita.com',
+      attachments: [{ filename: 'tela.png', content: Buffer.from('png').toString('base64') }],
+    });
+  });
+
   it('returns {sent: false} without throwing when Resend answers an error', async () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const fetchFn = vi.fn().mockResolvedValue(new Response('{"name":"validation_error"}', { status: 422 }));

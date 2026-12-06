@@ -5,7 +5,7 @@ import { createNodemailerMailProvider } from './nodemailer.mailProvider.js';
 import { createResendMailProvider } from './resend.mailProvider.js';
 
 export { createLogMailProvider } from './log.mailProvider.js';
-export type { MailProvider } from './mailProvider.type.js';
+export type { MailOptions, MailProvider } from './mailProvider.type.js';
 export { createNodemailerMailProvider } from './nodemailer.mailProvider.js';
 export { createResendMailProvider } from './resend.mailProvider.js';
 

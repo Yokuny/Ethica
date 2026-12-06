@@ -15,6 +15,23 @@ describe('createNodemailerMailProvider', () => {
     });
   });
 
+  it('hands the reply address and the attachments to the transport', async () => {
+    const transport = { sendMail: vi.fn().mockResolvedValue(undefined) };
+    const provider = createNodemailerMailProvider(transport, 'noreply@crm.com');
+    const attachments = [{ filename: 'tela.png', content: Buffer.from('png') }];
+
+    await provider.send('a@b.com', 'Relato', 'body', { replyTo: 'ana@perita.com', attachments });
+
+    expect(transport.sendMail).toHaveBeenCalledWith({
+      to: 'a@b.com',
+      subject: 'Relato',
+      html: 'body',
+      from: 'noreply@crm.com',
+      replyTo: 'ana@perita.com',
+      attachments,
+    });
+  });
+
   it('returns {sent: true} when the transport resolves', async () => {
     const transport = { sendMail: vi.fn().mockResolvedValue(undefined) };
     const provider = createNodemailerMailProvider(transport, 'noreply@crm.com');

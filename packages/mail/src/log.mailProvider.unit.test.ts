@@ -19,4 +19,20 @@ describe('createLogMailProvider', () => {
 
     spy.mockRestore();
   });
+
+  it('logs an attachment by name and size, never by content', async () => {
+    const spy = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+
+    await createLogMailProvider().send('a@b.com', 'Relato', 'corpo', {
+      replyTo: 'ana@perita.com',
+      attachments: [{ filename: 'tela.png', content: Buffer.from('segredo') }],
+    });
+
+    expect(JSON.parse(spy.mock.calls[0][0] as string)).toMatchObject({
+      replyTo: 'ana@perita.com',
+      attachments: [{ filename: 'tela.png', bytes: 7 }],
+    });
+    expect(spy.mock.calls[0][0]).not.toContain(Buffer.from('segredo').toString('base64'));
+    spy.mockRestore();
+  });
 });
