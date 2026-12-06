@@ -1,7 +1,7 @@
 import { Button } from '@ethica/ui/components/button';
 import { ItemDescription } from '@ethica/ui/components/item';
 import { CopyIcon } from 'lucide-react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 
 // A code to paste in the bank app (PIX copia e cola, boleto line), with the copy button.

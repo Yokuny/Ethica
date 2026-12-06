@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { type Resolver, useForm } from 'react-hook-form';
-import { toast } from 'sonner';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { createCaseMutation } from '@/query/case.js';
 import { closeLeadMutation, leadPrefillQuery } from '@/query/prospecting.js';

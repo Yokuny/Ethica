@@ -9,11 +9,11 @@ import { Button } from '@ethica/ui/components/button';
 import { Form, FormControl, FormField, FormItem, FormLabel } from '@ethica/ui/components/form';
 import { Input } from '@ethica/ui/components/input';
 import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
 import { Checkbox } from '@/components/checkbox.js';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { NumberField, SelectField } from '@/components/form-fields.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 
 // The select works with text: the line spacing travels as a number and is converted on saving.

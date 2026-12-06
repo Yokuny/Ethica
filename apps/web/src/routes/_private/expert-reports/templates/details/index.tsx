@@ -13,7 +13,6 @@ import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tansta
 import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
 import { ArrowDown, ArrowUp, Ellipsis, ListTree } from 'lucide-react';
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
@@ -23,6 +22,7 @@ import { PdfPreviewDialog } from '@/components/pdf-preview-dialog.js';
 import { RecordHeader, RecordHeading } from '@/components/record.js';
 import { plainText, TEMPLATE_AREA_ITEMS, templateAreaLabel } from '@/components/report-labels.js';
 import { RichTextEditor } from '@/components/rich-text-editor.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import {
   deleteTemplateMutation,

@@ -6,7 +6,6 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tansta
 import { createFileRoute, Link, useNavigate, useSearch } from '@tanstack/react-router';
 import type { PaginationState, SortingState, Updater } from '@tanstack/react-table';
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { DataTable } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
@@ -14,6 +13,7 @@ import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { REPORT_STATUS_VARIANT, reportStatusLabel } from '@/components/report-labels.js';
 import { useFileDownload } from '@/hooks/useFileDownload.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { deleteReportMutation, type ReportListItem, reportsQuery } from '@/query/report.js';
 import { can, sessionQuery } from '@/query/session.js';

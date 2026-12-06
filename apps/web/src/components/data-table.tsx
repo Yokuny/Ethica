@@ -31,9 +31,9 @@ import {
 } from 'lucide-react';
 import type * as React from 'react';
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { AppLink } from '@/components/app-link.js';
 import { exportTable, type TableExportColumn, type TableExportFormat } from '@/lib/helpers/tableExport.helper.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 
 type DataTableProps<T> = React.ComponentProps<'div'> & {

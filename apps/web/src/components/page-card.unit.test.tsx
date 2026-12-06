@@ -42,7 +42,16 @@ describe('CardHeader menu (AD-354, AD-357)', () => {
 
   it('offers the two feedback items on a signed-in page, after the items of the page', () => {
     matches.current = [{ routeId: '/_private' }, { routeId: '/_private/parties/' }];
-    render(<CardHeader title="Partes" menu={<div role="menuitem">Mesclar duplicados</div>} />);
+    render(
+      <CardHeader
+        title="Partes"
+        menu={
+          <button type="button" role="menuitem">
+            Mesclar duplicados
+          </button>
+        }
+      />,
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Mais ações' }));
 

@@ -5,8 +5,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@ethica/ui/components/t
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { LoaderCircle, Search } from 'lucide-react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { toast } from 'sonner';
 import { PlanOffer } from '@/components/plan-offer.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { lookupCourtProcess } from '@/query/automation.js';
 import { hasAutomationSession, sessionQuery } from '@/query/session.js';

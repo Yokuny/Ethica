@@ -4,7 +4,6 @@ import { ButtonGroup } from '@ethica/ui/components/button-group';
 import { ItemDescription } from '@ethica/ui/components/item';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
-import { toast } from 'sonner';
 import { AppLink } from '@/components/app-link.js';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { DatePicker } from '@/components/date-picker.js';
@@ -13,6 +12,7 @@ import { ALERT_VARIANT, DEADLINE_STATUS_VARIANT, deadlineAlert } from '@/compone
 import { ProductSpecs } from '@/components/product-specs.js';
 import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import {
   type DatedNotificationRecord,

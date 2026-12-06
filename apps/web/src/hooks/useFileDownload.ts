@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { getFile } from '@/lib/api/client.api.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 
 // Downloads a file of the API (PDF, ZIP, attachment; `filename` keeps a name with accents). `pending` is the path in progress, to
 // lock only that document's button; an error becomes a toast with the translated message.

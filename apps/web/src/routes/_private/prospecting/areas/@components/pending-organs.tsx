@@ -4,8 +4,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Landmark } from 'lucide-react';
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { DataTable, TableIdentity } from '@/components/data-table.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { linkOrganMutation, type PendingOrganRecord } from '@/query/prospecting.js';
 import { type Municipality, MunicipalityPicker } from './municipality-picker.js';

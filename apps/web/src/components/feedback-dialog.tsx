@@ -14,9 +14,9 @@ import { X } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import { type ClipboardEvent, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
-import { toast } from 'sonner';
 import { FormDialog } from '@/components/form-dialog.js';
 import { TextareaField } from '@/components/form-fields.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { sendFeedback } from '@/query/feedback.js';
 

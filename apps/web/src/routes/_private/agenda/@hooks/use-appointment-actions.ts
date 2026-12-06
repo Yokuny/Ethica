@@ -1,7 +1,7 @@
 import type { AppointmentStatus } from '@ethica/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { type AppointmentRecord, deleteAppointmentMutation, updateAppointmentMutation } from '@/query/appointment.js';
 
 export function useAppointmentActions(appointment: AppointmentRecord, onDone: () => void) {

@@ -3,8 +3,8 @@ import { Input } from '@ethica/ui/components/input';
 import { ItemDescription } from '@ethica/ui/components/item';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { DefaultLoading } from '@/components/default-loading.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { calendarFeedQuery, generateCalendarFeedMutation, revokeCalendarFeedMutation } from '@/query/account.js';
 

@@ -1,7 +1,7 @@
 import type { AppointmentReason, AppointmentStatus } from '@ethica/contracts';
 import { useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
 import { patch } from '@/lib/api/client.api.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { storeStatus } from '@/lib/offline/store.js';
 import { updateIssues } from '@/lib/offline/sync.js';

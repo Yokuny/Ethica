@@ -2,7 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import type { PaginationState, SortingState, Updater } from '@tanstack/react-table';
 import { useState } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { type TransactionRecord, updateTransactionMutation } from '@/query/transaction.js';
 import type { TransactionPanel, TransactionsSearch } from '../@interface/transactions.interface.js';
 

@@ -6,12 +6,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { type ChangeEvent, useMemo, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { TextareaField, TextField } from '@/components/form-fields.js';
 import { apiUrl } from '@/lib/api/client.api.js';
 import { resizeLogo } from '@/lib/helpers/resizeLogo.helper.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { type SignatoryRecord, saveSignatoryMutation, setSignatoryLogoMutation } from '@/query/signatory.js';
 

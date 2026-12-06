@@ -6,7 +6,6 @@ import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tansta
 import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
 import { FileSignature } from 'lucide-react';
 import { type ChangeEvent, useRef, useState } from 'react';
-import { toast } from 'sonner';
 import { AppLink } from '@/components/app-link.js';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
@@ -15,6 +14,7 @@ import { Card, CardAction, CardContent, CardHeader } from '@/components/page-car
 import { RecordHeader, RecordHeading, RecordStatus } from '@/components/record.js';
 import { REPORT_STATUS_VARIANT, reportStatusLabel } from '@/components/report-labels.js';
 import { useFileDownload } from '@/hooks/useFileDownload.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { caseInspectionsQuery } from '@/query/inspection.js';
 import {

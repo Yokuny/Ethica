@@ -6,7 +6,6 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@ethica/ui/components/t
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { ArrowUpRight, Bell, CalendarClock, CheckCheck, type LucideIcon, Sparkles } from 'lucide-react';
-import { toast } from 'sonner';
 import { serviceLabel } from '@/components/case-labels.js';
 import { TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import {
@@ -20,6 +19,7 @@ import { TablePagination } from '@/components/table-pagination.js';
 import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import type { TableExportColumn } from '@/lib/helpers/tableExport.helper.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { type DatedNotificationRecord, markReadMutation, type NotificationRecord } from '@/query/notification.js';
 

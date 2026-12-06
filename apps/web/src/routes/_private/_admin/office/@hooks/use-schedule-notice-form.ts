@@ -2,7 +2,7 @@ import { type UpdateScheduleNotice, updateScheduleNoticeSchema } from '@ethica/c
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { type ScheduleNotice, updateScheduleNoticeMutation } from '../@query/office.js';
 

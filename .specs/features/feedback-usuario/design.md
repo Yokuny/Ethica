@@ -49,7 +49,7 @@ O contexto (endereço da tela inteiro, navegador, tamanho da tela, tema, tamanho
 
 ### Falha do sistema é decidida no cliente HTTP
 
-`client.api.ts` classifica antes de traduzir: resposta 5xx com a chave `internal_error`, ou `fetch` que não completou. Guarda a última falha (`chamada` = método + caminho sem a query, código, texto) e expõe `takeSystemFailure(message)`. Um `toast` do app (`apps/web/src/lib/helpers/toast.helper.ts`, mesma interface do `sonner`) consulta isso em `toast.error` e, havendo falha recente com aquele texto, mostra o botão "Enviar erro". Os 55 arquivos trocam só a linha de import; um teste estrutural proíbe importar `toast` do `sonner` fora do helper. O formato `ApiResponse` não muda. A chamada a `/feedback` nunca é registrada como falha.
+`client.api.ts` classifica antes de traduzir: resposta 5xx com a chave `internal_error`, ou `fetch` que não completou. Anota a última falha (`chamada` = método + caminho sem a query, código, texto) em `apps/web/src/lib/api/system-failure.ts`, que expõe `systemFailureOf(message)`. Um `toast` do app (`apps/web/src/lib/helpers/toast.helper.ts`, mesma interface do `sonner`) consulta isso em `toast.error` e, havendo falha recente com aquele texto, mostra o botão "Enviar erro". Os 55 arquivos trocam só a linha de import; um teste estrutural proíbe importar `toast` do `sonner` fora do helper. O formato `ApiResponse` não muda. A chamada a `/feedback` nunca é registrada como falha.
 
 Vão no relato: mensagem, chamada e código. Nunca o corpo enviado nem recebido.
 

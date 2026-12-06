@@ -1,9 +1,9 @@
 import { Button } from '@ethica/ui/components/button';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { toast } from 'sonner';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { FormDialog } from '@/components/form-dialog.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { chooseReportSectionsMutation, type ReportRecord, templateQuery } from '@/query/report.js';
 import { type Choices, SectionsPicker } from '../../@components/sections-picker.js';

@@ -3,7 +3,7 @@ import { Input } from '@ethica/ui/components/input';
 import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { type CaseRecord, updateCaseMutation } from '@/query/case.js';
 

@@ -1,8 +1,8 @@
 import { Form } from '@ethica/ui/components/form';
 import { ItemDescription } from '@ethica/ui/components/item';
-import { toast } from 'sonner';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { TextareaField } from '@/components/form-fields.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { CourtDivisionRecord } from '@/query/court-division.js';
 import { CourtDivisionFields } from '../../@components/court-division-fields.js';

@@ -1,9 +1,9 @@
 import type { NotificationPreferenceTopic } from '@ethica/contracts';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
-import { toast } from 'sonner';
 import { Checkbox } from '@/components/checkbox.js';
 import { DefaultLoading } from '@/components/default-loading.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { preferencesQuery, updatePreferencesMutation } from '@/query/preferences.js';
 import { currentPushSubscription, pushPublicKey, pushSupported, turnPushOff, turnPushOn } from '@/query/push.js';

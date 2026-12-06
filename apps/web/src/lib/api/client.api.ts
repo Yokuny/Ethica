@@ -1,5 +1,6 @@
 import type { ApiResponse, DownloadLink, UploadLink } from '@ethica/contracts';
 import { t } from '../helpers/translate.helper.js';
+import { noteSystemFailure } from './system-failure.js';
 
 // No access token/Zustand (AD-014) — the only credential is the httpOnly cookie
 // the browser itself attaches through credentials:'include'. Simplified port
@@ -15,13 +16,24 @@ type Method = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
 
 const CONNECTION_ERROR_MESSAGE = t('connection_error');
 
+// A system failure (system-failure.ts) is decided here, before the translation: a server that did not answer, or
+// its unexpected error (5xx `internal_error`).
+const connectionError = (method: string, path: string) => {
+  noteSystemFailure(method, path, CONNECTION_ERROR_MESSAGE);
+  return { success: false as const, message: CONNECTION_ERROR_MESSAGE };
+};
+
 // The API `message` is always a translation KEY (`ApiMessageKey`,
 // @ethica/contracts response/messages.ts), never ready-made text — translated here,
 // at the single entry point of the responses, so toast, form error
 // and query `Error` get the pt-BR text without any screen calling `t()` again
 // on `res.message`. `''` (success without a message) passes untouched.
-const translateMessage = <T>(body: ApiResponse<T>): ApiResponse<T> =>
-  body.message ? { ...body, message: t(body.message) } : body;
+const translateMessage = <T>(body: ApiResponse<T>, method: string, path: string, status: number): ApiResponse<T> => {
+  if (!body.message) return body;
+  const message = t(body.message);
+  if (status >= 500 && body.message === 'internal_error') noteSystemFailure(method, path, message, status);
+  return { ...body, message };
+};
 
 // Never throws: a network failure becomes an ApiResponse with success:false, so
 // every screen reads `message` without try/catch (FND-10/AC4).
@@ -34,9 +46,9 @@ export const request = async <T>(path: string, method: Method, body?: unknown): 
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
     if (res.status === 204) return { success: true };
-    return translateMessage((await res.json()) as ApiResponse<T>);
+    return translateMessage((await res.json()) as ApiResponse<T>, method, path, res.status);
   } catch {
-    return { success: false, message: CONNECTION_ERROR_MESSAGE };
+    return connectionError(method, path);
   }
 };
 
@@ -50,9 +62,9 @@ export const sendFile = async <T>(path: string, file: Blob, type: string): Promi
       headers: { 'Content-Type': type },
       body: file,
     });
-    return translateMessage((await res.json()) as ApiResponse<T>);
+    return translateMessage((await res.json()) as ApiResponse<T>, 'POST', path, res.status);
   } catch {
-    return { success: false, message: CONNECTION_ERROR_MESSAGE };
+    return connectionError('POST', path);
   }
 };
 
@@ -92,7 +104,7 @@ export const getFile = async (path: string): Promise<FileResponse> => {
   try {
     const res = await fetch(`${BASE_URL}${path}`, { method: 'GET', credentials: 'include' });
     if (!res.ok) {
-      const body = translateMessage((await res.json()) as ApiResponse<never>);
+      const body = translateMessage((await res.json()) as ApiResponse<never>, 'GET', path, res.status);
       return { success: false, message: body.message || t('action_error') };
     }
     if (res.headers.get('content-type')?.startsWith('application/json')) {
@@ -105,7 +117,7 @@ export const getFile = async (path: string): Promise<FileResponse> => {
     const filename = res.headers.get('content-disposition')?.match(/filename="([^"]+)"/)?.[1] ?? 'document';
     return { success: true, blob: await res.blob(), filename };
   } catch {
-    return { success: false, message: CONNECTION_ERROR_MESSAGE };
+    return connectionError('GET', path);
   }
 };
 
@@ -136,9 +148,9 @@ export type ApiResponseWithStatus<T> = ApiResponse<T> & { status: number };
 export const getWithStatus = async <T>(path: string): Promise<ApiResponseWithStatus<T>> => {
   try {
     const res = await fetch(`${BASE_URL}${path}`, { method: 'GET', credentials: 'include' });
-    const body = translateMessage((await res.json()) as ApiResponse<T>);
+    const body = translateMessage((await res.json()) as ApiResponse<T>, 'GET', path, res.status);
     return { ...body, status: res.status };
   } catch {
-    return { success: false, message: CONNECTION_ERROR_MESSAGE, status: 0 };
+    return { ...connectionError('GET', path), status: 0 };
   }
 };

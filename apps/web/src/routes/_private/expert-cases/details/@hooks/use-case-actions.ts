@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { type CaseRecord, deleteCaseMutation } from '@/query/case.js';
 
 export function useCaseActions(legalCase: CaseRecord | undefined) {

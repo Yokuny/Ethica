@@ -5,7 +5,7 @@ import { Popover, PopoverContent } from '@ethica/ui/components/popover';
 import { useSidebar } from '@ethica/ui/components/sidebar';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLayoutEffect, useMemo, useState } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { preferencesQuery, updatePreferencesMutation } from '@/query/preferences.js';
 import { isAdminSession } from '@/query/session.js';

@@ -1,7 +1,7 @@
 import { Form } from '@ethica/ui/components/form';
 import { ItemDescription } from '@ethica/ui/components/item';
-import { toast } from 'sonner';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { TransactionRecord } from '@/query/transaction.js';
 import { TransactionFields } from '../../@components/transaction-fields.js';

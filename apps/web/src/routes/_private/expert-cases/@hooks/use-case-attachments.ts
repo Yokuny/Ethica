@@ -1,7 +1,7 @@
 import { CASE_ATTACHMENT_LIMIT } from '@ethica/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { toast } from 'sonner';
+import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { uploadCaseAttachmentMutation } from '@/query/case.js';
 
