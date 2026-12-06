@@ -6,12 +6,13 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 
 ## Prioridade — próximos a implementar
 
-Pedido do usuário em 2026-12-06: os mais urgentes, na frente de "Agora" e do checklist de lançamento. Os três sem
-feature começam pela spec (`ethica-spec-driven`), com as perguntas respondidas antes do design.
+Pedido do usuário em 2026-12-06: os mais urgentes, na frente de "Agora" e do checklist de lançamento. Os dois
+começam pela spec (`ethica-spec-driven`), com as perguntas respondidas antes do design. O terceiro pedido do dia, o
+Datajud nos Tribunais de Justiça, foi entregue (AD-353, e o disjuntor por tribunal na AD-355): está em "Resolvidos", e o
+que falta dele (regras do cível com a perita, primeiras rodadas nos logs) em "Validar e confirmar".
 
 | Item | Feature | Notas |
 | --- | --- | --- |
-| Datajud também nos Tribunais de Justiça (TJ): acompanhamento e sugestões dos serviços cíveis | `automacao-datajud` | Em andamento em outra sessão (2026-12-06); hoje só TRT e TRF respondem e a seção No tribunal some nos serviços cíveis |
 | Temas novos, com cores complementares e mais tokens de cor para personalizar o sistema em mais detalhes | `temas` | Estende os três temas da AD-237; spec nova (quais temas, quais tokens novos e onde cada um aparece) |
 | Novo processo de intimação nos serviços já cadastrados | a criar | Sem spec. A intimação vem do DJEN (usuário, 2026-12-06). Definir com a perita o que ela gera no serviço (prazo, notificação, movimentação). É a parte de intimações da "Automação DJEN" de "Depois" (AD-320), puxada para a frente; cruza com as movimentações do serviço (`documentos-pdf`) |
 
