@@ -21,7 +21,7 @@ export function PageMenu({ children }: { children?: ReactNode }) {
         <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label={t('more_actions')} />}>
           <Ellipsis />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
+        <DropdownMenuContent align="end" className="w-auto min-w-48">
           {children}
           {children && <DropdownMenuSeparator />}
           <DropdownMenuItem onClick={() => setFeedback({ type: 'problem' })}>{t('report_a_problem')}</DropdownMenuItem>
