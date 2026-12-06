@@ -30,6 +30,31 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 `[ ]` aberto. Ao resolver, marque `[x]`, acrescente a data e mova para "Resolvidos".
 
+### Antes do lançamento — checklist
+
+Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. Cada item, ao começar, confere primeiro o que já existe.
+
+- [ ] Página de política de privacidade (a rota `/privacy` existe; falta o texto final, item em "Ir ao ar") — `paginas-publicas`
+- [ ] Página de termos e condições (a rota `/terms` existe; falta o texto final, item em "Ir ao ar") — `paginas-publicas`
+- [ ] Chaves secretas fora do front-end: conferir o bundle do `apps/web` e as variáveis `VITE_*` — `fundacao-ethica`
+- [ ] Forçar o HTTPS (redirecionamento e HSTS na hospedagem do web e da API) — `producao-api`
+- [ ] Banner de consentimento de cookies — `paginas-publicas`
+- [ ] Meta títulos e descrições por página pública (hoje o `apps/web/index.html` tem só `<title>Ethica</title>`) — `paginas-publicas`
+- [ ] Imagem de prévia para as redes sociais (Open Graph) — `paginas-publicas`
+- [ ] Favicon conferido em todos os tamanhos (hoje `apps/web/public/favicon.svg` e os ícones do manifest) — `paginas-publicas`
+- [ ] Sitemap e `robots.txt` — `paginas-publicas`
+- [ ] Texto alternativo nas imagens — `paginas-publicas`
+- [ ] Imagens comprimidas — `paginas-publicas`
+- [ ] Velocidade de carregamento conferida (Lighthouse nas páginas públicas e no app) — `fundacao-ethica`
+- [ ] Contraste das cores corrigido (claro e escuro) — `temas`
+- [ ] Site bom no celular — `paginas-publicas`
+- [ ] Página 404 personalizada — `paginas-publicas`
+- [ ] Nenhum link quebrado — `paginas-publicas`
+- [ ] Validação nos formulários conferida (públicos e do app) — `fundacao-ethica`
+- [ ] Proteção contra spam nos formulários públicos (contato e cadastro) — `paginas-publicas`
+- [ ] Analytics configurado — `paginas-publicas`
+- [ ] Uma chamada para ação bem clara nas páginas públicas — `paginas-publicas`
+
 ### Ir ao ar — você
 
 - [ ] Preencher a Cidade em Escritório no escritório de produção (ex.: "Itajaí/SC") para o fecho e a capa do laudo saírem com ela (AD-347) — `biblioteca-modelos`
