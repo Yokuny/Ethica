@@ -132,12 +132,13 @@ export const updateTransaction = async (
   return updated;
 };
 
-export const deleteTransaction = async (tenantId: string, id: string): Promise<void> => {
+export const deleteTransaction = async (tenantId: string, id: string) => {
   const current = await findOrThrow(tenantId, id);
   if (current.kind === 'income') throw new CustomError('fee_cannot_be_removed', 409);
   const { deletedCount } = await transactionRepository.deleteTransaction(tenantId, id);
   if (deletedCount === 0) throw new CustomError('not_found', 404);
   syncAgenda(tenantId, id);
+  return { id, description: current.description };
 };
 
 // Partial receipt (PRZ-02): the installment does not exceed the balance; the status is recalculated with it.

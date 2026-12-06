@@ -77,9 +77,10 @@ export const updateAppointment = async (
   return enriched as AppointmentRecord;
 };
 
-export const deleteAppointment = async (tenantId: string, id: string): Promise<void> => {
-  const { deletedCount } = await appointmentRepository.deleteAppointment(tenantId, id);
-  if (deletedCount === 0) throw new CustomError('not_found', 404);
+export const deleteAppointment = async (tenantId: string, id: string) => {
+  const removed = await appointmentRepository.deleteAppointment(tenantId, id);
+  if (!removed) throw new CustomError('not_found', 404);
+  return removed;
 };
 
 export const listAppointments = async (tenantId: string, query: ListAppointmentsQuery) =>

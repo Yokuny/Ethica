@@ -106,10 +106,11 @@ export const updateNotification = async (
   return updated;
 };
 
-export const deleteNotification = async (tenantId: string, id: string): Promise<void> => {
-  const { deletedCount } = await notificationRepository.deleteDated(tenantId, id);
-  if (deletedCount === 0) throw new CustomError('not_found', 404);
+export const deleteNotification = async (tenantId: string, id: string) => {
+  const removed = await notificationRepository.deleteDated(tenantId, id);
+  if (!removed) throw new CustomError('not_found', 404);
   syncAgenda(tenantId, id);
+  return removed;
 };
 
 // D5: a person sees the notifications of the modules they can view (finance only with `finance` `view`).

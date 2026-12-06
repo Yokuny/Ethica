@@ -89,10 +89,12 @@ export const setLayout = async (tenantId: string, id: string, layout: ReportLayo
     return doc ? toRecord(doc) : null;
   });
 
-export const remove = async (tenantId: string, id: string): Promise<{ deletedCount: number }> =>
+export const remove = async (tenantId: string, id: string): Promise<{ id: string; name: string } | null> =>
   withDbTiming('template.remove', async () => {
-    const result = await Template.deleteOne(tenantScoped({ Tenant: tenantId, _id: id }));
-    return { deletedCount: result.deletedCount ?? 0 };
+    const removed = await Template.findOneAndDelete(tenantScoped({ Tenant: tenantId, _id: id }), {
+      projection: { name: 1 },
+    }).lean();
+    return removed ? { id: removed._id.toString(), name: removed.name } : null;
   });
 
 export const addSection = async (

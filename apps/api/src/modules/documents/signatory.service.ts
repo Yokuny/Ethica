@@ -36,6 +36,7 @@ export const deleteSignatory = async (storage: FileStorage | undefined, tenantId
     await storage?.remove(removed.logo.key).catch(() => undefined);
     await officeService.returnFile(tenantId, removed.logo.bytes);
   }
+  return { id, name: removed.name };
 };
 
 // Same path as the office logo (DOC-01): PNG already shrunk in the browser, with the quota reserved first.

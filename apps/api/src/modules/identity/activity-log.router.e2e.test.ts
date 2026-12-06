@@ -91,6 +91,30 @@ describe('diário de bordo (GES-01, AD-134)', () => {
     expect(negado.status).toBe(403);
   });
 
+  it('a exclusão grava o nome do que foi apagado', async () => {
+    const tenant = await seedTenant();
+    const admin = await seedSession(tenant._id, ['admin']);
+    const created = await admin.as(request(app).post('/expert-cases')).send({
+      processNumber: '0004321-56.2026.5.02.0001',
+      courtType: 'labor',
+      serviceType: 'expert_examination',
+      court: 'TRT2',
+      subject: 'Periculosidade',
+    });
+    const removed = await admin.as(request(app).delete(`/expert-cases/${created.body.data.id}`));
+    expect(removed.status).toBe(200);
+
+    await expect
+      .poll(async () => (await admin.as(request(app).get('/tenant/activity-log?action=delete'))).body.data?.total)
+      .toBe(1);
+    const res = await admin.as(request(app).get('/tenant/activity-log?action=delete'));
+    expect(res.body.data.items[0]).toMatchObject({
+      module: 'expert_cases',
+      recordId: created.body.data.id,
+      label: '0004321-56.2026.5.02.0001',
+    });
+  });
+
   it('não grava ação recusada nem mistura escritórios', async () => {
     const tenant = await seedTenant();
     const other = await seedTenant();

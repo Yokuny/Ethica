@@ -247,7 +247,7 @@ export const updateCase = async (tenantId: string, id: string, data: UpdateCase)
 // is in its folder (AD-340) and leaves at once; the reports, the inspections, the notifications and the agenda
 // entries leave through `case:deleted`, each module giving back the quota of its own files (AD-126, AD-169, AD-264).
 // Appointments and transactions that point to it lose the link: a missing reference becomes a missing field.
-export const deleteCase = async (tenantId: string, id: string, storage?: FileStorage): Promise<void> => {
+export const deleteCase = async (tenantId: string, id: string, storage?: FileStorage): Promise<CaseRecord> => {
   const legalCase = await getCase(tenantId, id);
   const attachments = await caseRepository.listAttachments(tenantId, id);
   // Its number stays used for good (AD-187).
@@ -261,6 +261,7 @@ export const deleteCase = async (tenantId: string, id: string, storage?: FileSto
   await storage?.removeFolder(`tenants/${tenantId}/cases/${id}/`).catch((error: unknown) => {
     console.error(JSON.stringify({ event: 'case.remove_folder_failed', tenantId, caseId: id, message: String(error) }));
   });
+  return legalCase;
 };
 
 // The file leaves the storage and its space goes back to the tenant quota (AD-120).
@@ -342,10 +343,11 @@ export const deleteAttachment = async (
   tenantId: string,
   id: string,
   attachmentId: string,
-): Promise<void> => {
+): Promise<{ id: string; name: string }> => {
   const attachment = await findAttachment(tenantId, id, attachmentId);
   await caseRepository.removeAttachment(tenantId, id, attachmentId);
   await releaseAttachment(storage, tenantId, attachment);
+  return { id, name: attachment.name };
 };
 
 export const listCases = async (

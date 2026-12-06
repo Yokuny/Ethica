@@ -69,8 +69,8 @@ export const updateTemplate = async (req: Request, res: Response): Promise<void>
 };
 
 export const deleteTemplate = async (req: Request, res: Response): Promise<void> => {
-  await templateService.deleteTemplate(tenantOf(req), id(req));
-  res.json(respObj({ message: 'removed_successfully' }));
+  const data = await templateService.deleteTemplate(tenantOf(req), id(req));
+  res.json(respObj({ message: 'removed_successfully', data }));
 };
 
 export const addTemplateSection = async (req: Request, res: Response): Promise<void> => {
@@ -191,8 +191,8 @@ export const completeReport =
 export const deleteReport =
   (providers: Providers) =>
   async (req: Request, res: Response): Promise<void> => {
-    await reportService.deleteReport(providers, tenantOf(req), id(req));
-    res.json(respObj({ message: 'removed_successfully' }));
+    const data = await reportService.deleteReport(providers, tenantOf(req), id(req));
+    res.json(respObj({ message: 'removed_successfully', data }));
   };
 
 export const startReportMedia =

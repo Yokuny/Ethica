@@ -11,7 +11,7 @@ import {
 } from '../@consts/activity-log-labels.js';
 import type { Activity } from '../@query/activityLog.js';
 
-// Modules with a detail screen: the record becomes a link while it exists.
+// Modules with a detail screen: the record becomes a link, except on its deletion.
 const DETAIL = {
   expert_cases: '/expert-cases/details',
   parties: '/parties/details',
@@ -22,7 +22,8 @@ const DETAIL = {
 function FieldRecord({ activity }: { activity: Activity }) {
   const text = activity.label ?? (activity.recordId ? t('record') : '—');
   const destination = activity.module in DETAIL ? DETAIL[activity.module as keyof typeof DETAIL] : undefined;
-  if (!destination || !activity.recordId) return <TableStack width="text">{text}</TableStack>;
+  if (!destination || !activity.recordId || activity.action === 'delete')
+    return <TableStack width="text">{text}</TableStack>;
   return (
     <AppLink to={destination} search={{ id: activity.recordId }}>
       {text}

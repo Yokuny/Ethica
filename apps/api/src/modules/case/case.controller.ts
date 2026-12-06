@@ -82,20 +82,20 @@ export const getAttachment =
 export const deleteAttachment =
   (storage: FileStorage | undefined) =>
   async (req: Request, res: Response): Promise<void> => {
-    await caseService.deleteAttachment(
+    const data = await caseService.deleteAttachment(
       storage,
       tenantOf(req),
       req.params.id as string,
       req.params.attachmentId as string,
     );
-    res.json(respObj({ message: 'removed_successfully' }));
+    res.json(respObj({ message: 'removed_successfully', data }));
   };
 
 export const deleteCase =
   (storage: FileStorage | undefined) =>
   async (req: Request, res: Response): Promise<void> => {
-    await caseService.deleteCase(tenantOf(req), req.params.id as string, storage);
-    res.json(respObj({ message: 'removed_successfully' }));
+    const data = await caseService.deleteCase(tenantOf(req), req.params.id as string, storage);
+    res.json(respObj({ message: 'removed_successfully', data }));
   };
 
 export const caseStats = async (req: Request, res: Response): Promise<void> => {

@@ -5,7 +5,7 @@ descricao: Matriz de permissões por membro, diário de bordo, fase e situação
 data: 2026-12-05
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db, harness]
-decisoes: [AD-103, AD-113, AD-121, AD-126, AD-133, AD-134, AD-135, AD-136, AD-137, AD-138, AD-319]
+decisoes: [AD-103, AD-113, AD-121, AD-126, AD-133, AD-134, AD-135, AD-136, AD-137, AD-138, AD-319, AD-348]
 spec: [.specs/features/gestao-escritorio]
 branches: [feat/gestao-escritorio]
 ---
@@ -76,6 +76,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-05 — Exclusões com nome no Histórico de auditoria: cada exclusão responde com o nome do que apagou (serviço, anexo, compromisso, lançamento, laudo, modelo, responsável técnico, prazo) e a linha da exclusão não vira link. A troca de permissões já saía com o nome do membro desde a `gestao-membros` (AD-348). Plano: `.specs/features/gestao-escritorio/plans/2026-12-05-quatro-decisoes.md`.
 - 2026-11-28 — Toda lista de itens vira tabela (`DataTable` + `Table*`, no formato do Mapa do campo): Início (próximos compromissos, serviços parados), blocos do serviço (prazos, No tribunal, vistorias, laudos, financeiro, movimentações), serviços da parte, modelos de laudo, regras da Automação, escolha do serviço, recebimentos (agenda e lançamento), importação de planilha, assinaturas da vistoria, apoio no trajeto e despesa de deslocamento repetida. Saem `ItemGroup`, `ItemMedia`, `ItemSeparator`, `ItemHeader` e `ItemFooter` do `@ethica/ui`; a skill `ethica-web-standards` e o `DESIGN.md` passam a ter um formato só de lista (AD-319). Plano: `.specs/features/gestao-escritorio/plans/2026-11-28-listas-em-tabela.md`.
 - 2026-11-24 — Desfeito o grupo A da simplificação em Escritório, Minha conta, Relatórios e nos hubs de Laudos e Logística: voltam `StepList`, `PageIntro`, `HubIllustration`, `LinkCard` e `InfoCard` como estavam (AD-299).
 - 2026-11-24 — Faixa de números com colunas pelo número de células (linhas sempre equilibradas, medido de 390 a 1920 px), no lugar do `auto-fit` que deixava célula sozinha em larguras intermediárias (AD-298).

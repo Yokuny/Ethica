@@ -27,8 +27,8 @@ export const updateNotification = async (req: Request, res: Response): Promise<v
 };
 
 export const deleteNotification = async (req: Request, res: Response): Promise<void> => {
-  await notificationService.deleteNotification(tenantOf(req), req.params.id as string);
-  res.json(respObj({ message: 'removed_successfully' }));
+  const data = await notificationService.deleteNotification(tenantOf(req), req.params.id as string);
+  res.json(respObj({ message: 'removed_successfully', data }));
 };
 
 export const countDue = async (req: Request, res: Response): Promise<void> => {

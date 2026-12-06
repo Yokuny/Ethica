@@ -113,7 +113,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 - [ ] Circuit breaker por tribunal no cliente Datajud do worker — `automacao-datajud`
 - [ ] Resposta truncada do Datajud (`truncated`) refazer a busca em vez de virar "não encontrado", e juntar o mesmo número de escritórios diferentes no mesmo lote — `automacao-datajud`
 - [ ] Movimentação automática ao protocolar o laudo ou receber parcela (AD-121) — `documentos-pdf`
-- [ ] Rótulo legível no histórico de auditoria (permissões e exclusões) e histórico na exportação ZIP — `gestao-escritorio`
+- [ ] Histórico de auditoria na exportação ZIP — `gestao-escritorio`
+- [ ] Foto da vistoria excluída aparece no diário com o id da foto como recurso (o id não é ObjectId e o `describeRequest` o trata como texto); o mesmo vale para outros caminhos com UUID — `gestao-escritorio`
 - [ ] Excluir e mesclar partes duplicadas — `importacao-processos`
 - [ ] Sumário do PDF do laudo com número de página — `laudos`
 - [ ] Imagens do Word importado como modelo — `biblioteca-modelos`
@@ -124,6 +125,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 ## Resolvidos
 
+- [x] 2026-12-05 — Exclusões com o nome do que foi apagado no Histórico de auditoria; a troca de permissões já saía com o nome do membro (AD-348), conferido no navegador local — `gestao-escritorio`
 - [x] 2026-12-05 — Cidade do escritório antes da data no fecho e na capa do laudo, campo Cidade em Escritório (AD-347); campo conferido no navegador local — `biblioteca-modelos`, `novo-laudo`
 - [x] 2026-12-05 — Categorias do Dashboard: explicação no tooltip da fatia, linha da legenda abrindo o Financeiro filtrado e filtro Categoria no Financeiro (AD-346), conferido no navegador local — `dashboard`
 - [x] 2026-12-05 — Honorário fixado abaixo do já recebido recusado na edição do serviço, antes de gravar (AD-345) — `prazos-recebimentos`

@@ -23,8 +23,7 @@ export const updateSignatory = async (req: Request, res: Response): Promise<void
 export const deleteSignatory =
   (storage: FileStorage | undefined) =>
   async (req: Request, res: Response): Promise<void> => {
-    await signatoryService.deleteSignatory(storage, tenantOf(req), id(req));
-    res.json(respObj({ data: null }));
+    res.json(respObj({ data: await signatoryService.deleteSignatory(storage, tenantOf(req), id(req)) }));
   };
 
 export const setSignatoryLogo =

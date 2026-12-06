@@ -2295,6 +2295,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-05
 - **Status**: active
 
+### AD-348
+- **Decision**: Toda exclusão que entra no diário de bordo (AD-134) responde com o nome do que apagou, numa das chaves que o middleware já lê (`processNumber`, `title`, `name`, `description`): serviço, anexo do serviço (nome do arquivo), compromisso, lançamento, laudo, modelo de laudo, responsável técnico e prazo ou alerta. O middleware não muda. Onde o service não tinha o registro em mãos, o repository troca `deleteOne` por `findOneAndDelete` com projeção do nome, numa consulta só. No Histórico de auditoria, a linha de uma exclusão não vira link, porque o registro não existe mais. A troca de permissões não precisou de nada: desde a `gestao-membros` ela vai junto da edição do membro (`PATCH /users/:id`), que já responde com o nome dele; a rota `/users/:id/permissions`, a das linhas antigas sem nome, não existe mais.
+- **Reason**: escolha do usuário em 2026-12-05 (opção A da página `.specs/plans/2026-12-05-pendencias-para-decidir.html`). O rótulo nasce da própria resposta, como na criação e na edição, sem segunda consulta nem regra nova no middleware.
+- **Trade-off**: vale daqui para a frente. As exclusões já gravadas, inclusive em produção, continuam sem nome. Ficam sem nome a área da Prospecção (não tem campo de nome) e a foto da vistoria (o caminho dela tem um id que não é ObjectId e vira `resource`, defeito à parte no roadmap).
+- **Scope**: `apps/api/src/modules/{case/case,agenda/{appointment,inspection},finance/transaction,documents/{report,template,signatory},notifications/notification}.{controller,service,repository}.ts`, `apps/api/src/modules/identity/activity-log.router.e2e.test.ts`, `apps/web/src/routes/_private/_admin/activity-log/@utils/activity-log-columns.tsx`.
+- **Date**: 2026-12-05
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

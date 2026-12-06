@@ -71,10 +71,12 @@ export const updateAppointment = async (
     return doc ? toRecord(doc) : null;
   });
 
-export const deleteAppointment = async (tenantId: string, id: string): Promise<{ deletedCount: number }> =>
+export const deleteAppointment = async (tenantId: string, id: string): Promise<{ id: string; title: string } | null> =>
   withDbTiming('agenda.deleteAppointment', async () => {
-    const result = await Appointment.deleteOne(tenantScoped({ Tenant: tenantId, _id: id }));
-    return { deletedCount: result.deletedCount ?? 0 };
+    const removed = await Appointment.findOneAndDelete(tenantScoped({ Tenant: tenantId, _id: id }), {
+      projection: { title: 1 },
+    }).lean();
+    return removed ? { id: removed._id.toString(), title: removed.title } : null;
   });
 
 // Everything that touches the range: starts before the end and ends after the start.

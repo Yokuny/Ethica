@@ -272,12 +272,14 @@ export const deleteByCase = async (tenantId: string, caseId: string): Promise<vo
 
 // Deleting the appointment takes the record and the media, giving the quota back (AD-130).
 export const removeAppointment = async (storage: FileStorage | undefined, tenantId: string, id: string) => {
-  await appointmentService.deleteAppointment(tenantId, id);
+  const removed = await appointmentService.deleteAppointment(tenantId, id);
   const media = await inspectionRepository.deleteByAppointment(tenantId, id);
-  if (!media.length) return;
-  await Promise.all(media.map((media) => storage?.remove(media.key)));
-  await officeService.returnFile(
-    tenantId,
-    media.reduce((total, media) => total + media.bytes, 0),
-  );
+  if (media.length) {
+    await Promise.all(media.map((media) => storage?.remove(media.key)));
+    await officeService.returnFile(
+      tenantId,
+      media.reduce((total, media) => total + media.bytes, 0),
+    );
+  }
+  return removed;
 };

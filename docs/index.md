@@ -25,7 +25,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Planos não arquivados (`.specs/plans/`)
 
-- [Plano — as quatro pendências decididas (2026-12-05)](../.specs/plans/2026-12-05-quatro-decisoes.md)
+_Nenhum._
 
 ## Features (53)
 
@@ -39,7 +39,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 | [Central de notificações](features/central-notificacoes/feature.md) | Notification única (prazo, alerta, sugestão, aviso) no lugar do Deadline, Central no app e worker de lembretes e entrega | concluido | 2026-12-05 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/mail` `docs` | [spec](../.specs/features/central-notificacoes) | 1 |
 | [Dashboard](features/dashboard/feature.md) | Seção com os totais de serviços e honorários, serviços por tipo e por mês e o financeiro do escritório | concluido | 2026-12-05 | `apps/api` `apps/web` | [spec](../.specs/features/dashboard) | 4 |
 | [Base de documentos](features/documentos-pdf/feature.md) | Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/contracts` `packages/db` `infra` | [spec](../.specs/features/documentos-pdf) | — |
-| [Gestão do escritório](features/gestao-escritorio/feature.md) | Matriz de permissões por membro, diário de bordo, fase e situação da perícia, honorário do assistente técnico e início configurável | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/contracts` `packages/db` `harness` | [spec](../.specs/features/gestao-escritorio) | 2 |
+| [Gestão do escritório](features/gestao-escritorio/feature.md) | Matriz de permissões por membro, diário de bordo, fase e situação da perícia, honorário do assistente técnico e início configurável | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/contracts` `packages/db` `harness` | [spec](../.specs/features/gestao-escritorio) | 3 |
 | [Novo laudo](features/novo-laudo/feature.md) | OS por serviço, responsável técnico do laudo, modelo trabalhista da perita, editor em rolagem com itens novos e layout do laudo | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/novo-laudo) | 2 |
 | [Partes do serviço](features/partes-servico/feature.md) | Partes com advogados no serviço, sem repetição, com CREA e contatos do PDF; data da perícia opcional; laudo com qualquer modelo | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/partes-servico) | — |
 | [Prazos e recebimentos](features/prazos-recebimentos/feature.md) | Vários prazos por perícia com protocolo, recebimento parcial de honorários, feed iCal e aviso de prazo por e-mail | concluido | 2026-12-05 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/prazos-recebimentos) | — |
@@ -104,6 +104,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-348** (2026-12-05, active) — Toda exclusão que entra no diário de bordo (AD-134) responde com o nome do que apagou, numa das chaves que o middleware já lê (`processNumbe
 - **AD-347** (2026-12-05, active) — O escritório ganha o campo Cidade (`Tenant.city`, até 80 caracteres, em Escritório junto do cabeçalho e do rodapé, `updateOfficeSchema.city`
 - **AD-346** (2026-12-05, active) — Na rosca de composição (`apps/web/src/components/composition-donut.tsx`), a explicação de cada parte (`hint`) passa do ícone "?" ao lado do
 - **AD-345** (2026-12-05, active) — A edição do serviço confere o honorário novo contra o que já foi recebido antes de gravar e de emitir `case:fixed_fees`: abaixo do recebido,
@@ -113,7 +114,6 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 - **AD-341** (2026-12-05, active) — Depois do estorno ou chargeback de uma cobrança (AD-232), a API lê as últimas cobranças do escritório no Asaas (a mesma leitura da tela de p
 - **AD-340** (2026-12-03, active) — Todo arquivo de um serviço fica em `tenants/<tenantId>/cases/<caseId>/` (`attachments/`, `inspections/<appointmentId>/`, `reports/<reportId>
 - **AD-339** (2026-12-03, active) — Toda infraestrutura do Ethica fica em São Paulo (`sa-east-1` na AWS e a região de São Paulo em qualquer outro provedor). O bucket de arquivo
-- **AD-338** (2026-12-02, active) — `case:deleted` ganha assinante em `automation`, que apaga o `CaseCourtSync` do serviço, e em `prospecting`, que tira das oportunidades o vín
 
 ## Outros documentos
 

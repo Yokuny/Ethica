@@ -101,10 +101,11 @@ export const updateTemplate = async (tenantId: string, id: string, data: UpdateT
   return found(await templateRepository.update(tenantId, id, data));
 };
 
-export const deleteTemplate = async (tenantId: string, id: string): Promise<void> => {
+export const deleteTemplate = async (tenantId: string, id: string) => {
   ofOffice(id);
-  const { deletedCount } = await templateRepository.remove(tenantId, id);
-  if (deletedCount === 0) throw new CustomError('not_found', 404);
+  const removed = await templateRepository.remove(tenantId, id);
+  if (!removed) throw new CustomError('not_found', 404);
+  return removed;
 };
 
 export const addSection = async (tenantId: string, id: string, section: TemplateSection): Promise<TemplateRecord> => {

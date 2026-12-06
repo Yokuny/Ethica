@@ -45,8 +45,8 @@ export const updateAppointment =
 export const deleteAppointment =
   (storage: FileStorage | undefined) =>
   async (req: Request, res: Response): Promise<void> => {
-    await inspectionService.removeAppointment(storage, tenantOf(req), req.params.id as string);
-    res.json(respObj({ message: 'removed_successfully' }));
+    const data = await inspectionService.removeAppointment(storage, tenantOf(req), req.params.id as string);
+    res.json(respObj({ message: 'removed_successfully', data }));
   };
 
 export const geocode =

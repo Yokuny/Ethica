@@ -284,14 +284,16 @@
         "AD-136",
         "AD-137",
         "AD-138",
-        "AD-319"
+        "AD-319",
+        "AD-348"
       ],
       "spec": [
         ".specs/features/gestao-escritorio"
       ],
       "planos": [
         ".specs/features/gestao-escritorio/plans/2026-11-24-simplificar-componentes.md",
-        ".specs/features/gestao-escritorio/plans/2026-11-28-listas-em-tabela.md"
+        ".specs/features/gestao-escritorio/plans/2026-11-28-listas-em-tabela.md",
+        ".specs/features/gestao-escritorio/plans/2026-12-05-quatro-decisoes.md"
       ],
       "doc": "features/gestao-escritorio/feature.md"
     },
@@ -1424,12 +1426,7 @@
       "doc": "features/rotas-vistoria/feature.md"
     }
   ],
-  "planos_nao_arquivados": [
-    {
-      "arquivo": ".specs/plans/2026-12-05-quatro-decisoes.md",
-      "titulo": "Plano — as quatro pendências decididas (2026-12-05)"
-    }
-  ],
+  "planos_nao_arquivados": [],
   "specs_sem_registro": [],
   "decisoes": [
     {
@@ -3139,6 +3136,12 @@
     {
       "id": "AD-347",
       "decisao": "O escritório ganha o campo Cidade (`Tenant.city`, até 80 caracteres, em Escritório junto do cabeçalho e do rodapé, `updateOfficeSchema.city`",
+      "data": "2026-12-05",
+      "status": "active"
+    },
+    {
+      "id": "AD-348",
+      "decisao": "Toda exclusão que entra no diário de bordo (AD-134) responde com o nome do que apagou, numa das chaves que o middleware já lê (`processNumbe",
       "data": "2026-12-05",
       "status": "active"
     }

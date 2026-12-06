@@ -25,8 +25,8 @@ export const updateTransaction = async (req: Request, res: Response): Promise<vo
 };
 
 export const deleteTransaction = async (req: Request, res: Response): Promise<void> => {
-  await transactionService.deleteTransaction(tenantOf(req), req.params.id as string);
-  res.json(respObj({ message: 'removed_successfully' }));
+  const data = await transactionService.deleteTransaction(tenantOf(req), req.params.id as string);
+  res.json(respObj({ message: 'removed_successfully', data }));
 };
 
 export const summary = async (req: Request, res: Response): Promise<void> => {

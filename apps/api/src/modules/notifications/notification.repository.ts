@@ -120,10 +120,12 @@ export const findDatedById = async (tenantId: string, id: string): Promise<Dated
     return doc ? toDated(doc) : null;
   });
 
-export const deleteDated = async (tenantId: string, id: string): Promise<{ deletedCount: number }> =>
+export const deleteDated = async (tenantId: string, id: string): Promise<{ id: string; title?: string } | null> =>
   withDbTiming('notification.deleteDated', async () => {
-    const result = await Notification.deleteOne(tenantScoped({ Tenant: tenantId, _id: id, kind: DATED }));
-    return { deletedCount: result.deletedCount ?? 0 };
+    const removed = await Notification.findOneAndDelete(tenantScoped({ Tenant: tenantId, _id: id, kind: DATED }), {
+      projection: { title: 1 },
+    }).lean();
+    return removed ? { id: removed._id.toString(), title: removed.title } : null;
   });
 
 export const deleteByCase = async (tenantId: string, caseId: string): Promise<void> =>

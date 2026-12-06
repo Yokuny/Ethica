@@ -589,7 +589,7 @@ export const deleteReport = async (
   providers: Pick<Providers, 'storage'>,
   tenantId: string,
   id: string,
-): Promise<void> => {
+): Promise<{ id: string; title: string }> => {
   const report = found(await reportRepository.findById(tenantId, id));
   if (report.status === 'completed' && !report.file) throw new CustomError('report_completed', 409);
   const [media, file] = await Promise.all([
@@ -603,6 +603,7 @@ export const deleteReport = async (
     await providers.storage?.remove(item.key).catch(() => undefined);
     await officeService.returnFile(tenantId, item.bytes);
   }
+  return { id, title: report.title };
 };
 
 // LMO-05, AD-334: photo of the draft sent straight to the bucket. The id comes from the browser: asking the link
