@@ -179,6 +179,11 @@ describe('billing routes (AD-230)', () => {
     // Paid: nothing pending, the plans screen stops checking Asaas (AD-251).
     expect(saved?.billing?.pendingSince).toBeUndefined();
 
+    // The card sends CONFIRMED then RECEIVED: the trial seen again is no ignored payment in the log.
+    const received = { id: 'pay_1', dueDate: '2026-11-18', confirmedDate: '2026-11-20' };
+    expect((await webhook(app, received, 'PAYMENT_RECEIVED')).status).toBe(200);
+    expect(logged.mock.calls.flat().join()).not.toContain('billing.payment_ignored');
+
     const again = await pay('trial');
     expect(again.status).toBe(409);
     expect(again.body.message).toBe('trial_unavailable');

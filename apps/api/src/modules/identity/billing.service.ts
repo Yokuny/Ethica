@@ -245,18 +245,13 @@ const REVOKED_EVENTS = ['PAYMENT_REFUNDED', 'PAYMENT_CHARGEBACK_REQUESTED'];
 const periodOf = (
   payment: AsaasPaymentData,
   billing: NonNullable<BillingTenant['billing']>,
-  granting: boolean,
 ): { plan: BillingPlan; from?: string | null } | string => {
   const paidOn = payment.confirmedDate ?? payment.paymentDate;
   if (payment.subscription) {
     if (payment.subscription !== billing.subscriptionId || !billing.subscriptionPlan) return 'replaced_subscription';
     return { plan: billing.subscriptionPlan, from: payment.dueDate };
   }
-  if (payment.id === billing.trialPaymentId) {
-    // An old trial invoice paid after another payment grants nothing.
-    if (granting && billing.paidAt) return 'trial_after_payment';
-    return { plan: 'trial', from: paidOn };
-  }
+  if (payment.id === billing.trialPaymentId) return { plan: 'trial', from: paidOn };
   if (payment.externalReference === 'single_month') return { plan: 'single_month', from: paidOn };
   return 'unknown_charge';
 };
@@ -280,7 +275,7 @@ const ignore = (reason: string, body: unknown) => {
 // (the check reads the latest charges) changes nothing, and keeps pending what may still be paid.
 const grant = async (tenant: BillingTenant, payment: AsaasPaymentData): Promise<string | undefined> => {
   if (!tenant.billing) return 'unknown_customer';
-  const period = periodOf(payment, tenant.billing, true);
+  const period = periodOf(payment, tenant.billing);
   if (typeof period === 'string') return period;
   if (!period.from) return 'no_payment_date';
   const accessUntil = accessUntilFor(period.plan, period.from);
@@ -291,6 +286,8 @@ const grant = async (tenant: BillingTenant, payment: AsaasPaymentData): Promise<
     (!modules.automation || covers(tenant.automationUntil)) &&
     (!modules.prospecting || covers(tenant.prospectingUntil));
   if (applied) return 'already_applied';
+  // An old trial invoice paid after another payment grants nothing; the trial seen again is `already_applied`.
+  if (period.plan === 'trial' && tenant.billing.paidAt) return 'trial_after_payment';
   await billingRepository.extendAccess(tenant.id, accessUntil, modules);
   return undefined;
 };
@@ -311,7 +308,7 @@ export const receiveWebhook = async (deps: { asaas?: AsaasClient }, body: unknow
     if (reason && reason !== 'already_applied') ignore(reason, body);
     return;
   }
-  const period = periodOf(payment, tenant.billing, false);
+  const period = periodOf(payment, tenant.billing);
   if (typeof period === 'string') return ignore(period, body);
   if (!period.from) return ignore('no_payment_date', body);
   // Back to the start of the period this payment paid; a won chargeback dispute is paid again. The other paid

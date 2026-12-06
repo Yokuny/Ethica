@@ -62,7 +62,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
 - [ ] Escritório ETHICA em produção com assinatura só no banco (sem Asaas): `subscriptionPlan: automation_monthly`, acesso e Automação até 31/12/2027, gravados à mão em 2026-11-22. Antes dessa data, assinar de verdade pelo app ou estender a data, senão o acesso fecha — `automacao-datajud`
 - [ ] Conferir com a perita: aviso na intenção de pagamento (12548, 12165) e sugestão de recebimento no alvará emitido e na RPV ou precatório pago (AD-274, AD-279) — `automacao-datajud`
-- [ ] Testar a assinatura Mensal + Automação com dinheiro de verdade (ou no sandbox) e conferir que o módulo libera junto com o acesso; nenhuma configuração nova no Asaas (mesmo webhook) — `automacao-datajud`
+- [ ] Decidir a regra da assinatura trocada: pagamento dela não libera acesso e estorno ou chargeback dela não tira acesso (reproduzido no sandbox) — `cadastro-checkout`
 - [ ] Perita: decidir se o Teste só permite uma pessoa (bloquear convites até o primeiro plano pago); hoje a diferença "Só você" × "Quantas pessoas quiser" está só no texto da tela de planos (AD-247) — `cadastro-checkout`
 - [ ] Perita: endereço, telefone e e-mail do Ethica para o topo da página Contato, como no modelo — `paginas-publicas`
 - [ ] Perita: trocar os logos da grade de parceiros da página Sobre pelos parceiros reais — hoje são marcas de outras empresas (OpenAI, Claude, Okta…) que não são parceiras do Ethica. Os serviços que o sistema de fato usa estão em `docs/partners.md`; montada a grade, apagar a linha temporária "Parceiros" do `AGENTS.md` — `paginas-publicas`
@@ -140,6 +140,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Assinatura Mensal + Automação testada no sandbox: cartão de teste, acesso e módulo liberados juntos; bateria de cobrança no sandbox e falso alarme do teste no log corrigido — `cadastro-checkout`, `automacao-datajud`
 - [x] 2026-12-06 — Asaas sandbox: conta aprovada pela API (`POST /v3/sandbox/myAccount/approve`, sem formulário), chave Pix aleatória criada e QR Code conferido numa cobrança `UNDEFINED` de teste (apagada em seguida); a API local já tinha subido depois do `ASAAS_WEBHOOK_TOKEN` novo, sem reinício — `cadastro-checkout`
 - [x] 2026-12-06 — Tour guiado com uma parada para Prospecção, depois de Laudos (escolha do usuário), conferida no navegador local — `tour-guiado`
 - [x] 2026-12-06 — Cidade "Itajaí/SC" preenchida em Escritório no escritório ETHICA de produção, pela tela (fica no histórico de auditoria) — `biblioteca-modelos`

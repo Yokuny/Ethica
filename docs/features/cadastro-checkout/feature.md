@@ -49,10 +49,13 @@ Configurada em 2026-11-21: variáveis do Asaas na Railway (`.env.example`, retor
 
 - [ ] Conferir o webhook real chegando em produção e liberando o acesso (`.specs/features/cadastro-checkout/validation.md`).
 - [x] QR Code do PIX conferido no sandbox numa cobrança `UNDEFINED` (2026-12-06); falta pagar pela tela do Ethica e ver o acesso abrir.
+- [ ] Decidir a regra da assinatura trocada (upgrade na tela de planos ou troca antes da confirmação): hoje o pagamento dela não libera nada e o estorno ou chargeback dela não tira nada. Reproduzido no sandbox em 2026-12-06: anual de R$ 816 estornado depois da troca manteve um ano de acesso e Automação; completo de R$ 120 pago e trocado antes da confirmação não liberou a Prospecção.
+- [ ] Estorno de outro pagamento não devolve o período do teste ainda pago (a regra do teste velho barra a reaplicação na conferência do Asaas); caso raro, anotado.
 - [ ] Trocar de plano, cancelar a assinatura e ver faturas pelo Ethica (fora desta entrega).
 
 ## Histórico
 
+- 2026-12-06 — Bateria no sandbox (50 casos: papéis, PIX, boleto, cartão aprovado, webhook sem token e com lixo, conferência sem webhook, troca de assinatura, estorno e chargeback). Corrigido: o teste confirmado de novo (o cartão manda CONFIRMED e depois RECEIVED) ia ao log como `trial_after_payment`, falso alarme de dinheiro sem acesso; a regra do teste velho passou a valer só depois de conferir que o período não está aplicado. Achado em aberto: cobrança de uma assinatura já trocada é ignorada nos dois sentidos (pagamento sem acesso, estorno sem efeito), ver Pendências.
 - 2026-12-06 — Sandbox do Asaas aprovado pela API e com chave Pix; o QR Code sai na cobrança `UNDEFINED`, então a cobrança do PIX não precisa virar `PIX`.
 - 2026-12-05 — Estorno de um pagamento não fecha mais o acesso que outro pagamento ainda paga: a API relê as cobranças pagas no Asaas e reaplica (AD-341).
 - 2026-11-18 — Spec criada (`.specs/features/cadastro-checkout/spec.md`), AD-230 proposta.
