@@ -86,7 +86,7 @@
       "feature": "Feedback do usuário",
       "descricao": "Relatar um problema ou sugerir melhoria pelos três pontinhos de toda página logada, com contexto e imagem, por e-mail ao Ethica",
       "data": "2026-12-06",
-      "status": "planejado",
+      "status": "parcial",
       "areas": [
         "apps/web",
         "apps/api",
@@ -94,7 +94,9 @@
         "packages/mail"
       ],
       "decisoes": [
-        "AD-354"
+        "AD-354",
+        "AD-356",
+        "AD-357"
       ],
       "spec": [
         ".specs/features/feedback-usuario"

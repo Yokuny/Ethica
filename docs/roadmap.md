@@ -21,7 +21,6 @@ feature começam pela spec (`ethica-spec-driven`), com as perguntas respondidas 
 | --- | --- | --- |
 | Fotos e anotações da vistoria no laudo; editar e excluir laudo | `laudo-vistoria` | AD-149 |
 | Rotas de vistoria com ponto de partida e serviço de rota próprio | `rotas-vistoria` | AD-150 |
-| Usuário reportar um problema ou sugerir melhoria pelos três pontinhos de toda página logada, por e-mail ao Ethica (prioridade pedida em 2026-12-06) | `feedback-usuario` | AD-354; spec com as respostas do usuário, faltam os padrões ainda não confirmados |
 | Prospecção pelo DJEN: listas para perito e assistente técnico, varas compartilhadas, atuação da pessoa, pacote de R$ 120 | `prospeccao-djen` | AD-320 a AD-324; etapas 1 a 5 prontas; leitura em produção pelo computador do usuário até a Hosteg (AD-328) |
 
 Em paralelo: validação do que já existe pela perita, com pequenas correções direto na `main` (AD-143).
@@ -69,6 +68,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
+- [ ] Política de privacidade citar os dados que vão no relato de quem está logado (conta, endereço da tela com filtros e busca, aparelho e imagens), junto com o texto final do advogado — `feedback-usuario`
+- [ ] Criar `ADMIN_EMAIL` na Railway (serviço da API) com a caixa de administração que recebe os relatos; sem ela "Reportar um problema" responde indisponível (AD-356) — `feedback-usuario`
 - [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
 - [ ] Conferir na tela, depois do deploy, o cadastro com os quatro tipos de serviço, a fase por tipo e o filtro pronto "Serviços finalizados" (AD-310) — `servico-enums`
 - [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
@@ -89,7 +90,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a perita)
 
-- [ ] Confirmar os padrões ainda "No" da spec (caixa de destino igual à do Contato, "responder para", tamanho da descrição, o que conta como falha do sistema, páginas sem cabeçalho, quantidade e tamanho das imagens) antes do design — `feedback-usuario`
+- [ ] Conferir o relato no navegador com a sua sessão: cabeçalho no celular (três pontinhos na linha do título, ações na linha de baixo), aviso com "Enviar erro" e tela de erro de uma página que quebra; e, com `ADMIN_EMAIL` configurado, o e-mail chegando com imagem anexada e "responder para" — `feedback-usuario`
 - [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
 - [ ] Em espera (decisão do usuário em 2026-12-03: o leitor do DJEN no notebook basta por enquanto). Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324); até lá a leitura do DJEN roda no computador do usuário (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker — `prospeccao-djen`
 - [ ] Usuário: deixar o Docker Desktop abrindo no login do Mac (Settings → General → "Start Docker Desktop when you sign in"), para o leitor do DJEN (`docker-compose.djen.yml`) voltar sozinho — `prospeccao-djen`
@@ -151,6 +152,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Relato de problema e sugestão de melhoria nos três pontinhos de toda página logada, com imagens, tela de erro e "Enviar erro" nos avisos de falha do sistema (AD-354, AD-356, AD-357) — `feedback-usuario`
+- [x] 2026-12-06 — Usuário respondeu os padrões que faltavam da spec do relato (caixa `ADMIN_EMAIL`, responder para quem relatou, 10 a 5.000 caracteres, só erro inesperado e servidor sem resposta, 3 imagens de 5 MB, entrega única) — `feedback-usuario`
 - [x] 2026-12-06 — Disjuntor por tribunal no Datajud: o lote tenta até o dia acabar e os outros lotes do tribunal esperam na fila (AD-355) — `automacao-datajud`
 - [x] 2026-12-06 — Logs `datajud.request` da rodada das 05:00 lidos (28/11 a 06/12): não passa nas primeiras tentativas, o lote do TRT16 desistiu em 01/12 e 02/12; virou a spec do disjuntor (AD-355) — `automacao-datajud`
 - [x] 2026-12-06 — Usuário confirmou que os três pontinhos do relato ficam só nas páginas logadas; com acesso vencido, na tela de planos, vale o Contato — `feedback-usuario`
