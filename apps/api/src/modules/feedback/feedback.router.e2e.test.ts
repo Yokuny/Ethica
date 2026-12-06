@@ -189,6 +189,23 @@ describe('POST /feedback (AD-354)', () => {
     expect(attachments[0].content.equals(PNG)).toBe(true);
   });
 
+  it('takes 3 images at the 5 MB limit and names a file that came without the extension', async () => {
+    const { app, send } = buildApp();
+    const full = Buffer.concat([PNG, Buffer.alloc(5 * 1024 * 1024 - PNG.length)]);
+
+    const res = await post(app, as('full-size'), {
+      ...FEEDBACK,
+      images: [image(full, 'image/png', 'colada'), image(full), image(full)],
+    });
+
+    expect(res.status).toBe(200);
+    const { attachments } = send.mock.calls[0][3];
+    expect(attachments.map((each: { content: Buffer }) => each.content.length)).toEqual(
+      [5, 5, 5].map((mb) => mb * 1024 * 1024),
+    );
+    expect(attachments[0].filename).toBe('colada.png');
+  });
+
   it('refuses the fourth image, another format, a fake image and one above 5 MB', async () => {
     const { app, send } = buildApp();
     const person = as('bad-images');

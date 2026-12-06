@@ -29,7 +29,9 @@ const decodeImages = (images: Feedback['images']) =>
   images.map(({ name, mime, content }) => {
     const bytes = Buffer.from(content, 'base64');
     if (!matchesFileSignature(mime, bytes)) throw new CustomError('unsupported_file_type', 400, name);
-    return { filename: name, content: bytes };
+    // The e-mail provider reads the type from the name: a pasted image may come without the extension.
+    const extension = mime === 'image/png' ? 'png' : 'jpg';
+    return { filename: /\.(png|jpe?g)$/i.test(name) ? name : `${name}.${extension}`, content: bytes };
   });
 
 export const send = async (deps: FeedbackRouterDeps, tenantUser: TenantUser, feedback: Feedback): Promise<void> => {

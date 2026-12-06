@@ -54,7 +54,6 @@ export const buildApp = (
     asaas?: AsaasClient | null;
     datajud?: DatajudClient | null;
     contactInbox?: string;
-    adminInbox?: string;
   } = {},
 ): Express => {
   // Idempotent — several buildApp() calls in the same process (tests) do not duplicate handlers.
@@ -164,10 +163,7 @@ export const buildApp = (
     }),
   );
   app.use('/contact', createContactRouter({ mailProvider, inbox: options.contactInbox ?? env.CONTACT_EMAIL }));
-  app.use(
-    '/feedback',
-    createFeedbackRouter({ validToken, mailProvider, inbox: options.adminInbox ?? env.ADMIN_EMAIL }),
-  );
+  app.use('/feedback', createFeedbackRouter({ validToken, mailProvider, inbox: env.ADMIN_EMAIL }));
   app.use('/me', createPreferencesRouter({ validToken }));
   app.use('/me', createPushRouter({ validToken, publicKey: env.VAPID_PUBLIC_KEY }));
   app.use('/me', createAccountRouter({ validToken }));

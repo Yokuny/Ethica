@@ -18,8 +18,8 @@ export function ErrorScreen({ error, reset }: ErrorComponentProps) {
   return (
     <div role="alert" className="flex min-h-[60dvh] items-center px-4">
       <DefaultEmptyData
-        title={t('page_error_title')}
-        description={t('page_error_text')}
+        title={t('page_could_not_be_shown')}
+        description={t('something_went_wrong_try_again')}
         action={
           <>
             <Button

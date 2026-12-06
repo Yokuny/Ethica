@@ -55,11 +55,11 @@ describe('FeedbackDialog (AD-354)', () => {
     render(<FeedbackDialog draft={{ type: 'problem' }} onClose={vi.fn()} />);
 
     pick(file('a.png', 'image/png'), file('anim.gif', 'image/gif'));
-    expect(await screen.findByText('A imagem precisa ser PNG ou JPG.')).toBeInTheDocument();
+    expect(await screen.findByText('Tipo de arquivo não aceito.')).toBeInTheDocument();
     expect(screen.getByAltText('a.png')).toBeInTheDocument();
 
     pick(file('grande.jpg', 'image/jpeg', 5 * 1024 * 1024 + 1));
-    expect(await screen.findByText('A imagem passa de 5 MB.')).toBeInTheDocument();
+    expect(await screen.findByText('Arquivo maior que o limite permitido.')).toBeInTheDocument();
 
     pick(file('b.png', 'image/png'), file('c.png', 'image/png'), file('d.png', 'image/png'));
     expect(await screen.findByText('O relato aceita até 3 imagens.')).toBeInTheDocument();

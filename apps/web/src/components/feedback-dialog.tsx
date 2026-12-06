@@ -71,9 +71,9 @@ export function FeedbackDialog({ draft, onClose }: { draft: FeedbackDraft; onClo
     setNotice(undefined);
     const next = [...images];
     for (const file of files) {
-      if (!(FEEDBACK_IMAGE_TYPES as readonly string[]).includes(file.type)) setNotice(t('feedback_image_type'));
-      else if (file.size > FEEDBACK_IMAGE_MAX_BYTES) setNotice(t('feedback_image_too_large'));
-      else if (next.length >= FEEDBACK_IMAGE_LIMIT) setNotice(t('feedback_image_limit'));
+      if (!(FEEDBACK_IMAGE_TYPES as readonly string[]).includes(file.type)) setNotice(t('unsupported_file_type'));
+      else if (file.size > FEEDBACK_IMAGE_MAX_BYTES) setNotice(t('file_too_large'));
+      else if (next.length >= FEEDBACK_IMAGE_LIMIT) setNotice(t('image_limit_reached'));
       else next.push(await readImage(file));
     }
     form.setValue('images', next);
@@ -95,7 +95,7 @@ export function FeedbackDialog({ draft, onClose }: { draft: FeedbackDraft; onClo
   }
 
   return (
-    <FormDialog title={t(TITLE_KEYS[draft.type])} description={t('feedback_context_notice')} onClose={onClose}>
+    <FormDialog title={t(TITLE_KEYS[draft.type])} description={t('account_and_screen_data_go_along')} onClose={onClose}>
       <Form {...form}>
         <form noValidate onSubmit={form.handleSubmit(onSubmit)} onPaste={handlePaste} className="flex flex-col gap-4">
           {draft.error && (
@@ -116,15 +116,15 @@ export function FeedbackDialog({ draft, onClose }: { draft: FeedbackDraft; onClo
             required={!draft.error}
             placeholder={t(
               draft.error
-                ? 'feedback_error_placeholder'
+                ? 'tell_what_you_were_doing_if_you_want'
                 : draft.type === 'problem'
-                  ? 'feedback_problem_placeholder'
-                  : 'feedback_suggestion_placeholder',
+                  ? 'what_happened_and_what_you_expected'
+                  : 'what_you_would_like_ethica_to_do',
             )}
           />
           <div className="flex flex-col items-start gap-2">
             <ItemTitle>{t('images')}</ItemTitle>
-            <ItemDescription className="line-clamp-none">{t('feedback_images_hint')}</ItemDescription>
+            <ItemDescription className="line-clamp-none">{t('up_to_3_images_hint')}</ItemDescription>
             {images.length > 0 && (
               <ul className="flex flex-wrap gap-3">
                 {images.map((image, index) => (
