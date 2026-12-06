@@ -233,7 +233,7 @@ Os valores estão nos blocos de `apps/web/src/theme.css`.
 - **Tinta Secundária** (secondary-ink): metadados e apoio pequeno que precisa ser lido.
 - **Tom Sutil** (subtle-ink): só pistas decorativas não essenciais.
 - **Link** (link): a cor do `AppLink`. É o acento onde ele tem contraste de texto (Neve, Marinho, Carvão) e a cor de suporte, sempre sublinhada, nos demais.
-- **Fio** (border): borda de 1px, discreta. **Fio do Campo** (input-border): borda de 1px dos controles, em 3:1 ou mais sobre o fundo.
+- **Fio** (border) e **Fio do Campo** (input-border): bordas de 1px no mesmo tom, em 3:1 ou mais sobre o fundo.
 
 ### Status e gráficos
 - Status de domínio em pares fundo/tinta pastel com bolinha indicadora: sucesso (status-success-*), atenção (status-warning-*), erro (status-error-*), informação (status-info-*) e neutro (status-neutral-*). O `Badge` de `packages/ui/src/components/badge.tsx` e os blocos da agenda usam `tone-<matiz>`.
@@ -241,7 +241,7 @@ Os valores estão nos blocos de `apps/web/src/theme.css`.
 - **Vermelho Contido** (destructive): só ação destrutiva e erro, em fundo de 10% no botão.
 
 ### Contraste
-Texto em 4,5:1 ou mais sobre o fundo e sobre as superfícies de hover e de seleção; acento sobre o fundo em 3:1 ou mais. Borda de campo, caixa, chave e botão de contorno em 3:1 ou mais (em comparação com a versão discreta). Séries de gráfico ficam abaixo de 3:1 por escolha ainda em aberto. Medidas em `.specs/features/temas-tokens/validation.md`.
+Texto em 4,5:1 ou mais sobre o fundo e sobre as superfícies de hover e de seleção; acento sobre o fundo em 3:1 ou mais. Fios e bordas de controle em 3:1 ou mais (em comparação com a versão discreta). Séries de gráfico ficam abaixo de 3:1 por escolha ainda em aberto. Medidas em `.specs/features/temas-tokens/validation.md`.
 
 ### Named Rules
 **The One Voice Rule.** A única cor de ação é o acento do tema, e ele ocupa perto de 10% da tela. Cor fora dele aparece só para dizer estado.

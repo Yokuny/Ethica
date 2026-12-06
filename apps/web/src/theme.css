@@ -119,12 +119,12 @@
     color-mix(in oklab, var(--theme-main), var(--theme-accent) 15%),
     color-mix(in oklab, var(--theme-main), var(--theme-accent) 9%)
   );
-  --border: color-mix(in oklab, var(--theme-main), var(--theme-support) 12%);
-  /* The edge of a control (field, checkbox, switch, outline button): 3:1 against the canvas and the surfaces. */
-  --input: light-dark(
+  /* Every line (table, card, panel, divider) and the edge of a control: 3:1 against the canvas and the surfaces. */
+  --border: light-dark(
     color-mix(in oklab, var(--theme-main), var(--theme-support) 61%),
     color-mix(in oklab, var(--theme-main), var(--theme-support) 66%)
   );
+  --input: var(--border);
 
   /* 30%: text. Impact pulls the support to the far end; secondary and subtle pull it to the canvas.
      Subtle is for non-essential cues only. */

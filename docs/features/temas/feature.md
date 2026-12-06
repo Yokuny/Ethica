@@ -59,7 +59,8 @@ para pastel, `bg-status-*` para estado).
 
 ## Pendências
 
-- [ ] Comparar a borda de controle em 3:1 com a discreta de antes e dizer se fica (não gostou, reverte-se o commit).
+- [ ] Comparar as bordas em 3:1 (controles e fios, um commit cada) com as discretas de antes e dizer se ficam (não
+  gostou, reverte-se o commit).
 - [ ] Decidir se as séries de gráfico deixam de ser pastel e se a bolinha de tom dos selos escurece.
 - [ ] Olhar cada tema nas telas que só passaram pela varredura automática de contraste (tabela em
   `.specs/features/temas-tokens/validation.md`): a conta do texto está feita, falta o olho na composição.
@@ -71,6 +72,8 @@ ao padrão do aparelho.
 
 ## Histórico
 
+- 2026-12-06 — O fio (`--border`: tabela, cartão, painel, divisória) sobe também para 3:1, a pedido do usuário depois
+  de ver a borda de controle; `--input` passa a apontar para ele.
 - 2026-12-06 — Borda de controle (`--input`: campo, caixa, chave, botão de contorno, grupo de botões) sobe para 3:1
   a pedido do usuário, para comparar com a discreta: de 3,0 a 5,1:1 sobre o fundo, o popover e o cinza de destaque
   nos sete temas. A bolinha da chave desligada passa à cor do fundo e a busca dentro do seletor ao cinza de destaque.
