@@ -6,6 +6,7 @@ import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
 import { ReceiptForm } from '@/components/receipt-form.js';
+import { categoryItems, KIND_ITEMS } from '@/components/transaction-labels.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { can, sessionQuery } from '@/query/session.js';
 import { transactionsQuery } from '@/query/transaction.js';
@@ -49,6 +50,16 @@ export function TransactionsIndexPage() {
       </CardHeader>
       <CardContent>
         <DataTable
+          filters={{
+            options: {
+              label: t('category'),
+              items: KIND_ITEMS.filter((item) => !search.kind || item.value === search.kind).flatMap((item) =>
+                categoryItems(item.value),
+              ),
+              value: search.category,
+              onChange: (category) => update({ category: category as TransactionsSearch['category'], page: 1 }),
+            },
+          }}
           toolbar={<TransactionsFilters search={search} onChange={update} />}
           export={{
             title: t('finance'),
