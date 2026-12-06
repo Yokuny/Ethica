@@ -106,7 +106,9 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
-- **AD-355** (2026-12-06, proposed) — Disjuntor por tribunal no Datajud feito na fila que já existe, sem estado novo: (1) o lote `court_refresh_batch` tenta até o dia dele acabar
+- **AD-357** (2026-12-06, active) — O menu "…" da página é do cabeçalho: o `CardHeader` de `apps/web/src/components/page-card.tsx` monta o `PageMenu` em toda rota sob `/_privat
+- **AD-356** (2026-12-06, active) — Os relatos do Feedback (AD-354) chegam ao endereço da variável `ADMIN_EMAIL`, a caixa de administração do Ethica, e não à caixa do Contato (
+- **AD-355** (2026-12-06, active) — Disjuntor por tribunal no Datajud feito na fila que já existe, sem estado novo: (1) o lote `court_refresh_batch` tenta até o dia dele acabar
 - **AD-354** (2026-12-06, active) — O Feedback (relato de problema ou sugestão de melhoria feito por quem está logado) chega ao Ethica só por e-mail: não é guardado no banco ne
 - **AD-353** (2026-12-06, active) — O acompanhamento no tribunal passa a incluir os processos de TJ (perícias cíveis e assistências com processo estadual): todo número de TRT,
 - **AD-352** (2026-12-06, active) — A conferência das cobranças no Asaas pela tela de planos (CHK-14, AD-251) roda também com o acesso aberto enquanto houver uma cobrança criad
@@ -114,8 +116,6 @@ _Nenhum._
 - **AD-350** (2026-12-05, active) — Na busca das listas do `apps/web`, filtro de valor fechado (enum, sozinho ou em lista) que chega fora do formato pela URL vira "sem filtro"
 - **AD-349** (2026-12-05, active) — A exportação de dados (DOC-04, AD-122) leva também o `historico-auditoria.csv`, o diário de bordo inteiro do escritório (AD-134), do mais no
 - **AD-348** (2026-12-05, active) — Toda exclusão que entra no diário de bordo (AD-134) responde com o nome do que apagou, numa das chaves que o middleware já lê (`processNumbe
-- **AD-347** (2026-12-05, active) — O escritório ganha o campo Cidade (`Tenant.city`, até 80 caracteres, em Escritório junto do cabeçalho e do rodapé, `updateOfficeSchema.city`
-- **AD-346** (2026-12-05, active) — Na rosca de composição (`apps/web/src/components/composition-donut.tsx`), a explicação de cada parte (`hint`) passa do ícone "?" ao lado do
 
 ## Outros documentos
 

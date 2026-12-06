@@ -1,4 +1,4 @@
-import type { CourtProcessData, DatajudClient } from '@ethica/datajud';
+import { type CourtProcessData, type DatajudClient, DatajudError, DatajudRetryableError } from '@ethica/datajud';
 import {
   Case,
   CaseCourtSync,
@@ -13,7 +13,8 @@ import {
   WorkerJob,
 } from '@ethica/db';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { BATCH_MAX_ATTEMPTS, enqueueCourtRefresh, refreshCourtBatch } from './court-refresh.js';
+import { enqueue } from '../queue/queue.js';
+import { BATCH_MAX_ATTEMPTS, enqueueCourtRefresh, refreshCourtBatch, runCourtBatch } from './court-refresh.js';
 import { expireSuggestions } from './suggestions-expire.js';
 
 const now = new Date('2026-11-22T09:00:00.000Z');
@@ -383,6 +384,52 @@ describe('acompanhamento no tribunal (ADT-02)', () => {
       refreshCourtBatch({ fetchProcesses }, { court: 'TRT24', day: '2026-11-21', cases: [item] }, now),
     ).rejects.toThrow('429');
     expect(await CaseCourtSync.countDocuments({})).toBe(0);
+  });
+
+  describe('disjuntor por tribunal (AD-355)', () => {
+    // 09:00 UTC of the 22nd is the 22nd in Brasília.
+    const today = { court: 'TRT24', day: '2026-11-22', cases: [] };
+    const sibling = (court: string, batch: number) =>
+      enqueue('court_refresh_batch', { court, day: today.day, cases: [] }, { dedupeKey: `${court}:${batch}` });
+    const runAtOf = async (dedupeKey: string) => (await WorkerJob.findOne({ dedupeKey }).lean())?.runAt.getTime() ?? 0;
+    const client = (answer: Error | CourtProcessData[]) => ({
+      fetchProcesses:
+        answer instanceof Error
+          ? vi.fn<DatajudClient['fetchProcesses']>().mockRejectedValue(answer)
+          : vi.fn<DatajudClient['fetchProcesses']>().mockResolvedValue(answer),
+    });
+
+    it('lote de um dia que já acabou termina sem chamar o Datajud', async () => {
+      const datajud = client([]);
+      await runCourtBatch(datajud, { ...today, day: '2026-11-21' }, now);
+      expect(datajud.fetchProcesses).not.toHaveBeenCalled();
+    });
+
+    it('tribunal que recusa segura os outros lotes dele, sem gastar tentativa; os de outro tribunal seguem', async () => {
+      await sibling('TRT24', 1);
+      await sibling('TRT2', 0);
+      const before = Date.now();
+      await expect(runCourtBatch(client(new DatajudRetryableError('TRT24 respondeu 429')), today, now)).rejects.toThrow(
+        '429',
+      );
+      expect(await runAtOf('TRT24:1')).toBeGreaterThan(before + 59 * 60_000);
+      expect(await runAtOf('TRT2:0')).toBeLessThanOrEqual(Date.now());
+      expect(await WorkerJob.findOne({ dedupeKey: 'TRT24:1' }).lean()).toMatchObject({ status: 'queued', attempts: 0 });
+    });
+
+    it('tribunal que responde libera os lotes que esperavam', async () => {
+      await sibling('TRT24', 1);
+      await expect(runCourtBatch(client(new DatajudRetryableError('504')), today, now)).rejects.toThrow('504');
+      await runCourtBatch(client([]), today, now);
+      expect(await runAtOf('TRT24:1')).toBeLessThanOrEqual(Date.now());
+    });
+
+    it('erro que não é recusa do tribunal volta para a fila sozinho; 401 e 404 encerram o lote do dia', async () => {
+      await sibling('TRT24', 1);
+      await expect(runCourtBatch(client(new Error('banco fora')), today, now)).rejects.toThrow('banco fora');
+      await expect(runCourtBatch(client(new DatajudError('TRT24 respondeu 401')), today, now)).resolves.toBeUndefined();
+      expect(await runAtOf('TRT24:1')).toBeLessThanOrEqual(Date.now());
+    });
   });
 
   it('preenche a vara e a data de ajuizamento vazias com os dados do tribunal, uma vez por serviço (SGD-07)', async () => {

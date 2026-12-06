@@ -31,7 +31,8 @@
         "AD-287",
         "AD-303",
         "AD-314",
-        "AD-353"
+        "AD-353",
+        "AD-355"
       ],
       "spec": [
         ".specs/features/automacao-datajud",
@@ -3214,7 +3215,19 @@
       "id": "AD-355",
       "decisao": "Disjuntor por tribunal no Datajud feito na fila que já existe, sem estado novo: (1) o lote `court_refresh_batch` tenta até o dia dele acabar",
       "data": "2026-12-06",
-      "status": "proposed"
+      "status": "active"
+    },
+    {
+      "id": "AD-356",
+      "decisao": "Os relatos do Feedback (AD-354) chegam ao endereço da variável `ADMIN_EMAIL`, a caixa de administração do Ethica, e não à caixa do Contato (",
+      "data": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "AD-357",
+      "decisao": "O menu \"…\" da página é do cabeçalho: o `CardHeader` de `apps/web/src/components/page-card.tsx` monta o `PageMenu` em toda rota sob `/_privat",
+      "data": "2026-12-06",
+      "status": "active"
     }
   ]
 }

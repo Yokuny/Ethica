@@ -1,6 +1,6 @@
 # Disjuntor por tribunal no Datajud — Tasks
 
-Spec: `.specs/features/disjuntor-datajud/spec.md`. Só começa depois de o usuário confirmar a tabela "Assumptions & Open Questions" (AD-355 passa de `proposed` a `active`).
+Spec: `.specs/features/disjuntor-datajud/spec.md`. Confirmada pelo usuário em 2026-12-06 ("Sim, tudo"); as três tasks foram feitas no mesmo dia.
 
 | # | Task | Requisito | Arquivos | Gate |
 | --- | --- | --- | --- | --- |

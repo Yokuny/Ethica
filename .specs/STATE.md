@@ -2357,7 +2357,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: um tribunal fora o dia inteiro recebe cerca de 40 chamadas em vez de 12 (uma a cada 30 minutos); não há "N falhas seguidas" nem período próprio dos irmãos (esperam o lote de teste passar); com `WORKER_CONCURRENCY` maior que 1 a consulta de teste deixa de ser única; um erro de código ou de banco no lote passa a tentar 48 vezes no dia em vez de 12, cada uma com chamada ao Datajud; o estado do tribunal não vira métrica, lê-se na fila e no log. Não foi verificado se o TRT16 teria respondido mais tarde em 01/12 e 02/12.
 - **Scope**: `apps/worker/src/jobs/{court-refresh,index}.ts`.
 - **Date**: 2026-12-06
-- **Status**: proposed
+- **Status**: active
 
 ### AD-356
 - **Decision**: Os relatos do **Feedback** (AD-354) chegam ao endereço da variável `ADMIN_EMAIL`, a caixa de administração do Ethica, e não à caixa do Contato (`CONTACT_EMAIL`). O nome é genérico de propósito: outras mensagens internas ao Ethica podem usar a mesma caixa. O e-mail sai com "responder para" no endereço de quem relatou. Sem a variável, o envio responde `contact_not_configured` (503).

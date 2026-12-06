@@ -4,7 +4,7 @@ import type { DjenClient } from '@ethica/djen';
 import type { MailProvider } from '@ethica/mail';
 import type { PushSender } from '../push.js';
 import type { JobHandler } from '../queue/queue.js';
-import { enqueueCourtRefresh, refreshCourtBatch } from './court-refresh.js';
+import { enqueueCourtRefresh, runCourtBatch } from './court-refresh.js';
 import { planDjenRead, readDjenCourt } from './djen-read.js';
 import { sendDjenTerms } from './djen-terms.js';
 import { sendDigest } from './email-digest.js';
@@ -43,17 +43,7 @@ export const buildHandlers = (deps: {
   },
   court_refresh_batch: async (payload, now) => {
     if (!deps.datajud) return;
-    const batch = payload as { court: string; day: string; cases: TrackedCase[] };
-    const result = await refreshCourtBatch(deps.datajud, batch, now);
-    console.log(
-      JSON.stringify({
-        event: 'worker.court_refresh_batch',
-        court: batch.court,
-        day: batch.day,
-        cases: batch.cases.length,
-        ...result,
-      }),
-    );
+    await runCourtBatch(deps.datajud, payload as { court: string; day: string; cases: TrackedCase[] }, now);
   },
   // The DJEN reading (AD-323): the plan of the day at 04:00, then one job per court and day.
   djen_read: async (_payload, now) => {

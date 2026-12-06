@@ -12,7 +12,7 @@ import {
   proposalFits,
   type RuleMatch,
 } from '@ethica/contracts';
-import type { DatajudClient } from '@ethica/datajud';
+import { type DatajudClient, DatajudError, DatajudRetryableError } from '@ethica/datajud';
 import {
   CaseCourtSync,
   CourtProcess,
@@ -22,6 +22,7 @@ import {
   incomeOfCases,
   listTrackedCases,
   type TrackedCase,
+  WorkerJob,
 } from '@ethica/db';
 import { insertCaseNotice, insertCourtMovementNotice, insertSuggestion } from '../queue/notification-writes.js';
 import { enqueue } from '../queue/queue.js';
@@ -34,10 +35,13 @@ import { enqueue } from '../queue/queue.js';
 // (the latest per rule) when it still fits the case. Nothing here changes a case (AD-268).
 
 export const BATCH_SIZE = 50;
-// The Datajud answers 429 in bursts (TRT16 on 2026-11-23, five times in 20 minutes): with the backoff capped at
-// 30 minutes, 12 attempts keep a batch trying for some hours of the same day instead of waiting for the next one
-// (AD-286).
-export const BATCH_MAX_ATTEMPTS = 12;
+// The limit of a batch is its day, not a count (AD-355): on 2026-12-01 and 02 the TRT16 refused 12 attempts in four
+// hours and the batch gave up before 09:05. With the backoff of the queue capped at 30 minutes, 48 attempts cover
+// the 24 hours; a batch claimed after its day ends without calling (`runCourtBatch`).
+export const BATCH_MAX_ATTEMPTS = 48;
+// Above the longest backoff of the queue (45 minutes with the jitter) plus the timeout of a call: the batch that
+// failed always wakes before the ones waiting for it.
+export const COURT_HOLD_MS = 60 * 60_000;
 
 export const enqueueCourtRefresh = async (
   now = new Date(),
@@ -318,4 +322,63 @@ export const refreshCourtBatch = async (
     await countOnDay(item, payload.day, 'newMovements', fresh.length);
   }
   return { processes: processes.length, baselines, notices, suggestions, notFound };
+};
+
+// The other batches of the court still in the queue (the one running is not `queued`).
+const queuedOfCourt = (court: string) => ({
+  kind: 'court_refresh_batch',
+  status: 'queued' as const,
+  'payload.court': court,
+});
+
+// Circuit breaker by court, in the queue itself (AD-355). A court that refuses (429, 5xx, timeout, partial answer)
+// holds its other batches: their `runAt` moves ahead, so they are never claimed and spend no call nor attempt, and
+// the batch that failed is the probe, on the backoff of the queue. An answer releases them. A refusal that does
+// not change in the day (400, 401, 403, 404) ends the batch; any other error goes back to the queue alone.
+export const runCourtBatch = async (
+  datajud: DatajudClient,
+  batch: { court: string; day: string; cases: TrackedCase[] },
+  now = new Date(),
+): Promise<void> => {
+  const context = {
+    event: 'worker.court_refresh_batch',
+    court: batch.court,
+    day: batch.day,
+    cases: batch.cases.length,
+  };
+  // The round of the next day already made a new batch for these cases.
+  if (batch.day !== dateInDisplayTz(now)) {
+    console.log(JSON.stringify({ ...context, expired: true }));
+    return;
+  }
+  try {
+    const result = await refreshCourtBatch(datajud, batch, now);
+    const released = new Date();
+    await WorkerJob.updateMany(
+      { ...queuedOfCourt(batch.court), runAt: { $gt: released } },
+      { $set: { runAt: released } },
+    );
+    console.log(JSON.stringify({ ...context, ...result }));
+  } catch (e) {
+    if (e instanceof DatajudRetryableError) {
+      const until = new Date(Date.now() + COURT_HOLD_MS);
+      const held = await WorkerJob.updateMany(
+        { ...queuedOfCourt(batch.court), runAt: { $lt: until } },
+        { $set: { runAt: until } },
+      );
+      console.log(
+        JSON.stringify({
+          event: 'worker.court_held',
+          court: batch.court,
+          day: batch.day,
+          until: until.toISOString(),
+          batches: held.modifiedCount,
+        }),
+      );
+    } else if (e instanceof DatajudError) {
+      console.error(JSON.stringify({ ...context, refused: true, message: e.message }));
+      return;
+    }
+    throw e;
+  }
 };

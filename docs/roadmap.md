@@ -106,7 +106,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Perguntar à perita se o compromisso automático da data da perícia do serviço deve passar de "Vistoria" para o tipo novo "Perícia" (hoje segue Vistoria, AD-302) — `agenda-eventos`
 - [ ] Rodar `/impeccable init` para trazer o `PRODUCT.md` ao formato atual do impeccable (faltam Positioning, Operating Context, Evidence on Hand e Product Principles; o init preserva o que já está lá e pergunta o resto) — `gestao-escritorio`
 - [ ] Entrar de novo pelo e-mail no seu navegador: a passkey de teste do Playwright (2026-11-24) substituiu a do seu computador (APA-05) — `gestao-escritorio`
-- [ ] Confirmar o desenho do disjuntor por tribunal (AD-355, proposta): lote tenta até o dia acabar (cerca de 40 chamadas num dia inteiro fora, hoje 12) e os outros lotes do tribunal esperam o teste passar; tabela de perguntas em `.specs/features/disjuntor-datajud/spec.md` — `automacao-datajud`
+- [ ] Depois do deploy do worker, conferir nos logs que nenhum `court_refresh_batch` desiste antes das 23:00 e quantas chamadas leva um dia com o tribunal fora (AD-355) — `automacao-datajud`
 - [ ] Conferir com a perita a lista única de Notificações: Abertas/Resolvidas no lugar das cinco situações e o número do menu contando prazos vencidos, sugestões e avisos (AD-282) — `notificacoes-processo-unico`
 - [ ] Perita: conferir as regras das sugestões (suspensão, retomada, acordo, desistência, sentença → qual situação ou fase) e, nos processos cíveis (AD-353), se o alvará de levantamento (12548) deve sugerir o recebimento em vez de só avisar e se o trânsito em julgado é a hora de cobrar — `automacao-datajud`
 - [ ] Depois do deploy, conferir nos logs `datajud.request` as primeiras rodadas com TJ (tentativas por tribunal; o índice do CNJ estava de 4 a 7 semanas atrasado em 2026-12-06) e a seção No tribunal de um serviço cível — `automacao-datajud`
@@ -138,7 +138,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Linha clicável de tabela sem acesso por teclado (Tab + Enter): escolha do serviço, prazos e movimentações do serviço eram botões antes da AD-319, e nenhuma listagem tem; decidir com o usuário entre foco na linha ou link na `TableIdentity` — `gestao-escritorio`
 - [ ] Sugestões expiradas legíveis sem o módulo (D2) e evidência da sugestão no diário de bordo — `automacao-datajud`
 - [ ] Criar a receita junto com o recebimento quando o serviço não tem honorário em aberto (hoje a tela manda lançar no Financeiro) — `automacao-datajud`
-- [ ] Disjuntor por tribunal no Datajud: implementar as tasks de `.specs/features/disjuntor-datajud/tasks.md` depois da confirmação do usuário (AD-355) — `automacao-datajud`
 - [ ] Resposta truncada do Datajud (`truncated`) refazer a busca em vez de virar "não encontrado", e juntar o mesmo número de escritórios diferentes no mesmo lote — `automacao-datajud`
 - [ ] Movimentação automática ao protocolar o laudo ou receber parcela (AD-121) — `documentos-pdf`
 - [ ] Foto da vistoria excluída aparece no diário com o id da foto como recurso (o id não é ObjectId e o `describeRequest` o trata como texto); o mesmo vale para outros caminhos com UUID — `gestao-escritorio`
@@ -152,6 +151,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Disjuntor por tribunal no Datajud: o lote tenta até o dia acabar e os outros lotes do tribunal esperam na fila (AD-355) — `automacao-datajud`
 - [x] 2026-12-06 — Logs `datajud.request` da rodada das 05:00 lidos (28/11 a 06/12): não passa nas primeiras tentativas, o lote do TRT16 desistiu em 01/12 e 02/12; virou a spec do disjuntor (AD-355) — `automacao-datajud`
 - [x] 2026-12-06 — Usuário confirmou que os três pontinhos do relato ficam só nas páginas logadas; com acesso vencido, na tela de planos, vale o Contato — `feedback-usuario`
 - [x] 2026-12-06 — Usuário confirmou que o endereço da tela vai inteiro no relato, com filtros e texto da busca — `feedback-usuario`
