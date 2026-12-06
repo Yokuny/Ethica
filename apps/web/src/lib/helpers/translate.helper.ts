@@ -521,7 +521,6 @@ const translations: Record<string, string> = {
   see_entries: 'Ver lançamentos',
   needs_action: 'Pede ação',
   category: 'Categoria',
-  all_categories: 'Todas as categorias',
   change_filters_or_add_data: 'Altere a filtragem ou adicione novos dados.',
   changes_saved: 'Alterações salvas.',
   choose_day: 'Escolha o dia',
@@ -1108,7 +1107,8 @@ const translations: Record<string, string> = {
   export_data: 'Exportar dados',
   on_screen: 'Em tela',
   all_filtered: 'Todos os filtrados',
-  export_data_description: 'Baixa um ZIP com um CSV por cadastro (LGPD). Fica registrado quem exportou.',
+  export_data_description:
+    'Baixa um ZIP com um CSV por cadastro e o histórico de auditoria (LGPD). Fica registrado quem exportou.',
   removed_user: 'Usuário removido',
   no_exports_yet: 'Nenhuma exportação feita.',
   reports_page_description: 'Cronograma de prazos, serviços parados e relatório financeiro em PDF.',

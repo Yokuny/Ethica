@@ -232,11 +232,12 @@ describe('documentos e movimentações (DOC-02..04)', () => {
     expect(rendered?.html).toContain(CASE.processNumber);
   });
 
-  it('exportação: só admin; ZIP com um CSV por entidade, usuários sem senha, e registra quem e quando', async () => {
+  it('exportação: só admin; ZIP com um CSV por entidade e o histórico de auditoria, usuários sem senha, e registra quem e quando', async () => {
     const tenant = await seedTenant();
     const operator = await seedSession(tenant._id, ['operator']);
     const admin = await seedSession(tenant._id, ['admin']);
     await admin.as(request(app).post('/expert-cases')).send({ ...CASE, subject: 'Ruído; calor "extremo"' });
+    await expect.poll(async () => Activity.countDocuments({ Tenant: tenant._id, action: 'create' })).toBe(1);
 
     expect((await operator.as(request(app).get('/documents/export'))).status).toBe(403);
     const res = await admin.as(request(app).get('/documents/export')).buffer().parse(binary);
@@ -246,6 +247,7 @@ describe('documentos e movimentações (DOC-02..04)', () => {
     const files = unzipSync(new Uint8Array(res.body as Buffer));
     expect(Object.keys(files).sort()).toEqual([
       'compromissos.csv',
+      'historico-auditoria.csv',
       'lancamentos.csv',
       'partes.csv',
       'pericias.csv',
@@ -260,6 +262,10 @@ describe('documentos e movimentações (DOC-02..04)', () => {
     const users = strFromU8(files['usuarios.csv'] as Uint8Array);
     expect(users).toContain(admin.user.email);
     expect(users).not.toContain('hash-secreto');
+    const log = strFromU8(files['historico-auditoria.csv'] as Uint8Array);
+    expect(log.startsWith('createdAt;userId;userName;module;')).toBe(true);
+    expect(log).toContain(`;expert_cases;;create;`);
+    expect(log).toContain(CASE.processNumber);
 
     // Whoever exported goes to the activity log (AD-134), recorded when the response ends.
     await expect

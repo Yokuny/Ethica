@@ -2303,6 +2303,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-05
 - **Status**: active
 
+### AD-349
+- **Decision**: A exportação de dados (DOC-04, AD-122) leva também o `historico-auditoria.csv`, o diário de bordo inteiro do escritório (AD-134), do mais novo ao mais antigo: quando, quem (id e nome), módulo, recurso, ação, registro e nome do registro. A própria exportação entra no diário depois que o arquivo sai, então não aparece nele.
+- **Reason**: pedido do usuário em 2026-12-05 (pendência da página `.specs/plans/2026-12-05-pendencias-para-decidir.html`). A exportação já é só do admin, o mesmo papel que vê o Histórico de auditoria, então o arquivo não abre nada novo a ninguém.
+- **Trade-off**: o diário inteiro numa leitura só, sem limite de período; um escritório com anos de uso gera um CSV grande dentro do ZIP.
+- **Scope**: `apps/api/src/modules/identity/activity-log.{repository,service}.ts`, `apps/api/src/modules/documents/documents.service.ts`, `apps/web/src/lib/helpers/translate.helper.ts` (`export_data_description`).
+- **Date**: 2026-12-05
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, circuit breaker por tribunal, conferência do push num aparelho real.

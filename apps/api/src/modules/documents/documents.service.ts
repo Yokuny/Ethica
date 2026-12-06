@@ -8,6 +8,7 @@ import * as caseService from '../case/case.service.js';
 import * as partyService from '../case/party.service.js';
 import * as transactionService from '../finance/transaction.service.js';
 import * as accountService from '../identity/account.service.js';
+import * as activityLogService from '../identity/activity-log.service.js';
 import * as authService from '../identity/auth.service.js';
 import * as officeService from '../identity/office.service.js';
 import * as notificationService from '../notifications/notification.service.js';
@@ -135,13 +136,14 @@ export const toCsv = <T>(columns: Array<[string, (item: T) => Cell]>, items: T[]
 // DOC-04: one CSV per tenant entity in a ZIP; records who exported and when.
 export const exportData = async (ctx: DocumentContext): Promise<GeneratedFile> => {
   const { tenantId } = ctx;
-  const [cases, parties, deadlines, appointments, transactions, users] = await Promise.all([
+  const [cases, parties, deadlines, appointments, transactions, users, activities] = await Promise.all([
     caseService.listForExport(tenantId),
     partyService.listForExport(tenantId),
     notificationService.listForExport(tenantId),
     appointmentService.listForExport(tenantId),
     transactionService.listForExport(tenantId),
     authService.listUserDirectory(tenantId),
+    activityLogService.listForExport(tenantId),
   ]);
   const files = {
     'pericias.csv': toCsv(
@@ -239,6 +241,20 @@ export const exportData = async (ctx: DocumentContext): Promise<GeneratedFile> =
         ['createdAt', (u) => u.createdAt],
       ],
       users,
+    ),
+    // The audit log (AD-134), admin only like the export itself; this export is recorded after the file goes out.
+    'historico-auditoria.csv': toCsv(
+      [
+        ['createdAt', (a) => a.createdAt],
+        ['userId', (a) => a.userId],
+        ['userName', (a) => a.userName],
+        ['module', (a) => a.module],
+        ['resource', (a) => a.resource],
+        ['action', (a) => a.action],
+        ['recordId', (a) => a.recordId],
+        ['label', (a) => a.label],
+      ],
+      activities,
     ),
   };
   const zip = zipSync(Object.fromEntries(Object.entries(files).map(([name, csv]) => [name, strToU8(csv)])));

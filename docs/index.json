@@ -252,7 +252,8 @@
         "AD-172",
         "AD-216",
         "AD-217",
-        "AD-224"
+        "AD-224",
+        "AD-349"
       ],
       "spec": [
         ".specs/features/documentos-pdf"
@@ -3142,6 +3143,12 @@
     {
       "id": "AD-348",
       "decisao": "Toda exclusão que entra no diário de bordo (AD-134) responde com o nome do que apagou, numa das chaves que o middleware já lê (`processNumbe",
+      "data": "2026-12-05",
+      "status": "active"
+    },
+    {
+      "id": "AD-349",
+      "decisao": "A exportação de dados (DOC-04, AD-122) leva também o `historico-auditoria.csv`, o diário de bordo inteiro do escritório (AD-134), do mais no",
       "data": "2026-12-05",
       "status": "active"
     }

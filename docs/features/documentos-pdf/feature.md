@@ -5,7 +5,7 @@ descricao: Identidade do escritório, dados profissionais, PDFs (ficha, checklis
 data: 2026-12-05
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db, infra]
-decisoes: [AD-103, AD-107, AD-113, AD-118, AD-119, AD-120, AD-121, AD-122, AD-172, AD-216, AD-217, AD-224]
+decisoes: [AD-103, AD-107, AD-113, AD-118, AD-119, AD-120, AD-121, AD-122, AD-172, AD-216, AD-217, AD-224, AD-349]
 spec: [.specs/features/documentos-pdf]
 branches: [feat/documentos-pdf]
 ---
@@ -71,6 +71,7 @@ pnpm vitest run apps/api/src/modules/documentos apps/api/src/modules/identity pa
 
 ## Histórico
 
+- 2026-12-05 — A exportação ZIP leva o `historico-auditoria.csv` com o diário de bordo do escritório (AD-349).
 - 2026-12-05 — Marcador `[NUMERO_OS]` no cabeçalho e no rodapé do Escritório e de quem assina: vira a OS do serviço na ficha, no checklist e no laudo (PDF e Word); fica vazio nos documentos de vários serviços e no termo de vistoria. A lista de marcadores da tela sai de `DOCUMENT_MARKERS` (`packages/contracts/src/schemas/document.schema.ts`). Conferido na ficha local e, depois do deploy, em produção: o rodapé do escritório ETHICA passou a usar `[NUMERO_OS]` (com o OK do usuário) e a ficha sai com "OS: 024-2026-ETH".
 - 2026-12-05 — PDFs falam de serviço (AD-308): "Perícias paradas" vira "Serviços parados" (arquivo `servicos-parados.pdf`, "Nenhum serviço parado.") e "Ficha da perícia" vira "Ficha do serviço", como na tela.
 - 2026-12-05 — Número do processo não quebra mais nas colunas do cronograma de prazos e dos serviços parados (classe `nowrap` em `document.layout.ts`). Conferido na prévia local dos dois relatórios.

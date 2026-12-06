@@ -59,3 +59,12 @@ export const latestExports = async (tenantId: string, limit: number): Promise<Ac
       .lean();
     return docs.map(toRecord);
   });
+
+// The whole log of the office, newest first, for the data export (DOC-04).
+export const listForExport = async (tenantId: string): Promise<ActivityRecord[]> =>
+  withDbTiming('activity-log.listForExport', async () => {
+    const docs = await Activity.find(tenantScoped({ Tenant: tenantId }))
+      .sort({ createdAt: -1, _id: -1 })
+      .lean();
+    return docs.map(toRecord);
+  });

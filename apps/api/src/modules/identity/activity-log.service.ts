@@ -23,3 +23,5 @@ export const listActivities = (tenantId: string, query: ListActivityLogQuery) =>
   });
 
 export const latestExports = (tenantId: string, limit: number) => activityLogRepository.latestExports(tenantId, limit);
+
+export const listForExport = (tenantId: string) => activityLogRepository.listForExport(tenantId);
