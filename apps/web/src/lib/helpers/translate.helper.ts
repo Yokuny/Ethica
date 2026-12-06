@@ -1848,7 +1848,7 @@ const translations: Record<string, string> = {
   send_error: 'Enviar erro',
   send_this_error: 'Enviar este erro',
   page_error_title: 'Esta página não pôde ser exibida',
-  page_error_text: 'Algo deu errado ao abrir a página. Tente de novo; se continuar, envie o erro para o Ethica.',
+  page_error_text: 'Algo deu errado ao abrir a página. Tente novamente.',
 };
 
 // Languages supported by the app — today only pt-BR (the default). A new language

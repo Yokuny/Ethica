@@ -1,5 +1,6 @@
 import { QueryClient } from '@tanstack/react-query';
 import { createRouter } from '@tanstack/react-router';
+import { ErrorScreen } from './components/error-screen.js';
 import { routeTree } from './routeTree.gen.js';
 
 // TanStack Query owns the session truth (AD-014) — the queryClient goes
@@ -35,7 +36,14 @@ function parseSearch(text: string) {
   return search;
 }
 
-export const router = createRouter({ routeTree, context: { queryClient }, parseSearch, stringifySearch });
+// A page that breaks shows the error screen in its own place, inside the layout it belongs to (AD-354).
+export const router = createRouter({
+  routeTree,
+  context: { queryClient },
+  parseSearch,
+  stringifySearch,
+  defaultErrorComponent: ErrorScreen,
+});
 
 declare module '@tanstack/react-router' {
   interface Register {
