@@ -13,7 +13,6 @@ que falta dele (regras do cível com a perita, primeiras rodadas nos logs) em "V
 
 | Item | Feature | Notas |
 | --- | --- | --- |
-| Temas novos, com cores complementares e mais tokens de cor para personalizar o sistema em mais detalhes | `temas` | Estende os três temas da AD-237; spec nova (quais temas, quais tokens novos e onde cada um aparece) |
 | Novo processo de intimação nos serviços já cadastrados | a criar | Sem spec. A intimação vem do DJEN (usuário, 2026-12-06). Definir com a perita o que ela gera no serviço (prazo, notificação, movimentação). É a parte de intimações da "Automação DJEN" de "Depois" (AD-320), puxada para a frente; cruza com as movimentações do serviço (`documentos-pdf`) |
 
 ## Agora — spec pronta, aguardando design
@@ -59,7 +58,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Texto alternativo nas imagens — `paginas-publicas`
 - [ ] Imagens comprimidas — `paginas-publicas`
 - [ ] Velocidade de carregamento conferida (Lighthouse nas páginas públicas e no app) — `fundacao-ethica`
-- [ ] Contraste das cores corrigido (claro e escuro) — `temas`
 - [ ] Site bom no celular — `paginas-publicas`
 - [ ] Página 404 personalizada — `paginas-publicas`
 - [ ] Nenhum link quebrado — `paginas-publicas`
@@ -126,7 +124,9 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Assinar o feed num Google Agenda de verdade — `prazos-recebimentos`
 - [ ] Conferir em `/court-divisions` criar uma vara, votar numa sugestão e salvar a nota (tela, botões Correto/Errado e formulários conferidos em 2026-12-06) — `contatos-varas`
 - [ ] Voto concorrente em sugestão de vara pode se perder e a gravação sugestão + vencedor não é atômica (baixo risco) — `contatos-varas`
-- [ ] Conferir nos temas Escuro e Azul a Conta e o celular (lista, serviço, agenda, dashboard e Escritório conferidos em 2026-12-06) — `temas`
+- [ ] Decidir, vendo os sete temas, se a borda de campo, caixa de marcar e chave sobe para 3:1 (hoje discreta, cerca de 1,5:1) e se as séries de gráfico deixam de ser pastel (hoje 1,7 a 3,2:1) — `temas`
+- [ ] Conferir em cada tema as telas que só foram vistas em parte deles (Financeiro, Notificações, serviço aberto, Escritório, Minha conta, planos) e o celular em Neve, Pedra, Linho e Carvão; a lista do que foi visto está em `.specs/features/temas-tokens/validation.md` — `temas`
+- [ ] Conferir se o acento Coral do tema Céu não se confunde com o vermelho de atraso e de erro — `temas`
 - [ ] Conferir a Logística no navegador e no celular (hub, Mapa com a faixa de dias, Planejamento de rota, Serviços agendados, intervalo de datas, assinaturas e termo em PDF) e confirmar observações internas fora do PDF — `logistica-paginas`
 - [ ] Conferir no navegador a aba "Para perito" com resultado de verdade ("vi", "Cadastrar serviço" e a linha abrindo a página do processo) e o "Fechar" da página do processo até o serviço salvo — `prospeccao-djen`
 - [ ] Conferir o tour guiado com o menu recolhido, no celular e como operador, e revisar os textos (menu aberto conferido em 2026-12-06) — `tour-guiado`
@@ -155,6 +155,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Sete temas novos na regra 60/30/10 (Neve, Pedra, Creme, Linho, Céu, Marinho, Carvão), tokens derivados de três cores por tema, padrão seguindo o aparelho e nenhum componente com cor fixa ou `dark:` (AD-358) — `temas`
+- [x] 2026-12-06 — Contraste das cores conferido com conta em cada tema: texto, link, botão, foco, status, selos e agenda em 4,5:1 ou mais sobre o fundo e as superfícies de hover e seleção (AD-358) — `temas`
 - [x] 2026-12-06 — Relato de problema e sugestão de melhoria nos três pontinhos de toda página logada, com imagens, tela de erro e "Enviar erro" nos avisos de falha do sistema (AD-354, AD-356, AD-357) — `feedback-usuario`
 - [x] 2026-12-06 — Usuário respondeu os padrões que faltavam da spec do relato (caixa `ADMIN_EMAIL`, responder para quem relatou, 10 a 5.000 caracteres, só erro inesperado e servidor sem resposta, 3 imagens de 5 MB, entrega única) — `feedback-usuario`
 - [x] 2026-12-06 — Disjuntor por tribunal no Datajud: o lote tenta até o dia acabar e os outros lotes do tribunal esperam na fila (AD-355) — `automacao-datajud`

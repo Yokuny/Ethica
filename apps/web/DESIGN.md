@@ -2,43 +2,43 @@
 name: Ethica
 description: Workspace operacional minimalista, com sidebar de fundo, conteúdo recuado e dados em primeiro plano.
 colors:
-  sidebar: "#f1f1f3"
-  sidebar-active: "#e8e7ec"
-  canvas: "#f7f7f7"
-  highlight: "#f2f2f2"
-  raised: "#ffffff"
-  action: "#1d1c20"
-  action-hover: "#38373d"
+  sidebar: "#eeeeec"
+  sidebar-active: "#e0e0e1"
+  canvas: "#f8f7f4"
+  highlight: "#ececeb"
+  raised: "#fcfcfb"
+  action: "#7c3aed"
+  action-hover: "#642ec2"
   action-ink: "#ffffff"
-  impact: "#1d1c1f"
-  body-ink: "#4b4b54"
-  secondary-ink: "#66656f"
-  subtle-ink: "#9594a0"
-  link: "#1c2638"
-  border: "#e5e4e8"
-  input-border: "#d8d7dd"
-  focus: "#4b4b54"
-  destructive: "#a64b4f"
-  status-success-bg: "#dcefdc"
-  status-success-ink: "#245b38"
-  status-success-dot: "#5aa872"
-  status-warning-bg: "#f3efd4"
-  status-warning-ink: "#6d6025"
-  status-warning-dot: "#a89236"
-  status-error-bg: "#f4e3e1"
-  status-error-ink: "#7d3d42"
-  status-error-dot: "#b46166"
-  status-info-bg: "#e1edf2"
-  status-info-ink: "#365e6d"
-  status-info-dot: "#6c9cae"
-  status-neutral-bg: "#ebe9eb"
-  status-neutral-ink: "#4b4b54"
-  status-neutral-dot: "#93919a"
-  chart-blue: "#8eaacb"
-  chart-sage: "#9fbfa6"
-  chart-sand: "#d6c38f"
-  chart-pale-blue: "#c9d7e6"
-  chart-lilac: "#cbbfdc"
+  impact: "#0f1626"
+  body-ink: "#1f2a44"
+  secondary-ink: "#3b455c"
+  subtle-ink: "#788090"
+  link: "#6d2fd9"
+  border: "#dbdcdd"
+  input-border: "#c8cacf"
+  focus: "#7c3aed"
+  destructive: "#8f3038"
+  status-success-bg: "#deecdc"
+  status-success-ink: "#19513b"
+  status-success-dot: "#16a34a"
+  status-warning-bg: "#efe8d8"
+  status-warning-ink: "#554830"
+  status-warning-dot: "#b98a08"
+  status-error-bg: "#f8e0db"
+  status-error-ink: "#66323a"
+  status-error-dot: "#dc4a4a"
+  status-info-bg: "#dee8f6"
+  status-info-ink: "#23437c"
+  status-info-dot: "#3b82f6"
+  status-neutral-bg: "#e0e0e1"
+  status-neutral-ink: "#1f2a44"
+  status-neutral-dot: "#788090"
+  chart-blue: "#75a8f9"
+  chart-sage: "#6fbd7e"
+  chart-sand: "#ccab67"
+  chart-pale-blue: "#9cc4e2"
+  chart-lilac: "#b29ffa"
 typography:
   display:
     fontFamily: "Geist Variable, ui-sans-serif, system-ui, sans-serif"
@@ -171,13 +171,13 @@ components:
 
 O Ethica é usado em sessões longas por peritas e equipes de escritório: achar um serviço, ler em que pé ele está e agir. A sidebar forma o fundo da aplicação e o trabalho acontece numa superfície clara recuada, como uma folha sobre a mesa. Dados, filtros e ações ficam perto uns dos outros; a hierarquia vem de bordas finas, pequenas diferenças de tom e do peso do texto, nunca de sombra, gradiente ou cor de marca. O modo é Operate: leitura rápida, consistência entre telas e expectativa nativa valem mais que expressão.
 
-A referência visual enviada pelo usuário fixa a paleta grafite e a composição. Geist Variable é a sans de tudo; Geist Mono aparece só em atalhos e números tabulares. Há três temas (Claro, padrão; Escuro; Azul, AD-237), todos redefinindo os mesmos tokens de `apps/web/src/theme.css`; as cores deste documento são as do Claro.
+A referência visual enviada pelo usuário fixa a composição. Geist Variable é a sans de tudo; Geist Mono aparece só em atalhos e números tabulares. Há sete temas na regra 60/30/10 (AD-358): Neve, Pedra, Creme, Linho e Céu (claros), Marinho e Carvão (escuros). Quem nunca escolheu segue o aparelho (Neve no claro, Marinho no escuro). As cores deste documento são as do Neve.
 
 O sistema tem componentes padrão para as composições que se repetem (cabeçalho de registro, faixa de números, hub de módulo, página de configuração em etapas, cartões de registro pequeno, blocos recolhíveis). Quando existe um componente padrão para o caso, a tela usa ele; quando não existe, a tela compõe direto com os primitivos de `@ethica/ui` (`Item`, `ItemTitle`, `ItemDescription`, `Button`, `Badge`) em vez de criar um wrapper novo que fixe desenho.
 
 **Key Characteristics:**
 - Sidebar pastel ao fundo, painel de trabalho recuado com raio de 18px, sem faixa superior.
-- Grafite como única cor de ação; cor semântica só em status.
+- Uma cor de ação por tema (o acento, 10% da tela); cor semântica só em status.
 - Tipografia por `ItemTitle`/`ItemDescription`; captions em caixa alta com tracking.
 - Plano: profundidade por tom e borda, sem sombra em controles e superfícies.
 - Conteúdo na largura toda do painel; a faixa de números logo abaixo do cabeçalho.
@@ -185,31 +185,68 @@ O sistema tem componentes padrão para as composições que se repetem (cabeçal
 
 ## Colors
 
-Grafite quase preto sobre cinzas frios e claros, com pastéis dessaturados reservados a status e gráficos.
+Cada tema é feito de três cores, na proporção 60/30/10: a **principal** (60%) é o fundo, a de **suporte** (30%) é o texto e o **acento** (10%) é a ação. Pastéis de status e de gráfico usam matizes fixos, misturados ao fundo e ao texto do tema.
+
+### O sistema de tokens
+
+Um tema é um bloco em `apps/web/src/theme.css` com sete linhas; todo o resto é derivado uma vez no `:root` (`color-mix` e `light-dark()`). Tema novo = um bloco + uma opção em `apps/web/src/components/user-menu.theme.tsx`. Nenhum componente conhece tema: sem cor da paleta do Tailwind, sem hexadecimal e sem `dark:` (`tests/structural/theme-tokens.structural.test.ts`).
+
+| Declarado no tema | Papel | Classe |
+| --- | --- | --- |
+| `color-scheme` | claro ou escuro; troca as fórmulas que dependem disso | — |
+| `--theme-main` | 60%: fundo e base de toda superfície | `bg-background` |
+| `--theme-support` | 30%: texto, ícone neutro, tinta das bordas | `text-foreground` |
+| `--theme-accent` | 10%: preenchimento de ação | `bg-primary` |
+| `--primary-foreground` | texto e ícone sobre o acento | `text-primary-foreground` |
+| `--highlight` | o acento desenhado sobre o fundo: ícone e aba ativos, foco, contorno de preenchimento, detalhe | `text-highlight`, `border-highlight` |
+| `--link` | texto de link | `text-link`, `link` |
+
+Derivados (fórmulas em `apps/web/src/theme.css`): superfícies (`--surface-secondary`, `--surface-raised`, `--accent`, `--selection`, `--sidebar*`), texto (`--impact`, `--text-secondary`, `--subtle-foreground`), fios (`--border`, `--input`), ação (`--primary-hover`, `--ring`), `--destructive`, status (`--status-*`), séries (`--chart-1..5`) e sombras. Selo e bloco da agenda usam a utilidade `tone-<matiz>` (fundo, texto e anel de um tom pastel); a bolinha é `bg-tone-<matiz>`.
+
+### Os sete temas
+
+| Tema | Principal | Suporte | Acento |
+| --- | --- | --- | --- |
+| Neve (padrão claro) | Off White | Navy | Violet |
+| Pedra | Stone | Graphite | Cobalt |
+| Creme | Cream | Cocoa | Teal |
+| Linho | Linen | Navy Black | Amber |
+| Céu | Sky Tint | Deep Ocean | Coral |
+| Marinho (padrão escuro) | Deep Navy | Cool Gray | Cyan |
+| Carvão | Charcoal | Slate | Mint |
+
+Os valores estão nos blocos de `apps/web/src/theme.css`.
 
 ### Primary
-- **Grafite de Ação** (action): botão primário, controle ativo, dia de hoje na agenda, progresso, asterisco e cantos do `StepList`. Escurece no hover para o **Grafite de Hover** (action-hover). É a cor de ação do tema: um detalhe de destaque nunca ganha cor própria.
+- **Acento** (action): botão primário, caixa marcada, chave ligada, dia de hoje na agenda, progresso. O hover é o **Acento de Hover** (action-hover). O texto por cima (action-ink) é o de maior contraste em cada tema.
+- **Acento sobre o fundo** (focus, `--highlight`): ícone e aba ativos, asterisco e cantos do `StepList`, anel de foco, linha do agora, contorno fino dos preenchimentos sem rótulo. Nos temas em que o acento vivo não tem contraste sobre o fundo (Creme, Linho, Céu), é um tom fechado do mesmo matiz.
 
 ### Neutral
 - **Fundo da Sidebar** (sidebar): a superfície externa do shell.
-- **Lilás de Seleção** (sidebar-active): hover e item ativo do menu, linha de tabela selecionada e desabilitado.
+- **Cinza de Hover** (sidebar-active): hover e item ativo do menu e desabilitado.
+- **Seleção**: linha de tabela selecionada e texto selecionado, um tom do acento.
 - **Canvas** (canvas): o painel principal, o `Card` da página e o campo de texto.
 - **Cinza de Destaque** (highlight): faixa de números, ladrilho de ícone, superfície secundária.
-- **Branco Elevado** (raised): menus, popovers e controles que sobem sobre a página.
+- **Elevado** (raised): menus, popovers e controles que sobem sobre a página.
 - **Tinta de Impacto** (impact): títulos de registro, valores de maior peso, nome principal da linha da tabela, ícone do cabeçalho do registro.
 - **Tinta do Corpo** (body-ink): texto padrão e navegação.
 - **Tinta Secundária** (secondary-ink): metadados e apoio pequeno que precisa ser lido.
 - **Tom Sutil** (subtle-ink): só pistas decorativas não essenciais.
-- **Azul de Link** (link): azul escuro dessaturado, quase preto, do `AppLink`.
-- **Fio** (border) e **Fio do Campo** (input-border): bordas de 1px; o foco usa **Anel** (focus).
+- **Link** (link): a cor do `AppLink`. É o acento onde ele tem contraste de texto (Neve, Marinho, Carvão) e a cor de suporte, sempre sublinhada, nos demais.
+- **Fio** (border) e **Fio do Campo** (input-border): bordas de 1px, discretas.
 
 ### Status e gráficos
-- Status de domínio em pares fundo/tinta pastel com bolinha indicadora: sucesso (status-success-*), atenção (status-warning-*), erro (status-error-*), informação (status-info-*) e neutro (status-neutral-*). O `Badge` de `packages/ui/src/components/badge.tsx` usa a paleta pastel equivalente do Tailwind (`emerald`, `yellow`, `red`, `blue`, `gray` em `-50`/`-900` com anel) sempre com a contraparte `dark:`.
+- Status de domínio em pares fundo/tinta pastel com bolinha indicadora: sucesso (status-success-*), atenção (status-warning-*), erro (status-error-*), informação (status-info-*) e neutro (status-neutral-*). O `Badge` de `packages/ui/src/components/badge.tsx` e os blocos da agenda usam `tone-<matiz>`.
 - Série de gráficos pastel (chart-blue, chart-sage, chart-sand, chart-pale-blue, chart-lilac), na ordem, para identidade das partes; o que é agrupado ou sem classe fica cinza. Verde é dinheiro entrando, vermelho saindo, roxo previsto (AD-255).
 - **Vermelho Contido** (destructive): só ação destrutiva e erro, em fundo de 10% no botão.
 
+### Contraste
+Texto em 4,5:1 ou mais sobre o fundo e sobre as superfícies de hover e de seleção; acento sobre o fundo em 3:1 ou mais. Borda de campo e séries de gráfico ficam abaixo de 3:1 por escolha ainda em aberto. Medidas em `.specs/features/temas-tokens/validation.md`.
+
 ### Named Rules
-**The One Voice Rule.** A única cor de ação é o grafite do tema. Azul não é acento genérico; cor aparece só para dizer estado.
+**The One Voice Rule.** A única cor de ação é o acento do tema, e ele ocupa perto de 10% da tela. Cor fora dele aparece só para dizer estado.
+
+**The Three Colors Rule.** Mudar a cara de um tema é mudar uma das três cores dele; se um ajuste pede mexer em componente, o token está faltando.
 
 **The Readable Small Text Rule.** Texto pequeno necessário à tarefa usa a Tinta Secundária, nunca o Tom Sutil.
 
@@ -251,9 +288,11 @@ Ritmo: 16px dentro de um bloco, 40px entre seções do Início e do Dashboard. T
 O sistema é plano. A profundidade vem do tom (sidebar atrás, canvas na frente, destaque cinza dentro) e da borda de 1px. Botão, campo, seletor, grupo de botões, tabela, cartão, grade da agenda e o próprio painel principal não têm sombra (AD-294). Sombra existe só onde há sobreposição de verdade, com deslocamento curto e opacidade baixa.
 
 ### Shadow Vocabulary
-- **Sobreposição curta** (`box-shadow: 0 4px 10px -3px rgb(29 28 32 / 0.08), 0 2px 4px -2px rgb(29 28 32 / 0.04)`): menus e popovers.
-- **Diálogo** (`box-shadow: 0 12px 24px -8px rgb(29 28 32 / 0.11), 0 4px 10px -4px rgb(29 28 32 / 0.05)`): diálogos e drawers.
-- **Sobre o mapa** (`box-shadow: 0 1px 2px 0 rgb(29 28 32 / 0.04), 0 2px 5px -2px rgb(29 28 32 / 0.04)`): controles flutuando sobre o mapa e a sidebar flutuante.
+- **Sobreposição curta** (`shadow-md`): menus e popovers.
+- **Diálogo** (`shadow-lg`): diálogos e drawers.
+- **Sobre o mapa** (`shadow-sm`): controles flutuando sobre o mapa e a sidebar flutuante.
+
+A opacidade das sombras é definida uma vez por esquema (claro ou escuro) em `apps/web/src/theme.css`.
 
 ### Named Rules
 **The Flat Surface Rule.** Se o elemento está na página e não sobre ela, ele não tem sombra. Separe com borda e tom.
@@ -266,10 +305,10 @@ Raio base de 10px. Controles usam 8px, selos 6px, cartões de destino e de regis
 
 ### Buttons
 - **Shape:** cantos levemente arredondados (8px), 32px de altura; a variante `field` tem 44px para alinhar ao lado de campos.
-- **Primary:** Grafite de Ação com texto branco, escurecendo no hover; só uma ação primária por cabeçalho.
+- **Primary:** Acento do tema com o texto de maior contraste por cima, mudando de tom no hover; só uma ação primária por cabeçalho.
 - **Outline:** canvas com borda de campo; ações secundárias e botões dentro de blocos.
 - **Ghost / Destructive:** ghost para ações de baixa ênfase dentro de linhas; destrutivo em vermelho contido a 10% de fundo.
-- **Focus:** borda e anel finos na cor do Anel; sem sombra em nenhum estado.
+- **Focus:** borda e anel finos no Acento sobre o fundo; sem sombra em nenhum estado.
 
 ### Chips / Badges
 - **Style:** selo de 6px de raio, texto de controle em peso médio, fundo pastel com anel interno da mesma família; pode levar a bolinha de status (`BadgeIndicator`).
@@ -277,17 +316,17 @@ Raio base de 10px. Controles usam 8px, selos 6px, cartões de destino e de regis
 
 ### Inputs / Fields
 - **Style:** 44px, canvas, borda de campo de 1px, raio de 8px, texto de controle; placeholder em Tinta Secundária.
-- **Focus:** borda no Anel com anel de 3px a 20%.
+- **Focus:** borda no Acento sobre o fundo com anel de 3px a 20%.
 - **Error / Disabled:** borda e anel em vermelho contido; desabilitado em Cinza de Destaque com opacidade reduzida.
 
 ### Navigation
-- Sidebar com itens de 32px, ícone e texto de controle; hover e ativo em Lilás de Seleção, ativo com mais peso e Tinta de Impacto. Recolhida, alinha gatilho, busca, links e conta em caixas de 32px. No celular, o `MobileDock` leva Início, Serviços, Agenda, Logística e Menu.
+- Sidebar com itens de 32px, ícone e texto de controle; hover e ativo em Cinza de Hover, ativo com mais peso, Tinta de Impacto e ícone no Acento sobre o fundo. Recolhida, alinha gatilho, busca, links e conta em caixas de 32px. No celular, o `MobileDock` leva Início, Serviços, Agenda, Logística e Menu.
 
 ### Lists
 - **Toda lista de itens é tabela** (AD-319), em qualquer lugar: listagem, bloco do registro, Início, diálogo. Não existe lista de cartões de linha.
 
 ### Tables
-- `DataTable` + `Table*` integrado ao painel ou ao bloco: cabeçalho em caption, linhas de 48px, hover em Cinza de Destaque, seleção em Lilás de Seleção. A célula principal (`TableIdentity`) tem avatar ou ladrilho de ícone e o nome em `ItemTitle` médio na Tinta de Impacto; as demais (`TableStack`) têm o valor em `ItemTitle` regular e o apoio em `ItemDescription` menor (AD-293). Selos de estado e tipo em `TableStatus`; botão ou campo da linha na última célula, à direita. A linha inteira leva ao destino do item; só leva link dentro quando o destino é outro registro.
+- `DataTable` + `Table*` integrado ao painel ou ao bloco: cabeçalho em caption, linhas de 48px, hover em Cinza de Destaque, seleção no tom de Seleção. A célula principal (`TableIdentity`) tem avatar ou ladrilho de ícone e o nome em `ItemTitle` médio na Tinta de Impacto; as demais (`TableStack`) têm o valor em `ItemTitle` regular e o apoio em `ItemDescription` menor (AD-293). Selos de estado e tipo em `TableStatus`; botão ou campo da linha na última célula, à direita. A linha inteira leva ao destino do item; só leva link dentro quando o destino é outro registro.
 
 ### Record page
 - `apps/web/src/components/record.tsx` (AD-090): `RecordHeader` com `RecordHeading` (ladrilho de ícone na cor do título, caption em caixa alta e título Display) e `RecordStatus` à direita; logo abaixo, a faixa de destaques entre fios (`RecordStats`) sem divisória vertical, com a Balanced Strip Rule. Depois as seções: `ProductSpecs` (grupos recolhíveis rótulo/valor com "Expandir tudo · Recolher tudo", AD-091) e os blocos recolhíveis `Panel` (borda, ícone, título, ações, "Não preenchido" esmaecido e no fim da página, AD-172, AD-238). Listas de itens do registro são tabelas dentro do bloco (AD-319).
@@ -302,7 +341,7 @@ Raio base de 10px. Controles usam 8px, selos 6px, cartões de destino e de regis
 - **Contagem por grupo** (`HeatTiles`): blocos em tom pastel proporcional à quantidade, com a legenda Menos/Mais.
 
 ### Links
-- `AppLink` é o único link de texto: `Link` sobre `ItemTitle` ou `ItemDescription`, Azul de Link, sublinhado tracejado sempre visível e `ArrowUpRight` ao final (AD-089). Texto abaixo de um valor sublinhado mantém pelo menos 6px de folga.
+- `AppLink` é o único link de texto: `Link` sobre `ItemTitle` ou `ItemDescription`, cor de Link do tema, sublinhado tracejado sempre visível e `ArrowUpRight` ao final (AD-089). Texto abaixo de um valor sublinhado mantém pelo menos 6px de folga.
 
 ## Do's and Don'ts
 
@@ -318,9 +357,9 @@ Raio base de 10px. Controles usam 8px, selos 6px, cartões de destino e de regis
 - **Don't** pôr sombra em botão, campo, cartão, tabela ou no painel principal.
 - **Don't** montar lista de itens como cartões empilhados: lista é tabela (AD-319).
 - **Don't** limitar com `max-w-*` lista, tabela ou bloco do app logado; só o hub de módulo tem coluna de leitura.
-- **Don't** usar cor da paleta do Tailwind sem a contraparte `dark:` (vale nos temas Escuro e Azul); prefira os tokens.
-- **Don't** dar a um detalhe de destaque uma cor própria: ele usa a cor de ação do tema (AD-237).
-- **Don't** usar azul como acento genérico; as cores semânticas de status são a exceção.
+- **Don't** usar cor da paleta do Tailwind, hexadecimal ou a variante `dark:` em componente: só token (AD-358).
+- **Don't** dar a um detalhe de destaque uma cor própria: ele usa `text-highlight`/`border-highlight`, o acento do tema (AD-358).
+- **Don't** usar `text-primary` para desenhar o acento sobre o fundo: `bg-primary` é preenchimento, `text-highlight` é traço e texto.
 - **Don't** recriar `Button`, `Badge` ou abas em `apps/web`: existem só em `@ethica/ui`.
 - **Don't** usar o Tom Sutil em texto pequeno que precisa ser lido, nem mono para corpo ou rótulos.
 - **Don't** inventar companhia, cargo, cidade, séries temporais ou ações em lote para preencher a tela.

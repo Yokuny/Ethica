@@ -2,7 +2,7 @@
 
 ## Mora no primitivo, não na rota
 
-O sistema em vigor é o **workspace visual minimalista** (AD-082), descrito em `apps/web/DESIGN.md`, com três temas (Claro padrão, Escuro e Azul, AD-237) definidos por classe em `apps/web/src/theme.css`: cor sempre por token; cor da paleta do Tailwind só com a contraparte `dark:`; detalhe de destaque usa a cor de ação `--primary`. Os valores abaixo são os do Claro. A sidebar `#f1f1f3` é o fundo; o painel de trabalho recuado usa `#f7f7f7`, borda fina e sombra leve. A ação principal é grafite `#1d1c20`; seleção e hover da sidebar usam `#e8e7ec`. A identidade é aplicada em `apps/web/src/theme.css`, nos primitivos de `packages/ui/src/components/` e no shell de `apps/web/src/routes/_private/`. Rota compõe dados, não recria o tema.
+O sistema em vigor é o **workspace visual minimalista** (AD-082), descrito em `apps/web/DESIGN.md`, com sete temas na regra 60/30/10 (AD-358) definidos em `apps/web/src/theme.css`: cada tema declara três cores de origem (principal, suporte, acento) e todo o resto é derivado. Cor sempre por token semântico: cor da paleta do Tailwind, hexadecimal e variante `dark:` são proibidos em `apps/web/src` e `packages/ui/src` (`tests/structural/theme-tokens.structural.test.ts`). Preenchimento de ação usa `bg-primary` com `text-primary-foreground`; acento desenhado sobre o fundo (ícone ativo, foco, detalhe) usa `text-highlight`/`border-highlight`; tom pastel de estado ou tipo usa `tone-<matiz>`. A identidade é aplicada em `apps/web/src/theme.css`, nos primitivos de `packages/ui/src/components/` e no shell de `apps/web/src/routes/_private/`. Rota compõe dados, não recria o tema.
 
 Lista de itens: sempre tabela (`DataTable` + `Table*`, AD-319), na largura toda; regra completa na linha "Lista de itens" do `SKILL.md`. Filtro de visão usa `Tabs variant="line"` de `@ethica/ui`. `Button` e `Badge` vêm só de `@ethica/ui/components/*`: a ação principal fica no cabeçalho com `Button` padrão, as secundárias vão no "…" do cabeçalho (`menu` do `CardHeader`, AD-357) ou usam `outline`; remover usa `destructive`.
 
@@ -36,9 +36,9 @@ Por quê: o `Input` é `h-11` para ser confortável de preencher e tocar; a inte
 
 ## Cor e tipografia
 
-Os tokens semânticos ficam em `apps/web/src/theme.css`. `--background` é o canvas; `--surface-secondary` destaca um item sem cor forte; `--surface-raised` atende menus; `--primary` é ação; `--ring` é foco; `--status-*` guarda cores pastéis dos estados de domínio. `--subtle-foreground` (`#9594a0`) serve a pistas decorativas; informação pequena legível usa `--text-secondary` (`#66656f`). Consulte o CSS para valores e aliases Tailwind atuais.
+Os tokens semânticos ficam em `apps/web/src/theme.css`. `--background` é o canvas; `--surface-secondary` destaca um item sem cor forte; `--surface-raised` atende menus; `--primary` é o preenchimento de ação e `--highlight` o acento sobre o fundo; `--ring` é foco; `--status-*` e `--tone-*` guardam os tons de estado e de tipo. `--subtle-foreground` serve a pistas decorativas; informação pequena legível usa `--text-secondary`. Consulte o CSS para as fórmulas e aliases Tailwind atuais.
 
-Corpo, títulos, navegação e controles usam Geist Variable. Rótulos descritivos curtos e cabeçalhos de tabela usam Geist sans em caixa alta; Geist Mono fica reservado a atalhos e dados tabulares. Em texto de tela, use `ItemTitle` ou `ItemDescription` com classes locais pequenas quando necessário, conforme a skill `ethica-item-typography`. `Label` aplica o estilo de caption em formulários. O tema é sempre claro; não crie variantes escuras ou seletor de paleta.
+Corpo, títulos, navegação e controles usam Geist Variable. Rótulos descritivos curtos e cabeçalhos de tabela usam Geist sans em caixa alta; Geist Mono fica reservado a atalhos e dados tabulares. Em texto de tela, use `ItemTitle` ou `ItemDescription` com classes locais pequenas quando necessário, conforme a skill `ethica-item-typography`. `Label` aplica o estilo de caption em formulários. Tema novo é um bloco em `apps/web/src/theme.css` e uma opção em `apps/web/src/components/user-menu.theme.tsx`; não crie variante por tema em componente.
 
 ## Links e navegação
 

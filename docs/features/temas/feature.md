@@ -1,67 +1,81 @@
 ---
 feature: Temas
 slug: temas
-descricao: Temas Claro, Escuro e Azul escolhidos no menu do usuário, com uma cor de ação por tema nos botões e nos detalhes
-data: 2026-11-20
+descricao: Sete temas na regra 60/30/10 escolhidos no menu do usuário; cada tema declara três cores e o resto é derivado
+data: 2026-12-06
 status: parcial
-areas: [apps/web, packages/ui]
-decisoes: [AD-237]
-spec: [.specs/features/temas]
+areas: [apps/web, packages/ui, tests]
+decisoes: [AD-237, AD-358]
+spec: [.specs/features/temas, .specs/features/temas-tokens]
 ---
 
 # Temas
 
-**Status**: parcial · **Atualizado**: 2026-11-20 · **Áreas**: `apps/web`, `packages/ui`
+**Status**: parcial · **Atualizado**: 2026-12-06 · **Áreas**: `apps/web`, `packages/ui`, `tests`
 
-> Documento vivo. Requisitos e desenho em `.specs/features/temas/spec.md` (congelado).
-> Correlação com o git: `git log --oneline -i --grep='temas'`.
+> Documento vivo. Requisitos e desenho em `.specs/features/temas-tokens/` (AD-358); a primeira versão, de três temas,
+> está em `.specs/features/temas/` (AD-237, superada). Correlação com o git: `git log --oneline -i --grep='temas'`.
 
 ## O que foi feito
 
-- Três temas no menu do usuário (rodapé do menu lateral → **Tema**): **Claro** (o de sempre, padrão), **Escuro**
-  (grafite) e **Azul** (fundo azul-marinho, ação em amarelo mostarda dourado). Vale na hora e fica lembrado no
-  aparelho, sem piscar o claro ao abrir; a barra de status do celular acompanha o fundo.
-- Uma cor de ação por tema: botão primário e os detalhes de destaque (asterisco e cantos do `StepList`, hoje da
-  agenda, aba ativa do celular, progresso, seleção, linha do agora). No Claro ela é o grafite, no Escuro o quase
-  branco, no Azul o dourado (com texto azul-marinho por cima).
-- Selos, blocos da agenda e as vitrines da tela de acesso ganham tons próprios nos temas escuros; a assinatura da
-  vistoria continua tinta escura em papel branco.
+- Sete temas no menu do usuário (rodapé do menu lateral → **Tema**), em dois grupos com amostra das três cores:
+  **Claros** (Neve, Pedra, Creme, Linho, Céu) e **Escuros** (Marinho, Carvão). **Automático** segue o aparelho e é o
+  padrão de quem nunca escolheu: Neve no modo claro, Marinho no escuro. A escolha fica no aparelho, a tela não pisca
+  outro tema ao abrir e a barra de status do celular acompanha o fundo.
+- Cada tema tem três cores na regra 60/30/10: a principal é o fundo, a de suporte é o texto e o acento é a ação
+  (botão primário, caixa marcada, dia de hoje, progresso, ícone ativo, foco).
+- Selos, blocos da agenda, status, gráficos, mapa e as vitrines da tela de acesso se ajustam sozinhos a qualquer
+  tema. A assinatura da vistoria, o QR Code do Pix e o carimbo da foto continuam com cor fixa.
 
 ## Por que
 
-Pedido do usuário (2026-11-19): poder trocar o tema e ter uma cor de ação só, aplicada também nos detalhes. Os
-detalhes seguem a cor de ação, então no Azul o dourado é a ação e o azul é o fundo (AD-237). Supersede a regra de
-tema claro único do `apps/web/DESIGN.md`.
+Pedido do usuário (2026-12-06): sete temas novos e um sistema de tokens em que qualquer ajuste de cor seja atômico e
+criar um tema não peça mexer em componente. A versão anterior (AD-237) declarava cerca de vinte cores por tema e
+espalhava cor fixa com `dark:` pelos componentes.
 
 ## Como
 
-- `apps/web/src/theme.css` — tokens por classe: `:root` (Claro), `.dark, .blue` (status, sombras, `color-scheme`),
-  `.dark` e `.blue` (superfícies, texto, link, ação, borda, menu). A variante `dark:` vale nos dois temas escuros.
-- `apps/web/src/main.tsx` — `ThemeProvider` do `next-themes` com `light`/`dark`/`blue`, sem seguir o sistema e sem
-  `color-scheme` em linha (vem do CSS).
-- `apps/web/index.html` — aplica o tema salvo (`localStorage.theme`) e a `theme-color` antes do primeiro paint.
-- `apps/web/src/components/user-menu.theme.tsx` — opções do menu; `user-menu.tsx` monta o submenu **Tema**.
-- `apps/web/src/components/step-list.tsx` — asterisco e cantos em `text-primary`.
-- Cores fixas com contraparte `dark:`: `packages/ui/src/components/badge.tsx`,
-  `apps/web/src/routes/_private/agenda/@consts/calendar.ts`, `apps/web/src/routes/_public/auth/@components/showcase-{agenda,route}.tsx`.
-- `packages/ui/src/components/sonner.tsx` — o aviso recebe `light`/`dark` (o Sonner não conhece `blue`).
+- `apps/web/src/theme.css` — um bloco por tema com `color-scheme`, `--theme-main`, `--theme-support`,
+  `--theme-accent`, `--primary-foreground`, `--highlight` e `--link`; o `:root` deriva todo o resto; o
+  `@theme inline` expõe ao Tailwind; a utilidade `tone-<matiz>` faz selo e bloco da agenda.
+- `apps/web/src/components/user-menu.theme.tsx` — a única lista de temas (`THEMES`) e as opções do menu.
+- `apps/web/src/main.tsx` — `ThemeProvider` do `next-themes` (segue o aparelho, chave `ethica-theme`) e a cópia do
+  fundo para a `theme-color`.
+- `apps/web/index.html` — aplica o tema e a `theme-color` salvos antes do primeiro paint.
+- `tests/structural/theme-tokens.structural.test.ts` — trava cor da paleta, hexadecimal e `dark:` em `apps/web/src`
+  e `packages/ui/src`, com a lista de exceções.
+- `apps/web/DESIGN.md` — tabela de tokens e regra 60/30/10.
 
-Cor nova em tela: use os tokens (`bg-primary`, `text-foreground`, `bg-status-*`…). Cor da paleta do Tailwind só com a
-contraparte `dark:` ao lado.
+**Tema novo**: um bloco em `apps/web/src/theme.css`, o nome em `THEMES` e a chave no dicionário. **Cor nova em
+tela**: token (`bg-primary` para preenchimento de ação, `text-highlight` para o acento desenhado, `tone-<matiz>`
+para pastel, `bg-status-*` para estado).
 
 ## Como testar
 
-- Manual: menu do usuário → **Tema** → Escuro / Azul / Claro; recarregue a página (não pode piscar o claro). Confira
-  lista de Serviços, um serviço aberto, Agenda (blocos por tipo), Dashboard, Conta/Escritório (`StepList`) e a tela de
-  acesso.
+- `pnpm vitest run --project structural theme-tokens`.
+- Manual: menu do usuário → **Tema** → cada um dos sete e Automático; recarregue a página (não pode piscar outro
+  tema). Confira lista de Serviços, um serviço aberto, Agenda, Dashboard, Financeiro, Escritório e a tela de acesso.
+- Prova atômica: troque `--theme-accent` de um tema e veja mudar só o que é ação.
 
 ## Pendências
 
-- [ ] Conferir as telas logadas nos três temas (lista, registro, agenda, dashboard, `StepList`, celular). A tela de
-  acesso foi conferida no navegador nos três; as logadas ficaram sem conferência porque o login exige passkey.
+- [ ] Decidir se a borda de campo, caixa e chave sobe para 3:1 (hoje discreta) e se as séries de gráfico deixam de
+  ser pastel.
+- [ ] Conferir as telas ainda não vistas em cada tema (lista em `.specs/features/temas-tokens/validation.md`),
+  inclusive Minha conta e o menu lateral recolhido.
+- [ ] Céu: o Coral do acento fica perto do vermelho de erro e de atraso.
+- [x] 2026-12-06 — Telas logadas conferidas no navegador (pendência da primeira versão).
+
+Limitações aceitas: pede navegador com `light-dark()` (2024 em diante); quem tinha Claro, Escuro ou Azul salvo voltou
+ao padrão do aparelho.
 
 ## Histórico
 
+- 2026-12-06 — Sete temas 60/30/10 e tokens derivados (AD-358, supersede AD-237); spec, design e validação em
+  `.specs/features/temas-tokens/`. Saíram Claro, Escuro e Azul, a variante `dark:` e toda cor fixa de componente.
+  Divergências do plano: `--highlight` de Creme, Linho e Céu passou de hexadecimal fixo a derivado do acento (a prova
+  atômica falhou na primeira tentativa); a opção **Automático** entrou no menu sem ter sido perguntada; os logos de
+  parceiros de `/about` viraram máscara na cor do texto.
 - 2026-11-20 — Spec (`.specs/features/temas/spec.md`) e implementação (AD-237). Divergência da spec: as vitrines da
   tela de acesso também ganharam tons escuros (mapa e agenda de exemplo); o `next-themes` deixou de gravar
   `color-scheme` em linha, porque gravava `light` no Azul.

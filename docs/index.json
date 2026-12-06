@@ -165,6 +165,28 @@
       "doc": "features/feedback-usuario/feature.md"
     },
     {
+      "slug": "temas",
+      "feature": "Temas",
+      "descricao": "Sete temas na regra 60/30/10 escolhidos no menu do usuário; cada tema declara três cores e o resto é derivado",
+      "data": "2026-12-06",
+      "status": "parcial",
+      "areas": [
+        "apps/web",
+        "packages/ui",
+        "tests"
+      ],
+      "decisoes": [
+        "AD-237",
+        "AD-358"
+      ],
+      "spec": [
+        ".specs/features/temas",
+        ".specs/features/temas-tokens"
+      ],
+      "planos": [],
+      "doc": "features/temas/feature.md"
+    },
+    {
       "slug": "anexar-laudo",
       "feature": "Anexar laudo",
       "descricao": "Laudo feito fora do Ethica anexado em PDF no serviço, concluído com a entrega e salvável como modelo",
@@ -909,25 +931,6 @@
         ".specs/features/paginas-publicas/plans/2026-11-21-paginas-do-rodape.md"
       ],
       "doc": "features/paginas-publicas/feature.md"
-    },
-    {
-      "slug": "temas",
-      "feature": "Temas",
-      "descricao": "Temas Claro, Escuro e Azul escolhidos no menu do usuário, com uma cor de ação por tema nos botões e nos detalhes",
-      "data": "2026-11-20",
-      "status": "parcial",
-      "areas": [
-        "apps/web",
-        "packages/ui"
-      ],
-      "decisoes": [
-        "AD-237"
-      ],
-      "spec": [
-        ".specs/features/temas"
-      ],
-      "planos": [],
-      "doc": "features/temas/feature.md"
     },
     {
       "slug": "tour-guiado",
@@ -2509,7 +2512,7 @@
       "id": "AD-237",
       "decisao": "O `apps/web` passa a ter três temas, escolhidos no menu do usuário e guardados no aparelho (`localStorage.theme`, aplicado antes do primeiro",
       "data": "2026-11-19",
-      "status": "active"
+      "status": "superseded by AD-358"
     },
     {
       "id": "AD-238",
@@ -3228,6 +3231,12 @@
     {
       "id": "AD-357",
       "decisao": "O menu \"…\" da página é do cabeçalho: o `CardHeader` de `apps/web/src/components/page-card.tsx` monta o `PageMenu` em toda rota sob `/_privat",
+      "data": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "AD-358",
+      "decisao": "O `apps/web` passa a ter sete temas na regra 60/30/10 e um sistema de tokens derivados. Cada tema é um bloco em `apps/web/src/theme.css` que",
       "data": "2026-12-06",
       "status": "active"
     }
