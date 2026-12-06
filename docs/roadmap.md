@@ -36,6 +36,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 | Trocar o e-mail da conta | `acesso-email` |
 | PDF escaneado (sem texto): OCR | Ata na importação e anexo do laudo (`importacao-processos`, `anexar-laudo`) |
 | Gerar PDF fora da requisição (fila) | Só com volume (`documentos-pdf`) |
+| Escala da consulta diária ao Datajud: consultas em paralelo entre tribunais e uma por vez dentro do tribunal; não consultar todo processo todo dia; acordo ou chave própria com o CNJ | Só com volume: aperta por volta de algumas centenas de lotes por dia (10 a 15 mil processos, estimativa). Detalhe nas pendências de `automacao-datajud` |
 
 ## A fazer
 
@@ -139,6 +140,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Linha clicável de tabela sem acesso por teclado (Tab + Enter): escolha do serviço, prazos e movimentações do serviço eram botões antes da AD-319, e nenhuma listagem tem; decidir com o usuário entre foco na linha ou link na `TableIdentity` — `gestao-escritorio`
 - [ ] Sugestões expiradas legíveis sem o módulo (D2) e evidência da sugestão no diário de bordo — `automacao-datajud`
 - [ ] Criar a receita junto com o recebimento quando o serviço não tem honorário em aberto (hoje a tela manda lançar no Financeiro) — `automacao-datajud`
+- [ ] Medir um lote cheio do Datajud (50 números de fixtures públicas, nunca de produção): tempo de resposta e se o `size` corta resultados; toda a conta de escala depende disso — `automacao-datajud`
 - [ ] Resposta truncada do Datajud (`truncated`) refazer a busca em vez de virar "não encontrado", e juntar o mesmo número de escritórios diferentes no mesmo lote — `automacao-datajud`
 - [ ] Movimentação automática ao protocolar o laudo ou receber parcela (AD-121) — `documentos-pdf`
 - [ ] Foto da vistoria excluída aparece no diário com o id da foto como recurso (o id não é ObjectId e o `describeRequest` o trata como texto); o mesmo vale para outros caminhos com UUID — `gestao-escritorio`
