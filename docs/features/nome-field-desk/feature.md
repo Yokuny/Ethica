@@ -90,6 +90,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-07 — Atlas: projeto `FieldDesk` e cluster `fielddesk-cluster` criados pelo agente do navegador do usuário, vazios. A cópia espera a cadeia de conexão do cluster novo no `.env.prod.local`.
 - 2026-12-07 — Divergência do plano: o banco vai para um projeto e um cluster novos no Atlas (`fielddesk-cluster`), porque o cluster `ethica-cluster` não tem renomeação (AD-364). O usuário deu o OK para a cópia, que espera o cluster novo existir.
 - 2026-12-07 — AWS: stack `fielddesk-files` criada, arquivos copiados e conferidos, chave do usuário novo no `.env.prod.local`. A stack antiga só é apagada depois de a Railway trocar de bucket.
 - 2026-12-07 — Resend e Vercel operados pelo agente do navegador do usuário: domínio de envio verificado em São Paulo e sistema respondendo em `https://app.fielddesk.com.br`. Conferido por fora (DNS público e resposta do endereço). Faltam AWS, Atlas, cópia do banco, Railway e Asaas.

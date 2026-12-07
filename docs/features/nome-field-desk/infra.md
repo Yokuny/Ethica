@@ -24,7 +24,7 @@ para a API. O remetente `noreply@fielddesk.com.br` é escolha do agente, ainda a
 | 2 | Resend: domínio de envio | Feito em 2026-12-07 | 1 |
 | 3 | Vercel: projeto e domínio | Feito em 2026-12-07 | 1 |
 | 4 | AWS: stack e bucket novos | Feito em 2026-12-07 | 3 (endereço do web) |
-| 5 | MongoDB Atlas: projeto e cluster novos | Agente do navegador | nada |
+| 5 | MongoDB Atlas: projeto e cluster novos | Feito em 2026-12-07 | nada |
 | 6 | Cópia do banco para o cluster novo | Linha de comando, OK dado em 2026-12-07 | 5 |
 | 7 | Railway: nomes, endereço e variáveis | Agente do navegador | 2, 3, 4, 6 |
 | 8 | Asaas: endereço do aviso de pagamento | Agente do navegador | 7 |
@@ -187,6 +187,11 @@ Devolver:
 - as entradas de Network Access criadas;
 - qualquer passo que não foi possível fazer.
 ```
+
+Feito em 2026-12-07: projeto `FieldDesk` com o cluster `fielddesk-cluster` (M0, MongoDB 8.0.39, AWS
+`sa-east-1`, igual ao antigo), endereço `fielddesk-cluster.4fwjtgf.mongodb.net`, vazio. Usuários de banco:
+`fielddesk-worker` (papel `fielddesk-worker`) e `yokuny` (`atlasAdmin`, no lugar de `felipevni_db_user`, por
+escolha do usuário). Network Access igual ao do projeto antigo. O projeto antigo não foi tocado.
 
 Depois do agente, o usuário grava no `.env.prod.local` a linha `NEW_ADMIN_MONGODB_URI=` com a cadeia de conexão
 do usuário administrador do cluster novo, terminando em `/fielddesk`. O valor não passa pela conversa.
