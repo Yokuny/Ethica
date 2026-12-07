@@ -197,7 +197,7 @@ describe('acompanhamento no tribunal (ADT-02)', () => {
     };
     const alvara = (key: string) => ({
       ...movement(key, '2026-11-21T10:00:00Z', 60),
-      complements: [{ code: 4, description: 'tipo_de_documento', value: 73, name: 'Alvará' }],
+      complements: [{ code: 4, value: 73, name: 'Alvará' }],
     });
     const fetchProcesses = vi
       .fn<DatajudClient['fetchProcesses']>()

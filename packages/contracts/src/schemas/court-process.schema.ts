@@ -39,7 +39,7 @@ export type CourtMovement = {
   code: number;
   name: string;
   at: string;
-  complements: { code?: number; description?: string; value?: number; name?: string }[];
+  complements: { code?: number; value?: number; name?: string }[];
 };
 
 // One publication of the process in the DJEN (`CourtPublication`, glossary): the day the court published it, the

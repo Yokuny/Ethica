@@ -21,7 +21,7 @@ export type CourtProcessData = {
   movements: CourtMovement[];
 };
 
-type Complement = { codigo?: number; descricao?: string; valor?: number; nome?: string };
+type Complement = { codigo?: number; valor?: number; nome?: string };
 type Source = {
   numeroProcesso?: string;
   grau?: string;
@@ -75,7 +75,6 @@ export const parseAnswer = (court: string, answer: Answer): CourtProcessData[] =
               at: movement.dataHora,
               complements: complements.map((item) => ({
                 code: item.codigo,
-                description: item.descricao,
                 value: item.valor,
                 name: item.nome,
               })),
