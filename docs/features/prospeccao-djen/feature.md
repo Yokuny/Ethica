@@ -67,7 +67,7 @@ A API do DJEN recusa IP de fora do Brasil (403), por isso a leitura só vai para
 
 Até a Hosteg, a leitura dos tribunais roda num computador da equipe com IP do Brasil (AD-328): o worker da Railway
 tem `WORKER_DJEN=skip` (planeja e faz o resto) e o container de `docker-compose.djen.yml` tem `WORKER_DJEN=only` (pega
-só os `djen_read_court` da fila de produção, sem agendador). Subir: `docker compose -f docker-compose.djen.yml up --build -d`,
+só os jobs que pedem ao DJEN da fila de produção, `djen_read_court` e, desde a AD-360, `djen_read_cases`, sem agendador). Subir: `docker compose -f docker-compose.djen.yml up --build -d`,
 com `.env.djen.local` (fora do git) contendo só o `MONGODB_URI` do usuário `ethica-worker`. Os jobs esperam na fila
 enquanto o computador está desligado.
 

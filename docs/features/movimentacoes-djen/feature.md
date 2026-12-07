@@ -21,8 +21,8 @@ spec: [.specs/features/movimentacoes-djen]
 - A página do serviço tem uma seção só para o andamento do processo, **Movimentações**; a seção "No tribunal" saiu.
 - A lista junta, da mais nova para a mais antiga, três origens, cada linha com o selo da sua: lançada à mão, Diário
   de Justiça (publicação do DJEN) e tribunal (movimento em código do Datajud, os 30 mais recentes, sem ruído).
-- A linha da publicação mostra o tipo da comunicação, o órgão e um trecho que começa no ato (despacho, decisão,
-  intimação), não no cabeçalho do tribunal. Clicar abre o texto inteiro e o link do documento.
+- A linha da publicação mostra o tipo da comunicação e duas linhas de um trecho que começa no ato (despacho,
+  decisão, intimação), não no cabeçalho do tribunal. Clicar abre o órgão, o texto inteiro e o link do documento.
 - O worker lê uma vez por dia as publicações de cada processo acompanhado pela Automação, pelo número; a primeira
   leitura traz o histórico, as seguintes só o que saiu desde a última publicação guardada.
 - Publicações e movimentos do Datajud são do módulo Automação; sem ele, a seção mostra as lançadas à mão e a oferta.
@@ -72,6 +72,9 @@ dele ficam na mesma lista; vale para quem tem a Automação; a publicação **n�
 
 ## Histórico
 
+- 2026-12-06 — Divergência da spec (MVD-02): o órgão saiu da linha e ficou só no diálogo, porque a linha de apoio da
+  tabela mostra duas linhas e o nome da vara, igual em quase toda linha, ocupava o começo do trecho. No mesmo dia a
+  ordem é publicação, lançada à mão, tribunal.
 - 2026-12-06 — Implementado. Consulta real ao DJEN pelo número de um processo do TRT16: 11 publicações desde a
   distribuição, com texto inteiro e link, contra cerca de 30 linhas em código do Datajud; o filtro
   `dataDisponibilizacaoInicio` sozinho funciona. Divergência do pedido inicial ("remover a automação do Datajud desses

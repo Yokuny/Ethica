@@ -32,7 +32,8 @@
         "AD-303",
         "AD-314",
         "AD-353",
-        "AD-355"
+        "AD-355",
+        "AD-360"
       ],
       "spec": [
         ".specs/features/automacao-datajud",

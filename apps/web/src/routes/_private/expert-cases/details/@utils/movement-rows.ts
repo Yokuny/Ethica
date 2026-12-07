@@ -78,6 +78,8 @@ export type MovementRow = {
 // Court movements shown: the newest, enough to read the recent history (counted after the noise is taken out).
 const COURT_SHOWN = 30;
 const noon = (day: string) => new Date(`${day}T12:00:00`);
+const dayOf = (row: MovementRow) => new Date(row.at).setHours(0, 0, 0, 0);
+const ORDER: Record<MovementRow['origin'], number> = { gazette: 0, manual: 1, court: 2 };
 
 // The three sources in one list, newest first; on the same day, what says more comes first.
 export const movementRows = (manual: ManualMovement[], timeline?: CourtTimeline): MovementRow[] =>
@@ -87,7 +89,8 @@ export const movementRows = (manual: ManualMovement[], timeline?: CourtTimeline)
         key: `gazette-${publication.id}`,
         at: noon(publication.day),
         title: publication.kind,
-        description: [publication.orgName, publication.summary].filter(Boolean).join(' · '),
+        // Only the act: the line shows two lines of text, and the organ (the same on nearly every row) is in the dialog.
+        description: publication.summary,
         origin: 'gazette',
         publication,
       }),
@@ -114,4 +117,4 @@ export const movementRows = (manual: ManualMovement[], timeline?: CourtTimeline)
           rule: row.rule,
         }),
       ),
-  ].sort((a, b) => b.at.getTime() - a.at.getTime());
+  ].sort((a, b) => dayOf(b) - dayOf(a) || ORDER[a.origin] - ORDER[b.origin]);

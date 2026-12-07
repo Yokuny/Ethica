@@ -32,7 +32,10 @@ describe('movimentos do tribunal sem ruído (SGD-08)', () => {
 describe('Movimentações com as três origens (MVD-01)', () => {
   it('junta por data, da mais nova para a mais antiga, e diz a origem de cada linha', () => {
     const rows = movementRows([{ id: 'm1', type: 'report_filed', data: '2026-10-20', notes: 'Protocolo 123' }], {
-      movements: [movement('s', 272, '2026-09-01T10:00:00Z', 'Suspensão')],
+      movements: [
+        movement('late', 11010, '2026-10-26T18:00:00Z', 'Mero expediente'),
+        movement('s', 272, '2026-09-01T10:00:00Z', 'Suspensão'),
+      ],
       publications: [
         {
           id: 'p1',
@@ -45,11 +48,12 @@ describe('Movimentações com as três origens (MVD-01)', () => {
       ],
     });
     expect(rows.map((row) => [row.origin, row.title, row.description])).toEqual([
-      ['gazette', 'Intimação', 'Vara do Trabalho · DESPACHO Vistos.'],
+      ['gazette', 'Intimação', 'DESPACHO Vistos.'],
+      ['court', 'Mero expediente', ''],
       ['manual', 'Entrega do laudo', 'Protocolo 123'],
       ['court', 'Suspensão', ''],
     ]);
-    expect(rows[2]?.rule).toBe(true);
+    expect(rows[3]?.rule).toBe(true);
   });
 
   it('sem a linha do tempo do tribunal, só as lançadas à mão', () => {
