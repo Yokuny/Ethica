@@ -90,6 +90,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-07 — Banco copiado para `fielddesk` no cluster novo e conferido (36 collections, 36.158 documentos, 125 índices iguais). Produção segue no banco antigo até a Railway trocar as variáveis.
 - 2026-12-07 — Atlas: projeto `FieldDesk` e cluster `fielddesk-cluster` criados pelo agente do navegador do usuário, vazios. A cópia espera a cadeia de conexão do cluster novo no `.env.prod.local`.
 - 2026-12-07 — Divergência do plano: o banco vai para um projeto e um cluster novos no Atlas (`fielddesk-cluster`), porque o cluster `ethica-cluster` não tem renomeação (AD-364). O usuário deu o OK para a cópia, que espera o cluster novo existir.
 - 2026-12-07 — AWS: stack `fielddesk-files` criada, arquivos copiados e conferidos, chave do usuário novo no `.env.prod.local`. A stack antiga só é apagada depois de a Railway trocar de bucket.

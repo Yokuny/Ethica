@@ -69,7 +69,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Operar a troca de nome nos provedores com os prompts de `docs/features/nome-field-desk/infra.md` (Railway, Asaas) e gravar a `NEW_ADMIN_MONGODB_URI` no `.env.prod.local` para a cópia do banco (AD-364) — `nome-field-desk`
+- [ ] Operar a troca de nome nos provedores com os prompts de `docs/features/nome-field-desk/infra.md` (Railway, Asaas) — `nome-field-desk`
 - [ ] Vercel: conferir se a ligação do projeto `fielddesk` com o repositório `FieldDesk` segue ativa — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
 
@@ -142,7 +142,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Código que ficou para trás — agente
 
-- [ ] Copiar o banco `ethica` para o `fielddesk` do cluster novo assim que a `NEW_ADMIN_MONGODB_URI` existir (OK do usuário dado em 2026-12-07) — `nome-field-desk`
+- [ ] Depois da Railway no banco novo: no `.env.prod.local`, as cadeias `NEW_*` tomam os nomes `PROD_*` e as antigas saem; apagar o projeto antigo do Atlas — `nome-field-desk`
 - [ ] AWS: depois da Railway no bucket novo, repetir o `aws s3 sync`, esvaziar o bucket `ethica-files-838329745472` com as versões e apagar a stack `ethica-files` (apagar já autorizado pelo usuário em 2026-12-07) — `nome-field-desk`
 - [ ] Segundo envio da troca de nome, depois dos provedores: `vercel.json`, produção no `RUN_BOOK.md` e no `AGENTS.md`, `validation.md` e plano arquivado — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
@@ -171,6 +171,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-07 — Banco de produção copiado para `fielddesk` no cluster novo, com contagens e índices conferidos (AD-364) — `nome-field-desk`
 - [x] 2026-12-07 — Atlas: projeto `FieldDesk` e cluster `fielddesk-cluster` criados em São Paulo, com o papel e o usuário do worker — `nome-field-desk`
 - [x] 2026-12-07 — AWS: stack e bucket `fielddesk-files` criados em São Paulo e arquivos copiados — `nome-field-desk`
 - [x] 2026-12-07 — Resend com `fielddesk.com.br` verificado (São Paulo) e Vercel respondendo em `app.fielddesk.com.br` — `nome-field-desk`

@@ -25,7 +25,7 @@ para a API. O remetente `noreply@fielddesk.com.br` é escolha do agente, ainda a
 | 3 | Vercel: projeto e domínio | Feito em 2026-12-07 | 1 |
 | 4 | AWS: stack e bucket novos | Feito em 2026-12-07 | 3 (endereço do web) |
 | 5 | MongoDB Atlas: projeto e cluster novos | Feito em 2026-12-07 | nada |
-| 6 | Cópia do banco para o cluster novo | Linha de comando, OK dado em 2026-12-07 | 5 |
+| 6 | Cópia do banco para o cluster novo | Feito em 2026-12-07 | 5 |
 | 7 | Railway: nomes, endereço e variáveis | Agente do navegador | 2, 3, 4, 6 |
 | 8 | Asaas: endereço do aviso de pagamento | Agente do navegador | 7 |
 | 9 | Segundo envio do repositório | Agente de código | 7 |
@@ -197,6 +197,14 @@ Depois do agente, o usuário grava no `.env.prod.local` a linha `NEW_ADMIN_MONGO
 do usuário administrador do cluster novo, terminando em `/fielddesk`. O valor não passa pela conversa.
 
 ## 6. Cópia do banco (linha de comando)
+
+Feito em 2026-12-07: `mongodump` e `mongorestore` rodados pelo container `mongodb/mongodb-atlas-local:8` (a
+máquina não tem as ferramentas instaladas), 36.158 documentos, nenhuma falha. Conferido depois: 36 collections
+com os mesmos nomes, mesma contagem em cada uma e os mesmos 125 índices; o usuário `fielddesk-worker` lê o que
+deve e é recusado fora do papel. O `.env.prod.local` tem as cadeias do cluster novo em `NEW_ADMIN_MONGODB_URI`
+e `NEW_PROD_MONGODB_URI`, ao lado das antigas; depois do passo 7 as novas tomam os nomes `PROD_*` e as antigas
+saem. Até o passo 7 a API e o worker seguem gravando no banco antigo: o que mudar nesse intervalo só chega ao
+novo repetindo a cópia (apagar o banco `fielddesk` e restaurar de novo) logo antes de trocar as variáveis.
 
 A cópia lê o cluster antigo e grava no novo, que está vazio. O usuário deu o OK em 2026-12-07; o agente de
 código a roda assim que a `NEW_ADMIN_MONGODB_URI` existir, lendo as duas cadeias do `.env.prod.local` sem
