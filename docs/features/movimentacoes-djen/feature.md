@@ -61,12 +61,17 @@ dele ficam na mesma lista; vale para quem tem a Automação; a publicação **n�
 - [ ] Publicação cancelada depois de guardada continua na lista: a leitura seguinte só pede do último dia em diante.
 - [ ] Escala: um pedido ao DJEN por processo por dia (dois por segundo no máximo); com milhares de processos, ler
   por tribunal e dia em vez de por número.
-- [ ] O trecho começa em "DESPACHO", "DECISÃO", "SENTENÇA", "ATO ORDINATÓRIO" ou "Fica(m)"; na primeira leitura
-  de produção, 14 de 67 publicações (11 do TJRS) caíram no início do texto. Outros tribunais podem pedir outras marcas.
+- [ ] O trecho começa em "DESPACHO", "DECISÃO", "SENTENÇA", "ATO ORDINATÓRIO" ou "Fica(m)"; conferido na primeira
+  leitura de produção (TRT16, TJRS, TJSC). Outros tribunais podem pedir outras marcas.
+- [ ] Intimação de processo sigiloso vem do DJEN só com "Processo sigiloso. Para visualização do documento, consulte os
+  autos digitais" e aparece assim na lista (11 das 67 primeiras, todas do TJRS): mostra a data, não o conteúdo.
 - [ ] Prazo, aviso no sino e sugestão a partir da intimação continuam sem spec (`docs/roadmap.md`).
 
 ## Histórico
 
+- 2026-12-06 — As 14 publicações cujo trecho começa no início do texto foram lidas: 3 são "Lista de distribuição" e
+  11 são intimações de processo sigiloso do TJRS, todas textos curtos sem cabeçalho. A regra do trecho não precisou
+  de ajuste.
 - 2026-12-06 — Primeira leitura em produção: leitor do DJEN reconstruído pelo usuário; o job do dia tinha falhado
   ("job desconhecido", pego pelo worker antigo na troca do deploy) e foi devolvido à fila com o OK do usuário. 11
   processos pedidos em 14 s, 67 publicações guardadas em 9 deles (TRT16, TJRS, TJSC). O trecho começa no ato em 49,
