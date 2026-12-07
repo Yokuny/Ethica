@@ -56,19 +56,21 @@ dele ficam na mesma lista; vale para quem tem a Automação; a publicação **n�
 
 ## Pendências
 
-- [ ] Usuário: reconstruir o leitor do DJEN (`docker compose -f docker-compose.djen.yml up --build -d`). Até lá o
-  container antigo só pega `djen_read_court` e o job `djen_read_cases` fica esperando na fila.
 - [ ] Conferir a tela no navegador com publicações de verdade (não conferida: a sessão local pede passkey).
 - [ ] A situação "aguardando / não encontrado no tribunal" deixou de aparecer no serviço; fica só na página Automação.
 - [ ] Publicação cancelada depois de guardada continua na lista: a leitura seguinte só pede do último dia em diante.
 - [ ] Escala: um pedido ao DJEN por processo por dia (dois por segundo no máximo); com milhares de processos, ler
   por tribunal e dia em vez de por número.
-- [ ] O trecho começa em "DESPACHO", "DECISÃO", "SENTENÇA", "ATO ORDINATÓRIO" ou "Fica(m)"; conferido só com
-  publicações do TRT16. Outros tribunais podem pedir outras marcas.
+- [ ] O trecho começa em "DESPACHO", "DECISÃO", "SENTENÇA", "ATO ORDINATÓRIO" ou "Fica(m)"; na primeira leitura
+  de produção, 14 de 67 publicações (11 do TJRS) caíram no início do texto. Outros tribunais podem pedir outras marcas.
 - [ ] Prazo, aviso no sino e sugestão a partir da intimação continuam sem spec (`docs/roadmap.md`).
 
 ## Histórico
 
+- 2026-12-06 — Primeira leitura em produção: leitor do DJEN reconstruído pelo usuário; o job do dia tinha falhado
+  ("job desconhecido", pego pelo worker antigo na troca do deploy) e foi devolvido à fila com o OK do usuário. 11
+  processos pedidos em 14 s, 67 publicações guardadas em 9 deles (TRT16, TJRS, TJSC). O trecho começa no ato em 49,
+  em "Fica" em 4 e no início do texto em 14 (11 do TJRS): falta olhar essas na tela.
 - 2026-12-06 — Produção: o papel `ethica-worker` do Atlas ganhou a collection `courtpublications` (feito pelo usuário,
   conferido nos privilégios do usuário do worker). Sem isso o worker não subiria, porque cria o índice ao iniciar.
 - 2026-12-06 — Divergência da spec (MVD-02): o órgão saiu da linha e ficou só no diálogo, porque a linha de apoio da
