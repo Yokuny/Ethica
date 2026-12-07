@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://ethica-api.up.railway.app/:path*"
+      "destination": "https://api.fielddesk.com.br/:path*"
     },
     {
       "source": "/(.*)",

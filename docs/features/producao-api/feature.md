@@ -20,9 +20,9 @@ spec: [.specs/features/producao-api]
 ## O que foi feito
 
 - Imagem de produção da API em `Dockerfile` (Node 24, Chromium, só a API e os pacotes de que ela depende, usuário sem root), publicada na Railway, com o Dockerfile e o health check em `/health` configurados em Settings do serviço.
-- Web na Vercel por `vercel.json`: volta para `index.html` em qualquer rota e repassa `/api/*` para a API da Railway (cookie de sessão do mesmo site, AD-153).
+- Web na Vercel por `vercel.json`: volta para `index.html` em qualquer rota e repassa `/api/*` para a API da Railway, em `api.fielddesk.com.br` (cookie de sessão do mesmo site, AD-153).
 - Pastas por serviço (PRD-01, AD-340): tudo o que é de um serviço fica em `tenants/<t>/cases/<caseId>/` (anexos, vistoria, fotos do laudo, PDF anexado) e o do escritório em `tenants/<t>/office/` (logos). Excluir o serviço apaga a pasta inteira e as vistorias dos compromissos dele (o compromisso fica, sem o serviço); a tela mostra antes anexos, laudos, vistorias e fotos e pede "estou ciente". Vistoria só em compromisso com serviço; trocar o serviço do compromisso leva as mídias para a pasta do novo.
-- Bucket S3 de produção em sa-east-1, na conta pessoal do usuário, com acesso separado por escritório garantido pela AWS (AD-202, AD-339): `infra/aws/file-storage.yml`, publicado como stack `ethica-files`. Com `S3_ROLE_ARN`, `apps/api/src/providers/file-storage.ts` tira o escritório da chave (`tenants/<tenantId>/…`) e usa uma sessão do papel por escritório; chave fora desse formato é recusada. Passo a passo em `RUN_BOOK.md` ("Arquivos em produção").
+- Bucket S3 de produção em sa-east-1, na conta pessoal do usuário, com acesso separado por escritório garantido pela AWS (AD-202, AD-339): `infra/aws/file-storage.yml`, publicado como stack `fielddesk-files`. Com `S3_ROLE_ARN`, `apps/api/src/providers/file-storage.ts` tira o escritório da chave (`tenants/<tenantId>/…`) e usa uma sessão do papel por escritório; chave fora desse formato é recusada. Passo a passo em `RUN_BOOK.md` ("Arquivos em produção").
 
 ## Por que
 

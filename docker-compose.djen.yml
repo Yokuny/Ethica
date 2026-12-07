@@ -5,7 +5,7 @@
 #   docker compose -f docker-compose.djen.yml up --build -d
 #   docker compose -f docker-compose.djen.yml logs -f
 #
-# .env.djen.local (fora do git) tem só MONGODB_URI: a do usuário ethica-worker do banco de produção.
+# .env.djen.local (fora do git) tem só MONGODB_URI: a do usuário fielddesk-worker do banco de produção.
 services:
   djen-reader:
     build:

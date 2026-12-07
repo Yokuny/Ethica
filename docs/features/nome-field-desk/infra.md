@@ -26,10 +26,10 @@ para a API. O remetente `noreply@fielddesk.com.br` é escolha do agente, ainda a
 | 4 | AWS: stack e bucket novos | Feito em 2026-12-07 | 3 (endereço do web) |
 | 5 | MongoDB Atlas: projeto e cluster novos | Feito em 2026-12-07 | nada |
 | 6 | Cópia do banco para o cluster novo | Feito em 2026-12-07 | 5 |
-| 7 | Railway: nomes, endereço e variáveis | Agente do navegador | 2, 3, 4, 6 |
+| 7 | Railway: nomes, endereço e variáveis | Feito em 2026-12-07; falta o worker no banco novo | 2, 3, 4, 6 |
 | 8 | Asaas: endereço do aviso de pagamento | Agente do navegador | 7 |
-| 9 | Segundo envio do repositório | Agente de código | 7 |
-| 10 | Apagar os recursos antigos | Cada um no seu provedor, com confirmação | 9 conferido |
+| 9 | Segundo envio do repositório | Feito em 2026-12-07 | 7 |
+| 10 | Apagar os recursos antigos | AWS feito em 2026-12-07; o resto com confirmação | 9 conferido |
 
 O repositório no GitHub já foi renomeado para `FieldDesk` pelo agente de código, fora desta lista.
 
@@ -107,9 +107,9 @@ Feito em 2026-12-07, com o OK do usuário: stack `fielddesk-files` criada em `sa
 `AppOrigins=https://app.fielddesk.com.br`, os 7 arquivos copiados (listagem dos dois buckets idêntica em nome,
 tamanho e ETag) e a chave do usuário `fielddesk-files-api` criada e gravada direto no `.env.prod.local`, que
 passou a apontar para o bucket e o papel novos. A chave antiga saiu desse arquivo e segue só na Railway até o
-passo 7. A cópia levou só a versão atual de cada arquivo. O usuário já autorizou apagar a stack antiga; ela
-fica até a Railway trocar de bucket, para o que os testadores enviarem nesse intervalo não se perder, e antes
-de apagar roda-se o `aws s3 sync` de novo. A AWS CLI foi instalada na máquina do usuário (`brew install awscli`).
+passo 7. A cópia levou só a versão atual de cada arquivo. Com a Railway no bucket novo, os dois buckets
+seguiam iguais (o `aws s3 sync` não tinha nada a levar) e, com a autorização do usuário, o bucket antigo foi
+esvaziado com as versões e apagado junto com a stack `ethica-files`, o usuário e a chave antigos. A AWS CLI foi instalada na máquina do usuário (`brew install awscli`).
 
 O bucket não tem renomeação: é um bucket novo, cópia dos arquivos e exclusão do antigo. Todos os nomes saem do
 nome da stack (`infra/aws/file-storage.yml`), então a stack nova `fielddesk-files` cria o bucket
@@ -133,8 +133,8 @@ Depois: conferir a contagem de objetos nos dois buckets, e criar a chave do usu�
 (`aws iam create-access-key --user-name fielddesk-files-api`), que vai direto para a Railway no passo 7. As
 saídas `BucketName` e `TenantRoleArn` da stack nova são os valores de `S3_BUCKET` e `S3_ROLE_ARN`.
 
-Por último, só depois do passo 9 conferido e com confirmação do usuário na hora: esvaziar o bucket antigo com
-as versões e apagar a stack `ethica-files`. Essa exclusão não tem volta.
+Por último, o bucket antigo é esvaziado com as versões e a stack `ethica-files` é apagada (feito em
+2026-12-07). Essa exclusão não tem volta.
 
 ## 5. MongoDB Atlas: projeto e cluster novos
 
@@ -239,7 +239,6 @@ Passos:
    ethica-api.up.railway.app.
 3. No serviço da API, em Variables, altere:
    - CORS_ORIGIN = https://app.fielddesk.com.br
-   - ASAAS_RETURN_URL = https://app.fielddesk.com.br/billing
    - MAIL_FROM = Field Desk <noreply@fielddesk.com.br>
    - S3_BUCKET = fielddesk-files-838329745472
    - S3_ROLE_ARN = (valor informado pelo usuário, saída TenantRoleArn da stack nova)
@@ -263,8 +262,20 @@ Devolver:
 - qualquer variável que não foi possível alterar.
 ```
 
-O endereço gerado `ethica-api.up.railway.app` continua respondendo ao lado do novo, e o `vercel.json` aponta
-para ele até o passo 9: a API não fica fora do ar na troca. Ele só é removido no passo 10.
+Resultado (2026-12-07): projeto `Field Desk`, serviços `Field Desk API` e `worker`, e
+`https://api.fielddesk.com.br/health` respondendo com certificado (registros CNAME `api` e TXT
+`_railway-verify.api` no registro.br). A API subiu no banco novo: o índice de busca que só ela cria já existe
+no cluster novo. O worker ainda grava no banco antigo (sinal de vida a cada 30 s só lá): falta conferir a
+`MONGODB_URI` dele e publicar de novo. O que ele criou no banco antigo depois da cópia (duas sugestões e o
+acompanhamento de dois processos no tribunal) não está no novo. As chaves `S3_*` da API não têm conferência
+por fora: confirmam-se abrindo ou enviando um arquivo no sistema.
+
+`ASAAS_RETURN_URL` não existe no serviço da API, de propósito: o Asaas recusa cobrança com endereço de retorno
+enquanto o domínio não estiver cadastrado na conta (`apps/api/src/config/env.config.ts`). Entra com
+`https://app.fielddesk.com.br/billing` quando o domínio for cadastrado no Asaas.
+
+O endereço gerado `ethica-api.up.railway.app` continua respondendo ao lado do novo. Ele só é removido no passo
+10, depois de a Vercel publicar o `vercel.json` novo e de o Asaas enviar os avisos para o endereço novo.
 
 ## 8. Asaas
 
@@ -293,7 +304,8 @@ Se o Asaas de produção ainda estiver no ambiente de testes (sandbox), o mesmo 
 
 ## 9. Segundo envio do repositório (agente de código)
 
-Com o que os blocos devolveram:
+Feito em 2026-12-07, com o que os blocos devolveram (a `validation.md` e o plano arquivado ficam para o
+fechamento, depois do passo 10):
 
 - `vercel.json`: destino do rewrite de `/api` passa a ser `https://api.fielddesk.com.br/:path*`.
 - `RUN_BOOK.md`: seções "Arquivos em produção" e "Banco de dados" com os nomes novos.
@@ -305,10 +317,13 @@ Com o que os blocos devolveram:
 
 Só depois de o sistema conferido no endereço novo, e cada exclusão com confirmação do usuário na hora:
 
-- AWS: esvaziar `ethica-files-838329745472` (com as versões) e apagar a stack `ethica-files`.
-- Atlas: encerrar o cluster `ethica-cluster` e apagar o projeto antigo.
+- AWS: feito em 2026-12-07 (bucket `ethica-files-838329745472` esvaziado com as versões e stack `ethica-files`
+  apagada).
+- Railway: remover o endereço gerado `ethica-api.up.railway.app` do serviço da API, só depois de a Vercel
+  publicar o `vercel.json` novo e de o webhook do Asaas apontar para `api.fielddesk.com.br` (passo 8).
+- Atlas: encerrar o cluster `ethica-cluster` e apagar o projeto antigo, só depois de o worker estar no banco
+  novo e de conferido que nada ficou só no antigo.
 - Vercel: remover o domínio `ethica-zeta.vercel.app`, se ainda existir.
-- Railway: remover o endereço gerado `ethica-api.up.railway.app` do serviço da API.
 - Resend: remover o domínio de envio antigo, se houver um.
 
 ## O que não muda

@@ -25,7 +25,7 @@ spec: [.specs/features/arquivos-s3]
 - Leitura: `<img>`/`<audio>` continuam no endereço da API, que responde 302 para o link assinado; download de anexo e de laudo anexado recebe `{ url, name }` e o navegador baixa do bucket.
 - Continuam pela API: logos, importações (CSV, PDF), PDF e Word gerados, fotos dentro do PDF e ZIP.
 - `application/vnd.ms-excel` não tem conferência de formato, só de tamanho e tipo: o Windows manda CSV com esse tipo (`packages/contracts/src/schemas/document.schema.ts`).
-- Modelo do bucket com versões apagadas em 14 dias e o parâmetro `AppOrigins` para o CORS, publicado em sa-east-1 na conta pessoal do usuário com `AppOrigins=https://ethica-zeta.vercel.app` (AD-339). Local, o `s3-init` do compose aplica o CORS.
+- Modelo do bucket com versões apagadas em 14 dias e o parâmetro `AppOrigins` para o CORS, publicado em sa-east-1 na conta pessoal do usuário com `AppOrigins=https://app.fielddesk.com.br` (AD-339, AD-362). Local, o `s3-init` do compose aplica o CORS.
 - No ar desde 2026-12-03 (push com a stack de sa-east-1 já com CORS, AD-339).
 
 ## Por que

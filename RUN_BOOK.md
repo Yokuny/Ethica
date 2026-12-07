@@ -120,7 +120,7 @@ O caminho normal é o **cadastro aberto** (AD-155): a pessoa informa um e-mail n
 | --- | --- | --- |
 | Dev local | serviço `mongo` do compose, `localhost:37017` | `fielddesk` |
 | Testes (local e CI) | o mesmo servidor do dev | `fielddesk_test` |
-| Produção | cluster hospedado no MongoDB Atlas (`mongodb+srv://...`) | `ethica` |
+| Produção | cluster `fielddesk-cluster` no MongoDB Atlas, projeto `FieldDesk`, em São Paulo (`mongodb+srv://...`, AD-364) | `fielddesk` |
 
 - Índices do Atlas Search (busca de serviços e de partes) não são índices Mongoose: a API cria ou atualiza os dois a cada subida, em segundo plano (AD-191). Logo após subir o container o `mongot` pode levar alguns segundos: se o log mostrar `search_indexes.failed` com `SearchIndexManagementHostUnreachable`, reinicie a API.
 - `docker compose down -v` apaga o banco local.
@@ -140,28 +140,16 @@ pnpm docs:check                # gateway de documentação em dia
 
 ## Arquivos em produção (S3, AD-202, AD-339)
 
-Infra em `infra/aws/file-storage.yml`, stack `ethica-files` em **sa-east-1** na conta pessoal do usuário (838329745472): bucket privado `ethica-files-838329745472`, usuário `ethica-files-api` sem acesso direto e papel `ethica-files-tenant`, que a API assume por escritório com a etiqueta `tenantId` e só alcança `tenants/<tenantId>/`. Todos os nomes saem do nome da stack. O modelo recusa outra região (toda a infra fica em São Paulo, AD-339).
+Infra em `infra/aws/file-storage.yml`, stack `fielddesk-files` em **sa-east-1** na conta pessoal do usuário (838329745472): bucket privado `fielddesk-files-838329745472`, usuário `fielddesk-files-api` sem acesso direto e papel `fielddesk-files-tenant`, que a API assume por escritório com a etiqueta `tenantId` e só alcança `tenants/<tenantId>/`. Todos os nomes saem do nome da stack. O modelo recusa outra região (toda a infra fica em São Paulo, AD-339).
 
 - Login de administrador na CLI: `aws login --profile yokuny` (conta 838329745472, região padrão sa-east-1). Os projetos do `settings.aws.com` não servem para o Field Desk: só oferecem us-east-2, eu-north-1 e ap-southeast-2 (AD-339). Conferir antes de qualquer comando: `aws sts get-caller-identity --profile yokuny --query Account --output text`.
-- Publicar ou atualizar a infra: `aws cloudformation deploy --stack-name ethica-files --template-file infra/aws/file-storage.yml --capabilities CAPABILITY_NAMED_IAM --region sa-east-1 --profile yokuny --parameter-overrides AppOrigins=https://ethica-zeta.vercel.app`. Para revisar antes, `create-change-set` + `describe-change-set`.
-- Variáveis do serviço da API na Railway (o worker não usa o bucket): `S3_REGION=sa-east-1`, `S3_BUCKET` (saída `BucketName`), `S3_ROLE_ARN` (saída `TenantRoleArn`), `S3_ACCESS_KEY_ID` e `S3_SECRET_ACCESS_KEY` (chave de `ethica-files-api`). Sem `S3_ENDPOINT`. Sem `S3_BUCKET` o envio fica desligado. As mesmas no `.env.prod.local`.
-- Trocar a chave: `aws iam create-access-key --user-name ethica-files-api`, atualizar as duas variáveis, publicar e só então `aws iam delete-access-key` da antiga. O usuário aceita no máximo duas chaves.
-- Conferir uso: `aws iam list-access-keys --user-name ethica-files-api` e `aws iam get-access-key-last-used --access-key-id <id>`.
+- Publicar ou atualizar a infra: `aws cloudformation deploy --stack-name fielddesk-files --template-file infra/aws/file-storage.yml --capabilities CAPABILITY_NAMED_IAM --region sa-east-1 --profile yokuny --parameter-overrides AppOrigins=https://app.fielddesk.com.br`. Para revisar antes, `create-change-set` + `describe-change-set`.
+- Variáveis do serviço da API na Railway (o worker não usa o bucket): `S3_REGION=sa-east-1`, `S3_BUCKET` (saída `BucketName`), `S3_ROLE_ARN` (saída `TenantRoleArn`), `S3_ACCESS_KEY_ID` e `S3_SECRET_ACCESS_KEY` (chave de `fielddesk-files-api`). Sem `S3_ENDPOINT`. Sem `S3_BUCKET` o envio fica desligado. As mesmas no `.env.prod.local`.
+- Trocar a chave: `aws iam create-access-key --user-name fielddesk-files-api`, atualizar as duas variáveis, publicar e só então `aws iam delete-access-key` da antiga. O usuário aceita no máximo duas chaves.
+- Conferir uso: `aws iam list-access-keys --user-name fielddesk-files-api` e `aws iam get-access-key-last-used --access-key-id <id>`.
 - Dev e testes não assumem papel: sem `S3_ROLE_ARN`, a API usa a chave do RustFS direto.
 - O navegador envia e baixa os arquivos direto do bucket por link assinado de 15 minutos (AD-334), então o bucket precisa de CORS para a origem do app: parâmetro `AppOrigins` da stack (`--parameter-overrides AppOrigins=https://<origem>`; vazio = sem CORS, e o envio direto não funciona). Local, o `s3-init` do compose já aplica o CORS para `http://localhost:15173` e `http://localhost:15174`.
 - Para conferir no navegador contra o RustFS: `api-s3` + `web-s3` do `.claude/launch.json` (web em `http://localhost:15174`).
-
-## Trocar o nome do produto na infra
-
-O produto se chamava "Ethica" e passou a Field Desk (AD-361, AD-362). O repositório já foi trocado; os recursos abaixo ainda têm o nome antigo até a operação nos provedores, descrita passo a passo em `docs/features/nome-field-desk/infra.md`. Esta tabela é o retrato de hoje e sai quando a troca terminar:
-
-| Onde | Hoje | Como trocar |
-| --- | --- | --- |
-| AWS (conta 838329745472, sa-east-1) | stack `ethica-files` → bucket `ethica-files-838329745472`, usuário `ethica-files-api`, papel `ethica-files-tenant` | Publicar o mesmo modelo com outra `--stack-name` (ex.: `<nome>-files`), copiar os objetos com o tipo original (`aws s3 sync s3://<antigo> s3://<novo>` mantém o `Content-Type` dentro da mesma conta), criar a chave do usuário novo, trocar as cinco `S3_*` na Railway e no `.env.prod.local`, conferir e só então esvaziar o bucket antigo (versões incluídas, `DeletionPolicy: Retain`) e apagar a stack antiga. O banco guarda só o caminho (`tenants/<tenantId>/…`), sem o nome do bucket. |
-| CORS do bucket | `AppOrigins=https://ethica-zeta.vercel.app` | Domínio novo do web entra no `AppOrigins` (atualizar a stack) antes de o web mudar de endereço. |
-| Railway | serviços `Ethica API` e `worker`, domínio `ethica-api.up.railway.app` | Domínio novo da API → `vercel.json` (rewrite de `/api`). |
-| Vercel | projeto `ethica`, domínio `ethica-zeta.vercel.app` | Domínio novo → `CORS_ORIGIN` da API, `AppOrigins` do bucket e retorno do Asaas (`/billing`). |
-| Atlas | cluster em `SA_EAST_1`, banco `ethica`, usuário e papel `ethica-worker` | Nome do banco está na `MONGODB_URI`; trocar é copiar o banco para `fielddesk` e recriar o usuário e o papel (AD-362). |
 
 ## Comandos úteis
 

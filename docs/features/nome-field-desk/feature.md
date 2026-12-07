@@ -76,11 +76,14 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 ## Pendências
 
 - [ ] Usuário: busca por radical no INPI e decisão sobre o pedido de registro da marca.
-- [ ] Usuário: operar Atlas, Railway e Asaas com os prompts de `docs/features/nome-field-desk/infra.md` e dar o OK para a cópia do bucket e do banco. Resend e Vercel feitos.
+- [ ] Usuário: na Railway, conferir a `MONGODB_URI` do worker (ele ainda grava no banco antigo) e publicar de novo; depois o Asaas, com o prompt de `docs/features/nome-field-desk/infra.md`.
+- [ ] Usuário: abrir ou enviar um arquivo em `app.fielddesk.com.br` para confirmar as chaves `S3_*` da Railway.
+- [ ] Depois do worker no banco novo: conferir o que ficou só no banco antigo, passar as cadeias `NEW_*` do `.env.prod.local` para `PROD_*` e apagar o projeto antigo do Atlas e o endereço gerado da Railway.
 - [ ] Usuário: conferir na Vercel se a ligação com o repositório `FieldDesk` segue ativa.
 - [ ] Usuário: confirmar as escolhas do agente que faltam (remetente `noreply@fielddesk.com.br`, logotipo depois dos textos).
 - [ ] Site de divulgação em `apps/site`, na raiz do domínio (AD-363): pede spec própria.
-- [ ] Segundo envio: `vercel.json`, produção no `RUN_BOOK.md` e no `AGENTS.md`, linhas dos `feature.md` que nomeiam recurso real, `validation.md` e plano arquivado.
+- [ ] Fechamento: `validation.md` e plano arquivado, depois de apagados os recursos antigos.
+- [x] Segundo envio: `vercel.json`, produção no `RUN_BOOK.md` e linhas dos `feature.md` que nomeiam recurso real.
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308.
 - [ ] Logotipo e ícone novos.
 - [ ] Conferência visual no navegador (UAT acima).
@@ -90,6 +93,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-07 — Railway operada pelo agente do navegador do usuário: projeto `Field Desk`, API em `https://api.fielddesk.com.br` com certificado e ligada ao banco novo. Segundo envio: `vercel.json` repassa `/api` para o endereço novo e o `RUN_BOOK.md` nomeia os recursos novos. Bucket e stack `ethica-files` apagados, com os dois buckets conferidos iguais antes. Divergências: o worker ainda grava no banco antigo e criou lá, depois da cópia, duas sugestões e o acompanhamento de dois processos; `ASAAS_RETURN_URL` segue fora da Railway de propósito; `validation.md` e o plano arquivado ficam para o fechamento.
 - 2026-12-07 — Banco copiado para `fielddesk` no cluster novo e conferido (36 collections, 36.158 documentos, 125 índices iguais). Produção segue no banco antigo até a Railway trocar as variáveis.
 - 2026-12-07 — Atlas: projeto `FieldDesk` e cluster `fielddesk-cluster` criados pelo agente do navegador do usuário, vazios. A cópia espera a cadeia de conexão do cluster novo no `.env.prod.local`.
 - 2026-12-07 — Divergência do plano: o banco vai para um projeto e um cluster novos no Atlas (`fielddesk-cluster`), porque o cluster `ethica-cluster` não tem renomeação (AD-364). O usuário deu o OK para a cópia, que espera o cluster novo existir.
