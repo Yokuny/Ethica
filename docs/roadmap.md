@@ -142,6 +142,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Código que ficou para trás — agente
 
+- [ ] AWS: depois da Railway no bucket novo, repetir o `aws s3 sync`, esvaziar o bucket `ethica-files-838329745472` com as versões e apagar a stack `ethica-files` (apagar já autorizado pelo usuário em 2026-12-07) — `nome-field-desk`
 - [ ] Segundo envio da troca de nome, depois dos provedores: `vercel.json`, produção no `RUN_BOOK.md` e no `AGENTS.md`, `validation.md` e plano arquivado — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
 
@@ -169,6 +170,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-07 — AWS: stack e bucket `fielddesk-files` criados em São Paulo e arquivos copiados — `nome-field-desk`
 - [x] 2026-12-07 — Resend com `fielddesk.com.br` verificado (São Paulo) e Vercel respondendo em `app.fielddesk.com.br` — `nome-field-desk`
 - [x] 2026-12-07 — Endereços definidos pelo usuário: site na raiz, sistema em `app.fielddesk.com.br`, API em `api.fielddesk.com.br` (AD-363) — `nome-field-desk`
 - [x] 2026-12-07 — Domínio `fielddesk.com.br` registrado pelo usuário no registro.br, com o DNS do próprio registro.br — `nome-field-desk`

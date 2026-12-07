@@ -90,6 +90,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-07 — AWS: stack `fielddesk-files` criada, arquivos copiados e conferidos, chave do usuário novo no `.env.prod.local`. A stack antiga só é apagada depois de a Railway trocar de bucket.
 - 2026-12-07 — Resend e Vercel operados pelo agente do navegador do usuário: domínio de envio verificado em São Paulo e sistema respondendo em `https://app.fielddesk.com.br`. Conferido por fora (DNS público e resposta do endereço). Faltam AWS, Atlas, cópia do banco, Railway e Asaas.
 - 2026-12-07 — Usuário confirmou o sistema em `app.fielddesk.com.br` porque haverá página de marketing; o site fica no monorepo, em `apps/site`, na raiz do domínio (AD-363). A pasta foi criada só com o `README.md`.
 - 2026-12-07 — A API passa a ter endereço próprio, `api.fielddesk.com.br`, a pedido do usuário, no lugar de um endereço `.up.railway.app` renomeado; o web segue em `app.fielddesk.com.br` e repassa `/api` para ela. O endereço antigo da API fica no ar até o segundo envio, sem intervalo.

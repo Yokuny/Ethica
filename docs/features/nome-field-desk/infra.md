@@ -23,7 +23,7 @@ para a API. O remetente `noreply@fielddesk.com.br` é escolha do agente, ainda a
 | 1 | registro.br: registrar `fielddesk.com.br` | Feito pelo usuário em 2026-12-07 | nada |
 | 2 | Resend: domínio de envio | Feito em 2026-12-07 | 1 |
 | 3 | Vercel: projeto e domínio | Feito em 2026-12-07 | 1 |
-| 4 | AWS: stack e bucket novos | Linha de comando, com o OK do usuário | 3 (endereço do web) |
+| 4 | AWS: stack e bucket novos | Feito em 2026-12-07 | 3 (endereço do web) |
 | 5 | MongoDB Atlas: usuário e papel do banco novo | Agente do navegador | nada |
 | 6 | Cópia do banco `ethica` para `fielddesk` | Linha de comando, com o OK do usuário | 5 |
 | 7 | Railway: nomes, endereço e variáveis | Agente do navegador | 2, 3, 4, 6 |
@@ -102,6 +102,14 @@ Devolver:
 ```
 
 ## 4. AWS: stack e bucket novos (linha de comando)
+
+Feito em 2026-12-07, com o OK do usuário: stack `fielddesk-files` criada em `sa-east-1` com
+`AppOrigins=https://app.fielddesk.com.br`, os 7 arquivos copiados (listagem dos dois buckets idêntica em nome,
+tamanho e ETag) e a chave do usuário `fielddesk-files-api` criada e gravada direto no `.env.prod.local`, que
+passou a apontar para o bucket e o papel novos. A chave antiga saiu desse arquivo e segue só na Railway até o
+passo 7. A cópia levou só a versão atual de cada arquivo. O usuário já autorizou apagar a stack antiga; ela
+fica até a Railway trocar de bucket, para o que os testadores enviarem nesse intervalo não se perder, e antes
+de apagar roda-se o `aws s3 sync` de novo. A AWS CLI foi instalada na máquina do usuário (`brew install awscli`).
 
 O bucket não tem renomeação: é um bucket novo, cópia dos arquivos e exclusão do antigo. Todos os nomes saem do
 nome da stack (`infra/aws/file-storage.yml`), então a stack nova `fielddesk-files` cria o bucket
