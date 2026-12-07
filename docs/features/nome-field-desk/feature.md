@@ -77,7 +77,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 - [ ] Usuário: busca por radical no INPI e decisão sobre o pedido de registro da marca.
 - [ ] Usuário: operar os provedores com os prompts de `docs/features/nome-field-desk/infra.md` e dar o OK para a cópia do bucket e do banco.
-- [ ] Usuário: confirmar as escolhas do agente (sistema em `app.fielddesk.com.br`, remetente `noreply@fielddesk.com.br`, logotipo depois dos textos).
+- [ ] Usuário: confirmar as escolhas do agente (sistema em `app.fielddesk.com.br` com a raiz redirecionando para ele, remetente `noreply@fielddesk.com.br`, logotipo depois dos textos).
 - [ ] Segundo envio: `vercel.json`, produção no `RUN_BOOK.md` e no `AGENTS.md`, linhas dos `feature.md` que nomeiam recurso real, `validation.md` e plano arquivado.
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308.
 - [ ] Logotipo e ícone novos.
@@ -88,6 +88,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-07 — A API passa a ter endereço próprio, `api.fielddesk.com.br`, a pedido do usuário, no lugar de um endereço `.up.railway.app` renomeado; o web segue em `app.fielddesk.com.br` e repassa `/api` para ela. O endereço antigo da API fica no ar até o segundo envio, sem intervalo.
 - 2026-12-07 — Domínio `fielddesk.com.br` registrado pelo usuário no registro.br; os registros de DNS do Resend e da Vercel entram pelo "Modo avançado" da zona.
 - 2026-12-07 — Repositório no GitHub renomeado para `FieldDesk` (AD-362): o usuário escreve o nome do projeto assim em todos os repositórios dele; pacotes, banco e demais identificadores continuam em `fielddesk`.
 - 2026-12-07 — Primeiro envio: pacotes `@fielddesk/*`, textos, chaves do navegador, ambiente local, skills e docs vivos; prompts dos provedores em `infra.md`. Divergência do plano de 2026-12-07: o plano propunha manter bucket, banco e usuários de produção e tratar a compatibilidade de quem já usa; o usuário respondeu que não há usuários e que tudo é renomeado, e a AD-362 passou a valer.

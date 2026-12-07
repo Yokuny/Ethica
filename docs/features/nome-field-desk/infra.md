@@ -12,8 +12,10 @@ Cada bloco abaixo é um prompt pronto para o agente do navegador, um por provedo
 - No fim, devolver só a lista "Devolver" do bloco: nomes e endereços, nunca segredos.
 
 Endereços escolhidos (escolha do agente, ainda a confirmar pelo usuário, AD-362): sistema em
-`https://app.fielddesk.com.br`, raiz `fielddesk.com.br` reservada para as páginas públicas, remetente
-`noreply@fielddesk.com.br`.
+`https://app.fielddesk.com.br`, raiz `fielddesk.com.br` redirecionando para ele (as páginas públicas hoje são
+do mesmo projeto do web), remetente `noreply@fielddesk.com.br`. A API fica em `https://api.fielddesk.com.br`
+(pedido do usuário em 2026-12-07): o navegador continua falando só com o endereço do web, que repassa `/api`
+para ela.
 
 ## Ordem geral
 
@@ -172,8 +174,11 @@ Objetivo: trocar os nomes e o endereço para Field Desk e apontar os serviços p
 Passos:
 1. Renomeie o projeto para "Field Desk" e o serviço "Ethica API" para "Field Desk API". O serviço "worker"
    mantém o nome.
-2. No serviço da API, em Settings > Networking, troque o endereço público gerado para
-   fielddesk-api.up.railway.app. Se esse nome não estiver livre, use o mais próximo e anote qual ficou.
+2. No serviço da API, em Settings > Networking, adicione o domínio próprio api.fielddesk.com.br. Copie os
+   registros de DNS que a Railway pede. Abra o painel do registro.br (já logado), entre no domínio
+   fielddesk.com.br, vá em DNS > Configurar endereçamento > Modo avançado e crie esses registros. Volte à
+   Railway e espere o domínio aparecer como válido, com certificado. Não remova nem altere o endereço gerado
+   ethica-api.up.railway.app.
 3. No serviço da API, em Variables, altere:
    - CORS_ORIGIN = https://app.fielddesk.com.br
    - ASAAS_RETURN_URL = https://app.fielddesk.com.br/billing
@@ -189,19 +194,19 @@ Passos:
    - MONGODB_URI = o usuário ajusta direto no campo, com o usuário de banco "fielddesk-worker" e o banco
      "fielddesk"; não leia nem repita o valor
 5. Publique as alterações e espere os dois serviços ficarem no ar.
-6. Abra https://<endereço novo da API>/health e confira que responde.
+6. Abra https://api.fielddesk.com.br/health e confira que responde.
 
 Não mostre o valor de nenhuma variável na conversa.
 
 Devolver:
 - nome final do projeto e dos serviços;
-- o endereço público final da API;
+- se api.fielddesk.com.br está válido e com certificado;
 - o resultado do /health;
 - qualquer variável que não foi possível alterar.
 ```
 
-Assim que o endereço novo da API existir, o endereço antigo deixa de responder e o web fica sem API até o
-passo 9 (o `vercel.json` ainda aponta para o antigo). Com só testadores, esse intervalo é aceito (AD-362).
+O endereço gerado `ethica-api.up.railway.app` continua respondendo ao lado do novo, e o `vercel.json` aponta
+para ele até o passo 9: a API não fica fora do ar na troca. Ele só é removido no passo 10.
 
 ## 8. Asaas
 
@@ -215,7 +220,7 @@ Objetivo: o webhook passa a enviar para o endereço novo da API.
 
 Passos:
 1. Em Integrações > Webhooks, abra o webhook de cobrança existente.
-2. Troque só o endereço para https://<endereço novo da API informado pelo usuário>/billing/webhook.
+2. Troque só o endereço para https://api.fielddesk.com.br/billing/webhook.
 3. Não altere o token de autenticação, os eventos nem a versão. Não crie outro webhook.
 4. Salve e, se o painel oferecer, envie um evento de teste.
 
@@ -232,7 +237,7 @@ Se o Asaas de produção ainda estiver no ambiente de testes (sandbox), o mesmo 
 
 Com o que os blocos devolveram:
 
-- `vercel.json`: destino do rewrite de `/api` com o endereço novo da API.
+- `vercel.json`: destino do rewrite de `/api` passa a ser `https://api.fielddesk.com.br/:path*`.
 - `RUN_BOOK.md`: seções "Arquivos em produção" e "Banco de dados" com os nomes novos.
 - `AGENTS.md`: seção "Acesso à produção" com o usuário novo do bucket.
 - `docker-compose.djen.yml`, `docs/roadmap.md` (itens abertos) e os `feature.md` que nomeiam recurso real.
@@ -245,6 +250,7 @@ Só depois de o sistema conferido no endereço novo, e cada exclusão com confir
 - AWS: esvaziar `ethica-files-838329745472` (com as versões) e apagar a stack `ethica-files`.
 - Atlas: apagar o banco `ethica`, o usuário e o papel `ethica-worker`.
 - Vercel: remover o domínio `ethica-zeta.vercel.app`, se ainda existir.
+- Railway: remover o endereço gerado `ethica-api.up.railway.app` do serviço da API.
 - Resend: remover o domínio de envio antigo, se houver um.
 
 ## O que não muda
