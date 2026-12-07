@@ -1,4 +1,4 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { CreditCardIcon, ShieldCheckIcon, UsersIcon } from 'lucide-react';
 import { t } from '@/lib/helpers/translate.helper.js';
 

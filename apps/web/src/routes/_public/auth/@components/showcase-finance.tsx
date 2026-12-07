@@ -1,6 +1,6 @@
-import { type ChartConfig, ChartContainer } from '@ethica/ui/components/chart';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { type ChartConfig, ChartContainer } from '@fielddesk/ui/components/chart';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { Bar, BarChart, XAxis, YAxis } from 'recharts';
 import { courtTypeLabel } from '@/components/case-labels.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';

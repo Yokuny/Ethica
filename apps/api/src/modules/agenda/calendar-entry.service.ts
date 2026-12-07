@@ -1,4 +1,4 @@
-import { CALENDAR_ENTRY_TYPES, type CalendarEntryType, caseLabel, FINANCE_ENTRY_TYPES } from '@ethica/contracts';
+import { CALENDAR_ENTRY_TYPES, type CalendarEntryType, caseLabel, FINANCE_ENTRY_TYPES } from '@fielddesk/contracts';
 import * as caseService from '../case/case.service.js';
 import * as calendarEntryRepository from './calendar-entry.repository.js';
 import type { CalendarEntriesSync, CalendarEntryRecord, ListCalendarEntriesQuery } from './calendar-entry.schema.js';

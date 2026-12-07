@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import type { Role } from '@ethica/contracts';
+import type { Role } from '@fielddesk/contracts';
 import {
   Case,
   connect,
@@ -11,7 +11,7 @@ import {
   Tenant,
   Transaction,
   User,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import * as jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';

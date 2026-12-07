@@ -1,4 +1,4 @@
-import { dateInDisplayTz } from '@ethica/db';
+import { dateInDisplayTz } from '@fielddesk/db';
 import { strToU8, zipSync } from 'fflate';
 import type { FileStorage } from '../../providers/file-storage.js';
 import type { PdfDocument, PdfRenderer } from '../../providers/pdf-renderer.js';

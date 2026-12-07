@@ -1,6 +1,6 @@
-import { type LeadStatus, OPEN_LEAD_STATUSES } from '@ethica/contracts';
-import type { IndicatorVariant } from '@ethica/ui/components/badge';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { type LeadStatus, OPEN_LEAD_STATUSES } from '@fielddesk/contracts';
+import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import type { ColumnDef } from '@tanstack/react-table';
 import { FileText } from 'lucide-react';
 import { TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';

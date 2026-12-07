@@ -1,4 +1,4 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { SessionView } from '@/query/session.js';
 export function SessionRole({ roles }: { roles: SessionView['role'] }) {

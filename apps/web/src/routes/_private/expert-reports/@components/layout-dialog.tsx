@@ -4,10 +4,10 @@ import {
   type ReportFont,
   type ReportLayout,
   reportLayoutSchema,
-} from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Form, FormControl, FormField, FormItem, FormLabel } from '@ethica/ui/components/form';
-import { Input } from '@ethica/ui/components/input';
+} from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form, FormControl, FormField, FormItem, FormLabel } from '@fielddesk/ui/components/form';
+import { Input } from '@fielddesk/ui/components/input';
 import { useForm } from 'react-hook-form';
 import { Checkbox } from '@/components/checkbox.js';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';

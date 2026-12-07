@@ -1,4 +1,4 @@
-import { LEAD_STATUSES } from '@ethica/contracts';
+import { LEAD_STATUSES } from '@fielddesk/contracts';
 import { z } from 'zod';
 
 export const PROSPECTING_TABS = ['assistance', 'expert'] as const;

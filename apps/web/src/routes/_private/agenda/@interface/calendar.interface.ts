@@ -1,4 +1,4 @@
-import { APPOINTMENT_TYPES, CALENDAR_ENTRY_TYPES } from '@ethica/contracts';
+import { APPOINTMENT_TYPES, CALENDAR_ENTRY_TYPES } from '@fielddesk/contracts';
 import { z } from 'zod';
 import type { AppointmentRecord } from '@/query/appointment.js';
 import type { CalendarEntryRecord } from '@/query/calendar-entry.js';

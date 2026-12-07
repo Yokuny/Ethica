@@ -1,4 +1,4 @@
-import type { BrazilianState } from '@ethica/contracts';
+import type { BrazilianState } from '@fielddesk/contracts';
 import { describe, expect, it } from 'vitest';
 import { COURT_STATES, cityOfUnit, courtsOfStates, courtTypeOf } from './court-unit.js';
 

@@ -1,4 +1,4 @@
-import type { SubscriptionPlan } from '@ethica/contracts';
+import type { SubscriptionPlan } from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 import type { AsaasClient } from '../../providers/asaas-client.js';
@@ -10,8 +10,8 @@ export type {
   BillingPaymentView,
   BillingPlan,
   BillingView,
-} from '@ethica/contracts';
-export { billingPaymentQuerySchema, billingPaySchema } from '@ethica/contracts';
+} from '@fielddesk/contracts';
+export { billingPaymentQuerySchema, billingPaySchema } from '@fielddesk/contracts';
 
 // `asaas` absent = Asaas not configured (no key): paying answers `billing_not_configured`.
 // `returnUrl` absent = the invoice does not send the person back (domain not registered in Asaas).

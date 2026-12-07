@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import { PROFILE_PERMISSIONS } from '@ethica/contracts';
-import { hashToken } from '@ethica/db';
-import type { MailProvider } from '@ethica/mail';
+import { PROFILE_PERMISSIONS } from '@fielddesk/contracts';
+import { hashToken } from '@fielddesk/db';
+import type { MailProvider } from '@fielddesk/mail';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as authService from './auth.service.js';
 import * as inviteRepository from './invite.repository.js';

@@ -1,5 +1,5 @@
-import type { FinanceReportQuery } from '@ethica/contracts';
-import { financeReportQuerySchema, idSchema } from '@ethica/contracts';
+import type { FinanceReportQuery } from '@fielddesk/contracts';
+import { financeReportQuerySchema, idSchema } from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 import type { FileStorage } from '../../providers/file-storage.js';

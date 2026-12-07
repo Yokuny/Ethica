@@ -1,5 +1,5 @@
-import type { TrackedCase } from '@ethica/contracts';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import type { TrackedCase } from '@fielddesk/contracts';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import type { OnChangeFn, PaginationState, SortingState } from '@tanstack/react-table';
 import { flexRender, getCoreRowModel, useReactTable } from '@tanstack/react-table';
 import { TablePagination } from '@/components/table-pagination.js';

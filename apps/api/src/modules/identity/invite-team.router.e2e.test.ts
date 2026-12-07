@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import { PROFILE_PERMISSIONS, type Role } from '@ethica/contracts';
-import { connect, disconnect, hashToken, Invite, Session, Tenant, User } from '@ethica/db';
-import type { MailProvider } from '@ethica/mail';
+import { PROFILE_PERMISSIONS, type Role } from '@fielddesk/contracts';
+import { connect, disconnect, hashToken, Invite, Session, Tenant, User } from '@fielddesk/db';
+import type { MailProvider } from '@fielddesk/mail';
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import * as jwt from 'jsonwebtoken';

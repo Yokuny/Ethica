@@ -1,11 +1,11 @@
 {
-  "name": "@ethica/datajud",
+  "name": "@fielddesk/datajud",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "exports": "./src/index.ts",
   "dependencies": {
-    "@ethica/contracts": "workspace:*",
+    "@fielddesk/contracts": "workspace:*",
     "prom-client": "15.1.3"
   },
   "devDependencies": {

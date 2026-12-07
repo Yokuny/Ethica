@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import type { Role } from '@ethica/contracts';
-import type { TenantDocument } from '@ethica/db';
-import { connect, dateInDisplayTz, disconnect, hashToken, Session, Tenant, Transaction, User } from '@ethica/db';
+import type { Role } from '@fielddesk/contracts';
+import type { TenantDocument } from '@fielddesk/db';
+import { connect, dateInDisplayTz, disconnect, hashToken, Session, Tenant, Transaction, User } from '@fielddesk/db';
 import * as jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';

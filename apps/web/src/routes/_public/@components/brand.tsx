@@ -1,4 +1,4 @@
-import { ItemTitle } from '@ethica/ui/components/item';
+import { ItemTitle } from '@fielddesk/ui/components/item';
 import { Link } from '@tanstack/react-router';
 
 // Ethica mark of the public pages: the app icon and the name, back to the start.

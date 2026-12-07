@@ -1,4 +1,4 @@
-import type { PermissionModule } from '@ethica/contracts';
+import type { PermissionModule } from '@fielddesk/contracts';
 import { can, isAdminSession, type SessionView } from '@/query/session.js';
 import type { HomeSection } from '../@interface/home.interface.js';
 

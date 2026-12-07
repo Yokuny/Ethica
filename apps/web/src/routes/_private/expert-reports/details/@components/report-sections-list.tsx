@@ -1,13 +1,13 @@
-import { numberSections, REPORT_LEVEL_MAX, sectionFamily, sectionTitle } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
-import { Button } from '@ethica/ui/components/button';
+import { numberSections, REPORT_LEVEL_MAX, sectionFamily, sectionTitle } from '@fielddesk/contracts';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@ethica/ui/components/dropdown-menu';
+} from '@fielddesk/ui/components/dropdown-menu';
 import { ArrowDown, ArrowUp, Ellipsis } from 'lucide-react';
 import { Checkbox } from '@/components/checkbox.js';
 import { NumberedList } from '@/components/numbered-list.js';

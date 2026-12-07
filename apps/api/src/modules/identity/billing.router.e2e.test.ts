@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import type { Role } from '@ethica/contracts';
-import { connect, disconnect, hashToken, Session, Tenant, User, wallClockToUtc } from '@ethica/db';
+import type { Role } from '@fielddesk/contracts';
+import { connect, disconnect, hashToken, Session, Tenant, User, wallClockToUtc } from '@fielddesk/db';
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import * as jwt from 'jsonwebtoken';

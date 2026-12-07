@@ -4,7 +4,7 @@ import {
   INSPECTION_DOCUMENTS,
   STALLED_CASE_DAYS,
   usesContractor,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import type { PdfDocument } from '../../providers/pdf-renderer.js';
 import {
   buildDocument,

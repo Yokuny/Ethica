@@ -1,4 +1,4 @@
-import type { HomeBlock, PermissionModule } from '@ethica/contracts';
+import type { HomeBlock, PermissionModule } from '@fielddesk/contracts';
 
 // Module each home block requires viewing (AD-136, AD-137); `null` = anyone.
 export const HOME_BLOCK_MODULE: Record<HomeBlock, PermissionModule | null> = {

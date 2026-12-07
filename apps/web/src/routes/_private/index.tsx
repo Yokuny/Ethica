@@ -1,7 +1,7 @@
-import { COURTTYPES, type CourtType, HOME_BLOCKS, type HomeBlock } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { DropdownMenuItem } from '@ethica/ui/components/dropdown-menu';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { COURTTYPES, type CourtType, HOME_BLOCKS, type HomeBlock } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { DropdownMenuItem } from '@fielddesk/ui/components/dropdown-menu';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { useState } from 'react';

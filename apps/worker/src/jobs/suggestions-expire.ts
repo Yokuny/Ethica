@@ -1,5 +1,5 @@
-import { proposalFits } from '@ethica/contracts';
-import { listPendingSuggestions } from '@ethica/db';
+import { proposalFits } from '@fielddesk/contracts';
+import { listPendingSuggestions } from '@fielddesk/db';
 import { settleSuggestions } from '../queue/notification-writes.js';
 
 // Once a day (AD-270): a pending suggestion of an office without the module expires (kept to read); one whose

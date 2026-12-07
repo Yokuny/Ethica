@@ -1,6 +1,6 @@
-import { Button } from '@ethica/ui/components/button';
-import { Form } from '@ethica/ui/components/form';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form } from '@fielddesk/ui/components/form';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { CardAction, CardContent, CardFooter, CardHeader } from '@/components/page-card.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { CaseAttachmentsField } from '../../@components/case-attachments-field.js';

@@ -1,4 +1,4 @@
-import { BRAZILIAN_STATES, COURTTYPES } from '@ethica/contracts';
+import { BRAZILIAN_STATES, COURTTYPES } from '@fielddesk/contracts';
 import { z } from 'zod';
 
 export const courtDivisionsSearchSchema = z.object({

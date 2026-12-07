@@ -9,9 +9,9 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from '@ethica/ui/components/dropdown-menu';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@ethica/ui/components/sidebar';
+} from '@fielddesk/ui/components/dropdown-menu';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@fielddesk/ui/components/sidebar';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { ChevronsUpDown, Compass, LogOut, Palette, Type, UserRound } from 'lucide-react';

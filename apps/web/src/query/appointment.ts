@@ -4,7 +4,7 @@ import type {
   AppointmentType,
   CreateAppointment,
   UpdateAppointment,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, patch, post } from '../lib/api/client.api.js';

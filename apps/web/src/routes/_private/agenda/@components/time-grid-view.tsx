@@ -1,6 +1,6 @@
-import { DISPLAY_TIMEZONE } from '@ethica/contracts';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { ScrollArea } from '@ethica/ui/components/scroll-area';
+import { DISPLAY_TIMEZONE } from '@fielddesk/contracts';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { ScrollArea } from '@fielddesk/ui/components/scroll-area';
 import { Time12h } from '@/components/time12h.js';
 import { formatDisplayTime, weekdayIndexOfDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';

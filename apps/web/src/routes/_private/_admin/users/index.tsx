@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { DropdownMenuItem } from '@ethica/ui/components/dropdown-menu';
+import { Button } from '@fielddesk/ui/components/button';
+import { DropdownMenuItem } from '@fielddesk/ui/components/dropdown-menu';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';

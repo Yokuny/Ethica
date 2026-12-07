@@ -1,4 +1,4 @@
-import type { ActivityLogAction, ActivityLogModule } from '@ethica/contracts';
+import type { ActivityLogAction, ActivityLogModule } from '@fielddesk/contracts';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
 
 // Activity log (AD-134): a single middleware records every successful tenant write.

@@ -1,4 +1,4 @@
-import type { AutomationDashboard } from '@ethica/contracts';
+import type { AutomationDashboard } from '@fielddesk/contracts';
 import { Link } from '@tanstack/react-router';
 import { RecordStat, RecordStats } from '@/components/record.js';
 import { direction, percentChange, splitPeriod } from '@/lib/helpers/period.helper.js';

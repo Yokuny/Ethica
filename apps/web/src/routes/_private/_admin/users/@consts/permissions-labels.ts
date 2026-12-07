@@ -1,4 +1,4 @@
-import type { PermissionAction, PermissionModule } from '@ethica/contracts';
+import type { PermissionAction, PermissionModule } from '@fielddesk/contracts';
 
 // Matrix translation keys (AD-137): literals, so the dictionary checks each one.
 export const PERMISSION_MODULE_KEY: Record<PermissionModule, string> = {

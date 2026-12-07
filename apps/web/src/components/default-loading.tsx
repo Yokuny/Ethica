@@ -1,5 +1,5 @@
-import { Skeleton } from '@ethica/ui/components/skeleton';
-import { Spinner } from '@ethica/ui/components/spinner';
+import { Skeleton } from '@fielddesk/ui/components/skeleton';
+import { Spinner } from '@fielddesk/ui/components/spinner';
 
 // Port of ../DentalEase/DentalEase/src/components/default-loading.tsx —
 // named export (`export function`), not default, to keep the existing call

@@ -1,5 +1,5 @@
-import { hasPermission, respObj } from '@ethica/contracts';
-import type { MailProvider } from '@ethica/mail';
+import { hasPermission, respObj } from '@fielddesk/contracts';
+import type { MailProvider } from '@fielddesk/mail';
 import type { Request, Response } from 'express';
 import type { FileStorage } from '../../providers/file-storage.js';
 import type { Geocoder } from '../../providers/geocoder.js';

@@ -1,4 +1,4 @@
-import { BRAZILIAN_STATES } from '@ethica/contracts';
+import { BRAZILIAN_STATES } from '@fielddesk/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { COURT_TYPE_ITEMS } from '@/components/case-labels.js';
 import type { TableFilterItem } from '@/components/data-table.js';

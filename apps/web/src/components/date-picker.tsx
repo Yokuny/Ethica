@@ -1,7 +1,7 @@
-import { Button } from '@ethica/ui/components/button';
-import { Calendar } from '@ethica/ui/components/calendar';
-import { ItemDescription } from '@ethica/ui/components/item';
-import { Popover, PopoverContent, PopoverTrigger } from '@ethica/ui/components/popover';
+import { Button } from '@fielddesk/ui/components/button';
+import { Calendar } from '@fielddesk/ui/components/calendar';
+import { ItemDescription } from '@fielddesk/ui/components/item';
+import { Popover, PopoverContent, PopoverTrigger } from '@fielddesk/ui/components/popover';
 import { Calendar as IconCalendar } from 'lucide-react';
 import { useState } from 'react';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';

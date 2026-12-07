@@ -4,7 +4,7 @@ import {
   CASE_FINISHED_RULE,
   type CaseProposal,
   PAYMENT_RULE,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { casePhaseLabel, caseStatusLabel } from '@/components/case-labels.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 

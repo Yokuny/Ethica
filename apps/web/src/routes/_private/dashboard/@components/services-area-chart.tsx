@@ -1,4 +1,4 @@
-import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@ethica/ui/components/chart';
+import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@fielddesk/ui/components/chart';
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import { serviceTypeLabel } from '@/components/case-labels.js';
 import { NEUTRAL_COLOR, SERIES_COLORS } from '@/components/composition-donut.js';

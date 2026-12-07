@@ -5,7 +5,7 @@ import {
   type BrazilianState,
   SPECIALTIES,
   type Specialty,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // The area a person works in the prospecting, by kind: `radius` (a city, its location and the radius around it),

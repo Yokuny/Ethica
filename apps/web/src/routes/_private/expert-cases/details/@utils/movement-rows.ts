@@ -7,7 +7,7 @@ import {
   FEES_COLLECTION_CODES,
   isPaymentAvailable,
   isPaymentIntent,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { CaseRecord } from '@/query/case.js';
 

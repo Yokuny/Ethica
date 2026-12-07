@@ -1,4 +1,4 @@
-import { WorkerJob, type WorkerJobDocument } from '@ethica/db';
+import { WorkerJob, type WorkerJobDocument } from '@fielddesk/db';
 
 // Queue in the database (AD-267, worker plan D4): claim with `findOneAndUpdate` and a lease, priority,
 // retry with backoff and jitter, and a `dedupeKey` that keeps one window of the scheduler from running twice.

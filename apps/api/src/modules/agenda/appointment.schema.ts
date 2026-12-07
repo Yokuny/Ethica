@@ -4,16 +4,16 @@ import type {
   AppointmentType,
   CreateAppointment,
   UpdateAppointment,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import {
   APPOINTMENT_TYPES,
   calendarDateSchema,
   createAppointmentSchema,
   idSchema,
   updateAppointmentSchema,
-} from '@ethica/contracts';
-import type { AppointmentOrigin } from '@ethica/db';
-import type { MailProvider } from '@ethica/mail';
+} from '@fielddesk/contracts';
+import type { AppointmentOrigin } from '@fielddesk/db';
+import type { MailProvider } from '@fielddesk/mail';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 import type { FileStorage } from '../../providers/file-storage.js';

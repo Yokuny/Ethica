@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import type { Permissions } from '@ethica/contracts';
+import type { Permissions } from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 import { permissionsSchemaDb } from './user.model.js';
 

@@ -1,4 +1,4 @@
-import type { DeviceKind } from '@ethica/contracts';
+import type { DeviceKind } from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // APA-05/06 (AD-220): passkey of a device (WebAuthn). Every session is born from one; at most one

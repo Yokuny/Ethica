@@ -1,8 +1,8 @@
-import { Button } from '@ethica/ui/components/button';
-import { Card, CardContent } from '@ethica/ui/components/card';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { Button } from '@fielddesk/ui/components/button';
+import { Card, CardContent } from '@fielddesk/ui/components/card';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { BedDouble, Fuel, Hotel, LifeBuoy, type LucideIcon, Search, Signpost, Utensils, Wrench } from 'lucide-react';
 import { useState } from 'react';
 import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';

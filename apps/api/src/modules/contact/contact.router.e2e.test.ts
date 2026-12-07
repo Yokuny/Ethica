@@ -1,4 +1,4 @@
-import type { MailProvider } from '@ethica/mail';
+import type { MailProvider } from '@fielddesk/mail';
 import express from 'express';
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';

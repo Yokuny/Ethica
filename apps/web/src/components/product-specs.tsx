@@ -1,4 +1,4 @@
-import { ItemDescription } from '@ethica/ui/components/item';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { cn } from 'cn';
 import type { ReactNode } from 'react';
 

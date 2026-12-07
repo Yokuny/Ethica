@@ -1,4 +1,4 @@
-import { type InspectionData, MEDIA_TYPES, type MediaType } from '@ethica/contracts';
+import { type InspectionData, MEDIA_TYPES, type MediaType } from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // Inspection media in the tenant storage (AD-129). `id` comes from the device (UUID, AD-128).

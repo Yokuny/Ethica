@@ -1,5 +1,5 @@
-import type { ProvisionTenant } from '@ethica/contracts';
-import { idSchema, provisionTenantSchema } from '@ethica/contracts';
+import type { ProvisionTenant } from '@fielddesk/contracts';
+import { idSchema, provisionTenantSchema } from '@fielddesk/contracts';
 import { z } from 'zod';
 import type { InviteRouterDeps } from './invite.schema.js';
 

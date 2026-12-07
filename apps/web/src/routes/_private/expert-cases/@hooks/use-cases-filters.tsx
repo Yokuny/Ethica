@@ -1,5 +1,5 @@
-import { Input } from '@ethica/ui/components/input';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { Input } from '@fielddesk/ui/components/input';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { CASE_PHASE_ITEMS, CASE_STATUS_ITEMS, COURT_TYPE_ITEMS, SERVICE_TYPE_ITEMS } from '@/components/case-labels.js';
 import { periodSummary, type TableFilterItem } from '@/components/data-table.js';
 import { DatePicker } from '@/components/date-picker.js';

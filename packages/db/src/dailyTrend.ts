@@ -1,4 +1,4 @@
-import { DISPLAY_TIMEZONE, type ListStatsTrend } from '@ethica/contracts';
+import { DISPLAY_TIMEZONE, type ListStatsTrend } from '@fielddesk/contracts';
 import type { Model } from 'mongoose';
 import { toObjectId } from './textSearch.js';
 import { dateInDisplayTz, wallClockToUtc } from './time.js';

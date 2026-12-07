@@ -1,5 +1,5 @@
-import type { InspectionData, Side } from '@ethica/contracts';
-import { dateInDisplayTz, timeInDisplayTz } from '@ethica/db';
+import type { InspectionData, Side } from '@fielddesk/contracts';
+import { dateInDisplayTz, timeInDisplayTz } from '@fielddesk/db';
 import type { AppointmentRecord } from '../agenda/appointment.schema.js';
 import type { CaseRecord } from '../case/case.schema.js';
 import type { AccountView } from '../identity/account.schema.js';

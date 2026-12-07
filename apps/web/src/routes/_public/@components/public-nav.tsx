@@ -1,4 +1,4 @@
-import { Button } from '@ethica/ui/components/button';
+import { Button } from '@fielddesk/ui/components/button';
 import { Link } from '@tanstack/react-router';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { Brand } from './brand.js';

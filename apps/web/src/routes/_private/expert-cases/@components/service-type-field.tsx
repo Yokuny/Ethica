@@ -1,4 +1,4 @@
-import { casePhases, defaultPhase, type ServiceType } from '@ethica/contracts';
+import { casePhases, defaultPhase, type ServiceType } from '@fielddesk/contracts';
 import { useFormContext, useWatch } from 'react-hook-form';
 import { COURT_TYPE_ITEMS, SERVICE_TYPE_ITEMS } from '@/components/case-labels.js';
 import { SelectField } from '@/components/form-fields.js';

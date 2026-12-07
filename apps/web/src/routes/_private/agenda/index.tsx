@@ -1,6 +1,6 @@
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { APPOINTMENT_TYPE_ITEMS } from '@/components/appointment-labels.js';

@@ -1,4 +1,4 @@
-import type { ApiResponse, DownloadLink, UploadLink } from '@ethica/contracts';
+import type { ApiResponse, DownloadLink, UploadLink } from '@fielddesk/contracts';
 import { t } from '../helpers/translate.helper.js';
 import { noteSystemFailure } from './system-failure.js';
 
@@ -24,7 +24,7 @@ const connectionError = (method: string, path: string) => {
 };
 
 // The API `message` is always a translation KEY (`ApiMessageKey`,
-// @ethica/contracts response/messages.ts), never ready-made text — translated here,
+// @fielddesk/contracts response/messages.ts), never ready-made text — translated here,
 // at the single entry point of the responses, so toast, form error
 // and query `Error` get the pt-BR text without any screen calling `t()` again
 // on `res.message`. `''` (success without a message) passes untouched.

@@ -1,4 +1,4 @@
-import { ACTIVITY_LOG_ACTIONS, ACTIVITY_LOG_MODULES } from '@ethica/contracts';
+import { ACTIVITY_LOG_ACTIONS, ACTIVITY_LOG_MODULES } from '@fielddesk/contracts';
 import { z } from 'zod';
 
 export const activityLogSearchSchema = z.object({

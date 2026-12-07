@@ -11,8 +11,8 @@ import {
   PAYMENT_RULE,
   proposalFits,
   type RuleMatch,
-} from '@ethica/contracts';
-import { type DatajudClient, DatajudError, DatajudRetryableError } from '@ethica/datajud';
+} from '@fielddesk/contracts';
+import { type DatajudClient, DatajudError, DatajudRetryableError } from '@fielddesk/datajud';
 import {
   CaseCourtSync,
   CourtProcess,
@@ -23,7 +23,7 @@ import {
   listTrackedCases,
   type TrackedCase,
   WorkerJob,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import { insertCaseNotice, insertCourtMovementNotice, insertSuggestion } from '../queue/notification-writes.js';
 import { enqueue } from '../queue/queue.js';
 

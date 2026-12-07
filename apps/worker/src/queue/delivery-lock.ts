@@ -1,4 +1,4 @@
-import { NotificationDelivery } from '@ethica/db';
+import { NotificationDelivery } from '@fielddesk/db';
 
 // Delivery lock (AD-147, AD-267): the unique index {User, channel, key} decides who sends. The claim is
 // inserted BEFORE sending; `sentAt` after; a failed send deletes the claim so the next sweep tries again.

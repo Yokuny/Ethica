@@ -1,6 +1,6 @@
-import { PDF_IMPORT_MAX_BYTES, reportTypeOf } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { PDF_IMPORT_MAX_BYTES, reportTypeOf } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { FilePlus, FileSignature, Paperclip } from 'lucide-react';

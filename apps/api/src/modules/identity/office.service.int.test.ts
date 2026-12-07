@@ -1,4 +1,4 @@
-import { connect, disconnect, PendingUpload, Tenant } from '@ethica/db';
+import { connect, disconnect, PendingUpload, Tenant } from '@fielddesk/db';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createMemoryFileStorage } from '../../providers/memory-file-storage.js';
 import * as officeService from './office.service.js';

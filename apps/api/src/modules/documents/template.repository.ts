@@ -1,6 +1,6 @@
-import { REPORT_LAYOUT_DEFAULT, type ReportLayout, type ReportType, type TemplateArea } from '@ethica/contracts';
-import type { TemplateDocument, TemplateSectionDocument } from '@ethica/db';
-import { Template, tenantScoped, toObjectId } from '@ethica/db';
+import { REPORT_LAYOUT_DEFAULT, type ReportLayout, type ReportType, type TemplateArea } from '@fielddesk/contracts';
+import type { TemplateDocument, TemplateSectionDocument } from '@fielddesk/db';
+import { Template, tenantScoped, toObjectId } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type {
   TemplateInput,

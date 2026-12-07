@@ -5,10 +5,10 @@ import {
   type FeedbackInput,
   type FeedbackType,
   feedbackSchema,
-} from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Form } from '@ethica/ui/components/form';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+} from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form } from '@fielddesk/ui/components/form';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { X } from 'lucide-react';
 import { useTheme } from 'next-themes';

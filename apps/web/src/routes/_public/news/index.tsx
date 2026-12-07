@@ -1,5 +1,5 @@
-import { Badge } from '@ethica/ui/components/badge';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { createFileRoute } from '@tanstack/react-router';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';

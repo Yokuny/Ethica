@@ -1,4 +1,4 @@
-import { hasPermission, respObj } from '@ethica/contracts';
+import { hasPermission, respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import type { DocumentContext, GeneratedFile } from './documents.schema.js';
 import type {

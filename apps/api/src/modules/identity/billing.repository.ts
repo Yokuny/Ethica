@@ -1,4 +1,4 @@
-import { Tenant } from '@ethica/db';
+import { Tenant } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { BillingTenant } from './billing.schema.js';
 

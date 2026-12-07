@@ -15,7 +15,7 @@ import {
   type ServiceType,
   SIDES,
   type Side,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // Party linked to the case. `type` and `name` are a copy of the registry (AD-117): the listing

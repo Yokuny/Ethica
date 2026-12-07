@@ -1,11 +1,11 @@
-import { Button } from '@ethica/ui/components/button';
+import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@ethica/ui/components/dropdown-menu';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+} from '@fielddesk/ui/components/dropdown-menu';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, Copy, Ellipsis } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';

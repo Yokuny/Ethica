@@ -1,4 +1,4 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import type { CSSProperties } from 'react';
 import { calendarEntryStatusLabel } from '@/components/calendar-entry-labels.js';
 import { Time12h } from '@/components/time12h.js';

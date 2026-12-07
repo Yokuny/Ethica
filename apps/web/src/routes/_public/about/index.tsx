@@ -1,5 +1,5 @@
-import { Badge } from '@ethica/ui/components/badge';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { createFileRoute } from '@tanstack/react-router';
 import type { CSSProperties } from 'react';
 import { Card, CardContent } from '@/components/page-card.js';

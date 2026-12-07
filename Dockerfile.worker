@@ -20,7 +20,7 @@ COPY packages/mail/package.json packages/mail/package.json
 COPY packages/ui/package.json packages/ui/package.json
 
 # Só o worker, os pacotes de que ele depende e a raiz (tsx).
-RUN pnpm install --frozen-lockfile --filter worker... --filter ethica
+RUN pnpm install --frozen-lockfile --filter worker... --filter fielddesk
 
 COPY package.json tsconfig.base.json ./
 COPY apps/worker apps/worker

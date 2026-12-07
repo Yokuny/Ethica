@@ -1,4 +1,4 @@
-import type { TrackedCase } from '@ethica/contracts';
+import type { TrackedCase } from '@fielddesk/contracts';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import type { PaginationState, SortingState, Updater } from '@tanstack/react-table';
 import { useDebouncedSearch } from '@/hooks/useDebouncedSearch.js';

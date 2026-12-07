@@ -1,6 +1,6 @@
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';

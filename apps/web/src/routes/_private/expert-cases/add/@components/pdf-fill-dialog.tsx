@@ -1,6 +1,6 @@
-import { Button } from '@ethica/ui/components/button';
-import { DialogFooter } from '@ethica/ui/components/dialog';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Button } from '@fielddesk/ui/components/button';
+import { DialogFooter } from '@fielddesk/ui/components/dialog';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { cn } from 'cn';
 import { FormDialog } from '@/components/form-dialog.js';
 import { Progress } from '@/components/progress.js';

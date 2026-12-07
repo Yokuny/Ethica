@@ -3,8 +3,8 @@ import {
   type SuggestionOutcome,
   TRACKED_CASE_STATUSES,
   type TrackedCaseStatus,
-} from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
+} from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenuGroup,
   DropdownMenuItem,
@@ -12,8 +12,8 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
-} from '@ethica/ui/components/dropdown-menu';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+} from '@fielddesk/ui/components/dropdown-menu';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { CompositionDonut, NEUTRAL_COLOR } from '@/components/composition-donut.js';

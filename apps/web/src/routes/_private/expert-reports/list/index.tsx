@@ -1,7 +1,7 @@
-import { REPORT_STATUS } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
-import { Button } from '@ethica/ui/components/button';
-import { Tabs, TabsList, TabsTrigger } from '@ethica/ui/components/tabs';
+import { REPORT_STATUS } from '@fielddesk/contracts';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { Button } from '@fielddesk/ui/components/button';
+import { Tabs, TabsList, TabsTrigger } from '@fielddesk/ui/components/tabs';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate, useSearch } from '@tanstack/react-router';
 import type { PaginationState, SortingState, Updater } from '@tanstack/react-table';

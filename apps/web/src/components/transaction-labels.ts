@@ -3,8 +3,8 @@ import {
   TRANSACTION_KINDS,
   type TransactionCategory,
   type TransactionKind,
-} from '@ethica/contracts';
-import type { IndicatorVariant } from '@ethica/ui/components/badge';
+} from '@fielddesk/contracts';
+import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { TransactionRecord, TransactionState } from '@/query/transaction.js';
 

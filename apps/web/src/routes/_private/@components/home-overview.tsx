@@ -1,4 +1,4 @@
-import type { ListStats } from '@ethica/contracts';
+import type { ListStats } from '@fielddesk/contracts';
 import { Link } from '@tanstack/react-router';
 import { ListTrendStat } from '@/components/list-trend-stat.js';
 import { RecordStat, RecordStats } from '@/components/record.js';

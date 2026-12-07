@@ -1,7 +1,7 @@
-import { Button } from '@ethica/ui/components/button';
-import { Input } from '@ethica/ui/components/input';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Label } from '@ethica/ui/components/label';
+import { Button } from '@fielddesk/ui/components/button';
+import { Input } from '@fielddesk/ui/components/input';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Label } from '@fielddesk/ui/components/label';
 import { ImagePlus, Trash2 } from 'lucide-react';
 import { type ChangeEvent, useRef, useState } from 'react';
 import { FormDialog } from '@/components/form-dialog.js';

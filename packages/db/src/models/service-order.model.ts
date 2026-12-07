@@ -1,4 +1,4 @@
-import { SERVICE_ORDER_PATTERN_DEFAULT } from '@ethica/contracts';
+import { SERVICE_ORDER_PATTERN_DEFAULT } from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // Service order sequence of the office (NLA-01): `last` is the last number used in `year`; another

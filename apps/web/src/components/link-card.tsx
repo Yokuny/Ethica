@@ -1,6 +1,6 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { cn } from 'cn';
 import { ArrowUpRight, type LucideIcon } from 'lucide-react';
 import { type ComponentProps, Fragment, type ReactNode } from 'react';

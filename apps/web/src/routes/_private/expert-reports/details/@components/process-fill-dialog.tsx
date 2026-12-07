@@ -1,6 +1,6 @@
-import { Badge } from '@ethica/ui/components/badge';
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { FormDialog } from '@/components/form-dialog.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';

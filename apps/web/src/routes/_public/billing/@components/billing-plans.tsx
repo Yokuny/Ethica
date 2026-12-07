@@ -1,7 +1,7 @@
-import type { BillingPlan } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
-import { Button } from '@ethica/ui/components/button';
-import { Card, CardContent, CardFooter, CardHeader } from '@ethica/ui/components/card';
+import type { BillingPlan } from '@fielddesk/contracts';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { Button } from '@fielddesk/ui/components/button';
+import { Card, CardContent, CardFooter, CardHeader } from '@fielddesk/ui/components/card';
 import {
   Carousel,
   type CarouselApi,
@@ -9,9 +9,9 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from '@ethica/ui/components/carousel';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Separator } from '@ethica/ui/components/separator';
+} from '@fielddesk/ui/components/carousel';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Separator } from '@fielddesk/ui/components/separator';
 import { cn } from 'cn';
 import { useEffect, useState } from 'react';
 import { formatMoney } from '@/lib/helpers/money.helper.js';

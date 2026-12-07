@@ -1,4 +1,4 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Asterisk } from 'lucide-react';
 import type { ReactNode } from 'react';
 

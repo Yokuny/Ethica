@@ -1,4 +1,4 @@
-import type { Permissions, Role } from '@ethica/contracts';
+import type { Permissions, Role } from '@fielddesk/contracts';
 import type { NextFunction, Request, Response } from 'express';
 import { describe, expect, it, vi } from 'vitest';
 import { can, checkRole, isAdmin, isMember, platformAdminOnly } from './authorization.middleware.js';

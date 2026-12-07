@@ -1,4 +1,9 @@
-import { ALL_TRANSACTION_CATEGORIES, SORT_ORDERS, TRANSACTION_KINDS, TRANSACTION_LIST_SORTS } from '@ethica/contracts';
+import {
+  ALL_TRANSACTION_CATEGORIES,
+  SORT_ORDERS,
+  TRANSACTION_KINDS,
+  TRANSACTION_LIST_SORTS,
+} from '@fielddesk/contracts';
 import { z } from 'zod';
 import type { TransactionRecord } from '@/query/transaction.js';
 

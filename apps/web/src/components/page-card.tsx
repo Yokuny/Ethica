@@ -5,9 +5,9 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from '@ethica/ui/components/breadcrumb';
-import { Card as SharedCard, CardHeader as SharedCardHeader } from '@ethica/ui/components/card';
-import { ItemDescription } from '@ethica/ui/components/item';
+} from '@fielddesk/ui/components/breadcrumb';
+import { Card as SharedCard, CardHeader as SharedCardHeader } from '@fielddesk/ui/components/card';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Link, useLocation, useMatches } from '@tanstack/react-router';
 import { cn } from 'cn';
 import { HouseIcon, type LucideIcon } from 'lucide-react';
@@ -159,5 +159,5 @@ function CardHeader({
   );
 }
 
-export { CardAction, CardContent, CardFooter, CardTitle } from '@ethica/ui/components/card';
+export { CardAction, CardContent, CardFooter, CardTitle } from '@fielddesk/ui/components/card';
 export { Card, CardHeader };

@@ -2843,7 +2843,7 @@
     },
     {
       "id": "AD-283",
-      "decisao": "Endurecimento achado por testes de falha (2026-11-23). (1) `calendarDateSchema` (`@ethica/contracts`) aceita só dia que existe no calendário",
+      "decisao": "Endurecimento achado por testes de falha (2026-11-23). (1) `calendarDateSchema` (`@fielddesk/contracts`) aceita só dia que existe no calendário",
       "data": "2026-11-23",
       "status": "active"
     },
@@ -3059,7 +3059,7 @@
     },
     {
       "id": "AD-319",
-      "decisao": "Toda lista de itens do `apps/web` é tabela: `DataTable` + `Table*` (`apps/web/src/components/data-table.tsx`, `@ethica/ui/components/table`)",
+      "decisao": "Toda lista de itens do `apps/web` é tabela: `DataTable` + `Table*` (`apps/web/src/components/data-table.tsx`, `@fielddesk/ui/components/table`)",
       "data": "2026-11-28",
       "status": "active"
     },

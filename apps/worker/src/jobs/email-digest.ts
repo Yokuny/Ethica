@@ -1,4 +1,4 @@
-import { DUE_SOON_DAYS, FINANCE_DUE_SOON_DAYS, hasPermission, wantsChannel } from '@ethica/contracts';
+import { DUE_SOON_DAYS, FINANCE_DUE_SOON_DAYS, hasPermission, wantsChannel } from '@fielddesk/contracts';
 import {
   caseLabelsByIds,
   type DeliveryRecipient,
@@ -9,8 +9,8 @@ import {
   listFinanceDueUntil,
   listPendingDueOn,
   listPushSubscriptions,
-} from '@ethica/db';
-import type { MailProvider } from '@ethica/mail';
+} from '@fielddesk/db';
+import type { MailProvider } from '@fielddesk/mail';
 import type { PushSender } from '../push.js';
 import { deliverOnce, sentDeliveries } from '../queue/delivery-lock.js';
 import { addDays, escapeHtml, formatDay, formatMoney } from './format.js';

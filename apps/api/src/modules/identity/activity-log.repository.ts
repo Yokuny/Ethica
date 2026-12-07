@@ -1,4 +1,4 @@
-import { Activity, type ActivityDocument, tenantScoped, toObjectId, User } from '@ethica/db';
+import { Activity, type ActivityDocument, tenantScoped, toObjectId, User } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { ActivityRecord, ListActivityLogQuery, NewActivity } from './activity-log.schema.js';
 

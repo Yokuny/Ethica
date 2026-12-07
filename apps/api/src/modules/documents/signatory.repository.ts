@@ -1,5 +1,5 @@
-import type { SignatoryDocument } from '@ethica/db';
-import { Signatory, tenantScoped } from '@ethica/db';
+import type { SignatoryDocument } from '@fielddesk/db';
+import { Signatory, tenantScoped } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { SignatoryInput, SignatoryLogo, SignatoryRecord } from './signatory.schema.js';
 

@@ -1,8 +1,8 @@
-import { REPORT_LEVEL_MAX } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Form, FormControl, FormField, FormItem, FormLabel } from '@ethica/ui/components/form';
-import { ItemDescription } from '@ethica/ui/components/item';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
+import { REPORT_LEVEL_MAX } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form, FormControl, FormField, FormItem, FormLabel } from '@fielddesk/ui/components/form';
+import { ItemDescription } from '@fielddesk/ui/components/item';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { Checkbox } from '@/components/checkbox.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { TextField } from '@/components/form-fields.js';

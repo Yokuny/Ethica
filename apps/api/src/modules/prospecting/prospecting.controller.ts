@@ -1,4 +1,4 @@
-import { type BrazilianState, respObj } from '@ethica/contracts';
+import { type BrazilianState, respObj } from '@fielddesk/contracts';
 import type { NextFunction, Request, Response } from 'express';
 import * as billingService from '../identity/billing.service.js';
 import type { ListAssistanceQuery, ListExpertQuery } from './prospecting.schema.js';

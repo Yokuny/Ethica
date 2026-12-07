@@ -1,4 +1,4 @@
-import type { CreateCase, CsvImportField } from '@ethica/contracts';
+import type { CreateCase, CsvImportField } from '@fielddesk/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { sendFile } from '@/lib/api/client.api.js';
 import { t } from '@/lib/helpers/translate.helper.js';

@@ -1,4 +1,4 @@
-import { type InspectionData, inspectionDataSchema } from '@ethica/contracts';
+import { type InspectionData, inspectionDataSchema } from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';

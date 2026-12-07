@@ -1,4 +1,4 @@
-import type { SignatoryInput } from '@ethica/contracts';
+import type { SignatoryInput } from '@fielddesk/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, post, put, sendFile } from '../lib/api/client.api.js';

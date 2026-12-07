@@ -7,7 +7,7 @@ import {
   type Permissions,
   type PlanModule,
   type Role,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { queryOptions } from '@tanstack/react-query';
 import { get } from '../lib/api/client.api.js';
 import { t } from '../lib/helpers/translate.helper.js';

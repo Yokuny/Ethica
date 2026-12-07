@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import { hashToken } from '@ethica/db';
-import type { MailProvider } from '@ethica/mail';
+import { hashToken } from '@fielddesk/db';
+import type { MailProvider } from '@fielddesk/mail';
 import {
   type AuthenticationResponseJSON,
   generateAuthenticationOptions,

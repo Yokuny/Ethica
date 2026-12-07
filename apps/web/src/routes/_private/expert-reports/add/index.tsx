@@ -1,6 +1,6 @@
-import { caseArea, caseLabel, defaultTemplateOf, reportTypeOf } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { caseArea, caseLabel, defaultTemplateOf, reportTypeOf } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, useBlocker, useNavigate, useSearch } from '@tanstack/react-router';
 import { BriefcaseBusiness } from 'lucide-react';

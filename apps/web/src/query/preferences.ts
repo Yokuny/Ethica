@@ -3,7 +3,7 @@ import type {
   NotificationChannel,
   NotificationPreferences,
   NotificationPreferenceTopic,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { type QueryClient, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 import { get, patch } from '../lib/api/client.api.js';
 import { t } from '../lib/helpers/translate.helper.js';

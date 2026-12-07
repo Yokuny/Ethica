@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { Separator } from '@ethica/ui/components/separator';
+import { Button } from '@fielddesk/ui/components/button';
+import { Separator } from '@fielddesk/ui/components/separator';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
 import { FileText } from 'lucide-react';

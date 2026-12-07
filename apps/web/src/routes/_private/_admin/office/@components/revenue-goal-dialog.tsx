@@ -1,7 +1,7 @@
-import { type UpdateRevenueGoal, updateRevenueGoalSchema } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@ethica/ui/components/form';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
+import { type UpdateRevenueGoal, updateRevenueGoalSchema } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';

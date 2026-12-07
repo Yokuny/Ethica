@@ -1,8 +1,8 @@
-import type { ReportVariant } from '@ethica/contracts';
-import { numberSections, sectionFamily, sectionTitle } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { ToggleGroup, ToggleGroupItem } from '@ethica/ui/components/toggle-group';
+import type { ReportVariant } from '@fielddesk/contracts';
+import { numberSections, sectionFamily, sectionTitle } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { ToggleGroup, ToggleGroupItem } from '@fielddesk/ui/components/toggle-group';
 import { cn } from 'cn';
 import { Checkbox } from '@/components/checkbox.js';
 import { t } from '@/lib/helpers/translate.helper.js';

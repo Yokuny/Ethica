@@ -1,6 +1,6 @@
-import { Button } from '@ethica/ui/components/button';
-import { Spinner } from '@ethica/ui/components/spinner';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@ethica/ui/components/tooltip';
+import { Button } from '@fielddesk/ui/components/button';
+import { Spinner } from '@fielddesk/ui/components/spinner';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { MapPinned } from 'lucide-react';
 import { useState } from 'react';

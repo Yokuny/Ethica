@@ -1,6 +1,6 @@
-import type { CreateTransaction } from '@ethica/contracts';
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@ethica/ui/components/form';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
+import type { CreateTransaction } from '@fielddesk/contracts';
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';

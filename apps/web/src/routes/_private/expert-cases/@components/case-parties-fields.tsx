@@ -1,8 +1,8 @@
-import type { Side } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@ethica/ui/components/form';
-import { Input } from '@ethica/ui/components/input';
-import { ItemDescription } from '@ethica/ui/components/item';
+import type { Side } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
+import { Input } from '@fielddesk/ui/components/input';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { Plus, Trash2 } from 'lucide-react';
 import { useState } from 'react';

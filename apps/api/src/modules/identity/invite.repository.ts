@@ -1,5 +1,5 @@
-import type { Practice } from '@ethica/contracts';
-import { Invite, transitionTenantStatus, User } from '@ethica/db';
+import type { Practice } from '@fielddesk/contracts';
+import { Invite, transitionTenantStatus, User } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { CreateInviteInput, InviteWithTenant, PendingInvite, Permissions, Role } from './invite.schema.js';
 

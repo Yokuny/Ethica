@@ -1,4 +1,4 @@
-import { type CreateInvite, createInviteSchema } from '@ethica/contracts';
+import { type CreateInvite, createInviteSchema } from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
 import { useState } from 'react';

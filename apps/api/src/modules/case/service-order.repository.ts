@@ -1,5 +1,5 @@
-import { SERVICE_ORDER_PATTERN_DEFAULT, type ServiceOrderSettings } from '@ethica/contracts';
-import { RetiredServiceOrder, ServiceOrderSequence, tenantScoped } from '@ethica/db';
+import { SERVICE_ORDER_PATTERN_DEFAULT, type ServiceOrderSettings } from '@fielddesk/contracts';
+import { RetiredServiceOrder, ServiceOrderSequence, tenantScoped } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 
 // A sequence saved before the custom pattern (AD-172) reads as the suggested pattern.

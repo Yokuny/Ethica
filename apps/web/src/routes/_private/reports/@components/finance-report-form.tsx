@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { Form } from '@ethica/ui/components/form';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form } from '@fielddesk/ui/components/form';
 import { DateField } from '@/components/form-fields.js';
 import { PdfPreviewDialog } from '@/components/pdf-preview-dialog.js';
 import { t } from '@/lib/helpers/translate.helper.js';

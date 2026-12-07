@@ -3,7 +3,7 @@ import type {
   DatedNotificationRecord,
   NotificationRecord,
   UpdateNotification,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import {
   calendarDateSchema,
   createNotificationSchema,
@@ -14,7 +14,7 @@ import {
   type RejectSuggestion,
   rejectSuggestionSchema,
   updateNotificationSchema,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 

@@ -1,5 +1,5 @@
-import { Form } from '@ethica/ui/components/form';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { Form } from '@fielddesk/ui/components/form';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { TextareaField } from '@/components/form-fields.js';
 import { toast } from '@/lib/helpers/toast.helper.js';

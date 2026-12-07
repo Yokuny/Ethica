@@ -1,5 +1,5 @@
-import { ItemDescription } from '@ethica/ui/components/item';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { ItemDescription } from '@fielddesk/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { FileText, Gavel, ListChecks, Scale, Users } from 'lucide-react';
 import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { Panel, PanelGroup } from '@/components/panel.js';

@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { browserSupportsWebAuthn } from '@simplewebauthn/browser';
 import { useNavigate } from '@tanstack/react-router';
 import { Fingerprint } from 'lucide-react';

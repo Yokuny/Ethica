@@ -1,5 +1,5 @@
-import { caseLabel } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
+import { caseLabel } from '@fielddesk/contracts';
+import { Badge } from '@fielddesk/ui/components/badge';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
 import { ClipboardList } from 'lucide-react';

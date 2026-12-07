@@ -1,4 +1,4 @@
-import { REPORT_LIST_SORTS, REPORT_STATUS, SORT_ORDERS } from '@ethica/contracts';
+import { REPORT_LIST_SORTS, REPORT_STATUS, SORT_ORDERS } from '@fielddesk/contracts';
 import { z } from 'zod';
 
 export const reportsSearchSchema = z.object({

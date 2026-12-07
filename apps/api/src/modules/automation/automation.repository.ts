@@ -1,5 +1,5 @@
-import type { CourtMovement, CourtPublication } from '@ethica/contracts';
-import type { CourtProcessData } from '@ethica/datajud';
+import type { CourtMovement, CourtPublication } from '@fielddesk/contracts';
+import type { CourtProcessData } from '@fielddesk/datajud';
 import {
   CaseCourtSync,
   CourtProcess,
@@ -7,7 +7,7 @@ import {
   CourtSyncDay,
   tenantScoped,
   toObjectId,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 
 // CourtProcess and CourtPublication are global public data (AD-271, AD-360): no tenant filter here; the case of the

@@ -1,6 +1,6 @@
-import { Form } from '@ethica/ui/components/form';
-import { ItemDescription } from '@ethica/ui/components/item';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@ethica/ui/components/tabs';
+import { Form } from '@fielddesk/ui/components/form';
+import { ItemDescription } from '@fielddesk/ui/components/item';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@fielddesk/ui/components/tabs';
 import { useQueryClient } from '@tanstack/react-query';
 import { TextareaField } from '@/components/form-fields.js';
 import { t } from '@/lib/helpers/translate.helper.js';

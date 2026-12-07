@@ -3,7 +3,7 @@ import {
   pendingVariables,
   REPORT_LAYOUT_DEFAULT,
   REPORT_VARIABLES,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { strFromU8, unzipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
 import type { CaseRecord } from '../case/case.schema.js';

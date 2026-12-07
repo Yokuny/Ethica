@@ -1,6 +1,6 @@
-import type { ListStatsTrend } from '@ethica/contracts';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@ethica/ui/components/tooltip';
+import type { ListStatsTrend } from '@fielddesk/contracts';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
 import { CircleHelp } from 'lucide-react';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { RecordStat } from './record.js';

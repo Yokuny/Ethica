@@ -1,4 +1,4 @@
-import { BRAZILIAN_STATES, type BrazilianState, COURTTYPES, type CourtType } from '@ethica/contracts';
+import { BRAZILIAN_STATES, type BrazilianState, COURTTYPES, type CourtType } from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // Court division (vara), one record shared by all offices; each office's own note lives in CourtDivisionNote.

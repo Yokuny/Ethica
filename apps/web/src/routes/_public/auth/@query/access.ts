@@ -1,4 +1,4 @@
-import type { AccessKeyRequest, AccessKeyVerify, Signup } from '@ethica/contracts';
+import type { AccessKeyRequest, AccessKeyVerify, Signup } from '@fielddesk/contracts';
 import { post } from '@/lib/api/client.api.js';
 import type { AccessVerifyResult } from '../@interface/auth.interface.js';
 

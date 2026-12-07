@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { type CourtMovement, cnjDigits, datajudIndexOf, formatCnjNumber } from '@ethica/contracts';
+import { type CourtMovement, cnjDigits, datajudIndexOf, formatCnjNumber } from '@fielddesk/contracts';
 import { Counter, Histogram } from 'prom-client';
 
 // Datajud Public API (CNJ) for the worker (worker plan, section 6; AD-271). One Elasticsearch index per court;

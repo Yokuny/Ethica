@@ -1,5 +1,5 @@
-import { TENANT_STORAGE_QUOTA_BYTES } from '@ethica/contracts';
-import { PendingUpload, Tenant, tenantScoped } from '@ethica/db';
+import { TENANT_STORAGE_QUOTA_BYTES } from '@fielddesk/contracts';
+import { PendingUpload, Tenant, tenantScoped } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { TenantLogo, UpdateOffice } from './office.schema.js';
 

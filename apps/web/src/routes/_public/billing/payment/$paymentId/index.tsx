@@ -1,7 +1,7 @@
-import { billingPaymentQuerySchema } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Spinner } from '@ethica/ui/components/spinner';
+import { billingPaymentQuerySchema } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Spinner } from '@fielddesk/ui/components/spinner';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { ArrowLeftIcon, CircleCheckIcon } from 'lucide-react';

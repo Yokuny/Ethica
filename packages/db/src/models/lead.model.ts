@@ -7,7 +7,7 @@ import {
   type Side,
   SPECIALTIES,
   type Specialty,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // A process the office took interest in, from the first look to becoming a service (`Case`) or being discarded.

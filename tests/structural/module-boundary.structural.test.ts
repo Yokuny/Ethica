@@ -21,7 +21,7 @@ const REPO_ROOT = join(import.meta.dirname, '..', '..');
 const API_SRC_ROOT = join(REPO_ROOT, 'apps', 'api', 'src');
 const MODULES_ROOT = join(API_SRC_ROOT, 'modules');
 
-// design.md, "Ownership (MOD-05)": @ethica/db values that only the owning module
+// design.md, "Ownership (MOD-05)": @fielddesk/db values that only the owning module
 // imports. Helpers without an owner (tenantScoped, hashToken, crypto, dates, types)
 // stay out of the table and can be imported by any module.
 const DB_OWNERSHIP: Record<string, readonly string[]> = {
@@ -70,7 +70,7 @@ const findDbOwnershipViolations = (root: string): string[] => {
   for (const file of findSourceFiles(root)) {
     const from = moduleOf(root, file);
     for (const { specifier, valueNames } of readImports(file)) {
-      if (specifier !== '@ethica/db') continue;
+      if (specifier !== '@fielddesk/db') continue;
       for (const name of valueNames) {
         const owner = DB_OWNER_BY_NAME.get(name);
         if (owner && owner !== from) violations.push(`${relative(root, file)}: ${name} (dono: ${owner})`);
@@ -111,7 +111,7 @@ const LAYER_SUFFIXES = ['.router.ts', '.controller.ts', '.service.ts', '.reposit
 const NOT_FROM_REPOSITORY = ['.service.js', '.controller.js', '.router.js', '.repository.js'];
 const moduleFiles = (root: string) => findSourceFiles(root).filter((file) => moduleOf(root, file) !== null);
 
-// (f) controller: no try/catch, no repository, no @ethica/db value.
+// (f) controller: no try/catch, no repository, no @fielddesk/db value.
 const findControllerViolations = (root: string): string[] =>
   moduleFiles(root)
     .filter((file) => file.endsWith('.controller.ts'))
@@ -122,7 +122,7 @@ const findControllerViolations = (root: string): string[] =>
         found.push(`${rel}: try`);
       for (const { specifier, valueNames } of readImports(file)) {
         if (specifier.endsWith('.repository.js')) found.push(`${rel} -> ${specifier}`);
-        if (specifier === '@ethica/db' && valueNames.length) found.push(`${rel} -> @ethica/db`);
+        if (specifier === '@fielddesk/db' && valueNames.length) found.push(`${rel} -> @fielddesk/db`);
       }
       return found;
     });
@@ -141,7 +141,7 @@ const findRepositoryLayerViolations = (root: string): string[] =>
     const rel = relative(root, file);
     const isRepository = file.endsWith('.repository.ts');
     return readImports(file).flatMap(({ specifier, valueNames }) => {
-      if (!isRepository && specifier === '@ethica/db') {
+      if (!isRepository && specifier === '@fielddesk/db') {
         return valueNames.filter((name) => DB_OWNER_BY_NAME.has(name)).map((name) => `${rel}: ${name}`);
       }
       if (isRepository && NOT_FROM_REPOSITORY.some((suffix) => specifier.endsWith(suffix)))
@@ -167,7 +167,7 @@ const findFileShapeViolations = (root: string): string[] =>
       return readImports(file)
         .filter(({ specifier, valueNames }) => valueNames.length > 0 || namespaces.includes(specifier))
         .filter(({ specifier, valueNames }) =>
-          specifier === '@ethica/db'
+          specifier === '@fielddesk/db'
             ? valueNames.some((name) => DB_OWNER_BY_NAME.has(name))
             : SUPPORT_IMPURE.some((impure) => specifier.includes(impure)),
         )
@@ -202,16 +202,16 @@ describe('api module boundaries (AD-038)', () => {
       );
     });
 
-    it('(b) flags a value import of an @ethica/db name owned by another module, but not type-only imports nor the owner', () => {
+    it('(b) flags a value import of an @fielddesk/db name owned by another module, but not type-only imports nor the owner', () => {
       withFixture(
         {
-          'a/x.repository.ts': "import { Case } from '@ethica/db';\nexport const x = Case;\n",
+          'a/x.repository.ts': "import { Case } from '@fielddesk/db';\nexport const x = Case;\n",
           'a/types.repository.ts': [
-            "import type { CaseDocument } from '@ethica/db';",
-            "import { type Case, tenantScoped } from '@ethica/db';",
+            "import type { CaseDocument } from '@fielddesk/db';",
+            "import { type Case, tenantScoped } from '@fielddesk/db';",
             'export type T = CaseDocument | typeof Case | typeof tenantScoped;',
           ].join('\n'),
-          'case/case.repository.ts': "import { Case } from '@ethica/db';\nexport const c = Case;\n",
+          'case/case.repository.ts': "import { Case } from '@fielddesk/db';\nexport const c = Case;\n",
         },
         (root) => {
           expect(findDbOwnershipViolations(root)).toEqual(['a/x.repository.ts: Case (dono: case)']);
@@ -268,14 +268,14 @@ describe('api module boundaries (AD-038)', () => {
       withFixture(
         {
           'a/x.controller.ts':
-            "import { Case } from '@ethica/db';\nimport { y } from './x.repository.js';\nexport const x = async () => { try { y(Case); } catch {} };\n",
+            "import { Case } from '@fielddesk/db';\nimport { y } from './x.repository.js';\nexport const x = async () => { try { y(Case); } catch {} };\n",
           'a/ok.controller.ts': "import * as s from './ok.service.js';\nexport const ok = async () => s.run();\n",
           'agenda/inspection.controller.ts': 'export const save = async () => { try { 1; } catch {} };\n',
         },
         (root) => {
           expect(findControllerViolations(root)).toEqual([
             'a/x.controller.ts: try',
-            'a/x.controller.ts -> @ethica/db',
+            'a/x.controller.ts -> @fielddesk/db',
             'a/x.controller.ts -> ./x.repository.js',
           ]);
         },
@@ -298,9 +298,9 @@ describe('api module boundaries (AD-038)', () => {
       withFixture(
         {
           'case/case.deps.ts':
-            "import { Case, dateInDisplayTz } from '@ethica/db';\nexport const d = [Case, dateInDisplayTz];\n",
+            "import { Case, dateInDisplayTz } from '@fielddesk/db';\nexport const d = [Case, dateInDisplayTz];\n",
           'case/case.repository.ts':
-            "import { Case } from '@ethica/db';\nimport { p } from './party.repository.js';\nimport { a } from './case.avatar.js';\nexport const c = [Case, p, a];\n",
+            "import { Case } from '@fielddesk/db';\nimport { p } from './party.repository.js';\nimport { a } from './case.avatar.js';\nexport const c = [Case, p, a];\n",
         },
         (root) => {
           expect(findRepositoryLayerViolations(root)).toEqual([
@@ -316,7 +316,7 @@ describe('api module boundaries (AD-038)', () => {
         {
           'a/helpers.ts': 'export const h = 1;\n',
           'a/x.y.z.ts': 'export const h = 1;\n',
-          'a/report.docx.ts': "import { dateInDisplayTz } from '@ethica/db';\nexport const h = dateInDisplayTz;\n",
+          'a/report.docx.ts': "import { dateInDisplayTz } from '@fielddesk/db';\nexport const h = dateInDisplayTz;\n",
           'a/report.html.ts': "import * as r from './report.repository.js';\nexport const h = r;\n",
           'a/report.layout.ts': "import type { Pdf } from '../../providers/pdf-renderer.js';\nexport type L = Pdf;\n",
           'a/report.service.ts': 'export const h = 1;\n',
@@ -346,7 +346,7 @@ describe('api module boundaries (AD-038)', () => {
     expect(findCrossModuleImportViolations(MODULES_ROOT, CROSS_MODULE_ALLOWED_SUFFIXES)).toEqual([]);
   });
 
-  it('(b) every owned @ethica/db value is imported only by its owning module (MOD-05)', () => {
+  it('(b) every owned @fielddesk/db value is imported only by its owning module (MOD-05)', () => {
     expect(findDbOwnershipViolations(MODULES_ROOT)).toEqual([]);
   });
 

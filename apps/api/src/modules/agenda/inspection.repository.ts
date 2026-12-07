@@ -1,7 +1,7 @@
-import type { InspectionData } from '@ethica/contracts';
-import { INSPECTION_EMPTY_DATA } from '@ethica/contracts';
-import type { InspectionDocument } from '@ethica/db';
-import { Inspection, tenantScoped, toObjectId } from '@ethica/db';
+import type { InspectionData } from '@fielddesk/contracts';
+import { INSPECTION_EMPTY_DATA } from '@fielddesk/contracts';
+import type { InspectionDocument } from '@fielddesk/db';
+import { Inspection, tenantScoped, toObjectId } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { InspectionMediaWrite, InspectionRecord, MediaRecord } from './inspection.schema.js';
 

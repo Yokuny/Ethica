@@ -14,10 +14,10 @@ importers:
       '@biomejs/biome':
         specifier: 2.5.11
         version: 2.5.11
-      '@ethica/contracts':
+      '@fielddesk/contracts':
         specifier: workspace:*
         version: link:packages/contracts
-      '@ethica/db':
+      '@fielddesk/db':
         specifier: workspace:*
         version: link:packages/db
       tsx:
@@ -44,19 +44,19 @@ importers:
       '@aws-sdk/s3-request-presigner':
         specifier: 3.1152.0
         version: 3.1152.0
-      '@ethica/contracts':
+      '@fielddesk/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@ethica/datajud':
+      '@fielddesk/datajud':
         specifier: workspace:*
         version: link:../../packages/datajud
-      '@ethica/db':
+      '@fielddesk/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@ethica/djen':
+      '@fielddesk/djen':
         specifier: workspace:*
         version: link:../../packages/djen
-      '@ethica/mail':
+      '@fielddesk/mail':
         specifier: workspace:*
         version: link:../../packages/mail
       '@simplewebauthn/server':
@@ -141,10 +141,10 @@ importers:
       '@base-ui/react':
         specifier: 1.8.0
         version: 1.8.0(@date-fns/tz@1.5.0)(@types/react@19.2.18)(date-fns@4.4.0)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@ethica/contracts':
+      '@fielddesk/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@ethica/ui':
+      '@fielddesk/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       '@hookform/resolvers':
@@ -301,19 +301,19 @@ importers:
 
   apps/worker:
     dependencies:
-      '@ethica/contracts':
+      '@fielddesk/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
-      '@ethica/datajud':
+      '@fielddesk/datajud':
         specifier: workspace:*
         version: link:../../packages/datajud
-      '@ethica/db':
+      '@fielddesk/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@ethica/djen':
+      '@fielddesk/djen':
         specifier: workspace:*
         version: link:../../packages/djen
-      '@ethica/mail':
+      '@fielddesk/mail':
         specifier: workspace:*
         version: link:../../packages/mail
       prom-client:
@@ -341,7 +341,7 @@ importers:
 
   packages/datajud:
     dependencies:
-      '@ethica/contracts':
+      '@fielddesk/contracts':
         specifier: workspace:*
         version: link:../contracts
       prom-client:
@@ -354,7 +354,7 @@ importers:
 
   packages/db:
     dependencies:
-      '@ethica/contracts':
+      '@fielddesk/contracts':
         specifier: workspace:*
         version: link:../contracts
       mongoose:
@@ -367,7 +367,7 @@ importers:
 
   packages/djen:
     dependencies:
-      '@ethica/contracts':
+      '@fielddesk/contracts':
         specifier: workspace:*
         version: link:../contracts
     devDependencies:

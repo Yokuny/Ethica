@@ -1,5 +1,5 @@
-import { SIDES } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
+import { SIDES } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
 import { useNavigate } from '@tanstack/react-router';
 import { FormDialog } from '@/components/form-dialog.js';
 import { sideLabel } from '@/components/party-labels.js';

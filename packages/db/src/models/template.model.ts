@@ -5,7 +5,7 @@ import {
   type ReportType,
   TEMPLATE_AREAS,
   type TemplateArea,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // Template section (LAU-01): the order is the array order and the number ("2.1") is calculated from the level,

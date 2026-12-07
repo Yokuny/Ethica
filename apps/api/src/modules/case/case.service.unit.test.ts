@@ -1,4 +1,4 @@
-import { nextDueByCases, receivedOnCaseFee } from '@ethica/db';
+import { nextDueByCases, receivedOnCaseFee } from '@fielddesk/db';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { domainEventBus } from '../../events/event-bus.js';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
@@ -22,7 +22,7 @@ vi.mock('./service-order.repository.js', () => ({
   isRetired: vi.fn().mockResolvedValue(false),
   retire: vi.fn(),
 }));
-vi.mock('@ethica/db', async (original) => ({
+vi.mock('@fielddesk/db', async (original) => ({
   ...(await original<object>()),
   nextDueByCases: vi.fn(),
   receivedOnCaseFee: vi.fn(async () => 0),

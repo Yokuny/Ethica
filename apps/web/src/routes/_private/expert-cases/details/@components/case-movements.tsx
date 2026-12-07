@@ -1,7 +1,7 @@
-import { isTrackedNumber } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription } from '@ethica/ui/components/item';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { isTrackedNumber } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription } from '@fielddesk/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { History } from 'lucide-react';
 import { useState } from 'react';

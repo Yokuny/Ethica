@@ -1,6 +1,6 @@
-import { SPECIALTIES } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { SPECIALTIES } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { MapPin } from 'lucide-react';

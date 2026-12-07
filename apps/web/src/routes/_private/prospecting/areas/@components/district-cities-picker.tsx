@@ -1,6 +1,6 @@
-import type { BrazilianState } from '@ethica/contracts';
-import { Input } from '@ethica/ui/components/input';
-import { ItemDescription } from '@ethica/ui/components/item';
+import type { BrazilianState } from '@fielddesk/contracts';
+import { Input } from '@fielddesk/ui/components/input';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 import { Checkbox } from '@/components/checkbox.js';

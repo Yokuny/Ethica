@@ -11,11 +11,11 @@
     "prefix": ""
   },
   "aliases": {
-    "components": "@ethica/ui/components",
-    "ui": "@ethica/ui/components",
-    "utils": "@ethica/ui/lib/utils",
-    "lib": "@ethica/ui/lib",
-    "hooks": "@ethica/ui/hooks"
+    "components": "@fielddesk/ui/components",
+    "ui": "@fielddesk/ui/components",
+    "utils": "@fielddesk/ui/lib/utils",
+    "lib": "@fielddesk/ui/lib",
+    "hooks": "@fielddesk/ui/hooks"
   },
   "iconLibrary": "lucide",
   "rtl": false,

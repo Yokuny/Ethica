@@ -1,4 +1,4 @@
-import { ItemDescription } from '@ethica/ui/components/item';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Progress } from '@/components/progress.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { OfficeView } from '../@query/office.js';

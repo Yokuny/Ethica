@@ -1,4 +1,4 @@
-import { respObj } from '@ethica/contracts';
+import { respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import type { InviteMailDeps } from './invite.schema.js';
 import * as inviteService from './invite.service.js';

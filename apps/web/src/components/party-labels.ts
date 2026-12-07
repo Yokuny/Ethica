@@ -1,4 +1,4 @@
-import { type CourtType, PARTY_TYPES, type PartyType, SIDES, type Side } from '@ethica/contracts';
+import { type CourtType, PARTY_TYPES, type PartyType, SIDES, type Side } from '@fielddesk/contracts';
 import { t } from '@/lib/helpers/translate.helper.js';
 
 // Party and side labels (AD-117), used by the case and by the party registry.

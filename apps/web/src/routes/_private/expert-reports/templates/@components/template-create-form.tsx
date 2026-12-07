@@ -1,7 +1,7 @@
-import { REPORT_TYPES } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Form } from '@ethica/ui/components/form';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { REPORT_TYPES } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form } from '@fielddesk/ui/components/form';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { FormDialog } from '@/components/form-dialog.js';
 import { SelectField, TextareaField, TextField } from '@/components/form-fields.js';

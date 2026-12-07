@@ -10,7 +10,7 @@ import {
   type Permissions,
   type Role,
   type ServiceType,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { Case } from './models/case.model.js';
 import { Notification } from './models/notification.model.js';
 import { PushSubscription } from './models/push-subscription.model.js';

@@ -7,7 +7,7 @@ import {
   SERVICE_ORDER_PATTERN_DEFAULT,
   TECHNICAL_ASSISTANCE_PHASES,
   transactionAgendaEntries,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import {
   Appointment,
   CalendarEntry,
@@ -23,7 +23,7 @@ import {
   Transaction,
   User,
   wallClockToUtc,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import { env } from '../src/config/env.config.js';
 import { resolveVariables } from '../src/modules/documents/report.html.js';
 import { DEFAULT_TEMPLATES } from '../src/modules/documents/report.library.js';

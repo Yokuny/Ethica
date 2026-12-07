@@ -1,4 +1,4 @@
-import { Button } from '@ethica/ui/components/button';
+import { Button } from '@fielddesk/ui/components/button';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { DefaultLoading } from '@/components/default-loading.js';

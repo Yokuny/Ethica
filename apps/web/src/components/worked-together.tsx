@@ -1,5 +1,5 @@
-import { BadgeIndicator } from '@ethica/ui/components/badge';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@ethica/ui/components/tooltip';
+import { BadgeIndicator } from '@fielddesk/ui/components/badge';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
 import { t } from '@/lib/helpers/translate.helper.js';
 
 // The office already has `count` services with this party or lawyer, on any side (AD-343): a dot next to the name,

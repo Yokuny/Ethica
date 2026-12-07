@@ -1,5 +1,5 @@
-import { type CaseProposal, caseFillOf, caseLabel, isCaseClosed, usesContractor } from '@ethica/contracts';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { type CaseProposal, caseFillOf, caseLabel, isCaseClosed, usesContractor } from '@fielddesk/contracts';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { ArrowUpRight, Building2, FileText, Scale, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { AppLink } from '@/components/app-link.js';

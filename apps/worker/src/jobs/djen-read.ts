@@ -1,4 +1,4 @@
-import { courtDivisionName, formatCnjNumber, type ProspectStage, personNameKeys } from '@ethica/contracts';
+import { courtDivisionName, formatCnjNumber, type ProspectStage, personNameKeys } from '@fielddesk/contracts';
 import {
   areaStates,
   COURT_DIVISION_COLLATION,
@@ -17,7 +17,7 @@ import {
   Tenant,
   User,
   WorkerJob,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import {
   type Classification,
   cityOfUnit,
@@ -34,7 +34,7 @@ import {
   type LawyerSide,
   lawyerSides,
   oabKey,
-} from '@ethica/djen';
+} from '@fielddesk/djen';
 import { enqueue } from '../queue/queue.js';
 import { addDays } from './format.js';
 

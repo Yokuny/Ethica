@@ -1,4 +1,4 @@
-import { PDF_IMPORT_MAX_BYTES } from '@ethica/contracts';
+import { PDF_IMPORT_MAX_BYTES } from '@fielddesk/contracts';
 import { useMutation } from '@tanstack/react-query';
 import { useRef, useState } from 'react';
 import type { UseFormReturn } from 'react-hook-form';

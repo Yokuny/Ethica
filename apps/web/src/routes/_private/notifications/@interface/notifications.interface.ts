@@ -1,4 +1,4 @@
-import { calendarDateSchema, NOTIFICATION_KINDS, NOTIFICATION_STATES } from '@ethica/contracts';
+import { calendarDateSchema, NOTIFICATION_KINDS, NOTIFICATION_STATES } from '@fielddesk/contracts';
 import { z } from 'zod';
 
 // One list (AD-282): open or resolved, the "Filtros" (kind and period) and the page in the URL; the open ones by

@@ -1,4 +1,4 @@
-import { Button } from '@ethica/ui/components/button';
+import { Button } from '@fielddesk/ui/components/button';
 import { createFileRoute } from '@tanstack/react-router';
 import { DataTable } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';

@@ -1,4 +1,4 @@
-import type { AppointmentStatus } from '@ethica/contracts';
+import type { AppointmentStatus } from '@fielddesk/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { toast } from '@/lib/helpers/toast.helper.js';

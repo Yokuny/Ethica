@@ -5,8 +5,8 @@ import {
   type ReportFont,
   TEXT_ALIGNMENTS,
   type UpdateOffice,
-} from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
+} from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,10 +15,10 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from '@ethica/ui/components/dropdown-menu';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@ethica/ui/components/form';
-import { ItemDescription } from '@ethica/ui/components/item';
-import { Textarea } from '@ethica/ui/components/textarea';
+} from '@fielddesk/ui/components/dropdown-menu';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
+import { ItemDescription } from '@fielddesk/ui/components/item';
+import { Textarea } from '@fielddesk/ui/components/textarea';
 import { ALargeSmall, AlignCenter, AlignLeft, AlignRight, type LucideIcon, Type } from 'lucide-react';
 import { type Control, useController } from 'react-hook-form';
 import { TextField } from '@/components/form-fields.js';

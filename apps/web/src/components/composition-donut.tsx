@@ -1,6 +1,6 @@
 import { useRender } from '@base-ui/react/use-render';
-import { ChartContainer, ChartTooltip } from '@ethica/ui/components/chart';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { ChartContainer, ChartTooltip } from '@fielddesk/ui/components/chart';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { cn } from 'cn';
 import { ChevronRight } from 'lucide-react';
 import type { ReactElement } from 'react';

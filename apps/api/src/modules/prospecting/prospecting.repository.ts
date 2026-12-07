@@ -1,5 +1,5 @@
-import type { LeadDocument, ProspectAreaDocument } from '@ethica/db';
-import { DjenPublication, Lead, ProspectArea, ProspectProcess, tenantScoped, toObjectId } from '@ethica/db';
+import type { LeadDocument, ProspectAreaDocument } from '@fielddesk/db';
+import { DjenPublication, Lead, ProspectArea, ProspectProcess, tenantScoped, toObjectId } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type {
   AssistanceDoc,

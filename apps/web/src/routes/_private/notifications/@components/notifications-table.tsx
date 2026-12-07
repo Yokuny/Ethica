@@ -1,8 +1,8 @@
-import { isDatedNotification, type NotificationKind } from '@ethica/contracts';
-import { BadgeIndicator, type IndicatorVariant } from '@ethica/ui/components/badge';
-import { Button } from '@ethica/ui/components/button';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@ethica/ui/components/tooltip';
+import { isDatedNotification, type NotificationKind } from '@fielddesk/contracts';
+import { BadgeIndicator, type IndicatorVariant } from '@fielddesk/ui/components/badge';
+import { Button } from '@fielddesk/ui/components/button';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { ArrowUpRight, Bell, CalendarClock, CheckCheck, type LucideIcon, Sparkles } from 'lucide-react';

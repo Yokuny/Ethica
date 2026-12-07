@@ -1,4 +1,4 @@
-import { DISPLAY_TIMEZONE } from '@ethica/contracts';
+import { DISPLAY_TIMEZONE } from '@fielddesk/contracts';
 
 // AD-036/design.md Risk: "an operator with the browser in another time zone would see
 // times different from those the AI sends, and CI runs in UTC" — this file

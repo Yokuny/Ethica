@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { Activity, Case, connect, disconnect, hashToken, PendingUpload, Session, Tenant, User } from '@ethica/db';
+import { Activity, Case, connect, disconnect, hashToken, PendingUpload, Session, Tenant, User } from '@fielddesk/db';
 import * as jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';

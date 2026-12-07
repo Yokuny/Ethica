@@ -1,4 +1,4 @@
-import { Button } from '@ethica/ui/components/button';
+import { Button } from '@fielddesk/ui/components/button';
 import type { ColumnDef } from '@tanstack/react-table';
 import { Download, FileSignature, Pencil, Trash2 } from 'lucide-react';
 import type * as React from 'react';

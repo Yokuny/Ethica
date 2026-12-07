@@ -10,8 +10,8 @@ import {
   SERVICE_TYPES,
   type ServiceType,
   TECHNICAL_ASSISTANCE_PHASES,
-} from '@ethica/contracts';
-import type { IndicatorVariant } from '@ethica/ui/components/badge';
+} from '@fielddesk/contracts';
+import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
 import { t } from '@/lib/helpers/translate.helper.js';
 
 // Service phase (AD-178): labels shared by listing, detail, home and charts. The key is not the value:

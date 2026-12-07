@@ -1,6 +1,6 @@
-import { DjenPublication, dateInDisplayTz } from '@ethica/db';
-import { SPECIALTY_WORDS } from '@ethica/djen';
-import type { MailProvider } from '@ethica/mail';
+import { DjenPublication, dateInDisplayTz } from '@fielddesk/db';
+import { SPECIALTY_WORDS } from '@fielddesk/djen';
+import type { MailProvider } from '@fielddesk/mail';
 import { addDays, escapeHtml, isoWeek } from './format.js';
 
 // Weekly review of new terms (Prospecção): what is written near "perit" in the publications the classification

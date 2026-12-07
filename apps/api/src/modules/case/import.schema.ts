@@ -1,4 +1,4 @@
-import { type ApiMessageKey, type CreateCase, CSV_IMPORT_FIELDS, type CsvImportField } from '@ethica/contracts';
+import { type ApiMessageKey, type CreateCase, CSV_IMPORT_FIELDS, type CsvImportField } from '@fielddesk/contracts';
 import { z } from 'zod';
 
 // Field of each spreadsheet column, in order, as checked by the expert (RSV-04): `?fields=a,b,c`.

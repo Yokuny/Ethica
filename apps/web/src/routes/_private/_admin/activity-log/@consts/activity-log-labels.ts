@@ -1,4 +1,4 @@
-import type { ActivityLogAction, ActivityLogModule } from '@ethica/contracts';
+import type { ActivityLogAction, ActivityLogModule } from '@fielddesk/contracts';
 
 // Activity log translation keys (AD-134): literals, so the dictionary checks each one.
 export const ACTIVITY_LOG_MODULE_KEY: Record<ActivityLogModule, string> = {

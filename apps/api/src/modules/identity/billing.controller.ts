@@ -1,4 +1,4 @@
-import { respObj } from '@ethica/contracts';
+import { respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import type { BillingPay, BillingPaymentQuery, BillingRouterDeps } from './billing.schema.js';

@@ -1,5 +1,5 @@
 import { hostname } from 'node:os';
-import { mailIssues } from '@ethica/mail';
+import { mailIssues } from '@fielddesk/mail';
 import { z } from 'zod';
 
 const optionalSecret = z

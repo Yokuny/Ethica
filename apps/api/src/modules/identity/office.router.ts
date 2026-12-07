@@ -1,4 +1,4 @@
-import { TENANT_LOGO_MAX_BYTES } from '@ethica/contracts';
+import { TENANT_LOGO_MAX_BYTES } from '@fielddesk/contracts';
 import { Router } from 'express';
 import { isAdmin } from '../../middlewares/authorization.middleware.js';
 import { fileBody } from '../../middlewares/file-body.middleware.js';

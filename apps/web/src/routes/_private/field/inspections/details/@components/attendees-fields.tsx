@@ -1,5 +1,5 @@
-import { INSPECTION_CAPACITIES, type InspectionData } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
+import { INSPECTION_CAPACITIES, type InspectionData } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
 import { type UseFormReturn, useFieldArray } from 'react-hook-form';
 import { SelectField, TextField } from '@/components/form-fields.js';
 import { t } from '@/lib/helpers/translate.helper.js';

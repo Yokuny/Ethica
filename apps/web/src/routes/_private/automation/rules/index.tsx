@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { createFileRoute } from '@tanstack/react-router';
 import { DataTable, TableIdentity, TableStatus } from '@/components/data-table.js';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';

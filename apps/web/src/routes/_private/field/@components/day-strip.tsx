@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { cn } from '@ethica/ui/lib/utils';
+import { Button } from '@fielddesk/ui/components/button';
+import { cn } from '@fielddesk/ui/lib/utils';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useState } from 'react';
 import {

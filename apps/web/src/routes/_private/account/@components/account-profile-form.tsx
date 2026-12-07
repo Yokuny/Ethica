@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { Form } from '@ethica/ui/components/form';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form } from '@fielddesk/ui/components/form';
 import { TextField } from '@/components/form-fields.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { AccountView } from '@/query/account.js';

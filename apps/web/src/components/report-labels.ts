@@ -4,8 +4,8 @@ import {
   type ReportVariable,
   TEMPLATE_AREAS,
   type TemplateArea,
-} from '@ethica/contracts';
-import type { IndicatorVariant } from '@ethica/ui/components/badge';
+} from '@fielddesk/contracts';
+import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
 import { t } from '@/lib/helpers/translate.helper.js';
 
 // Label of each report variable with a sample value (LAU-01.3).

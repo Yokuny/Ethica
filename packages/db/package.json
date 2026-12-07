@@ -1,11 +1,11 @@
 {
-  "name": "@ethica/db",
+  "name": "@fielddesk/db",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "exports": "./src/index.ts",
   "dependencies": {
-    "@ethica/contracts": "workspace:*",
+    "@fielddesk/contracts": "workspace:*",
     "mongoose": "9.9.4"
   },
   "devDependencies": {

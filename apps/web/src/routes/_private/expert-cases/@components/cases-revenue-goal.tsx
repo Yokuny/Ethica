@@ -1,5 +1,5 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@ethica/ui/components/tooltip';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
 import { CircleHelp } from 'lucide-react';
 import { GoalProgress } from '@/components/goal-progress.js';
 import { formatMoney } from '@/lib/helpers/money.helper.js';

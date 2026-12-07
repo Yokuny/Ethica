@@ -1,4 +1,4 @@
-import { connect, disconnect, User } from '@ethica/db';
+import { connect, disconnect, User } from '@fielddesk/db';
 import { env } from '../src/config/env.config.js';
 
 // Dev/ops tool — not a route. `isPlatformAdmin` is never accepted through an

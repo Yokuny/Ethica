@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useQueryClient } from '@tanstack/react-query';
 import { CloudOff, RefreshCw } from 'lucide-react';
 import { t } from '@/lib/helpers/translate.helper.js';

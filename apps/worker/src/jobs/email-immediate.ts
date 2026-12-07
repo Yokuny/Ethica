@@ -1,6 +1,6 @@
-import { hasPermission, type NotificationPreferenceTopic, wantsChannel } from '@ethica/contracts';
-import { findNoticeForDelivery, listDeliveryRecipients, type NoticeForDelivery } from '@ethica/db';
-import type { MailProvider } from '@ethica/mail';
+import { hasPermission, type NotificationPreferenceTopic, wantsChannel } from '@fielddesk/contracts';
+import { findNoticeForDelivery, listDeliveryRecipients, type NoticeForDelivery } from '@fielddesk/db';
+import type { MailProvider } from '@fielddesk/mail';
 import { deliverOnce } from '../queue/delivery-lock.js';
 import { escapeHtml, formatDay, formatMoney } from './format.js';
 

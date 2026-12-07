@@ -1,4 +1,4 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Link } from '@tanstack/react-router';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { FaqList } from '../../@components/faq-list.js';

@@ -1,4 +1,4 @@
-import type { Practice, UpdateProfile } from '@ethica/contracts';
+import type { Practice, UpdateProfile } from '@fielddesk/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { apiUrl, del, get, patch, post, put } from '../lib/api/client.api.js';

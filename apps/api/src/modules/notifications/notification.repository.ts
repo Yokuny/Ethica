@@ -3,9 +3,9 @@ import {
   type NotificationModule,
   type NotificationState,
   type SuggestionOutcome,
-} from '@ethica/contracts';
-import type { NotificationDocument } from '@ethica/db';
-import { dateInDisplayTz, Notification, tenantScoped, toObjectId } from '@ethica/db';
+} from '@fielddesk/contracts';
+import type { NotificationDocument } from '@fielddesk/db';
+import { dateInDisplayTz, Notification, tenantScoped, toObjectId } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type {
   CreateNotification,

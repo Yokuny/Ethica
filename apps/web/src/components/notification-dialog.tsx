@@ -1,7 +1,7 @@
-import { Badge, BadgeIndicator } from '@ethica/ui/components/badge';
-import { Button } from '@ethica/ui/components/button';
-import { ButtonGroup } from '@ethica/ui/components/button-group';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { Badge, BadgeIndicator } from '@fielddesk/ui/components/badge';
+import { Button } from '@fielddesk/ui/components/button';
+import { ButtonGroup } from '@fielddesk/ui/components/button-group';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
 import { AppLink } from '@/components/app-link.js';

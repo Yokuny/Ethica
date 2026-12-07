@@ -1,6 +1,6 @@
-import { CASE_ATTACHMENT_LIMIT } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { CASE_ATTACHMENT_LIMIT } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Paperclip, X } from 'lucide-react';
 import { useRef, useState } from 'react';

@@ -4,7 +4,7 @@ import {
   SUBSCRIPTION_PLANS,
   type SubscriptionPlan,
   TEXT_ALIGNMENTS,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 export type TenantStatus = 'provisioned' | 'active' | 'suspended';

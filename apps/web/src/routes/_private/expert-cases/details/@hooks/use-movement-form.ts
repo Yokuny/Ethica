@@ -1,4 +1,4 @@
-import { type CreateMovement, createMovementSchema } from '@ethica/contracts';
+import { type CreateMovement, createMovementSchema } from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';

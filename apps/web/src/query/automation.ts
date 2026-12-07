@@ -6,7 +6,7 @@ import type {
   TrackedCaseSort,
   TrackedCaseStatus,
   TrackedCasesList,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { queryOptions } from '@tanstack/react-query';
 import { get } from '../lib/api/client.api.js';
 import { t } from '../lib/helpers/translate.helper.js';

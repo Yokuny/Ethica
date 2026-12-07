@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import { DOCUMENT_TEXT_STYLE_DEFAULT, type Role, TENANT_STORAGE_QUOTA_BYTES } from '@ethica/contracts';
-import { connect, disconnect, hashToken, Session, Tenant, type TenantDocument, User } from '@ethica/db';
+import { DOCUMENT_TEXT_STYLE_DEFAULT, type Role, TENANT_STORAGE_QUOTA_BYTES } from '@fielddesk/contracts';
+import { connect, disconnect, hashToken, Session, Tenant, type TenantDocument, User } from '@fielddesk/db';
 import * as jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';

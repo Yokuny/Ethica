@@ -14,8 +14,8 @@ import {
   type ServiceType,
   sectionFamily,
   TECHNICAL_ASSISTANCE_PHASES,
-} from '@ethica/contracts';
-import { dateInDisplayTz } from '@ethica/db';
+} from '@fielddesk/contracts';
+import { dateInDisplayTz } from '@fielddesk/db';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import type { FileStorage } from '../../providers/file-storage.js';
 import type { PdfRenderer } from '../../providers/pdf-renderer.js';

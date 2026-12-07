@@ -1,4 +1,10 @@
-import type { AutomationDashboard, CourtLookup, CourtTimeline, TrackedCase, TrackedCasesList } from '@ethica/contracts';
+import type {
+  AutomationDashboard,
+  CourtLookup,
+  CourtTimeline,
+  TrackedCase,
+  TrackedCasesList,
+} from '@fielddesk/contracts';
 import {
   idSchema,
   processNumberSchema,
@@ -6,8 +12,8 @@ import {
   SORT_ORDERS,
   TRACKED_CASE_SORTS,
   TRACKED_CASE_STATUSES,
-} from '@ethica/contracts';
-import type { DatajudClient } from '@ethica/datajud';
+} from '@fielddesk/contracts';
+import type { DatajudClient } from '@fielddesk/datajud';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 

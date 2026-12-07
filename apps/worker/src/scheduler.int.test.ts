@@ -1,4 +1,4 @@
-import { connect, disconnect, syncWorkerIndexes, WorkerJob } from '@ethica/db';
+import { connect, disconnect, syncWorkerIndexes, WorkerJob } from '@fielddesk/db';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { scheduleTick } from './scheduler.js';
 

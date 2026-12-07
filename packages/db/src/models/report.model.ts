@@ -7,7 +7,7 @@ import {
   type ReportStatus,
   type ReportType,
   type ReportVariant,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // Report section: copy of the template section in the chosen variant, with the variables already

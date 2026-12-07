@@ -1,6 +1,6 @@
-import { partyNameKey } from '@ethica/contracts';
-import type { PartyDocument } from '@ethica/db';
-import { Party, partySearchStages, tenantScoped, toObjectId, withSearch } from '@ethica/db';
+import { partyNameKey } from '@fielddesk/contracts';
+import type { PartyDocument } from '@fielddesk/db';
+import { Party, partySearchStages, tenantScoped, toObjectId, withSearch } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { CreateParty, ListPartiesQuery, PartyRecord, UpdateParty } from './party.schema.js';
 

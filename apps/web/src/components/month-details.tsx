@@ -1,5 +1,5 @@
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@ethica/ui/components/collapsible';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@fielddesk/ui/components/collapsible';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { ChevronDown } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { t } from '@/lib/helpers/translate.helper.js';

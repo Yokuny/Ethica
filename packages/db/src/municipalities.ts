@@ -1,4 +1,4 @@
-import type { BrazilianState } from '@ethica/contracts';
+import type { BrazilianState } from '@fielddesk/contracts';
 import data from './data/municipalities.json' with { type: 'json' };
 
 export type Municipality = {

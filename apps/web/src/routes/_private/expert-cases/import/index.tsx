@@ -1,6 +1,6 @@
-import { CSV_IMPORT_EXAMPLE, CSV_IMPORT_MAX_ROWS } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { CSV_IMPORT_EXAMPLE, CSV_IMPORT_MAX_ROWS } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { createFileRoute } from '@tanstack/react-router';
 import { Download, FileUp } from 'lucide-react';
 import { useRef } from 'react';

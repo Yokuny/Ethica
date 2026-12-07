@@ -15,7 +15,7 @@ import {
   usesContractor,
   validClient,
   validServiceType,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import {
   caseIdsDueBetween,
   dateInDisplayTz,
@@ -24,7 +24,7 @@ import {
   receivedOnCaseFee,
   shiftMonth,
   TextSearchUnavailableError,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import { domainEventBus } from '../../events/event-bus.js';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import type { FileStorage } from '../../providers/file-storage.js';

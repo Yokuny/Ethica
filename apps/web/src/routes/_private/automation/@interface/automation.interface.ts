@@ -1,4 +1,4 @@
-import { SORT_ORDERS, TRACKED_CASE_SORTS, TRACKED_CASE_STATUSES } from '@ethica/contracts';
+import { SORT_ORDERS, TRACKED_CASE_SORTS, TRACKED_CASE_STATUSES } from '@fielddesk/contracts';
 import { z } from 'zod';
 import { periodSchema } from '@/lib/helpers/period.helper.js';
 

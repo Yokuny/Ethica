@@ -1,4 +1,4 @@
-import { PARTY_LIST_SORTS, PARTY_TYPES, SORT_ORDERS } from '@ethica/contracts';
+import { PARTY_LIST_SORTS, PARTY_TYPES, SORT_ORDERS } from '@fielddesk/contracts';
 import { z } from 'zod';
 
 export const partiesSearchSchema = z.object({

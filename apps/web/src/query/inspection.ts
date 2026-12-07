@@ -1,4 +1,4 @@
-import type { AppointmentType, InspectionData, MediaType } from '@ethica/contracts';
+import type { AppointmentType, InspectionData, MediaType } from '@fielddesk/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { get, post } from '../lib/api/client.api.js';

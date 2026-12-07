@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { ToggleGroup, ToggleGroupItem } from '@ethica/ui/components/toggle-group';
+import { Button } from '@fielddesk/ui/components/button';
+import { ToggleGroup, ToggleGroupItem } from '@fielddesk/ui/components/toggle-group';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { DataTable } from '@/components/data-table.js';

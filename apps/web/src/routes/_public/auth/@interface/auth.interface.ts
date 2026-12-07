@@ -1,4 +1,4 @@
-import { signupSchema } from '@ethica/contracts';
+import { signupSchema } from '@fielddesk/contracts';
 import { z } from 'zod';
 
 // ACE-03: the e-mail button opens `/auth?token=…`.

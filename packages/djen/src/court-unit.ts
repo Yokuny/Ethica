@@ -1,4 +1,4 @@
-import type { BrazilianState, CourtType } from '@ethica/contracts';
+import type { BrazilianState, CourtType } from '@fielddesk/contracts';
 
 export const COURT_STATES: Record<string, BrazilianState[]> = {
   TRT1: ['RJ'],

@@ -21,7 +21,7 @@ import {
   type Side,
   suggestCsvField,
   usesContractor,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import { extractPdfText } from '../../providers/pdf-text.js';
 import * as caseRepository from './case.repository.js';

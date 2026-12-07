@@ -1,4 +1,4 @@
-import { hasPermission, type PermissionAction, type PermissionModule, type Role } from '@ethica/contracts';
+import { hasPermission, type PermissionAction, type PermissionModule, type Role } from '@fielddesk/contracts';
 import type { NextFunction, Request, Response } from 'express';
 import { CustomError } from './error-handler.middleware.js';
 

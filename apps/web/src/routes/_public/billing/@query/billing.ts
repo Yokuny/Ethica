@@ -4,7 +4,7 @@ import type {
   BillingPaymentView,
   BillingPlan,
   BillingView,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { queryOptions } from '@tanstack/react-query';
 import { get, post } from '@/lib/api/client.api.js';
 

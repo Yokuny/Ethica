@@ -1,4 +1,11 @@
-import { PROSPECT_STAGES, type ProspectStage, SIDES, type Side, SPECIALTIES, type Specialty } from '@ethica/contracts';
+import {
+  PROSPECT_STAGES,
+  type ProspectStage,
+  SIDES,
+  type Side,
+  SPECIALTIES,
+  type Specialty,
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // Sub-documents shared with ProspectProcess.

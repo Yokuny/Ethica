@@ -1,7 +1,7 @@
-import { PDF_IMPORT_MAX_BYTES } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { DropdownMenuItem, DropdownMenuSeparator } from '@ethica/ui/components/dropdown-menu';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { PDF_IMPORT_MAX_BYTES } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { DropdownMenuItem, DropdownMenuSeparator } from '@fielddesk/ui/components/dropdown-menu';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
 import { FileSignature } from 'lucide-react';

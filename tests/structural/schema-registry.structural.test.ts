@@ -1,7 +1,7 @@
 import { mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { schemaRegistry, TENANT_FORBIDDEN_KEYS } from '@ethica/contracts';
+import { schemaRegistry, TENANT_FORBIDDEN_KEYS } from '@fielddesk/contracts';
 import { afterEach, describe, expect, it } from 'vitest';
 import { type ZodType, z } from 'zod';
 import { apiSchemaRegistry } from '../../apps/api/src/modules/schema.registry.js';
@@ -29,7 +29,7 @@ const findSchemaFiles = (dir: string): string[] => {
 
 type SchemaRegistry = ReadonlyArray<{ name: string; schema: ZodType }>;
 
-// MOD-09: a schema is "registered" if it is in @ethica/contracts OR in the app
+// MOD-09: a schema is "registered" if it is in @fielddesk/contracts OR in the app
 // registry (apps/api/src/modules/schema.registry.ts).
 const registeredSchemas = (...registries: SchemaRegistry[]): ReadonlySet<ZodType> =>
   new Set(registries.flatMap((registry) => registry.map((entry) => entry.schema)));

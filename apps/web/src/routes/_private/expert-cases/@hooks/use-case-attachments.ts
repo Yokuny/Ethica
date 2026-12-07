@@ -1,4 +1,4 @@
-import { CASE_ATTACHMENT_LIMIT } from '@ethica/contracts';
+import { CASE_ATTACHMENT_LIMIT } from '@fielddesk/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { toast } from '@/lib/helpers/toast.helper.js';

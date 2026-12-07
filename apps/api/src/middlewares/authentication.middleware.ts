@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import { effectivePermissions, type Permissions, type Role, type TenantUser } from '@ethica/contracts';
-import { isTenantOpen } from '@ethica/db';
+import { effectivePermissions, type Permissions, type Role, type TenantUser } from '@fielddesk/contracts';
+import { isTenantOpen } from '@fielddesk/db';
 import type { NextFunction, Request, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env.config.js';

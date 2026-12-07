@@ -1,4 +1,4 @@
-import type { Specialty } from '@ethica/contracts';
+import type { Specialty } from '@fielddesk/contracts';
 import { describe, expect, it } from 'vitest';
 import { classify, expertNames, isRelevant, lawyerSides, oabKey } from './classify.js';
 import type { DjenItem } from './client.js';

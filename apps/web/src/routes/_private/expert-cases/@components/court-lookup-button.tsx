@@ -1,7 +1,7 @@
-import { isTrackedNumber } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Popover, PopoverContent, PopoverTrigger } from '@ethica/ui/components/popover';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@ethica/ui/components/tooltip';
+import { isTrackedNumber } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@fielddesk/ui/components/popover';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { LoaderCircle, Search } from 'lucide-react';
 import { useFormContext, useWatch } from 'react-hook-form';

@@ -1,4 +1,4 @@
-import { type CreateTransaction, createTransactionSchema, TRANSACTION_CATEGORIES } from '@ethica/contracts';
+import { type CreateTransaction, createTransactionSchema, TRANSACTION_CATEGORIES } from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';

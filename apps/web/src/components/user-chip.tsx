@@ -1,5 +1,5 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@ethica/ui/components/avatar';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { Avatar, AvatarFallback, AvatarImage } from '@fielddesk/ui/components/avatar';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import type { ComponentProps } from 'react';
 import { apiUrl } from '@/lib/api/client.api.js';

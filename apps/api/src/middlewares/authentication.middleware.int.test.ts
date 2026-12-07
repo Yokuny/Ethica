@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import { PROFILE_PERMISSIONS } from '@ethica/contracts';
-import { connect, disconnect, Session, Tenant, User } from '@ethica/db';
+import { PROFILE_PERMISSIONS } from '@fielddesk/contracts';
+import { connect, disconnect, Session, Tenant, User } from '@fielddesk/db';
 import cookieParser from 'cookie-parser';
 import type { Request } from 'express';
 import express from 'express';

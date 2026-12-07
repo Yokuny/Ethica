@@ -1,4 +1,4 @@
-import { respObj } from '@ethica/contracts';
+import { respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import type { CategoriesQuery, FlowQuery, ListTransactionsQuery, RevenueGoalQuery } from './transaction.schema.js';
 import * as transactionService from './transaction.service.js';

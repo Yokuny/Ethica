@@ -1,4 +1,4 @@
-import { respObj } from '@ethica/contracts';
+import { respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import type { FileStorage } from '../../providers/file-storage.js';
 import * as signatoryService from './signatory.service.js';

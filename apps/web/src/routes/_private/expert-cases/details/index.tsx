@@ -1,6 +1,6 @@
-import type { CaseProposal } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { DropdownMenuItem } from '@ethica/ui/components/dropdown-menu';
+import type { CaseProposal } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { DropdownMenuItem } from '@fielddesk/ui/components/dropdown-menu';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';

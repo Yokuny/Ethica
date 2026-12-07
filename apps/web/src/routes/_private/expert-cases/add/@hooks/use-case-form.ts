@@ -1,4 +1,4 @@
-import { type CreateCase, createCaseSchema, validContractor, validNominationDate } from '@ethica/contracts';
+import { type CreateCase, createCaseSchema, validContractor, validNominationDate } from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearch } from '@tanstack/react-router';

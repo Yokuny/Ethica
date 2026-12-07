@@ -4,7 +4,7 @@ import {
   type CasePhaseGroup,
   OWN_SERVICE_PHASES,
   TECHNICAL_ASSISTANCE_PHASES,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { casePhaseGroupLabel } from '@/components/case-labels.js';
 import { HeatTiles } from '@/components/heat-tiles.js';
 import { t } from '@/lib/helpers/translate.helper.js';

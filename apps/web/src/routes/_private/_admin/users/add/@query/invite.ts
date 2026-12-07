@@ -1,4 +1,4 @@
-import type { CreateInvite } from '@ethica/contracts';
+import type { CreateInvite } from '@fielddesk/contracts';
 import { post } from '@/lib/api/client.api.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 

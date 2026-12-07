@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { ImageUp, Trash2 } from 'lucide-react';
 import { useRef } from 'react';
 import { UserAvatar } from '@/components/user-chip.js';

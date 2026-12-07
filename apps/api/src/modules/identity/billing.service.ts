@@ -15,8 +15,8 @@ import {
   type SubscriptionPlan,
   type TenantUser,
   YEARLY_PLANS,
-} from '@ethica/contracts';
-import { dateInDisplayTz, wallClockToUtc } from '@ethica/db';
+} from '@fielddesk/contracts';
+import { dateInDisplayTz, wallClockToUtc } from '@fielddesk/db';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import { type AsaasCharge, type AsaasClient, AsaasUnavailableError } from '../../providers/asaas-client.js';
 import * as authRepository from './auth.repository.js';

@@ -12,8 +12,8 @@ import {
   Tenant,
   User,
   WorkerJob,
-} from '@ethica/db';
-import { DjenBlockedError, type DjenClient, type DjenItem, type DjenPage, DjenRetryableError } from '@ethica/djen';
+} from '@fielddesk/db';
+import { DjenBlockedError, type DjenClient, type DjenItem, type DjenPage, DjenRetryableError } from '@fielddesk/djen';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { DJEN_PHRASES, planDjenRead, readDjenCourt } from './djen-read.js';
 

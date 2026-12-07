@@ -1,5 +1,5 @@
-import type { ActivityLogAction, ActivityLogModule, ListActivityLogQuery } from '@ethica/contracts';
-import { listActivityLogQuerySchema } from '@ethica/contracts';
+import type { ActivityLogAction, ActivityLogModule, ListActivityLogQuery } from '@fielddesk/contracts';
+import { listActivityLogQuerySchema } from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 
 export type { ActivityLogAction, ActivityLogModule, ListActivityLogQuery };

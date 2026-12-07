@@ -8,7 +8,7 @@ import type {
   Signup,
   TenantUser,
   UpdateMember,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import {
   accessKeyRequestSchema,
   accessKeyVerifySchema,
@@ -18,8 +18,8 @@ import {
   passkeyResponseSchema,
   signupSchema,
   updateMemberSchema,
-} from '@ethica/contracts';
-import type { MailProvider } from '@ethica/mail';
+} from '@fielddesk/contracts';
+import type { MailProvider } from '@fielddesk/mail';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 

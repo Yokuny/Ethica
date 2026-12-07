@@ -1,8 +1,8 @@
-import { caseLabel } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
-import { Button } from '@ethica/ui/components/button';
-import { ButtonGroup } from '@ethica/ui/components/button-group';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { caseLabel } from '@fielddesk/contracts';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { Button } from '@fielddesk/ui/components/button';
+import { ButtonGroup } from '@fielddesk/ui/components/button-group';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Link } from '@tanstack/react-router';
 import { ClipboardList, Crosshair, MapPin } from 'lucide-react';
 import { AppLink } from '@/components/app-link.js';

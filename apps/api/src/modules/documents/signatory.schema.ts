@@ -1,5 +1,5 @@
-import type { SignatoryInput } from '@ethica/contracts';
-import { idSchema, signatorySchema } from '@ethica/contracts';
+import type { SignatoryInput } from '@fielddesk/contracts';
+import { idSchema, signatorySchema } from '@fielddesk/contracts';
 import { z } from 'zod';
 
 export type { SignatoryInput };

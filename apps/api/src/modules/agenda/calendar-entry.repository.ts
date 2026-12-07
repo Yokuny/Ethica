@@ -1,5 +1,5 @@
-import type { CalendarEntryType } from '@ethica/contracts';
-import { CalendarEntry, type CalendarEntryDocument, tenantScoped } from '@ethica/db';
+import type { CalendarEntryType } from '@fielddesk/contracts';
+import { CalendarEntry, type CalendarEntryDocument, tenantScoped } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { CalendarEntriesSync, CalendarEntryRecord } from './calendar-entry.schema.js';
 

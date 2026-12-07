@@ -1,4 +1,4 @@
-import { dateInDisplayTz, timeInDisplayTz } from '@ethica/db';
+import { dateInDisplayTz, timeInDisplayTz } from '@fielddesk/db';
 import { isoWeek } from './jobs/format.js';
 import { enqueue } from './queue/queue.js';
 

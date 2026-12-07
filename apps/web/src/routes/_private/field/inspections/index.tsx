@@ -1,4 +1,4 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { createFileRoute } from '@tanstack/react-router';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';

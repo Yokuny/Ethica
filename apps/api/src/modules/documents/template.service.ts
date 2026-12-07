@@ -1,4 +1,4 @@
-import { isDefaultTemplate, REPORT_LAYOUT_DEFAULT, type ReportLayout, type ReportType } from '@ethica/contracts';
+import { isDefaultTemplate, REPORT_LAYOUT_DEFAULT, type ReportLayout, type ReportType } from '@fielddesk/contracts';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import { extractPdfText } from '../../providers/pdf-text.js';
 import { templateSectionsFromDocx, templateSectionsFromText } from './report.attachment.js';

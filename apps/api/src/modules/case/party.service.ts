@@ -1,5 +1,5 @@
-import { partyNameKey } from '@ethica/contracts';
-import { TextSearchUnavailableError } from '@ethica/db';
+import { partyNameKey } from '@fielddesk/contracts';
+import { TextSearchUnavailableError } from '@fielddesk/db';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as caseRepository from './case.repository.js';
 import * as partyRepository from './party.repository.js';

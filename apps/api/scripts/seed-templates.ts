@@ -1,5 +1,5 @@
-import { REPORT_LAYOUT_DEFAULT, type ReportLayout, type ReportType } from '@ethica/contracts';
-import { connect, disconnect, Template, User } from '@ethica/db';
+import { REPORT_LAYOUT_DEFAULT, type ReportLayout, type ReportType } from '@fielddesk/contracts';
+import { connect, disconnect, Template, User } from '@fielddesk/db';
 import { env } from '../src/config/env.config.js';
 import { DEFAULT_TEMPLATES } from '../src/modules/documents/report.library.js';
 

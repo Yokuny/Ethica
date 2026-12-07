@@ -1,6 +1,6 @@
-import type { TransactionCategory, TransactionStatus } from '@ethica/contracts';
-import type { TransactionDocument } from '@ethica/db';
-import { newObjectId, Transaction, tenantScoped, toObjectId } from '@ethica/db';
+import type { TransactionCategory, TransactionStatus } from '@fielddesk/contracts';
+import type { TransactionDocument } from '@fielddesk/db';
+import { newObjectId, Transaction, tenantScoped, toObjectId } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type {
   CategoryTotal,

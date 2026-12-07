@@ -1,4 +1,4 @@
-import { respObj } from '@ethica/contracts';
+import { respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import type { ListCourtDivisionsQuery } from './court-division.schema.js';
 import * as courtDivisionService from './court-division.service.js';

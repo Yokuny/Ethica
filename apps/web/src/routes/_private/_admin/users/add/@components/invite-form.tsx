@@ -1,9 +1,9 @@
-import { PROFILE_PERMISSIONS } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@ethica/ui/components/form';
-import { Input } from '@ethica/ui/components/input';
-import { ItemDescription } from '@ethica/ui/components/item';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
+import { PROFILE_PERMISSIONS } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
+import { Input } from '@fielddesk/ui/components/input';
+import { ItemDescription } from '@fielddesk/ui/components/item';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { DefaultFormLayout } from '@/components/default-form-layout.js';
 import { CardAction, CardContent, CardFooter, CardHeader } from '@/components/page-card.js';
 import { t } from '@/lib/helpers/translate.helper.js';

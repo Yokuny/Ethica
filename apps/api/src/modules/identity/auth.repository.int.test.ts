@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import type { Role } from '@ethica/contracts';
-import { connect, disconnect, User } from '@ethica/db';
+import type { Role } from '@fielddesk/contracts';
+import { connect, disconnect, User } from '@fielddesk/db';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import * as authRepository from './auth.repository.js';
 

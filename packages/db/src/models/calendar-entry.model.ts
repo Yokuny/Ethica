@@ -7,7 +7,7 @@ import {
   type CalendarEntryType,
   notificationAgendaEntries,
   transactionAgendaEntries,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 import { Notification } from './notification.model.js';
 import { Transaction } from './transaction.model.js';

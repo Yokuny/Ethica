@@ -1,4 +1,4 @@
-import { ItemDescription } from '@ethica/ui/components/item';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Globe, Mail, MapPin, Phone, StickyNote } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { t } from '@/lib/helpers/translate.helper.js';

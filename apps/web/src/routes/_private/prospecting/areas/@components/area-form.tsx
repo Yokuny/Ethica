@@ -1,7 +1,7 @@
-import { AREA_KINDS, BRAZILIAN_STATES, SPECIALTIES, type Specialty } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Form, FormField, FormItem, FormLabel, FormMessage } from '@ethica/ui/components/form';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { AREA_KINDS, BRAZILIAN_STATES, SPECIALTIES, type Specialty } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useWatch } from 'react-hook-form';
 import { Checkbox } from '@/components/checkbox.js';
 import { FormDialog } from '@/components/form-dialog.js';

@@ -7,7 +7,7 @@ import {
   migrateUsers,
   provisionSearchIndexes,
   syncIndexes,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import { buildApp } from './app.js';
 import { env } from './config/env.config.js';
 // `opts` only exists so the test can inject an ephemeral port (0).

@@ -1,4 +1,4 @@
-import type { Permissions, Practice, Role, UpdateMember } from '@ethica/contracts';
+import type { Permissions, Practice, Role, UpdateMember } from '@fielddesk/contracts';
 import { type QueryClient, queryOptions } from '@tanstack/react-query';
 import { del, get, patch, post } from '@/lib/api/client.api.js';
 import { t } from '@/lib/helpers/translate.helper.js';

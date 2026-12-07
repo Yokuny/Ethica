@@ -1,4 +1,4 @@
-import { COURT_DIVISION_SUGGESTION_FIELDS, type CourtDivisionSuggestionField } from '@ethica/contracts';
+import { COURT_DIVISION_SUGGESTION_FIELDS, type CourtDivisionSuggestionField } from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 import { COURT_DIVISION_COLLATION } from './court-division.model.js';
 

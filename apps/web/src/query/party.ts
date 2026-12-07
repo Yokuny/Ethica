@@ -1,4 +1,4 @@
-import type { CreateParty, PartyListSort, PartyType, SortOrder, UpdateParty } from '@ethica/contracts';
+import type { CreateParty, PartyListSort, PartyType, SortOrder, UpdateParty } from '@fielddesk/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { get, patch, post } from '../lib/api/client.api.js';

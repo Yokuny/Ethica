@@ -1,4 +1,4 @@
-import type { InspectionAgent, InspectionCapacity, MediaType, Side } from '@ethica/contracts';
+import type { InspectionAgent, InspectionCapacity, MediaType, Side } from '@fielddesk/contracts';
 
 // Translation key of each inspection record value (AD-113: value in English, text on the web).
 export const CAPACITY_KEY: Record<InspectionCapacity, string> = {

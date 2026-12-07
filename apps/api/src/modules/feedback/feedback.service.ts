@@ -1,4 +1,4 @@
-import { matchesFileSignature, type TenantUser } from '@ethica/contracts';
+import { matchesFileSignature, type TenantUser } from '@fielddesk/contracts';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as authService from '../identity/auth.service.js';
 import type { Feedback, FeedbackRouterDeps, FeedbackType } from './feedback.schema.js';

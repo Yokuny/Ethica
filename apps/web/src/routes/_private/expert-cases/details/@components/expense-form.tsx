@@ -1,6 +1,6 @@
-import { Button } from '@ethica/ui/components/button';
-import { Form } from '@ethica/ui/components/form';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form } from '@fielddesk/ui/components/form';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { ExpenseCategoryField } from '@/components/expense-category-field.js';
 import { FormDialog } from '@/components/form-dialog.js';
 import { DateField, MoneyField } from '@/components/form-fields.js';

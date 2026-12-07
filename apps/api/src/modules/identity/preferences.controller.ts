@@ -1,4 +1,4 @@
-import { respObj } from '@ethica/contracts';
+import { respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import type { UpdatePreferences } from './preferences.schema.js';
 import * as preferencesService from './preferences.service.js';

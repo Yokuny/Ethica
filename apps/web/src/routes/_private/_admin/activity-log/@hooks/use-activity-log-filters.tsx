@@ -1,4 +1,4 @@
-import { ACTIVITY_LOG_ACTIONS, ACTIVITY_LOG_MODULES } from '@ethica/contracts';
+import { ACTIVITY_LOG_ACTIONS, ACTIVITY_LOG_MODULES } from '@fielddesk/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { periodSummary, type TableFilterItem } from '@/components/data-table.js';
 import { DatePicker } from '@/components/date-picker.js';

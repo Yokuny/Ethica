@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { ItemTitle } from '@ethica/ui/components/item';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemTitle } from '@fielddesk/ui/components/item';
 import { Trash2 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { t } from '@/lib/helpers/translate.helper.js';

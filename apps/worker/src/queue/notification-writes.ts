@@ -1,5 +1,5 @@
-import { type CaseProposal, type CourtMovement, type FinanceDueBucket, proposalModule } from '@ethica/contracts';
-import { Notification } from '@ethica/db';
+import { type CaseProposal, type CourtMovement, type FinanceDueBucket, proposalModule } from '@fielddesk/contracts';
+import { Notification } from '@fielddesk/db';
 
 // The ONLY place of the worker that writes `Notification` (AD-263, AD-267, D7): it inserts notices (and, with the
 // automation, suggestions) and never edits a deadline, an alert or a person's reading. Locked by a structural test.

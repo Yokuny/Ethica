@@ -1,5 +1,5 @@
-import { Item, ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Separator } from '@ethica/ui/components/separator';
+import { Item, ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Separator } from '@fielddesk/ui/components/separator';
 import { cn } from 'cn';
 import { useEffect, useState } from 'react';
 import { t } from '@/lib/helpers/translate.helper.js';

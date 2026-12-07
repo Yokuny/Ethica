@@ -1,5 +1,5 @@
-import type { TenantUser } from '@ethica/contracts';
-import type { MailProvider } from '@ethica/mail';
+import type { TenantUser } from '@fielddesk/contracts';
+import type { MailProvider } from '@fielddesk/mail';
 import express, { type RequestHandler } from 'express';
 import request from 'supertest';
 import { beforeEach, describe, expect, it, vi } from 'vitest';

@@ -1,5 +1,5 @@
 import { createServer, type Server } from 'node:http';
-import { isConnected, WorkerHeartbeat, WorkerJob } from '@ethica/db';
+import { isConnected, WorkerHeartbeat, WorkerJob } from '@fielddesk/db';
 import { collectDefaultMetrics, Gauge, register } from 'prom-client';
 
 collectDefaultMetrics();

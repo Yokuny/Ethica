@@ -1,4 +1,4 @@
-import { type DocumentTextStyle, numberSections, type ReportFont, sectionTitle } from '@ethica/contracts';
+import { type DocumentTextStyle, numberSections, type ReportFont, sectionTitle } from '@fielddesk/contracts';
 import {
   AlignmentType,
   BorderStyle,

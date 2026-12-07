@@ -1,4 +1,4 @@
-import { DISPLAY_TIMEZONE } from '@ethica/contracts';
+import { DISPLAY_TIMEZONE } from '@fielddesk/contracts';
 
 // Conversion between instant (UTC, as it is stored) and wall-clock time in the display
 // time zone (AD-036, AD-103). Pure module, no Mongoose: used by the services when

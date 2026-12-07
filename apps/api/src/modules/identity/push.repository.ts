@@ -1,4 +1,4 @@
-import { PushSubscription } from '@ethica/db';
+import { PushSubscription } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { PushSubscriptionInput } from './push.schema.js';
 

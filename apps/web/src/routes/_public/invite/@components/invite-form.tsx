@@ -1,8 +1,8 @@
-import type { AcceptInvite } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@ethica/ui/components/form';
-import { Input } from '@ethica/ui/components/input';
-import { ItemDescription } from '@ethica/ui/components/item';
+import type { AcceptInvite } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
+import { Input } from '@fielddesk/ui/components/input';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import type { UseFormReturn } from 'react-hook-form';
 import { PracticeField } from '@/components/practice-field.js';
 import { t } from '@/lib/helpers/translate.helper.js';

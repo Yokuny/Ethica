@@ -1,5 +1,5 @@
-import type { BrazilianState, CourtDivisionSuggestionField } from '@ethica/contracts';
-import type { CourtDivisionDocument } from '@ethica/db';
+import type { BrazilianState, CourtDivisionSuggestionField } from '@fielddesk/contracts';
+import type { CourtDivisionDocument } from '@fielddesk/db';
 import {
   COURT_DIVISION_COLLATION,
   CourtDivision,
@@ -7,7 +7,7 @@ import {
   CourtDivisionSuggestion,
   findMunicipality,
   tenantScoped,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type {
   CourtDivisionRecord,

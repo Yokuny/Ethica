@@ -14,7 +14,7 @@ import type {
   TemplateSection,
   UpdateReportSection,
   UpdateTemplate,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import {
   addReportSectionSchema,
   chooseReportSectionsSchema,
@@ -34,7 +34,7 @@ import {
   templateSectionSchema,
   updateReportSectionSchema,
   updateTemplateSchema,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 import type { FileStorage } from '../../providers/file-storage.js';
@@ -79,7 +79,7 @@ export const reportMediaParamSchema = z.object({ id: idSchema, mediaId: mediaIdS
 // Preview (LMO-04): the PDF also leaves with pending markers, which stay visible in the text.
 // Attached PDF (ANL-02) and draft photos (LMO-05) go straight to the bucket (AD-334): link with type and size,
 // then the confirmation; the attached one is confirmed with its service and name.
-export type { FileUpload, UploadLink } from '@ethica/contracts';
+export type { FileUpload, UploadLink } from '@fielddesk/contracts';
 export { fileUploadSchema };
 export const attachReportParamSchema = z.object({ uploadId: z.uuid() }).strict();
 export const attachReportSchema = z

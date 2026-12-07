@@ -1,4 +1,4 @@
-import { PushSubscription } from '@ethica/db';
+import { PushSubscription } from '@fielddesk/db';
 import webpush from 'web-push';
 
 // Web Push (AVS-03): the text never carries an amount nor a party name (it shows on the locked screen).

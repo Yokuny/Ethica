@@ -1,4 +1,4 @@
-import { APPOINTMENT_TYPES, type AppointmentType, type CalendarEntryType } from '@ethica/contracts';
+import { APPOINTMENT_TYPES, type AppointmentType, type CalendarEntryType } from '@fielddesk/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useState } from 'react';

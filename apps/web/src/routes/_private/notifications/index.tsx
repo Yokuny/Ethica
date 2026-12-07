@@ -1,7 +1,7 @@
-import { NOTIFICATION_KINDS, NOTIFICATION_STATES } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
-import { Button } from '@ethica/ui/components/button';
-import { Tabs, TabsList, TabsTrigger } from '@ethica/ui/components/tabs';
+import { NOTIFICATION_KINDS, NOTIFICATION_STATES } from '@fielddesk/contracts';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { Button } from '@fielddesk/ui/components/button';
+import { Tabs, TabsList, TabsTrigger } from '@fielddesk/ui/components/tabs';
 import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
 import { useState } from 'react';

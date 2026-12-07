@@ -1,5 +1,5 @@
-import type { Practice } from '@ethica/contracts';
-import { isTenantOpen, Passkey, Session, Tenant, tenantScoped, User } from '@ethica/db';
+import type { Practice } from '@fielddesk/contracts';
+import { isTenantOpen, Passkey, Session, Tenant, tenantScoped, User } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { AccountView, FeedOwner, PasskeyView, UpdateProfile } from './account.schema.js';
 import { avatarPath } from './user.avatar.js';

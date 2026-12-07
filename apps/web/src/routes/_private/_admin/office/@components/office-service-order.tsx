@@ -4,10 +4,10 @@ import {
   SERVICE_ORDER_PATTERN_DEFAULT,
   type ServiceOrderSettings,
   serviceOrderSettingsSchema,
-} from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Form } from '@ethica/ui/components/form';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+} from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form } from '@fielddesk/ui/components/form';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';

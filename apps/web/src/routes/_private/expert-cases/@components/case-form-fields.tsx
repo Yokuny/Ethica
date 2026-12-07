@@ -1,4 +1,4 @@
-import { usesContractor } from '@ethica/contracts';
+import { usesContractor } from '@fielddesk/contracts';
 import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { type Control, useWatch } from 'react-hook-form';

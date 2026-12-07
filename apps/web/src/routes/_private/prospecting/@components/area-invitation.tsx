@@ -1,4 +1,4 @@
-import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { MapPin } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { t } from '@/lib/helpers/translate.helper.js';

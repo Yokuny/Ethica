@@ -1,4 +1,4 @@
-import { CSV_IMPORT_MAX_BYTES, PDF_IMPORT_MAX_BYTES, serviceOrderSettingsSchema } from '@ethica/contracts';
+import { CSV_IMPORT_MAX_BYTES, PDF_IMPORT_MAX_BYTES, serviceOrderSettingsSchema } from '@fielddesk/contracts';
 import { Router } from 'express';
 import { can, isAdmin } from '../../middlewares/authorization.middleware.js';
 import { fileBody } from '../../middlewares/file-body.middleware.js';

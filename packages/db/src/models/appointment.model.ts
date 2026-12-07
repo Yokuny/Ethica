@@ -5,7 +5,7 @@ import {
   type AppointmentReason,
   type AppointmentStatus,
   type AppointmentType,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 export type AppointmentOrigin = 'manual' | 'automatic';

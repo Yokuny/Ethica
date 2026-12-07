@@ -1,4 +1,4 @@
-import { type CourtProcessData, type DatajudClient, DatajudError, DatajudRetryableError } from '@ethica/datajud';
+import { type CourtProcessData, type DatajudClient, DatajudError, DatajudRetryableError } from '@fielddesk/datajud';
 import {
   Case,
   CaseCourtSync,
@@ -11,7 +11,7 @@ import {
   Tenant,
   Transaction,
   WorkerJob,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { enqueue } from '../queue/queue.js';
 import { BATCH_MAX_ATTEMPTS, enqueueCourtRefresh, refreshCourtBatch, runCourtBatch } from './court-refresh.js';

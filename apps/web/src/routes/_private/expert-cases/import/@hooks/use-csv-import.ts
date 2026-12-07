@@ -1,4 +1,4 @@
-import { CSV_IMPORT_MAX_BYTES, type CsvImportField } from '@ethica/contracts';
+import { CSV_IMPORT_MAX_BYTES, type CsvImportField } from '@fielddesk/contracts';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { type ChangeEvent, useState } from 'react';
 import { t } from '@/lib/helpers/translate.helper.js';

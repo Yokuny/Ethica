@@ -1,12 +1,12 @@
-import { Button } from '@ethica/ui/components/button';
+import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
-} from '@ethica/ui/components/dropdown-menu';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@ethica/ui/components/tooltip';
+} from '@fielddesk/ui/components/dropdown-menu';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { CircleHelp } from 'lucide-react';

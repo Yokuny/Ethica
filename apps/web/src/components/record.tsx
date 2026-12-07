@@ -1,7 +1,7 @@
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { BadgeIndicator } from '@ethica/ui/components/badge';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { BadgeIndicator } from '@fielddesk/ui/components/badge';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { cn } from 'cn';
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import { Children, type ComponentProps, createContext, type ReactNode, useContext } from 'react';

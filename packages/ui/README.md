@@ -4,9 +4,9 @@ Base shadcn/Base UI para `apps/web`. Os componentes usam tokens semânticos forn
 aplicação; o pacote não importa CSS de marca, roteador, sessão, API ou componentes das aplicações.
 
 ```tsx
-import { Card, CardContent, CardHeader, CardTitle } from '@ethica/ui/components/card';
-import { Button } from '@ethica/ui/components/button';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@ethica/ui/components/chart';
+import { Card, CardContent, CardHeader, CardTitle } from '@fielddesk/ui/components/card';
+import { Button } from '@fielddesk/ui/components/button';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@fielddesk/ui/components/chart';
 ```
 
 A aplicação inclui `@source "../../../packages/ui/src"` no CSS de entrada para o Tailwind gerar as

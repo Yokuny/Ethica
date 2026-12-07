@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import type { Role } from '@ethica/contracts';
-import type { DatajudClient } from '@ethica/datajud';
+import type { Role } from '@fielddesk/contracts';
+import type { DatajudClient } from '@fielddesk/datajud';
 import {
   Case,
   CaseCourtSync,
@@ -17,7 +17,7 @@ import {
   shiftMonth,
   Tenant,
   User,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import * as jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';

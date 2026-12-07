@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest';
-import { effectivePermissions, type Role } from '@ethica/contracts';
+import { effectivePermissions, type Role } from '@fielddesk/contracts';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { sessionQuery } from '../../../query/session.js';
 
 // Without the shell, the menu is absent: every step shows centered.
-vi.mock('@ethica/ui/components/sidebar', () => ({ useSidebar: () => ({ isMobile: false }) }));
+vi.mock('@fielddesk/ui/components/sidebar', () => ({ useSidebar: () => ({ isMobile: false }) }));
 const patch = vi.fn();
 vi.mock('../../../lib/api/client.api.js', () => ({ get: vi.fn(), patch: (...args: unknown[]) => patch(...args) }));
 

@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { DropdownMenuItem } from '@ethica/ui/components/dropdown-menu';
+import { Button } from '@fielddesk/ui/components/button';
+import { DropdownMenuItem } from '@fielddesk/ui/components/dropdown-menu';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
 import { FileSignature } from 'lucide-react';

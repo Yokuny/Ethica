@@ -1,4 +1,4 @@
-import { useSidebar } from '@ethica/ui/components/sidebar';
+import { useSidebar } from '@fielddesk/ui/components/sidebar';
 import { Link, useLocation } from '@tanstack/react-router';
 import { BriefcaseBusiness, CalendarDays, Home, MapPinned, Menu } from 'lucide-react';
 import { t } from '@/lib/helpers/translate.helper.js';

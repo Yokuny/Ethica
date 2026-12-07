@@ -7,11 +7,11 @@
     "dev": "tsx watch --env-file-if-exists=../../.env src/server.ts"
   },
   "dependencies": {
-    "@ethica/contracts": "workspace:*",
-    "@ethica/datajud": "workspace:*",
-    "@ethica/db": "workspace:*",
-    "@ethica/djen": "workspace:*",
-    "@ethica/mail": "workspace:*",
+    "@fielddesk/contracts": "workspace:*",
+    "@fielddesk/datajud": "workspace:*",
+    "@fielddesk/db": "workspace:*",
+    "@fielddesk/djen": "workspace:*",
+    "@fielddesk/mail": "workspace:*",
     "prom-client": "15.1.3",
     "web-push": "3.6.7",
     "zod": "^4.5.4"

@@ -1,4 +1,4 @@
-import { type CasePartyInput, type CreateCase, partyNameKey } from '@ethica/contracts';
+import { type CasePartyInput, type CreateCase, partyNameKey } from '@fielddesk/contracts';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 
 // AD-183: each PDF is read alone; where the files bring different values, the expert picks one per field.

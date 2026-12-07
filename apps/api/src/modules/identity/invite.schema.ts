@@ -1,6 +1,6 @@
-import type { AcceptInvite, CreateInvite, Permissions, Role } from '@ethica/contracts';
-import { acceptInviteSchema, createInviteSchema, idSchema, inviteTokenParamSchema } from '@ethica/contracts';
-import type { MailProvider } from '@ethica/mail';
+import type { AcceptInvite, CreateInvite, Permissions, Role } from '@fielddesk/contracts';
+import { acceptInviteSchema, createInviteSchema, idSchema, inviteTokenParamSchema } from '@fielddesk/contracts';
+import type { MailProvider } from '@fielddesk/mail';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 

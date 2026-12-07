@@ -1,5 +1,5 @@
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@ethica/ui/components/dialog';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@fielddesk/ui/components/dialog';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { ChevronRightIcon } from 'lucide-react';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { BILLING_METHODS, type BillingMethod } from '../@consts/methods.js';

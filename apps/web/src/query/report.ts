@@ -15,8 +15,8 @@ import type {
   TemplateSection,
   UpdateReportSection,
   UpdateTemplate,
-} from '@ethica/contracts';
-import { DOCX_MIME } from '@ethica/contracts';
+} from '@fielddesk/contracts';
+import { DOCX_MIME } from '@fielddesk/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, patch, post, put, sendFile, uploadFile } from '../lib/api/client.api.js';

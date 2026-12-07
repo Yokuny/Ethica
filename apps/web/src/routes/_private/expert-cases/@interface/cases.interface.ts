@@ -8,7 +8,7 @@ import {
   SERVICE_TYPES,
   SORT_ORDERS,
   type UpdateCase,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { z } from 'zod';
 
 export const casesSearchSchema = z.object({

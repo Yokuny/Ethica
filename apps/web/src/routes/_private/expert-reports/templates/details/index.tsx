@@ -1,14 +1,14 @@
-import { numberSections, sectionTitle } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
-import { Button } from '@ethica/ui/components/button';
+import { numberSections, sectionTitle } from '@fielddesk/contracts';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@ethica/ui/components/dropdown-menu';
-import { ItemTitle } from '@ethica/ui/components/item';
+} from '@fielddesk/ui/components/dropdown-menu';
+import { ItemTitle } from '@fielddesk/ui/components/item';
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
 import { ArrowDown, ArrowUp, Ellipsis, ListTree } from 'lucide-react';

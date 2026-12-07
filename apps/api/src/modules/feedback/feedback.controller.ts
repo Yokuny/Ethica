@@ -1,4 +1,4 @@
-import { respObj } from '@ethica/contracts';
+import { respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import type { Feedback, FeedbackRouterDeps } from './feedback.schema.js';
 import * as feedbackService from './feedback.service.js';

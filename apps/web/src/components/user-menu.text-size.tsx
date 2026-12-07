@@ -1,11 +1,11 @@
-import { Button } from '@ethica/ui/components/button';
+import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from '@ethica/ui/components/dropdown-menu';
+} from '@fielddesk/ui/components/dropdown-menu';
 import { Type } from 'lucide-react';
 import { type TextSize, useTextSize } from '@/hooks/useTextSize.js';
 import { t } from '@/lib/helpers/translate.helper.js';

@@ -1,6 +1,6 @@
-import { LEAD_STATUSES } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { ToggleGroup, ToggleGroupItem } from '@ethica/ui/components/toggle-group';
+import { LEAD_STATUSES } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { ToggleGroup, ToggleGroupItem } from '@fielddesk/ui/components/toggle-group';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { Checkbox } from '@/components/checkbox.js';

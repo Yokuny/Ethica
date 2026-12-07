@@ -1,4 +1,4 @@
-import { hasPermission } from '@ethica/contracts';
+import { hasPermission } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import type { DocumentContext, DocumentsRouterDeps, FinanceReportQuery, GeneratedFile } from './documents.schema.js';
 import * as documentsService from './documents.service.js';

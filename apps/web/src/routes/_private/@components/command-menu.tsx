@@ -1,5 +1,5 @@
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@ethica/ui/components/dialog';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@fielddesk/ui/components/dialog';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useNavigate } from '@tanstack/react-router';
 import { cn } from 'cn';
 import { CornerDownLeft, Home, Search } from 'lucide-react';

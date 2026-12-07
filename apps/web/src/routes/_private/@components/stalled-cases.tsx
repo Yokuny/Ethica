@@ -1,5 +1,5 @@
-import { caseLabel, STALLED_CASE_DAYS } from '@ethica/contracts';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { caseLabel, STALLED_CASE_DAYS } from '@fielddesk/contracts';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useNavigate } from '@tanstack/react-router';
 import { AppLink } from '@/components/app-link.js';
 import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';

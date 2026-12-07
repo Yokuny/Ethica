@@ -1,6 +1,6 @@
-import { caseLabel } from '@ethica/contracts';
-import { dateInDisplayTz, timeInDisplayTz, wallClockToUtc } from '@ethica/db';
-import type { MailProvider } from '@ethica/mail';
+import { caseLabel } from '@fielddesk/contracts';
+import { dateInDisplayTz, timeInDisplayTz, wallClockToUtc } from '@fielddesk/db';
+import type { MailProvider } from '@fielddesk/mail';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import type { Geocoder } from '../../providers/geocoder.js';
 import * as caseService from '../case/case.service.js';

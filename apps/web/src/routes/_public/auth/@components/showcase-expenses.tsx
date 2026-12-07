@@ -1,7 +1,7 @@
-import type { TransactionCategory } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Separator } from '@ethica/ui/components/separator';
+import type { TransactionCategory } from '@fielddesk/contracts';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Separator } from '@fielddesk/ui/components/separator';
 import { categoryLabel, STATE_VARIANT, stateLabel } from '@/components/transaction-labels.js';
 import { addDaysToDisplayDate, formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';

@@ -1,4 +1,4 @@
-import { BILLING_PLAN_CENTS, type BillingPlan } from '@ethica/contracts';
+import { BILLING_PLAN_CENTS, type BillingPlan } from '@fielddesk/contracts';
 import {
   BellRingIcon,
   CalendarCheckIcon,

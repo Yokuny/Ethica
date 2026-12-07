@@ -1,6 +1,6 @@
-import { Badge } from '@ethica/ui/components/badge';
-import { Item, ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Separator } from '@ethica/ui/components/separator';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { Item, ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Separator } from '@fielddesk/ui/components/separator';
 import { cn } from 'cn';
 import { addDaysToDisplayDate, currentDisplayWeekStart } from '@/lib/helpers/displayTime.helper.js';
 import { t, WEEKDAY_KEYS } from '@/lib/helpers/translate.helper.js';

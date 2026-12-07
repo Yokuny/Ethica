@@ -3,7 +3,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-} from '@ethica/ui/components/dropdown-menu';
+} from '@fielddesk/ui/components/dropdown-menu';
 import { useTheme } from 'next-themes';
 import { t } from '@/lib/helpers/translate.helper.js';
 

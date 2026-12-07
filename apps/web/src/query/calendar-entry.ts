@@ -1,4 +1,4 @@
-import type { CalendarEntrySource, CalendarEntryStatus, CalendarEntryType } from '@ethica/contracts';
+import type { CalendarEntrySource, CalendarEntryStatus, CalendarEntryType } from '@fielddesk/contracts';
 import { queryOptions } from '@tanstack/react-query';
 import { get } from '../lib/api/client.api.js';
 import { t } from '../lib/helpers/translate.helper.js';

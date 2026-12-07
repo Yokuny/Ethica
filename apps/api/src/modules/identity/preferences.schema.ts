@@ -6,7 +6,7 @@ import {
   type NotificationChannel,
   type NotificationPreferenceTopic,
   notificationPreferencesSchema,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 

@@ -1,4 +1,4 @@
-import { INSPECTION_EMPTY_DATA, INSPECTION_MEDIA_LIMITS, REPORT_IMG_SRC, type UploadLink } from '@ethica/contracts';
+import { INSPECTION_EMPTY_DATA, INSPECTION_MEDIA_LIMITS, REPORT_IMG_SRC, type UploadLink } from '@fielddesk/contracts';
 import { CustomError, KeyedError } from '../../middlewares/error-handler.middleware.js';
 import type { FileStorage } from '../../providers/file-storage.js';
 import * as caseService from '../case/case.service.js';

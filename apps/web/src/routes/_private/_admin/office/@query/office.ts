@@ -1,4 +1,4 @@
-import type { DocumentTextStyle, ServiceOrderSettings, UpdateOffice, UpdateRevenueGoal } from '@ethica/contracts';
+import type { DocumentTextStyle, ServiceOrderSettings, UpdateOffice, UpdateRevenueGoal } from '@fielddesk/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, put, sendFile } from '@/lib/api/client.api.js';

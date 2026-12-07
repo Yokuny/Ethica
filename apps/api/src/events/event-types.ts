@@ -1,4 +1,4 @@
-import type { CalendarEntryInput, CalendarEntrySource } from '@ethica/contracts';
+import type { CalendarEntryInput, CalendarEntrySource } from '@fielddesk/contracts';
 
 // AD-039: in-process domain events. Only side effects whose result the
 // HTTP response does not use become events — fire-and-forget.

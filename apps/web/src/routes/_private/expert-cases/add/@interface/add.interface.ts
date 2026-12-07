@@ -1,4 +1,4 @@
-import { COURTTYPES, calendarDateSchema, processNumberSchema, SERVICE_TYPES, SIDES } from '@ethica/contracts';
+import { COURTTYPES, calendarDateSchema, processNumberSchema, SERVICE_TYPES, SIDES } from '@fielddesk/contracts';
 import { z } from 'zod';
 
 // Prospecção: "Fechar" (assistance) passes the lead's process and the client side; "Cadastrar serviço" (expert)

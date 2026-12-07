@@ -7,8 +7,8 @@ import {
   personNameKeys,
   type Role,
   SPECIALTIES,
-} from '@ethica/contracts';
-import type { ProspectProcessDocument, TenantDocument } from '@ethica/db';
+} from '@fielddesk/contracts';
+import type { ProspectProcessDocument, TenantDocument } from '@fielddesk/db';
 import {
   Case,
   CourtDivision,
@@ -25,7 +25,7 @@ import {
   Session,
   Tenant,
   User,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import * as jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';

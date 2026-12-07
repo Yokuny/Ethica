@@ -1,5 +1,5 @@
-import { PROFILE_PERMISSIONS } from '@ethica/contracts';
-import type { AppointmentDocument, InstallmentDocument, TransactionDocument } from '@ethica/db';
+import { PROFILE_PERMISSIONS } from '@fielddesk/contracts';
+import type { AppointmentDocument, InstallmentDocument, TransactionDocument } from '@fielddesk/db';
 import {
   Activity,
   Appointment,
@@ -17,7 +17,7 @@ import {
   Transaction,
   User,
   wallClockToUtc,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import { env } from '../src/config/env.config.js';
 import { resolveVariables } from '../src/modules/documents/report.html.js';
 import { DEFAULT_TEMPLATES } from '../src/modules/documents/report.library.js';

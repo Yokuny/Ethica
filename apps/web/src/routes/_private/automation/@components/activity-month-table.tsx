@@ -1,5 +1,5 @@
-import type { AutomationMonth } from '@ethica/contracts';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import type { AutomationMonth } from '@fielddesk/contracts';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { t } from '@/lib/helpers/translate.helper.js';
 
 const monthLong = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });

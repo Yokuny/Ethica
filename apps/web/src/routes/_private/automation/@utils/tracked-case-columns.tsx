@@ -1,4 +1,4 @@
-import type { TrackedCase } from '@ethica/contracts';
+import type { TrackedCase } from '@fielddesk/contracts';
 import type { ColumnDef } from '@tanstack/react-table';
 import { Gavel } from 'lucide-react';
 import { TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';

@@ -1,4 +1,4 @@
-import { type UpdateProfile, updateProfileSchema } from '@ethica/contracts';
+import { type UpdateProfile, updateProfileSchema } from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';

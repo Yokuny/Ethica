@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { ChevronLeft as IconLeft, ChevronRight as IconRight } from 'lucide-react';
 import { t } from '@/lib/helpers/translate.helper.js';
 

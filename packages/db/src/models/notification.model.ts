@@ -13,11 +13,11 @@ import {
   type NotificationSeverity,
   type NotificationSource,
   type NotificationStatus,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // One schema for the four kinds (AD-263): the fields of each kind are optional here and the shape per
-// kind is the Zod union of `@ethica/contracts`. The fields enter with the phase that uses them.
+// kind is the Zod union of `@fielddesk/contracts`. The fields enter with the phase that uses them.
 export interface NotificationDocument {
   _id: mongoose.Types.ObjectId;
   Tenant: mongoose.Types.ObjectId;

@@ -1,4 +1,4 @@
-import { TENANT_LOGO_MAX_BYTES, TENANT_LOGO_MAX_SIDE } from '@ethica/contracts';
+import { TENANT_LOGO_MAX_BYTES, TENANT_LOGO_MAX_SIDE } from '@fielddesk/contracts';
 
 // AD-120: shrinks the logo (PNG or JPG) to at most 600 px on the longest side and saves it as PNG, which
 // keeps transparency. `null` if the image does not open or does not fit the limit.

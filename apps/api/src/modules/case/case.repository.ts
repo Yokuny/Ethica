@@ -1,4 +1,4 @@
-import type { CreateMovement, ListStats } from '@ethica/contracts';
+import type { CreateMovement, ListStats } from '@fielddesk/contracts';
 import {
   CASE_CLOSED_PHASES,
   CASE_PHASE_GROUPS,
@@ -7,8 +7,8 @@ import {
   SERVICE_TYPES,
   type ServiceType,
   TECHNICAL_ASSISTANCE_PHASES,
-} from '@ethica/contracts';
-import type { CaseDocument, SearchStage } from '@ethica/db';
+} from '@fielddesk/contracts';
+import type { CaseDocument, SearchStage } from '@fielddesk/db';
 import {
   Case,
   caseSearchStages,
@@ -20,7 +20,7 @@ import {
   tenantScoped,
   toObjectId,
   withSearch,
-} from '@ethica/db';
+} from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type {
   CaseCreateWrite,

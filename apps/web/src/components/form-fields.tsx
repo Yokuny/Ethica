@@ -1,7 +1,7 @@
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@ethica/ui/components/form';
-import { Input } from '@ethica/ui/components/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
-import { Textarea } from '@ethica/ui/components/textarea';
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
+import { Input } from '@fielddesk/ui/components/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
+import { Textarea } from '@fielddesk/ui/components/textarea';
 import type { Control, FieldPath, FieldValues } from 'react-hook-form';
 import { DatePicker } from '@/components/date-picker.js';
 import { MoneyInput } from '@/components/money-input.js';

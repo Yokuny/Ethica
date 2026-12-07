@@ -1,4 +1,4 @@
-import { PRACTICES, type Practice } from '@ethica/contracts';
+import { PRACTICES, type Practice } from '@fielddesk/contracts';
 import type { Control, FieldPath, FieldValues } from 'react-hook-form';
 import { SelectField } from '@/components/form-fields.js';
 import { t } from '@/lib/helpers/translate.helper.js';

@@ -1,6 +1,6 @@
-import { respObj } from '@ethica/contracts';
-import { createDatajudClient, type DatajudClient } from '@ethica/datajud';
-import { createMailProvider, type MailProvider } from '@ethica/mail';
+import { respObj } from '@fielddesk/contracts';
+import { createDatajudClient, type DatajudClient } from '@fielddesk/datajud';
+import { createMailProvider, type MailProvider } from '@fielddesk/mail';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express, { type Express } from 'express';

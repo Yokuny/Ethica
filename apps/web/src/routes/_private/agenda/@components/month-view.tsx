@@ -1,5 +1,5 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Popover, PopoverContent, PopoverTrigger } from '@ethica/ui/components/popover';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Popover, PopoverContent, PopoverTrigger } from '@fielddesk/ui/components/popover';
 import { addDaysToDisplayDate, displayWeekStartOf, startOfDisplayMonth } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';

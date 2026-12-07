@@ -1,4 +1,4 @@
-import { connect, disconnect, NotificationDelivery, newObjectId, syncWorkerIndexes, WorkerJob } from '@ethica/db';
+import { connect, disconnect, NotificationDelivery, newObjectId, syncWorkerIndexes, WorkerJob } from '@fielddesk/db';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { DELIVERY_LEASE_MS, deliverOnce } from './delivery-lock.js';
 import { claim, enqueue, jobScope, runOne } from './queue.js';

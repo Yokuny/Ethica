@@ -1,4 +1,4 @@
-import { CONTACT_SUBJECTS, type ContactMessage, type ContactSubject } from '@ethica/contracts';
+import { CONTACT_SUBJECTS, type ContactMessage, type ContactSubject } from '@fielddesk/contracts';
 import { t } from '@/lib/helpers/translate.helper.js';
 
 const SUBJECT_LABELS: Record<ContactSubject, string> = {

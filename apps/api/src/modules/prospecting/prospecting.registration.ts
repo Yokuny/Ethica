@@ -1,4 +1,4 @@
-import { BRAZILIAN_STATES } from '@ethica/contracts';
+import { BRAZILIAN_STATES } from '@fielddesk/contracts';
 
 // Councils written before the number or glued to the UF ("CREA-SC", "CRMSP"); the longest first, so "CRESS" is
 // not read as "CRE" + "SS".

@@ -3,7 +3,7 @@ import {
   ACTIVITY_LOG_MODULES,
   type ActivityLogAction,
   type ActivityLogModule,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // Activity log (AD-134): one entry per successful write action, export or

@@ -11,8 +11,8 @@ import {
   proposalFits,
   REPORT_DELIVERY_TITLE,
   validNotificationStatus,
-} from '@ethica/contracts';
-import { dateInDisplayTz } from '@ethica/db';
+} from '@fielddesk/contracts';
+import { dateInDisplayTz } from '@fielddesk/db';
 import { domainEventBus } from '../../events/event-bus.js';
 import { suggestionDecisions } from '../../metrics/automation.metric.js';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';

@@ -1,4 +1,4 @@
-import { hasPermission, respObj } from '@ethica/contracts';
+import { hasPermission, respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import type { FileStorage } from '../../providers/file-storage.js';

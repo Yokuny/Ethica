@@ -3,7 +3,7 @@ import {
   courtDivisionNoteSchema,
   createCourtDivisionSchema,
   type UpdateCourtDivision,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';

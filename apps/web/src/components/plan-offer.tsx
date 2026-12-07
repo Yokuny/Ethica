@@ -1,5 +1,5 @@
-import type { PlanModule } from '@ethica/contracts';
-import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import type { PlanModule } from '@fielddesk/contracts';
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { Sparkles } from 'lucide-react';
 import { AppLink } from '@/components/app-link.js';

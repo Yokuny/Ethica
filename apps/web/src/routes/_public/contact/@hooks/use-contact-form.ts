@@ -1,4 +1,4 @@
-import { type ContactMessage, contactMessageSchema } from '@ethica/contracts';
+import { type ContactMessage, contactMessageSchema } from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';

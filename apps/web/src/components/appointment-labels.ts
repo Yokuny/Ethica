@@ -1,5 +1,5 @@
-import { APPOINTMENT_STATUS, APPOINTMENT_TYPES, type AppointmentType } from '@ethica/contracts';
-import type { IndicatorVariant } from '@ethica/ui/components/badge';
+import { APPOINTMENT_STATUS, APPOINTMENT_TYPES, type AppointmentType } from '@fielddesk/contracts';
+import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
 import { t } from '@/lib/helpers/translate.helper.js';
 
 export const APPOINTMENT_TYPE_VARIANT: Record<AppointmentType, IndicatorVariant> = {

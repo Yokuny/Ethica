@@ -108,7 +108,7 @@ Referência: `expert-cases/details/index.tsx`.
 
 Referência: `expert-cases/add/index.tsx`.
 
-- `useForm<CreateX>({ resolver: zodResolver(createXSchema), defaultValues })` com schema de `@ethica/contracts`.
+- `useForm<CreateX>({ resolver: zodResolver(createXSchema), defaultValues })` com schema de `@fielddesk/contracts`.
 - `<Form {...form}><form noValidate onSubmit={form.handleSubmit(onSubmit)}><DefaultFormLayout sections={[...]} /></form></Form>`
   — cada seção com título + descrição; quando o form é um bloco dentro de outra página, ele é o próprio `<form className="flex flex-col gap-4">` com título em `ItemTitle` (AD-297).
 - `useMutation(createXMutation(queryClient))`; `onSuccess` navega para a listagem (ou detalhe).
@@ -117,7 +117,7 @@ Referência: `expert-cases/add/index.tsx`.
 
 ## Dialog ou página `/add` (AD-070)
 
-Criar/editar/agir sobre registro abre `Dialog` (`@ethica/ui/components/dialog`) ou navega para uma
+Criar/editar/agir sobre registro abre `Dialog` (`@fielddesk/ui/components/dialog`) ou navega para uma
 página `/add` com `<DefaultFormLayout>`; a escolha é caso a caso, com o usuário. Moldes:
 `expert-cases/add/` (página), `agenda/@components/appointment-form.tsx` e
 `finance/entries/@components/transaction-form.tsx` (`FormDialog`).

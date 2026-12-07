@@ -1,5 +1,5 @@
-import { CourtPublication, listTrackedCases } from '@ethica/db';
-import { cleanText, type DjenClient, publicationSummary } from '@ethica/djen';
+import { CourtPublication, listTrackedCases } from '@fielddesk/db';
+import { cleanText, type DjenClient, publicationSummary } from '@fielddesk/djen';
 
 // Publications of the tracked cases (job `djen_read_cases`, AD-360): once a day, every process the automation
 // follows is asked to the DJEN by its number, from the day of the last publication kept (the first reading brings the

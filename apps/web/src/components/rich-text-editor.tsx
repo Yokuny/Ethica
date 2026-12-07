@@ -1,6 +1,6 @@
-import { REPORT_VARIABLES } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
+import { REPORT_VARIABLES } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import Image from '@tiptap/extension-image';
 import { TableKit } from '@tiptap/extension-table';
 import { Plugin } from '@tiptap/pm/state';

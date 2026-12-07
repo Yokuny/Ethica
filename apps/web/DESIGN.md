@@ -172,7 +172,7 @@ O Ethica é usado em sessões longas por peritas e equipes de escritório: achar
 
 A referência visual enviada pelo usuário fixa a composição. Geist Variable é a sans de tudo; Geist Mono aparece só em atalhos e números tabulares. Há sete temas na regra 60/30/10 (AD-358): Neve, Pedra, Creme, Linho e Céu (claros), Marinho e Carvão (escuros). Quem nunca escolheu segue o aparelho (Neve no claro, Marinho no escuro). As cores deste documento são as do Neve.
 
-O sistema tem componentes padrão para as composições que se repetem (cabeçalho de registro, faixa de números, hub de módulo, página de configuração em etapas, cartões de registro pequeno, blocos recolhíveis). Quando existe um componente padrão para o caso, a tela usa ele; quando não existe, a tela compõe direto com os primitivos de `@ethica/ui` (`Item`, `ItemTitle`, `ItemDescription`, `Button`, `Badge`) em vez de criar um wrapper novo que fixe desenho.
+O sistema tem componentes padrão para as composições que se repetem (cabeçalho de registro, faixa de números, hub de módulo, página de configuração em etapas, cartões de registro pequeno, blocos recolhíveis). Quando existe um componente padrão para o caso, a tela usa ele; quando não existe, a tela compõe direto com os primitivos de `@fielddesk/ui` (`Item`, `ItemTitle`, `ItemDescription`, `Button`, `Badge`) em vez de criar um wrapper novo que fixe desenho.
 
 **Key Characteristics:**
 - Sidebar pastel ao fundo, painel de trabalho recuado com raio de 18px, sem faixa superior.
@@ -359,6 +359,6 @@ Raio base de 10px. Controles usam 8px, selos 6px, cartões de destino e de regis
 - **Don't** usar cor da paleta do Tailwind, hexadecimal ou a variante `dark:` em componente: só token (AD-358).
 - **Don't** dar a um detalhe de destaque uma cor própria: ele usa `text-highlight`/`border-highlight`, o acento do tema (AD-358).
 - **Don't** usar `text-primary` para desenhar o acento sobre o fundo: `bg-primary` é preenchimento, `text-highlight` é traço e texto.
-- **Don't** recriar `Button`, `Badge` ou abas em `apps/web`: existem só em `@ethica/ui`.
+- **Don't** recriar `Button`, `Badge` ou abas em `apps/web`: existem só em `@fielddesk/ui`.
 - **Don't** usar o Tom Sutil em texto pequeno que precisa ser lido, nem mono para corpo ou rótulos.
 - **Don't** inventar companhia, cargo, cidade, séries temporais ou ações em lote para preencher a tela.

@@ -1,4 +1,4 @@
-import { Input } from '@ethica/ui/components/input';
+import { Input } from '@fielddesk/ui/components/input';
 import { type ComponentProps, useEffect, useState } from 'react';
 import { centsToInputDisplay, maskMoneyInput, parseMoneyInput } from '@/lib/helpers/money.helper.js';
 import { cn } from '@/lib/utils.js';

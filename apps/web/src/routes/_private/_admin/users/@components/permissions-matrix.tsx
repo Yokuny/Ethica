@@ -5,9 +5,9 @@ import {
   type PermissionAction,
   type PermissionModule,
   type Permissions,
-} from '@ethica/contracts';
-import { ItemDescription } from '@ethica/ui/components/item';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+} from '@fielddesk/contracts';
+import { ItemDescription } from '@fielddesk/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { Checkbox } from '@/components/checkbox.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { PERMISSION_ACTION_KEY, PERMISSION_MODULE_KEY, permissionActionKey } from '../@consts/permissions-labels.js';

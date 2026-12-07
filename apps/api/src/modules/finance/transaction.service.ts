@@ -1,5 +1,5 @@
-import { caseLabel, transactionAgendaEntries } from '@ethica/contracts';
-import { dateInDisplayTz, shiftMonth } from '@ethica/db';
+import { caseLabel, transactionAgendaEntries } from '@fielddesk/contracts';
+import { dateInDisplayTz, shiftMonth } from '@fielddesk/db';
 import { domainEventBus } from '../../events/event-bus.js';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as caseService from '../case/case.service.js';

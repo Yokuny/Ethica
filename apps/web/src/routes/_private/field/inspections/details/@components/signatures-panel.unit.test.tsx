@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest';
-import { INSPECTION_EMPTY_DATA, type InspectionData } from '@ethica/contracts';
+import { INSPECTION_EMPTY_DATA, type InspectionData } from '@fielddesk/contracts';
 import { cleanup, render, screen } from '@testing-library/react';
 import { useForm } from 'react-hook-form';
 import { afterEach, describe, expect, it, vi } from 'vitest';

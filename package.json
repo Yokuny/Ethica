@@ -1,5 +1,5 @@
 {
-  "name": "ethica",
+  "name": "fielddesk",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@11.11.0",
@@ -18,8 +18,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.11",
-    "@ethica/contracts": "workspace:*",
-    "@ethica/db": "workspace:*",
+    "@fielddesk/contracts": "workspace:*",
+    "@fielddesk/db": "workspace:*",
     "tsx": "^4.19.2",
     "typescript": "5.9.3",
     "vitest": "^4.1.11",

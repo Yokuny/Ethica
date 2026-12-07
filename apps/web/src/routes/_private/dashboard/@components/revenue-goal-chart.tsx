@@ -1,5 +1,5 @@
-import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@ethica/ui/components/chart';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@fielddesk/ui/components/chart';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Area, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from 'recharts';
 import { MONEY_COLORS } from '@/components/cash-flow-chart.js';
 import { GoalProgress } from '@/components/goal-progress.js';

@@ -1,4 +1,4 @@
-import { respObj } from '@ethica/contracts';
+import { respObj } from '@fielddesk/contracts';
 import type { NextFunction, Request, Response } from 'express';
 import * as billingService from '../identity/billing.service.js';
 import type { DatajudClient, ListTrackedCasesQuery } from './automation.schema.js';

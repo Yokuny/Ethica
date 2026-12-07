@@ -1,5 +1,5 @@
-import { effectivePermissions, type Practice } from '@ethica/contracts';
-import { AccessKey, Passkey, PushSubscription, Session, Tenant, tenantScoped, User } from '@ethica/db';
+import { effectivePermissions, type Practice } from '@fielddesk/contracts';
+import { AccessKey, Passkey, PushSubscription, Session, Tenant, tenantScoped, User } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type {
   DeviceKind,

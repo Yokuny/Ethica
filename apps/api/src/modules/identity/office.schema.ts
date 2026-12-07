@@ -1,5 +1,5 @@
-import type { DocumentTextStyle, UpdateOffice, UpdateRevenueGoal, UpdateScheduleNotice } from '@ethica/contracts';
-import { updateOfficeSchema, updateRevenueGoalSchema, updateScheduleNoticeSchema } from '@ethica/contracts';
+import type { DocumentTextStyle, UpdateOffice, UpdateRevenueGoal, UpdateScheduleNotice } from '@fielddesk/contracts';
+import { updateOfficeSchema, updateRevenueGoalSchema, updateScheduleNoticeSchema } from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import type { FileStorage } from '../../providers/file-storage.js';
 

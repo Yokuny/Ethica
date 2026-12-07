@@ -1,7 +1,7 @@
-import { numerarSecoes } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
-import { Button } from '@ethica/ui/components/button';
-import { DropdownMenuItem } from '@ethica/ui/components/dropdown-menu';
+import { numerarSecoes } from '@fielddesk/contracts';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { Button } from '@fielddesk/ui/components/button';
+import { DropdownMenuItem } from '@fielddesk/ui/components/dropdown-menu';
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
 import { ArrowDown, ArrowUp, ListTree, Pencil, Trash2 } from 'lucide-react';

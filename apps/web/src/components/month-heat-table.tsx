@@ -1,4 +1,4 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { HeatCell, HeatTilesLegend } from '@/components/heat-tiles.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 

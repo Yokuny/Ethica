@@ -1,4 +1,4 @@
-import { type FinanceReportQuery, financeReportQuerySchema } from '@ethica/contracts';
+import { type FinanceReportQuery, financeReportQuerySchema } from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';

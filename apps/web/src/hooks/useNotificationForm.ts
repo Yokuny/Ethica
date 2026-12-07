@@ -1,4 +1,4 @@
-import { type CreateNotification, createNotificationSchema } from '@ethica/contracts';
+import { type CreateNotification, createNotificationSchema } from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';

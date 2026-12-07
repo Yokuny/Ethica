@@ -1,5 +1,5 @@
 const SIZE = 256;
-// Same ceiling as updateAvatarSchema (@ethica/contracts).
+// Same ceiling as updateAvatarSchema (@fielddesk/contracts).
 const MAX_LENGTH = 100_000;
 const QUALITIES = [0.85, 0.7, 0.5];
 

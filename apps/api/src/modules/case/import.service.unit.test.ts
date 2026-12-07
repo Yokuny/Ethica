@@ -1,4 +1,4 @@
-import { courtUnitFromNumber, suggestCsvField } from '@ethica/contracts';
+import { courtUnitFromNumber, suggestCsvField } from '@fielddesk/contracts';
 import { describe, expect, it } from 'vitest';
 import { extractMinutes, parseCsv, parseData, rowToCase } from './import.service.js';
 

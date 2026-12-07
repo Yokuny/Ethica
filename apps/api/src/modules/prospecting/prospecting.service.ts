@@ -8,7 +8,7 @@ import {
   personNameKeys,
   type Specialty,
   TECHNICAL_ASSISTANCE_PHASES,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import {
   areaStates,
   dateInDisplayTz,
@@ -16,8 +16,8 @@ import {
   municipalitiesOf,
   municipalitiesWithin,
   municipalityByCode,
-} from '@ethica/db';
-import { COURT_STATES, courtsOfStates, courtTypeOf } from '@ethica/djen';
+} from '@fielddesk/db';
+import { COURT_STATES, courtsOfStates, courtTypeOf } from '@fielddesk/djen';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as caseService from '../case/case.service.js';
 import * as courtDivisionService from '../case/court-division.service.js';

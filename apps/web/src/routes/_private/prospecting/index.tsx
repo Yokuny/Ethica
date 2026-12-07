@@ -1,6 +1,6 @@
-import type { Practice } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Tabs, TabsList, TabsTrigger } from '@ethica/ui/components/tabs';
+import type { Practice } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Tabs, TabsList, TabsTrigger } from '@fielddesk/ui/components/tabs';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { DefaultLoading } from '@/components/default-loading.js';

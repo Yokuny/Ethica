@@ -1,4 +1,4 @@
-import type { PasskeyView } from '@ethica/contracts';
+import type { PasskeyView } from '@fielddesk/contracts';
 import {
   type AuthenticationResponseJSON,
   type PublicKeyCredentialCreationOptionsJSON,

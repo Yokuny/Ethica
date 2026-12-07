@@ -1,5 +1,5 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { DataTable, TableStack, TableStatus } from '@/components/data-table.js';
 import { RecordStat, RecordStats } from '@/components/record.js';
 import { t } from '@/lib/helpers/translate.helper.js';

@@ -1,7 +1,7 @@
-import type { AutomationMonth } from '@ethica/contracts';
-import { Badge } from '@ethica/ui/components/badge';
-import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@ethica/ui/components/chart';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import type { AutomationMonth } from '@fielddesk/contracts';
+import { Badge } from '@fielddesk/ui/components/badge';
+import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@fielddesk/ui/components/chart';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
 import { t } from '@/lib/helpers/translate.helper.js';
 

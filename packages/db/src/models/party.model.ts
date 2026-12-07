@@ -1,4 +1,4 @@
-import { PARTY_TYPES, type PartyType, partyNameKey } from '@ethica/contracts';
+import { PARTY_TYPES, type PartyType, partyNameKey } from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // Party (plaintiff/defendant) or lawyer, reusable across the tenant's cases (AD-117).

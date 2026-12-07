@@ -1,7 +1,7 @@
-import { type DatajudClient, lookupEgressIp } from '@ethica/datajud';
-import type { TrackedCase } from '@ethica/db';
-import type { DjenClient } from '@ethica/djen';
-import type { MailProvider } from '@ethica/mail';
+import { type DatajudClient, lookupEgressIp } from '@fielddesk/datajud';
+import type { TrackedCase } from '@fielddesk/db';
+import type { DjenClient } from '@fielddesk/djen';
+import type { MailProvider } from '@fielddesk/mail';
 import type { PushSender } from '../push.js';
 import type { JobHandler } from '../queue/queue.js';
 import { enqueueCourtRefresh, runCourtBatch } from './court-refresh.js';

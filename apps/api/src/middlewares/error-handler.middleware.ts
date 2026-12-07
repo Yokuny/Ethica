@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
-import { type ApiMessageKey, badRespObj, isApiMessageKey } from '@ethica/contracts';
+import { type ApiMessageKey, badRespObj, isApiMessageKey } from '@fielddesk/contracts';
 import type { NextFunction, Request, Response } from 'express';
 
 // Base of every error that reaches the client: `message` is ALWAYS a translation
-// key of the contract (`@ethica/contracts`, response/messages.ts), never ready-made
+// key of the contract (`@fielddesk/contracts`, response/messages.ts), never ready-made
 // text — the front-end translates. The technical text (invalid field, id,
 // operator name) goes in `detail`, which only shows up in the structured log.
 export class KeyedError extends Error {

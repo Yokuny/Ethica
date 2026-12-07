@@ -34,7 +34,7 @@ COPY packages/mail/package.json packages/mail/package.json
 COPY packages/ui/package.json packages/ui/package.json
 
 # Só a API, os pacotes de que ela depende e a raiz (tsx).
-RUN pnpm install --frozen-lockfile --filter api... --filter ethica
+RUN pnpm install --frozen-lockfile --filter api... --filter fielddesk
 
 COPY package.json tsconfig.base.json ./
 COPY apps/api apps/api

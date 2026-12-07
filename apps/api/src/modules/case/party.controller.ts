@@ -1,4 +1,4 @@
-import { respObj } from '@ethica/contracts';
+import { respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import type { ListPartiesQuery } from './party.schema.js';
 import * as partyService from './party.service.js';

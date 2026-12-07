@@ -2,13 +2,13 @@
 
 import { mergeProps } from '@base-ui/react/merge-props';
 import { useRender } from '@base-ui/react/use-render';
-import { Button } from '@ethica/ui/components/button';
-import { Input } from '@ethica/ui/components/input';
-import { Separator } from '@ethica/ui/components/separator';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@ethica/ui/components/sheet';
-import { Skeleton } from '@ethica/ui/components/skeleton';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@ethica/ui/components/tooltip';
-import { useIsMobile } from '@ethica/ui/hooks/use-mobile';
+import { Button } from '@fielddesk/ui/components/button';
+import { Input } from '@fielddesk/ui/components/input';
+import { Separator } from '@fielddesk/ui/components/separator';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@fielddesk/ui/components/sheet';
+import { Skeleton } from '@fielddesk/ui/components/skeleton';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
+import { useIsMobile } from '@fielddesk/ui/hooks/use-mobile';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { PanelLeftIcon } from 'lucide-react';
 import * as React from 'react';

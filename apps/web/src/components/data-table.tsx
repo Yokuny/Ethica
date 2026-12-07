@@ -1,6 +1,6 @@
-import { Avatar, AvatarFallback } from '@ethica/ui/components/avatar';
-import { Badge, type IndicatorVariant } from '@ethica/ui/components/badge';
-import { Button } from '@ethica/ui/components/button';
+import { Avatar, AvatarFallback } from '@fielddesk/ui/components/avatar';
+import { Badge, type IndicatorVariant } from '@fielddesk/ui/components/badge';
+import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,12 +11,12 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@ethica/ui/components/dropdown-menu';
-import { InputGroup, InputGroupInput } from '@ethica/ui/components/input-group';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Popover, PopoverContent, PopoverTrigger } from '@ethica/ui/components/popover';
-import { Separator } from '@ethica/ui/components/separator';
-import { Spinner } from '@ethica/ui/components/spinner';
+} from '@fielddesk/ui/components/dropdown-menu';
+import { InputGroup, InputGroupInput } from '@fielddesk/ui/components/input-group';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Popover, PopoverContent, PopoverTrigger } from '@fielddesk/ui/components/popover';
+import { Separator } from '@fielddesk/ui/components/separator';
+import { Spinner } from '@fielddesk/ui/components/spinner';
 import type { LinkProps } from '@tanstack/react-router';
 import { cn } from 'cn';
 import {
@@ -342,7 +342,7 @@ function TableExportMenu<T>({ title, columns, rows, fetchPage }: TableExport<T>)
 }
 
 // Default listing panel: one toolbar line (Filters + search, export at the end), a rule, and the
-// table flush with the edges. The `Table*` of `@ethica/ui` and `TablePagination`
+// table flush with the edges. The `Table*` of `@fielddesk/ui` and `TablePagination`
 // lose their own frame in here (`in-data-[slot=data-table]`). Loading
 // and empty state get breathing room; the table does not.
 function DataTable<T>({

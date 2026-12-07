@@ -1,4 +1,4 @@
-import type { ListStats } from '@ethica/contracts';
+import type { ListStats } from '@fielddesk/contracts';
 import { ListTrendStat } from '@/components/list-trend-stat.js';
 import { RecordStats } from '@/components/record.js';
 import { t } from '@/lib/helpers/translate.helper.js';

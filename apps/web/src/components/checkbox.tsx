@@ -1,6 +1,6 @@
 import type { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
-import { Checkbox as SharedCheckbox } from '@ethica/ui/components/checkbox';
-import { Label } from '@ethica/ui/components/label';
+import { Checkbox as SharedCheckbox } from '@fielddesk/ui/components/checkbox';
+import { Label } from '@fielddesk/ui/components/label';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 import { type ReactNode, useId } from 'react';

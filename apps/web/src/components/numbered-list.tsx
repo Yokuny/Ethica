@@ -1,6 +1,6 @@
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@ethica/ui/components/collapsible';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Separator } from '@ethica/ui/components/separator';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@fielddesk/ui/components/collapsible';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Separator } from '@fielddesk/ui/components/separator';
 import { cn } from 'cn';
 import { ChevronDown } from 'lucide-react';
 import { type ReactNode, useState } from 'react';

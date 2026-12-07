@@ -1,4 +1,4 @@
-import { ToggleGroup, ToggleGroupItem } from '@ethica/ui/components/toggle-group';
+import { ToggleGroup, ToggleGroupItem } from '@fielddesk/ui/components/toggle-group';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, useNavigate, useSearch } from '@tanstack/react-router';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';

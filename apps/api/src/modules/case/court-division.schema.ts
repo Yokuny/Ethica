@@ -8,7 +8,7 @@ import type {
   CourtType,
   CreateCourtDivision,
   UpdateCourtDivision,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import {
   BRAZILIAN_STATES,
   COURTTYPES,
@@ -18,7 +18,7 @@ import {
   idSchema,
   queryListSchema,
   updateCourtDivisionSchema,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { z } from 'zod';
 
 export type { CourtDivisionNote, CourtDivisionVote, CreateCourtDivision, UpdateCourtDivision };

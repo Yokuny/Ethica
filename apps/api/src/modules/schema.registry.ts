@@ -80,7 +80,7 @@ import {
 } from './prospecting/prospecting.schema.js';
 
 // Local Zod schemas of the modules (router params/query, in
-// `<entity>.schema.ts`). Same shape as the @ethica/contracts schemaRegistry,
+// `<entity>.schema.ts`). Same shape as the @fielddesk/contracts schemaRegistry,
 // which cannot import from apps/ — schema-registry.structural validates the
 // union of both.
 export const apiSchemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }> = [

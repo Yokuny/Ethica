@@ -1,4 +1,4 @@
-import type { AreaKind } from '@ethica/contracts';
+import type { AreaKind } from '@fielddesk/contracts';
 
 // Dictionary key of each kind of area.
 export const AREA_KIND_LABELS: Record<AreaKind, string> = {

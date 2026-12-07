@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel } from '@ethica/ui/components/dropdown-menu';
+import { Button } from '@fielddesk/ui/components/button';
+import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel } from '@fielddesk/ui/components/dropdown-menu';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { DataTable } from '@/components/data-table.js';

@@ -1,5 +1,5 @@
-import type { PasskeyView, Practice, UpdateAvatar, UpdateProfile } from '@ethica/contracts';
-import { idSchema, updateAvatarSchema, updateProfileSchema } from '@ethica/contracts';
+import type { PasskeyView, Practice, UpdateAvatar, UpdateProfile } from '@fielddesk/contracts';
+import { idSchema, updateAvatarSchema, updateProfileSchema } from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 

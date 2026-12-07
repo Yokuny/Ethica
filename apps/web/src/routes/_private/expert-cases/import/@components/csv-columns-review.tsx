@@ -1,8 +1,8 @@
-import { CSV_IMPORT_FIELDS, type CsvImportField } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { CSV_IMPORT_FIELDS, type CsvImportField } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { DataTable, TableIdentity, TableStatus } from '@/components/data-table.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import type { CsvColumn } from '../../@query/import.js';

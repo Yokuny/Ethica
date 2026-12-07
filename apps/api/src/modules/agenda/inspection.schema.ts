@@ -1,4 +1,4 @@
-import type { InspectionData, MediaType, SaveInspection, UpdateMedia } from '@ethica/contracts';
+import type { InspectionData, MediaType, SaveInspection, UpdateMedia } from '@fielddesk/contracts';
 import {
   APPOINTMENT_TYPES,
   calendarDateSchema,
@@ -8,7 +8,7 @@ import {
   mediaIdSchema,
   saveInspectionSchema,
   updateMediaSchema,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 import type { FileStorage } from '../../providers/file-storage.js';

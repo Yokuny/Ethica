@@ -1,4 +1,4 @@
-import type { NotificationPreferenceTopic } from '@ethica/contracts';
+import type { NotificationPreferenceTopic } from '@fielddesk/contracts';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { Checkbox } from '@/components/checkbox.js';

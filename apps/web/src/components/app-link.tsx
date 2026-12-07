@@ -1,4 +1,4 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Link, type LinkProps } from '@tanstack/react-router';
 import { cn } from 'cn';
 import { ArrowUpRight } from 'lucide-react';

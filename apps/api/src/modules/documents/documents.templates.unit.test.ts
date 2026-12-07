@@ -1,4 +1,4 @@
-import { DOCUMENT_TEXT_STYLE_DEFAULT } from '@ethica/contracts';
+import { DOCUMENT_TEXT_STYLE_DEFAULT } from '@fielddesk/contracts';
 import { describe, expect, it } from 'vitest';
 import type { SheetData } from './documents.schema.js';
 import { checklistHtml, financeHtml, scheduleHtml, sheetHtml, stalledHtml } from './documents.templates.js';

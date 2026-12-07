@@ -1,4 +1,4 @@
-import { Button } from '@ethica/ui/components/button';
+import { Button } from '@fielddesk/ui/components/button';
 import { PdfPreviewDialog } from '@/components/pdf-preview-dialog.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 

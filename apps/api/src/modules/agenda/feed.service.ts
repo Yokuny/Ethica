@@ -1,4 +1,4 @@
-import { caseLabel } from '@ethica/contracts';
+import { caseLabel } from '@fielddesk/contracts';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import type { CaseSummary } from '../case/case.schema.js';
 import * as caseService from '../case/case.service.js';

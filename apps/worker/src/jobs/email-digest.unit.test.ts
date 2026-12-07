@@ -1,10 +1,10 @@
-import { PROFILE_PERMISSIONS } from '@ethica/contracts';
-import * as db from '@ethica/db';
+import { PROFILE_PERMISSIONS } from '@fielddesk/contracts';
+import * as db from '@fielddesk/db';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as lock from '../queue/delivery-lock.js';
 import { sendDigest } from './email-digest.js';
 
-vi.mock('@ethica/db', async (original) => ({
+vi.mock('@fielddesk/db', async (original) => ({
   ...(await original<object>()),
   listPendingDueOn: vi.fn(),
   listFinanceDueUntil: vi.fn(),

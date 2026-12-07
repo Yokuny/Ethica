@@ -1,5 +1,5 @@
-import type { TrackedCase, TrackedCaseStatus } from '@ethica/contracts';
-import type { IndicatorVariant } from '@ethica/ui/components/badge';
+import type { TrackedCase, TrackedCaseStatus } from '@fielddesk/contracts';
+import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 

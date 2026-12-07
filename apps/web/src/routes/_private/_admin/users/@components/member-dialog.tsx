@@ -1,7 +1,7 @@
-import { PROFILE_PERMISSIONS, type UpdateMember, updateMemberSchema } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Form, FormField } from '@ethica/ui/components/form';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { PROFILE_PERMISSIONS, type UpdateMember, updateMemberSchema } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form, FormField } from '@fielddesk/ui/components/form';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';

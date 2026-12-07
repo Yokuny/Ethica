@@ -1,4 +1,4 @@
-import { REPORT_LEVEL_MAX, REPORT_SECTIONS_MAX, type TemplateSection } from '@ethica/contracts';
+import { REPORT_LEVEL_MAX, REPORT_SECTIONS_MAX, type TemplateSection } from '@fielddesk/contracts';
 import { unzipSync } from 'fflate';
 import { parseDocument } from 'htmlparser2';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';

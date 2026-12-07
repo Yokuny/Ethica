@@ -4,8 +4,8 @@ import {
   hasPermission,
   type Permissions,
   type TrackedCaseStatus,
-} from '@ethica/contracts';
-import { dateInDisplayTz, shiftMonth, wallClockToUtc } from '@ethica/db';
+} from '@fielddesk/contracts';
+import { dateInDisplayTz, shiftMonth, wallClockToUtc } from '@fielddesk/db';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as caseService from '../case/case.service.js';
 import * as notificationService from '../notifications/notification.service.js';

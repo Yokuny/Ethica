@@ -1,4 +1,4 @@
-import type { ContactMessage } from '@ethica/contracts';
+import type { ContactMessage } from '@fielddesk/contracts';
 import { post } from '@/lib/api/client.api.js';
 
 export function sendContactMessage(data: ContactMessage) {

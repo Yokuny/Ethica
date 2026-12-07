@@ -1,6 +1,6 @@
-import { addReportSectionSchema } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Form } from '@ethica/ui/components/form';
+import { addReportSectionSchema } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form } from '@fielddesk/ui/components/form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { FormDialog } from '@/components/form-dialog.js';

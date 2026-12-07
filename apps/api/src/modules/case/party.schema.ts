@@ -1,4 +1,4 @@
-import type { CasePartyInput, CreateParty, PartyType, Side, UpdateParty } from '@ethica/contracts';
+import type { CasePartyInput, CreateParty, PartyType, Side, UpdateParty } from '@fielddesk/contracts';
 import {
   createPartySchema,
   idSchema,
@@ -6,7 +6,7 @@ import {
   PARTY_TYPES,
   SORT_ORDERS,
   updatePartySchema,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { z } from 'zod';
 
 export type { CasePartyInput, CreateParty, UpdateParty };

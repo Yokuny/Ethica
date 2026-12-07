@@ -1,4 +1,4 @@
-import { DISPLAY_TIMEZONE, type DocumentTextStyle, type ReportFont } from '@ethica/contracts';
+import { DISPLAY_TIMEZONE, type DocumentTextStyle, type ReportFont } from '@fielddesk/contracts';
 import type { PdfDocument } from '../../providers/pdf-renderer.js';
 import type { DocumentIdentity } from './documents.schema.js';
 

@@ -1,6 +1,6 @@
-import { type InspectionData, SIDES } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { FormField } from '@ethica/ui/components/form';
+import { type InspectionData, SIDES } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { FormField } from '@fielddesk/ui/components/form';
 import { type UseFormReturn, useFieldArray } from 'react-hook-form';
 import { Checkbox } from '@/components/checkbox.js';
 import { SelectField, TextField } from '@/components/form-fields.js';

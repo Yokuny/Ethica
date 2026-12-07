@@ -1,4 +1,4 @@
-import { NOTIFICATION_CHANNELS, type NotificationChannel } from '@ethica/contracts';
+import { NOTIFICATION_CHANNELS, type NotificationChannel } from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // Delivery lock (AD-147, AD-267): one e-mail per person × channel × key (`digest:<day>`, `immediate:<id>`).

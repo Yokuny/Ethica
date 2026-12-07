@@ -1,6 +1,6 @@
-import { type AppointmentType, parseCoordinates } from '@ethica/contracts';
-import type { AppointmentDocument } from '@ethica/db';
-import { Appointment, tenantScoped } from '@ethica/db';
+import { type AppointmentType, parseCoordinates } from '@fielddesk/contracts';
+import type { AppointmentDocument } from '@fielddesk/db';
+import { Appointment, tenantScoped } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import type { AppointmentRecord, AppointmentWrite } from './appointment.schema.js';
 

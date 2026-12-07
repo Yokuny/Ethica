@@ -1,4 +1,4 @@
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@ethica/ui/components/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@fielddesk/ui/components/dialog';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from 'cn';
 import type { ReactNode } from 'react';

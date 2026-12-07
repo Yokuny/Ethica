@@ -1,4 +1,4 @@
-import { Button } from '@ethica/ui/components/button';
+import { Button } from '@fielddesk/ui/components/button';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 type PeriodNavProps = {

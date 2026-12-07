@@ -1,11 +1,11 @@
-import { Button } from '@ethica/ui/components/button';
+import { Button } from '@fielddesk/ui/components/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@ethica/ui/components/dropdown-menu';
+} from '@fielddesk/ui/components/dropdown-menu';
 import { Ellipsis } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { FeedbackDialog, type FeedbackDraft } from '@/components/feedback-dialog.js';

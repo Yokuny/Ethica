@@ -1,4 +1,4 @@
-import { PDF_IMPORT_MAX_BYTES, TEMPLATE_IMPORT_MIMES, TENANT_LOGO_MAX_BYTES } from '@ethica/contracts';
+import { PDF_IMPORT_MAX_BYTES, TEMPLATE_IMPORT_MIMES, TENANT_LOGO_MAX_BYTES } from '@fielddesk/contracts';
 import { Router } from 'express';
 import { can } from '../../middlewares/authorization.middleware.js';
 import { fileBody } from '../../middlewares/file-body.middleware.js';

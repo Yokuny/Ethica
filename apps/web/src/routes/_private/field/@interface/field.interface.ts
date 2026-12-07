@@ -1,4 +1,4 @@
-import { calendarDateSchema } from '@ethica/contracts';
+import { calendarDateSchema } from '@fielddesk/contracts';
 import { z } from 'zod';
 
 // Date range of the logistics pages (AD-239), both ends included (without it, today in the display time zone);

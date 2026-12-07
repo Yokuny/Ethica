@@ -5,7 +5,7 @@ import {
   type TransactionCategory,
   type TransactionKind,
   type TransactionStatus,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 // Received installment of a fee (AD-111): only income has installments.

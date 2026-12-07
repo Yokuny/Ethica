@@ -5,7 +5,7 @@ import type {
   TransactionKind,
   TransactionStatus,
   UpdateTransaction,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import {
   ALL_TRANSACTION_CATEGORIES,
   calendarDateSchema,
@@ -17,7 +17,7 @@ import {
   TRANSACTION_LIST_SORTS,
   TRANSACTION_STATUS,
   updateTransactionSchema,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 

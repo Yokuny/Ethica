@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import { PDF_IMPORT_MAX_BYTES } from '@ethica/contracts';
-import { Case, connect, disconnect, hashToken, Notification, Party, Session, Tenant, User } from '@ethica/db';
+import { PDF_IMPORT_MAX_BYTES } from '@fielddesk/contracts';
+import { Case, connect, disconnect, hashToken, Notification, Party, Session, Tenant, User } from '@fielddesk/db';
 import { zipSync } from 'fflate';
 import * as jwt from 'jsonwebtoken';
 import request from 'supertest';

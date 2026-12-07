@@ -1,4 +1,4 @@
-import type { CsvImportField } from '@ethica/contracts';
+import type { CsvImportField } from '@fielddesk/contracts';
 
 // Label key of each field a spreadsheet column can go to (RSV-04).
 export const CSV_FIELD_LABEL: Record<CsvImportField, string> = {

@@ -1,10 +1,10 @@
-import { Button } from '@ethica/ui/components/button';
-import { Card, CardContent } from '@ethica/ui/components/card';
-import { Form } from '@ethica/ui/components/form';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { RadioGroup, RadioGroupItem } from '@ethica/ui/components/radio-group';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { Button } from '@fielddesk/ui/components/button';
+import { Card, CardContent } from '@fielddesk/ui/components/card';
+import { Form } from '@fielddesk/ui/components/form';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { RadioGroup, RadioGroupItem } from '@fielddesk/ui/components/radio-group';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Calculator, Fuel } from 'lucide-react';
 import type { ReactNode } from 'react';

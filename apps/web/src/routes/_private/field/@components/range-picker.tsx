@@ -1,6 +1,6 @@
-import { Button } from '@ethica/ui/components/button';
-import { Calendar } from '@ethica/ui/components/calendar';
-import { Popover, PopoverContent, PopoverTrigger } from '@ethica/ui/components/popover';
+import { Button } from '@fielddesk/ui/components/button';
+import { Calendar } from '@fielddesk/ui/components/calendar';
+import { Popover, PopoverContent, PopoverTrigger } from '@fielddesk/ui/components/popover';
 import { CalendarRange } from 'lucide-react';
 import { useState } from 'react';
 import { toCalendarDate } from '@/components/date-picker.js';

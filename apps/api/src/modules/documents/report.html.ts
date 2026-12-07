@@ -1,5 +1,5 @@
-import type { ReportVariable } from '@ethica/contracts';
-import { pendingVariables, REPORT_HTML_TAGS, REPORT_IMG_SRC, REPORT_VARIABLES } from '@ethica/contracts';
+import type { ReportVariable } from '@fielddesk/contracts';
+import { pendingVariables, REPORT_HTML_TAGS, REPORT_IMG_SRC, REPORT_VARIABLES } from '@fielddesk/contracts';
 import sanitizeHtml from 'sanitize-html';
 import { esc } from './document.layout.js';
 

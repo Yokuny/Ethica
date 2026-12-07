@@ -1,6 +1,6 @@
-import { Button } from '@ethica/ui/components/button';
-import { ItemTitle } from '@ethica/ui/components/item';
-import { Separator } from '@ethica/ui/components/separator';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemTitle } from '@fielddesk/ui/components/item';
+import { Separator } from '@fielddesk/ui/components/separator';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
 import { ArrowUpRight, Landmark } from 'lucide-react';

@@ -9,7 +9,7 @@ import type {
   Side,
   Specialty,
   UpdateLead,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import {
   BRAZILIAN_STATES,
   closeLeadSchema,
@@ -18,7 +18,7 @@ import {
   processNumberSchema,
   prospectAreaSchema,
   updateLeadSchema,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 

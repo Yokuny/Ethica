@@ -1,4 +1,4 @@
-import { respObj } from '@ethica/contracts';
+import { respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import type { ListActivityLogQuery } from './activity-log.schema.js';
 import * as activityLogService from './activity-log.service.js';

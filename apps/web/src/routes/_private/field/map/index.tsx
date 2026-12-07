@@ -1,7 +1,7 @@
-import { caseLabel } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { ItemTitle } from '@ethica/ui/components/item';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { caseLabel } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemTitle } from '@fielddesk/ui/components/item';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { Crosshair } from 'lucide-react';
 import { APPOINTMENT_TYPE_VARIANT } from '@/components/appointment-labels.js';

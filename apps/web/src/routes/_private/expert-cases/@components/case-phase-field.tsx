@@ -1,5 +1,5 @@
-import type { CasePhase } from '@ethica/contracts';
-import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@ethica/ui/components/form';
+import type { CasePhase } from '@fielddesk/contracts';
+import { FormControl, FormField, FormItem, FormLabel, FormMessage } from '@fielddesk/ui/components/form';
 import {
   Select,
   SelectContent,
@@ -8,7 +8,7 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@ethica/ui/components/select';
+} from '@fielddesk/ui/components/select';
 import { useFormContext, useWatch } from 'react-hook-form';
 import {
   CASE_PHASE_GROUP_ITEMS,

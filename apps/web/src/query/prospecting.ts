@@ -9,7 +9,7 @@ import type {
   Side,
   Specialty,
   UpdateLead,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, post, put } from '../lib/api/client.api.js';

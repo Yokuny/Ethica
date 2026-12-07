@@ -1,4 +1,4 @@
-import { connect, disconnect, Notification, syncWorkerIndexes, Tenant, Transaction, WorkerJob } from '@ethica/db';
+import { connect, disconnect, Notification, syncWorkerIndexes, Tenant, Transaction, WorkerJob } from '@fielddesk/db';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { sweepReminders } from './reminders-sweep.js';
 

@@ -1,5 +1,5 @@
-import { Item, ItemContent, ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { RadioGroup, RadioGroupItem } from '@ethica/ui/components/radio-group';
+import { Item, ItemContent, ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { RadioGroup, RadioGroupItem } from '@fielddesk/ui/components/radio-group';
 import { formatMoney } from '@/lib/helpers/money.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 

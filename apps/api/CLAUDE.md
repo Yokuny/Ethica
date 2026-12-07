@@ -1,10 +1,10 @@
 # Ethica API — Regras do Back-End
 
-Back-end do Ethica: multi-tenant, Express 5 + Mongoose (via `@ethica/db`) sobre um único MongoDB, front-end em `apps/web`. Organizado em **módulos contidos** (AD-038) com um **event bus in-process** (AD-039) para efeitos colaterais entre módulos.
+Back-end do Ethica: multi-tenant, Express 5 + Mongoose (via `@fielddesk/db`) sobre um único MongoDB, front-end em `apps/web`. Organizado em **módulos contidos** (AD-038) com um **event bus in-process** (AD-039) para efeitos colaterais entre módulos.
 
 ## Stack
 
-Express 5 + TypeScript 5 (`moduleResolution: nodenext` — todo import relativo leva `.js` explícito) + Mongoose (só `@ethica/db` importa `mongoose` — nenhum model fora dali, AD-010, verificado por `mongoose-boundary.structural.test.ts`) + Zod 4 (validação de entrada, `@ethica/contracts` + schemas locais por módulo) + Vitest 4 (`unit`/`integration`/`e2e`/`structural`, AD-017) + Biome 2.
+Express 5 + TypeScript 5 (`moduleResolution: nodenext` — todo import relativo leva `.js` explícito) + Mongoose (só `@fielddesk/db` importa `mongoose` — nenhum model fora dali, AD-010, verificado por `mongoose-boundary.structural.test.ts`) + Zod 4 (validação de entrada, `@fielddesk/contracts` + schemas locais por módulo) + Vitest 4 (`unit`/`integration`/`e2e`/`structural`, AD-017) + Biome 2.
 
 ## Estrutura
 
@@ -27,7 +27,7 @@ apps/api/src/
     ├── identity/                   # auth + platform + invite + conta (User/Session/Tenant/Invite) + matriz de permissões (AD-137) + diário de bordo (Activity, AD-134)
     ├── case/                       # Case (perícia) + Party (AD-117) + CourtDivision (vara, AD-151) + importação PDF/CSV (AD-114, AD-118) — núcleo, só usa a cota de arquivos de `identity`
     ├── agenda/                     # Appointment — vistoria, audiência, reunião; feed iCal, registro de vistoria (Inspection) e mídias (AD-130), aviso às partes e geocodificação (AD-131)
-    ├── automation/                 # Automação Datajud (premium): processos acompanhados e linha do tempo no tribunal; lê CourtProcess e CaseCourtSync, que o worker grava (AD-277), e busca o processo pelo número na hora (`@ethica/datajud`, AD-304)
+    ├── automation/                 # Automação Datajud (premium): processos acompanhados e linha do tempo no tribunal; lê CourtProcess e CaseCourtSync, que o worker grava (AD-277), e busca o processo pelo número na hora (`@fielddesk/datajud`, AD-304)
     ├── prospecting/                # Prospecção: áreas da pessoa, cidade do órgão das publicações do DJEN (o worker lê, AD-323) e as listas; liga o órgão à vara pelo `case`
     ├── notifications/              # Notification — prazo, alerta, sugestão e aviso (AD-263); Central e prazo do laudo por `case:created` (AD-264)
     ├── finance/                    # Transaction — honorários (com installments, AD-111) e despesas; resumo, fluxo, categorias
@@ -48,9 +48,9 @@ Uma forma por camada, sem variante. O teste estrutural trava cada regra.
 | --- | --- | --- |
 | `*.router.ts` | `export const createXRouter = (deps): Router => { … }`; um router por prefixo montado no `app.ts` (o convite tem dois: `/invites` público e `/tenant` do escritório) | controller e schema do módulo, middlewares |
 | `*.controller.ts` | função exportada **sem `try/catch`** (o Express 5 encaminha a rejeição ao `errorHandler`); quem precisa de provider o recebe antes: `(storage) => async (req, res) => …`. Sem fábrica de controller nem wrapper de resposta: cada handler escreve o próprio `res.json`/`res.status(201)`; só o download de arquivo usa um `send(res, file)` local (`documents.controller`, `report.controller`) | service e schema do módulo (e de outro módulo, se precisar) |
-| `*.service.ts` | regras de negócio; erro é `CustomError('<chave>', status)` — "não encontrado" é `CustomError('x_not_found', 404)`, nunca classe própria | repository, schema, apoio do módulo; service de outro módulo; helpers do `@ethica/db` |
-| `*.repository.ts` | única camada que importa model do `@ethica/db` por valor | `@ethica/db`, schema e apoio do módulo — nunca outro repository |
-| `*.schema.ts` | Zod de entrada, re-export do `@ethica/contracts`, tipos de saída | contratos e outros schemas |
+| `*.service.ts` | regras de negócio; erro é `CustomError('<chave>', status)` — "não encontrado" é `CustomError('x_not_found', 404)`, nunca classe própria | repository, schema, apoio do módulo; service de outro módulo; helpers do `@fielddesk/db` |
+| `*.repository.ts` | única camada que importa model do `@fielddesk/db` por valor | `@fielddesk/db`, schema e apoio do módulo — nunca outro repository |
+| `*.schema.ts` | Zod de entrada, re-export do `@fielddesk/contracts`, tipos de saída | contratos e outros schemas |
 | `<entidade>.<papel>.ts` | **arquivo de apoio**: só funções puras (sem banco, sem HTTP), ex. `report.docx.ts`, `user.avatar.ts`. Exceção: `identity/auth.deps.ts`, adaptador do `AuthDeps` sobre o `auth.repository` | schema e apoio do módulo, função pura de service de outro módulo |
 
 ```ts
@@ -67,7 +67,7 @@ Exceção única: `InspectionConflictError` (AD-128) — o salvar da vistoria of
 
 ## Regra central: um módulo só fala com o *service* de outro
 
-Nunca repository, nunca model do `@ethica/db`, nunca controller de outro módulo. Dado de banco de outro domínio chega via função exposta pelo service dono — nunca acesso direto.
+Nunca repository, nunca model do `@fielddesk/db`, nunca controller de outro módulo. Dado de banco de outro domínio chega via função exposta pelo service dono — nunca acesso direto.
 
 ```ts
 // modules/agenda/appointment.service.ts
@@ -81,9 +81,9 @@ Service expõe **funções** que delegam ao repository (`export const x = (a, b)
 
 Grafo atual: `agenda`, `finance`, `notifications`, `automation` e `prospecting` → `case`; `notifications` → `finance` (aprovar sugestões, AD-268, AD-279); `automation` → `notifications` (sugestões no painel da Automação, `painel-automacao`); `automation` e `notifications` → `identity` (o módulo pago do escritório, `billingService.ensureAutomation`); `agenda` e `documents` → `notifications` (feed iCal, entrega do laudo); os lembretes e o e-mail diário são do `apps/worker` (AD-267), que não importa nada daqui; `agenda` → `identity` (dono do link do feed e destinatários do aviso); `prospecting` → `identity` (atuação e registro de cada pessoa do escritório, para as listas); `finance` → `identity` (meta do ano, AD-258); `feedback` → `identity` (quem enviou o relato e o escritório, lidos da sessão, AD-354); `documents` → todos os outros (lê; ao concluir um laudo, protocola o prazo e lança a movimentação pelos services de `case`; ninguém depende dele, e a exclusão da perícia chega por `case:deleted`); `case` → `identity` só pela cota de arquivos (`officeService.startUpload/finishUpload/returnFile`, AD-334); `identity` não depende de ninguém (AD-106, AD-109, AD-119).
 
-### Ownership do `@ethica/db` (quem importa o quê)
+### Ownership do `@fielddesk/db` (quem importa o quê)
 
-| Módulo | Valores do `@ethica/db` só dele |
+| Módulo | Valores do `@fielddesk/db` só dele |
 | ------ | ------------------------------- |
 | `identity` | `Tenant User Session Passkey Invite AccessKey Activity PushSubscription PendingUpload transitionTenantStatus` (inclui a passkey do aparelho, AD-220, identidade dos documentos, cota de arquivos, AD-120, com o envio direto pendente, AD-334, e o diário de bordo, AD-134) |
 | `case` | `Case Party CourtDivision CourtDivisionNote CourtDivisionSuggestion COURT_DIVISION_COLLATION` (vara compartilhada, a nota de cada escritório e as sugestões com votos, AD-321) `ServiceOrderSequence` (OS, AD-161) `RetiredServiceOrder` (OS de serviço excluído, AD-187) |
@@ -92,7 +92,7 @@ Grafo atual: `agenda`, `finance`, `notifications`, `automation` e `prospecting` 
 | `documents` | `Report Template` (AD-126) `Signatory` (responsável técnico, AD-162) |
 | `automation` | `CourtProcess CourtPublication CaseCourtSync CourtSyncDay` (o `apps/worker` grava, AD-277, e as publicações do DJEN por processo, AD-360, e o dia do acompanhamento, `painel-automacao`; a busca pelo número grava só a cópia do `CourtProcess`, AD-304) |
 | `prospecting` | `ProspectArea Lead` (área e oportunidade de cada pessoa) `DjenPublication ProspectProcess` (o `apps/worker` grava a leitura do DJEN, AD-323; a API liga o órgão à vara) |
-| `notifications` | `Notification` (AD-263); o `case` lê o próximo prazo e os números da faixa pelas funções de leitura do `@ethica/db` (`notificationReads.ts`, AD-265) |
+| `notifications` | `Notification` (AD-263); o `case` lê o próximo prazo e os números da faixa pelas funções de leitura do `@fielddesk/db` (`notificationReads.ts`, AD-265) |
 
 Helpers sem dono (`tenantScoped`, `hashToken`, datas, tipos) podem ser importados por qualquer módulo — a tabela só restringe **models e transições de negócio**. A tabela vive de verdade em `tests/structural/module-boundary.structural.test.ts`(`DB_OWNERSHIP`) — atualizar os dois lugares (aqui e lá) ao mudar o dono de algo.
 
@@ -105,7 +105,7 @@ Varre `apps/api/src/modules/**` (fora de `*.test.ts`) e falha se:
 - **(c)** o grafo de dependência entre módulos tiver ciclo;
 - **(d)** `src/{routers,controllers,services,repositories,workers,ws}` ou `src/authDeps.ts` existirem;
 - **(e)** a camada compartilhada (`config/middlewares/providers/metrics/events`) importar de `modules/` — exceto `events/subscribers/**`;
-- **(f)** um controller tiver `try` (exceto `agenda/inspection.controller.ts`) ou importar repository ou valor do `@ethica/db` (AD-284);
+- **(f)** um controller tiver `try` (exceto `agenda/inspection.controller.ts`) ou importar repository ou valor do `@fielddesk/db` (AD-284);
 - **(g)** um módulo declarar classe de erro própria (exceto `InspectionConflictError`);
 - **(h)** um model do `DB_OWNERSHIP` for importado por valor fora de `*.repository.ts`, ou um repository importar service, controller, router ou outro repository;
 - **(i)** um arquivo de módulo não for de uma das 5 camadas nem de apoio `<entidade>.<papel>.ts`, ou um arquivo de apoio importar repository, `providers/`, `express` ou model (exceto `identity/auth.deps.ts`, o adaptador do middleware de autenticação);
@@ -115,12 +115,12 @@ Cada regra tem self-check com fixture sintético num diretório temporário (mes
 
 ## Camada de schema (`<entidade>.schema.ts`)
 
-Um arquivo por entidade concentra: schemas Zod de **entrada** locais (params/query — nunca soltos no router), re-export dos schemas/tipos de `@ethica/contracts` que o módulo usa, e os tipos de **saída** (`*Record`, inputs de repository, tipos de query). Routers não têm `z.object` nem tipo local; services/controllers não exportam tipo, só função e classe de erro (exceto erro que outro módulo precisa checar com `instanceof` — aí o **service dono** o exporta).
+Um arquivo por entidade concentra: schemas Zod de **entrada** locais (params/query — nunca soltos no router), re-export dos schemas/tipos de `@fielddesk/contracts` que o módulo usa, e os tipos de **saída** (`*Record`, inputs de repository, tipos de query). Routers não têm `z.object` nem tipo local; services/controllers não exportam tipo, só função e classe de erro (exceto erro que outro módulo precisa checar com `instanceof` — aí o **service dono** o exporta).
 
 ```ts
 // modules/case/case.schema.ts
 export type { CreateCase, UpdateCase };
-export { createCaseSchema, updateCaseSchema }; // re-export de @ethica/contracts
+export { createCaseSchema, updateCaseSchema }; // re-export de @fielddesk/contracts
 
 export const caseIdParamSchema = z.object({ id: idSchema }).strict();
 // Paginação validada na borda (default/min/max no schema), nunca clamp silencioso no service.
@@ -129,7 +129,7 @@ export const listCasesQuerySchema = z.object({ page: z.coerce.number().int().min
 export type CaseRecord = { id: string; processNumber: string /* … */ };
 ```
 
-Todo schema Zod local novo entra em `modules/schema.registry.ts` (`apiSchemaRegistry`) — sem isso, `tests/structural/schema-registry.structural.test.ts` falha (AD-010: nenhum schema pode ficar fora do registry, que também garante que nenhum deles aceita chave de tenant — `TENANT_FORBIDDEN_KEYS`). O registry de `@ethica/contracts` cobre os schemas compartilhados com `apps/web`; `apiSchemaRegistry` cobre os locais do `api`. O teste estrutural varre `apps/`+`packages/` e valida a união dos dois.
+Todo schema Zod local novo entra em `modules/schema.registry.ts` (`apiSchemaRegistry`) — sem isso, `tests/structural/schema-registry.structural.test.ts` falha (AD-010: nenhum schema pode ficar fora do registry, que também garante que nenhum deles aceita chave de tenant — `TENANT_FORBIDDEN_KEYS`). O registry de `@fielddesk/contracts` cobre os schemas compartilhados com `apps/web`; `apiSchemaRegistry` cobre os locais do `api`. O teste estrutural varre `apps/`+`packages/` e valida a união dos dois.
 
 Query com paginação/filtro usa `validParsedQuery(schema)` (`middlewares/validation.middleware.ts`), não `validQuery`: no Express 5 `req.query` é um getter sem cache, então `Object.assign` (o que `validQuery` faz) se perde antes do controller ler de novo — `validParsedQuery` troca `req.query` por um valor gravável de fato via
 `Object.defineProperty`.

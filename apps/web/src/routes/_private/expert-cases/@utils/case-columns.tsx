@@ -1,6 +1,6 @@
-import { caseLabel, type Side, usesContractor } from '@ethica/contracts';
-import { BadgeIndicator } from '@ethica/ui/components/badge';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@ethica/ui/components/tooltip';
+import { caseLabel, type Side, usesContractor } from '@fielddesk/contracts';
+import { BadgeIndicator } from '@fielddesk/ui/components/badge';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@fielddesk/ui/components/tooltip';
 import type { ColumnDef } from '@tanstack/react-table';
 import { BriefcaseBusiness } from 'lucide-react';
 import { CASE_STATUS_VARIANT, casePhaseLabel, caseStatusLabel, serviceLabel } from '@/components/case-labels.js';

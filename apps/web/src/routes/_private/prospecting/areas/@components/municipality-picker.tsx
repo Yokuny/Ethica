@@ -1,6 +1,6 @@
-import type { BrazilianState } from '@ethica/contracts';
-import { Input } from '@ethica/ui/components/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
+import type { BrazilianState } from '@fielddesk/contracts';
+import { Input } from '@fielddesk/ui/components/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { useQuery } from '@tanstack/react-query';
 import { useId, useState } from 'react';
 import { t } from '@/lib/helpers/translate.helper.js';

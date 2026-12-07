@@ -1,5 +1,5 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Kbd } from '@ethica/ui/components/kbd';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Kbd } from '@fielddesk/ui/components/kbd';
 import {
   Sidebar,
   SidebarContent,
@@ -14,7 +14,7 @@ import {
   SidebarMenuItem,
   SidebarTrigger,
   useSidebar,
-} from '@ethica/ui/components/sidebar';
+} from '@fielddesk/ui/components/sidebar';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation } from '@tanstack/react-router';
 import { Home, PanelLeft, Scale, Search } from 'lucide-react';

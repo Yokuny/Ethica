@@ -1,5 +1,5 @@
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { Checkbox } from '@/components/checkbox.js';
 import { sideLabel } from '@/components/party-labels.js';
 import { t } from '@/lib/helpers/translate.helper.js';

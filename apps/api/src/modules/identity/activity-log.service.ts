@@ -1,4 +1,4 @@
-import { wallClockToUtc } from '@ethica/db';
+import { wallClockToUtc } from '@fielddesk/db';
 import * as activityLogRepository from './activity-log.repository.js';
 import type { ListActivityLogQuery, NewActivity } from './activity-log.schema.js';
 

@@ -1,4 +1,4 @@
-import { ItemDescription } from '@ethica/ui/components/item';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { type ReactNode, useEffect, useState } from 'react';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { FormDialog } from '@/components/form-dialog.js';

@@ -1,5 +1,5 @@
-import { Case, CourtPublication, connect, disconnect, syncWorkerIndexes, Tenant } from '@ethica/db';
-import type { DjenClient, DjenItem } from '@ethica/djen';
+import { Case, CourtPublication, connect, disconnect, syncWorkerIndexes, Tenant } from '@fielddesk/db';
+import type { DjenClient, DjenItem } from '@fielddesk/djen';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { readCasePublications } from './djen-cases.js';
 

@@ -1,4 +1,4 @@
-import type { PermissionModule } from '@ethica/contracts';
+import type { PermissionModule } from '@fielddesk/contracts';
 import type { LucideIcon } from 'lucide-react';
 export type HomeSection = {
   to:

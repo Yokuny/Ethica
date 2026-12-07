@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { CircleAlert, FileText, Loader2, Upload, X } from 'lucide-react';
 import { type DragEvent, useRef } from 'react';
 import { AppLink } from '@/components/app-link.js';

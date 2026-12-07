@@ -1,7 +1,7 @@
-import { INSPECTION_MEDIA_LIMITS } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Input } from '@ethica/ui/components/input';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { INSPECTION_MEDIA_LIMITS } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Input } from '@fielddesk/ui/components/input';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Camera, Mic, Square, Trash2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';

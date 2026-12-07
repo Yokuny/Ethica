@@ -1,4 +1,4 @@
-import { CSV_IMPORT_EXAMPLE, suggestCsvField } from '@ethica/contracts';
+import { CSV_IMPORT_EXAMPLE, suggestCsvField } from '@fielddesk/contracts';
 import { describe, expect, it } from 'vitest';
 import { csvTemplate } from './csvTemplate.helper.js';
 

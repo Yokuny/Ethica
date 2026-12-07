@@ -1,4 +1,4 @@
-import type { AppointmentType, CalendarEntryType } from '@ethica/contracts';
+import type { AppointmentType, CalendarEntryType } from '@fielddesk/contracts';
 
 export const ALL_FILTER_VALUE = '__all__';
 export const CALENDAR_VIEWS = ['day', 'week', 'month'] as const;

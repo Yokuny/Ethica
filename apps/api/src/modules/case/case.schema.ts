@@ -8,7 +8,7 @@ import type {
   MovementType,
   ServiceType,
   UpdateCase,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import {
   CASE_LIST_SORTS,
   CASE_PHASES,
@@ -24,7 +24,7 @@ import {
   SERVICE_TYPES,
   SORT_ORDERS,
   updateCaseSchema,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 import type { FileStorage } from '../../providers/file-storage.js';
@@ -37,7 +37,7 @@ export const caseIdParamSchema = z.object({ id: idSchema }).strict();
 export const movementIdParamSchema = z.object({ id: idSchema, movementId: idSchema }).strict();
 export const attachmentIdParamSchema = z.object({ id: idSchema, attachmentId: idSchema }).strict();
 // Direct upload (AD-334): the link is asked with type and size; the id comes back to confirm it with the name.
-export type { FileUpload, UploadLink } from '@ethica/contracts';
+export type { FileUpload, UploadLink } from '@fielddesk/contracts';
 export { fileUploadSchema };
 export const attachmentConfirmParamSchema = z.object({ id: idSchema, uploadId: z.uuid() }).strict();
 export const attachmentConfirmSchema = z.object({ name: z.string().trim().min(1).max(200) }).strict();

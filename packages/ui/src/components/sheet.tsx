@@ -1,5 +1,5 @@
 import { Dialog as SheetPrimitive } from '@base-ui/react/dialog';
-import { Button } from '@ethica/ui/components/button';
+import { Button } from '@fielddesk/ui/components/button';
 import { XIcon } from 'lucide-react';
 import type * as React from 'react';
 import { cn } from '../lib/utils.js';

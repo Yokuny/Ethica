@@ -47,7 +47,7 @@ export const updateXMutation = (queryClient: QueryClient): UseMutationOptions<XR
 
 ## Formulário
 
-- `react-hook-form` + `zodResolver(schema)` com schema de `@ethica/contracts` (payload) — nunca
+- `react-hook-form` + `zodResolver(schema)` com schema de `@fielddesk/contracts` (payload) — nunca
   redefinir o schema da API no front. Schema só de search params vai em `@interface/`.
 - Layout: `<DefaultFormLayout sections={[{ title, description, fields: [...] }]}>`; campos lado a
   lado são uma linha `grid` no próprio `fields`. Toda seção tem título e descrição.
@@ -63,7 +63,7 @@ O hook fica no nível de quem o usa (add sozinho → `add/@hooks/`; add e detail
 Preserve navegação, mensagens e guardas de submissão da tela ao extrair.
 
 ```ts
-import { type CreateProduct, createProductSchema } from '@ethica/contracts';
+import { type CreateProduct, createProductSchema } from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';

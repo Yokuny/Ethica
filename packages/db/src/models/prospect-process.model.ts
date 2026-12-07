@@ -1,4 +1,4 @@
-import { PROSPECT_STAGES, type ProspectStage, SPECIALTIES, type Specialty } from '@ethica/contracts';
+import { PROSPECT_STAGES, type ProspectStage, SPECIALTIES, type Specialty } from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 import {
   type DjenPublicationDocument,

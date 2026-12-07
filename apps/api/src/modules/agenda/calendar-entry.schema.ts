@@ -5,7 +5,7 @@ import {
   type CalendarEntryStatus,
   type CalendarEntryType,
   calendarDateSchema,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { z } from 'zod';
 
 export type { CalendarEntryInput, CalendarEntrySource };

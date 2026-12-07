@@ -1,5 +1,5 @@
-import { FINANCE_DUE_SOON_DAYS, type FinanceDueBucket } from '@ethica/contracts';
-import { dateInDisplayTz, listAutomationEnding, listFinanceDueUntil } from '@ethica/db';
+import { FINANCE_DUE_SOON_DAYS, type FinanceDueBucket } from '@fielddesk/contracts';
+import { dateInDisplayTz, listAutomationEnding, listFinanceDueUntil } from '@fielddesk/db';
 import { insertAutomationEndingNotice, insertFinanceDueNotice } from '../queue/notification-writes.js';
 import { enqueue } from '../queue/queue.js';
 import { addDays } from './format.js';

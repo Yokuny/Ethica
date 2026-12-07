@@ -1,11 +1,11 @@
-import { connect } from '@ethica/db';
+import { connect } from '@fielddesk/db';
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 import { buildApp } from './app.js';
 
 // Partial mock: only the connection is simulated; pure helpers (daily reminder dates) stay real.
-vi.mock('@ethica/db', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('@ethica/db')>()),
+vi.mock('@fielddesk/db', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@fielddesk/db')>()),
   connect: vi.fn().mockRejectedValue(new Error('Mongo indisponível')),
   syncIndexes: vi.fn(),
   provisionSearchIndexes: vi.fn().mockResolvedValue([]),

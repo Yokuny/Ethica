@@ -1,5 +1,5 @@
-import { Button } from '@ethica/ui/components/button';
-import { ItemGroup } from '@ethica/ui/components/item';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemGroup } from '@fielddesk/ui/components/item';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { ChevronLeft, ChevronRight, Map as MapIcon } from 'lucide-react';

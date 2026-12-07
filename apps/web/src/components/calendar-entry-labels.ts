@@ -3,7 +3,7 @@ import {
   type CalendarEntryStatus,
   type CalendarEntryType,
   FINANCE_ENTRY_TYPES,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import { t } from '@/lib/helpers/translate.helper.js';
 
 // Agenda entries sent by the other modules (AD-169). The type key is the value itself.

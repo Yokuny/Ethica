@@ -1,4 +1,4 @@
-import { type AccessKeyRequest, type AccessKeyVerify, accessKeyRequestSchema } from '@ethica/contracts';
+import { type AccessKeyRequest, type AccessKeyVerify, accessKeyRequestSchema } from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { browserSupportsWebAuthnAutofill } from '@simplewebauthn/browser';
 import { useNavigate } from '@tanstack/react-router';

@@ -1,5 +1,5 @@
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@ethica/ui/components/collapsible';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@fielddesk/ui/components/collapsible';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { ChevronDownIcon } from 'lucide-react';
 
 // Questions that open one by one, as the accordion of the shadcnblocks model.

@@ -10,8 +10,8 @@ import {
   courtDivisionName,
   courtDivisionNoteSchema,
   createCourtDivisionSchema,
-} from '@ethica/contracts';
-import { courtTypeOf } from '@ethica/djen';
+} from '@fielddesk/contracts';
+import { courtTypeOf } from '@fielddesk/djen';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as courtDivisionRepository from './court-division.repository.js';
 import type {

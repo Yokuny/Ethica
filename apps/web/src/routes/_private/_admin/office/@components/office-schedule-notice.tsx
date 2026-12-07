@@ -1,7 +1,7 @@
-import { SCHEDULE_NOTICE_MARKERS } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { Form } from '@ethica/ui/components/form';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { SCHEDULE_NOTICE_MARKERS } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { Form } from '@fielddesk/ui/components/form';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useQuery } from '@tanstack/react-query';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { TextareaField, TextField } from '@/components/form-fields.js';

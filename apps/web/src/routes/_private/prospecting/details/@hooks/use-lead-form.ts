@@ -1,4 +1,4 @@
-import { OPEN_LEAD_STATUSES, type UpdateLead, updateLeadSchema } from '@ethica/contracts';
+import { OPEN_LEAD_STATUSES, type UpdateLead, updateLeadSchema } from '@fielddesk/contracts';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';

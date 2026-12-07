@@ -1,4 +1,4 @@
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useNavigate } from '@tanstack/react-router';
 import { APPOINTMENT_TYPE_VARIANT } from '@/components/appointment-labels.js';
 import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';

@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
-import { connect, disconnect, hashToken, Invite, Session, Tenant, User } from '@ethica/db';
-import type { MailProvider } from '@ethica/mail';
+import { connect, disconnect, hashToken, Invite, Session, Tenant, User } from '@fielddesk/db';
+import type { MailProvider } from '@fielddesk/mail';
 import cookieParser from 'cookie-parser';
 import express from 'express';
 import * as jwt from 'jsonwebtoken';

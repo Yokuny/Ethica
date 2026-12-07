@@ -1,4 +1,4 @@
-import { SidebarInset, SidebarProvider } from '@ethica/ui/components/sidebar';
+import { SidebarInset, SidebarProvider } from '@fielddesk/ui/components/sidebar';
 import type { QueryClient } from '@tanstack/react-query';
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
 import { MobileDock } from '../../components/mobile-dock.js';

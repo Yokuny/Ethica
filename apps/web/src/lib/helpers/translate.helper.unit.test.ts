@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { API_MESSAGE_KEYS } from '@ethica/contracts';
+import { API_MESSAGE_KEYS } from '@fielddesk/contracts';
 import { describe, expect, it } from 'vitest';
 import { t, translationKeys, WEEKDAY_KEYS } from './translate.helper.js';
 

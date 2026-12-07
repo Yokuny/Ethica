@@ -1,4 +1,4 @@
-import { connect, disconnect } from '@ethica/db';
+import { connect, disconnect } from '@fielddesk/db';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from './app.js';

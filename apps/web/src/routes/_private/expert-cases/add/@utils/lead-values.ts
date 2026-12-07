@@ -1,4 +1,4 @@
-import type { CreateCase, Side } from '@ethica/contracts';
+import type { CreateCase, Side } from '@fielddesk/contracts';
 import type { CaseFormValues } from '../../@interface/cases.interface.js';
 import { DEFAULT_VALUES } from '../@consts/default-values.js';
 

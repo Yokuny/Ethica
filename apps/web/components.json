@@ -12,8 +12,8 @@
   },
   "aliases": {
     "components": "@/components",
-    "utils": "@ethica/ui/lib/utils",
-    "ui": "@ethica/ui/components",
+    "utils": "@fielddesk/ui/lib/utils",
+    "ui": "@fielddesk/ui/components",
     "lib": "@/lib",
     "hooks": "@/hooks"
   },

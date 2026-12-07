@@ -1,4 +1,4 @@
-import type { AppointmentReason, AppointmentStatus, InspectionData, MediaType } from '@ethica/contracts';
+import type { AppointmentReason, AppointmentStatus, InspectionData, MediaType } from '@fielddesk/contracts';
 import { clear, del, get, keys, set } from 'idb-keyval';
 import type { DayInspection, InspectionRecord } from '@/query/inspection.js';
 

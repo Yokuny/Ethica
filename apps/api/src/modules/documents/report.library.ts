@@ -1,4 +1,4 @@
-import { REPORT_LAYOUT_DEFAULT } from '@ethica/contracts';
+import { REPORT_LAYOUT_DEFAULT } from '@fielddesk/contracts';
 import type { TemplateRecord, TemplateSectionRecord } from './report.schema.js';
 
 // Default library (LAU-05, LAU-06, AD-127): short base text citing the standard, in the variants

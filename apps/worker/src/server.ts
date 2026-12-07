@@ -1,9 +1,9 @@
 import type { Server } from 'node:http';
 import { pathToFileURL } from 'node:url';
-import { createDatajudClient, lookupEgressIp } from '@ethica/datajud';
-import { connect, disconnect, syncWorkerIndexes, WorkerHeartbeat } from '@ethica/db';
-import { createDjenClient } from '@ethica/djen';
-import { createMailProvider } from '@ethica/mail';
+import { createDatajudClient, lookupEgressIp } from '@fielddesk/datajud';
+import { connect, disconnect, syncWorkerIndexes, WorkerHeartbeat } from '@fielddesk/db';
+import { createDjenClient } from '@fielddesk/djen';
+import { createMailProvider } from '@fielddesk/mail';
 import { parseEnv } from './config/env.config.js';
 import { startHealthServer } from './health.js';
 import { buildHandlers } from './jobs/index.js';

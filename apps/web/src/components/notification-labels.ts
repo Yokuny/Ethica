@@ -4,8 +4,8 @@ import {
   type ServiceType,
   USER_NOTIFICATION_KINDS,
   type UserNotificationKind,
-} from '@ethica/contracts';
-import type { IndicatorVariant } from '@ethica/ui/components/badge';
+} from '@fielddesk/contracts';
+import type { IndicatorVariant } from '@fielddesk/ui/components/badge';
 import { casePhaseLabel } from '@/components/case-labels.js';
 import { addDaysToDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';

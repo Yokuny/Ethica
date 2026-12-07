@@ -1,5 +1,5 @@
-import { FieldGroup, FieldLegend, FieldSet } from '@ethica/ui/components/field';
-import { ItemContent, ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { FieldGroup, FieldLegend, FieldSet } from '@fielddesk/ui/components/field';
+import { ItemContent, ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils.js';
 

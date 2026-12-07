@@ -24,7 +24,7 @@ const notificationWritersOutsideTheFile = (root: string): string[] =>
     .filter((file) => relative(root, file) !== NOTIFICATION_WRITES)
     .filter((file) =>
       readImports(file).some(
-        ({ specifier, valueNames }) => specifier === '@ethica/db' && valueNames.includes('Notification'),
+        ({ specifier, valueNames }) => specifier === '@fielddesk/db' && valueNames.includes('Notification'),
       ),
     )
     .map((file) => relative(root, file).split(sep).join('/'));
@@ -32,7 +32,7 @@ const notificationWritersOutsideTheFile = (root: string): string[] =>
 const apiImportsOfWorkerModels = (root: string): string[] =>
   findSourceFiles(root).flatMap((file) =>
     readImports(file)
-      .filter(({ specifier }) => specifier === '@ethica/db')
+      .filter(({ specifier }) => specifier === '@fielddesk/db')
       .flatMap(({ valueNames }) => valueNames.filter((name) => WORKER_MODELS.includes(name)))
       .map((name) => `${relative(root, file)}: ${name}`),
   );
@@ -41,8 +41,8 @@ describe('fronteira do worker (AD-267)', () => {
   it('self-check: pega o import entre apps e o Notification fora do arquivo de escrita', () => {
     withFixture(
       {
-        'jobs/a.ts': "import { Notification } from '@ethica/db';\nimport { x } from '../../../api/src/app.js';\n",
-        'queue/notification-writes.ts': "import { Notification } from '@ethica/db';\n",
+        'jobs/a.ts': "import { Notification } from '@fielddesk/db';\nimport { x } from '../../../api/src/app.js';\n",
+        'queue/notification-writes.ts': "import { Notification } from '@fielddesk/db';\n",
       },
       (root) => {
         expect(importsOtherApp(root, 'api')).toEqual(['jobs/a.ts: ../../../api/src/app.js']);

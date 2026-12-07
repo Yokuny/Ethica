@@ -1,5 +1,5 @@
-import { HOME_BLOCKS, type HomeBlock, type NotificationPreferences, wantsChannel } from '@ethica/contracts';
-import { tenantScoped, User } from '@ethica/db';
+import { HOME_BLOCKS, type HomeBlock, type NotificationPreferences, wantsChannel } from '@fielddesk/contracts';
+import { tenantScoped, User } from '@fielddesk/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 import {
   NOTIFICATION_CHANNELS,

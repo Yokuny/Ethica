@@ -1,6 +1,6 @@
-import type { TransactionKind } from '@ethica/contracts';
-import { BadgeIndicator } from '@ethica/ui/components/badge';
-import { ToggleGroup, ToggleGroupItem } from '@ethica/ui/components/toggle-group';
+import type { TransactionKind } from '@fielddesk/contracts';
+import { BadgeIndicator } from '@fielddesk/ui/components/badge';
+import { ToggleGroup, ToggleGroupItem } from '@fielddesk/ui/components/toggle-group';
 import {
   categoryItems,
   KIND_ITEMS,

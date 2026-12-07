@@ -5,7 +5,7 @@ description: Regra de texto do Ethica (AD-073 e AD-087). Todo texto visível em 
 
 # Tipografia por ItemTitle e ItemDescription
 
-`ItemTitle` e `ItemDescription` (`@ethica/ui/components/item`) são os wrappers de todo texto visível em `apps/web`. Eles fornecem família Geist, tamanho, peso, cor e quebra padrão. Escolha um dos dois pelo papel do texto e use apenas as classes locais necessárias para o resultado, como no DentalEase. Não crie props de variantes tipográficas nos primitivos.
+`ItemTitle` e `ItemDescription` (`@fielddesk/ui/components/item`) são os wrappers de todo texto visível em `apps/web`. Eles fornecem família Geist, tamanho, peso, cor e quebra padrão. Escolha um dos dois pelo papel do texto e use apenas as classes locais necessárias para o resultado, como no DentalEase. Não crie props de variantes tipográficas nos primitivos.
 
 `ItemTitle` começa em 14px/semibold e herda a cor. `ItemDescription` começa em 14px/normal, cor secundária e corte em duas linhas. Para texto inteiro, use `className="line-clamp-none"`; para cor herdada em badge ou botão, `className="text-inherit"`. Títulos, números e captions podem receber classes locais pequenas (`text-xl`, `font-normal`, `uppercase`, etc.). Os tokens de cor e fonte vêm de `apps/web/src/theme.css`.
 

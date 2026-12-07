@@ -1,5 +1,5 @@
-import type { ReportType, TemplateArea } from '@ethica/contracts';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@ethica/ui/components/select';
+import type { ReportType, TemplateArea } from '@fielddesk/contracts';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { useQuery } from '@tanstack/react-query';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { templatesQuery } from '@/query/report.js';

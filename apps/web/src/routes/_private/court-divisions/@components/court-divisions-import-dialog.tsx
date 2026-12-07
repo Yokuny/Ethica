@@ -1,6 +1,6 @@
-import { COURT_DIVISION_CSV_COLUMNS, COURT_DIVISION_CSV_EXAMPLE, CSV_IMPORT_MAX_BYTES } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription } from '@ethica/ui/components/item';
+import { COURT_DIVISION_CSV_COLUMNS, COURT_DIVISION_CSV_EXAMPLE, CSV_IMPORT_MAX_BYTES } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Download, FileUp } from 'lucide-react';
 import { type ChangeEvent, useRef, useState } from 'react';

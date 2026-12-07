@@ -1,8 +1,8 @@
-import { Button } from '@ethica/ui/components/button';
-import { Dialog, DialogContent } from '@ethica/ui/components/dialog';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
-import { Popover, PopoverContent } from '@ethica/ui/components/popover';
-import { useSidebar } from '@ethica/ui/components/sidebar';
+import { Button } from '@fielddesk/ui/components/button';
+import { Dialog, DialogContent } from '@fielddesk/ui/components/dialog';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { Popover, PopoverContent } from '@fielddesk/ui/components/popover';
+import { useSidebar } from '@fielddesk/ui/components/sidebar';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { toast } from '@/lib/helpers/toast.helper.js';

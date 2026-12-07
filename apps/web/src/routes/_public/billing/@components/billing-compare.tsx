@@ -1,6 +1,6 @@
-import { AUTOMATION_PLANS, type BillingPlan, PROSPECTING_PLANS } from '@ethica/contracts';
-import { Button } from '@ethica/ui/components/button';
-import { ItemDescription, ItemTitle } from '@ethica/ui/components/item';
+import { AUTOMATION_PLANS, type BillingPlan, PROSPECTING_PLANS } from '@fielddesk/contracts';
+import { Button } from '@fielddesk/ui/components/button';
+import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { cn } from 'cn';
 import { BriefcaseBusinessIcon, CheckIcon, PuzzleIcon, UsersIcon, WalletIcon } from 'lucide-react';
 import { Fragment } from 'react';

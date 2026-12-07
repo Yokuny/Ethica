@@ -5,7 +5,7 @@ import type {
   CourtType,
   CreateCourtDivision,
   UpdateCourtDivision,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { get, patch, post, put, sendFile } from '../lib/api/client.api.js';

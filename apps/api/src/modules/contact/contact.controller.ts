@@ -1,4 +1,4 @@
-import { respObj } from '@ethica/contracts';
+import { respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import type { ContactMessage, ContactRouterDeps } from './contact.schema.js';
 import * as contactService from './contact.service.js';

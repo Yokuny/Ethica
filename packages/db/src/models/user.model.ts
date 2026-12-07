@@ -4,7 +4,7 @@ import {
   type Permissions,
   PRACTICES,
   type Practice,
-} from '@ethica/contracts';
+} from '@fielddesk/contracts';
 import mongoose, { Schema } from 'mongoose';
 
 export interface UserDocument {

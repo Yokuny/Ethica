@@ -1,7 +1,7 @@
 // Fixed pt-BR dictionary: every user-facing string of the app goes
 // through `t(key)` — no i18n library or language selector. It includes the
 // keys the API returns in `message` (API_MESSAGE_KEYS from
-// @ethica/contracts), traduzidas por lib/api/client.api.ts.
+// @fielddesk/contracts), traduzidas por lib/api/client.api.ts.
 // Key usage and creation rules: see apps/web/CLAUDE.md
 // ("Tradução (t()) e datas"). Summary: flat key, snake_case, names
 // THE TEXT (never the screen/feature/role); search for and reuse an existing generic
