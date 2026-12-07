@@ -69,10 +69,9 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Railway: conferir a `MONGODB_URI` do serviço `worker` (ainda grava no banco antigo) e publicar de novo — `nome-field-desk`
+- [ ] Railway, serviço `worker`: tirar o contato de outro produto de `VAPID_SUBJECT` (sem a variável, o worker usa o `APP_URL`) — `nome-field-desk`
 - [ ] Asaas: trocar o endereço do webhook para `https://api.fielddesk.com.br/billing/webhook` (prompt em `docs/features/nome-field-desk/infra.md`) e, quando o domínio estiver cadastrado na conta, criar `ASAAS_RETURN_URL` na Railway — `nome-field-desk`
 - [ ] Abrir ou enviar um arquivo em `app.fielddesk.com.br` para confirmar as chaves `S3_*` da Railway — `nome-field-desk`
-- [ ] Vercel: conferir se a ligação do projeto `fielddesk` com o repositório `FieldDesk` segue ativa — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
 
 - [ ] Usuário: a API de produção entra no banco com um usuário `atlasAdmin`, com acesso de administrador a todo o cluster; trocar por um papel limitado ao banco `ethica` (visto em 2026-12-06 no Atlas) — `producao-api`
@@ -144,7 +143,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Código que ficou para trás — agente
 
-- [ ] Depois do worker no banco novo: repetir a conferência do que ficou só no banco antigo (o criado até 2026-12-07 23:26 UTC já foi levado), passar as cadeias `NEW_*` do `.env.prod.local` para `PROD_*`, apagar o projeto antigo do Atlas e o endereço gerado da Railway (este depois do Asaas), e fechar com `validation.md` e o plano arquivado — `nome-field-desk`
+- [ ] Apagar o projeto antigo do Atlas e o endereço gerado da Railway (este depois do Asaas), e fechar com `validation.md` e o plano arquivado — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
 
 - [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante) — `movimentacoes-djen`
@@ -171,6 +170,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-07 — Worker da Railway e leitor local do DJEN no banco novo, sem nada só no antigo; `.env.prod.local` com as cadeias novas nos nomes `PROD_*` — `nome-field-desk`
+- [x] 2026-12-07 — Vercel publica a partir do repositório `FieldDesk` (conferido no segundo envio) — `nome-field-desk`
 - [x] 2026-12-07 — Railway: projeto `Field Desk`, API em `api.fielddesk.com.br` e ligada ao banco novo; segundo envio com o `vercel.json` e o `RUN_BOOK.md` nos nomes novos — `nome-field-desk`
 - [x] 2026-12-07 — AWS: bucket `ethica-files-838329745472` esvaziado com as versões e stack `ethica-files` apagada — `nome-field-desk`
 - [x] 2026-12-07 — Banco de produção copiado para `fielddesk` no cluster novo, com contagens e índices conferidos (AD-364) — `nome-field-desk`

@@ -26,7 +26,7 @@ para a API. O remetente `noreply@fielddesk.com.br` é escolha do agente, ainda a
 | 4 | AWS: stack e bucket novos | Feito em 2026-12-07 | 3 (endereço do web) |
 | 5 | MongoDB Atlas: projeto e cluster novos | Feito em 2026-12-07 | nada |
 | 6 | Cópia do banco para o cluster novo | Feito em 2026-12-07 | 5 |
-| 7 | Railway: nomes, endereço e variáveis | Feito em 2026-12-07; falta o worker no banco novo | 2, 3, 4, 6 |
+| 7 | Railway: nomes, endereço e variáveis | Feito em 2026-12-07 | 2, 3, 4, 6 |
 | 8 | Asaas: endereço do aviso de pagamento | Agente do navegador | 7 |
 | 9 | Segundo envio do repositório | Feito em 2026-12-07 | 7 |
 | 10 | Apagar os recursos antigos | AWS feito em 2026-12-07; o resto com confirmação | 9 conferido |
@@ -265,9 +265,11 @@ Devolver:
 Resultado (2026-12-07): projeto `Field Desk`, serviços `Field Desk API` e `worker`, e
 `https://api.fielddesk.com.br/health` respondendo com certificado (registros CNAME `api` e TXT
 `_railway-verify.api` no registro.br). A API subiu no banco novo: o índice de busca que só ela cria já existe
-no cluster novo. O worker ainda grava no banco antigo (sinal de vida a cada 30 s só lá): falta conferir a
-`MONGODB_URI` dele e publicar de novo. O que ele criou no banco antigo depois da cópia (duas sugestões e o
-acompanhamento de dois processos no tribunal) não está no novo. As chaves `S3_*` da API não têm conferência
+no cluster novo. O worker da Railway e o leitor local do DJEN
+(`docker-compose.djen.yml`) só trocaram de banco às 23:47 UTC, depois de corrigida a `MONGODB_URI` de cada um;
+o que eles criaram no banco antigo nesse intervalo foi levado para o novo por inclusão, e a comparação final
+dos dois bancos não achou nada só no antigo. No `.env.prod.local`, `PROD_MONGODB_URI` e
+`PROD_ADMIN_MONGODB_URI` já são as do cluster novo. As chaves `S3_*` da API não têm conferência
 por fora: confirmam-se abrindo ou enviando um arquivo no sistema.
 
 `ASAAS_RETURN_URL` não existe no serviço da API, de propósito: o Asaas recusa cobrança com endereço de retorno
@@ -321,8 +323,8 @@ Só depois de o sistema conferido no endereço novo, e cada exclusão com confir
   apagada).
 - Railway: remover o endereço gerado `ethica-api.up.railway.app` do serviço da API, só depois de a Vercel
   publicar o `vercel.json` novo e de o webhook do Asaas apontar para `api.fielddesk.com.br` (passo 8).
-- Atlas: encerrar o cluster `ethica-cluster` e apagar o projeto antigo, só depois de o worker estar no banco
-  novo e de conferido que nada ficou só no antigo.
+- Atlas: encerrar o cluster `ethica-cluster` e apagar o projeto antigo. Os dois workers já estão no banco novo
+  e nada ficou só no antigo (conferido em 2026-12-07).
 - Vercel: remover o domínio `ethica-zeta.vercel.app`, se ainda existir.
 - Resend: remover o domínio de envio antigo, se houver um.
 
