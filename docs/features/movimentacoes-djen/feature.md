@@ -70,8 +70,8 @@ dele ficam na mesma lista; vale para quem tem a Automação; a publicação **n�
 
 - 2026-12-07 — Limpeza do que sobrou da seção "No tribunal": a classe e a data de atualização do processo
   (`className`, `sourceUpdatedAt` do `CourtProcess`) só eram lidas pelo cabeçalho daquela seção; saíram do client do
-  Datajud, do model e das duas gravações (API e worker). Os documentos já gravados em produção ainda têm os dois
-  campos, sem leitor.
+  Datajud, do model e das duas gravações (API e worker). Em produção, os dois campos foram apagados do
+  processo já gravado (`$unset` em `courtprocesses`, com o OK do usuário).
 - 2026-12-06 — Conferido em tela larga (1440 px), em produção, em três serviços do TJRS: um com 12 publicações (atos
   ordinatórios do eproc e despachos, trecho a partir de "ATO ORDINATÓRIO" e "DESPACHO/DECISÃO"), a tabela com as três
   colunas sem rolagem lateral e o diálogo com o link do eproc; um só com intimações de processo sigiloso; um sem
