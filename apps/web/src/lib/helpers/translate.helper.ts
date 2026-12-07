@@ -1067,7 +1067,7 @@ const translations: Record<string, string> = {
   notices: 'Avisos',
   processes: 'Processos',
   movements_panel_description:
-    'O que foi lançado à mão, publicado no Diário de Justiça e movimentado no tribunal. Sem movimentação lançada há mais de 60 dias, o serviço aparece em serviços parados.',
+    'Lançadas à mão, publicações do Diário de Justiça e movimentos do tribunal. Só a lançada à mão conta para serviço parado.',
   origin: 'Origem',
   entered_by_hand: 'Lançada à mão',
   court_gazette: 'Diário de Justiça',

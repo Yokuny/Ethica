@@ -56,7 +56,6 @@ dele ficam na mesma lista; vale para quem tem a Automação; a publicação **n�
 
 ## Pendências
 
-- [ ] Conferir a tela no navegador com publicações de verdade (não conferida: a sessão local pede passkey).
 - [ ] A situação "aguardando / não encontrado no tribunal" deixou de aparecer no serviço; fica só na página Automação.
 - [ ] Publicação cancelada depois de guardada continua na lista: a leitura seguinte só pede do último dia em diante.
 - [ ] Escala: um pedido ao DJEN por processo por dia (dois por segundo no máximo); com milhares de processos, ler
@@ -69,6 +68,11 @@ dele ficam na mesma lista; vale para quem tem a Automação; a publicação **n�
 
 ## Histórico
 
+- 2026-12-06 — Conferido no navegador, em produção (login do usuário, só leitura), no serviço do TRT16: "No tribunal"
+  não existe mais; Movimentações mostra 41 linhas por data (11 do Diário de Justiça, 30 do tribunal), o trecho em duas
+  linhas a partir do ato e, no clique, o órgão, o texto inteiro e o link do PJe em outra aba. A descrição da seção
+  passava de duas linhas e era cortada: texto encurtado. Janela estreita (550 px); em tela larga e nos serviços do
+  TJRS e TJSC não foi visto.
 - 2026-12-06 — As 14 publicações cujo trecho começa no início do texto foram lidas: 3 são "Lista de distribuição" e
   11 são intimações de processo sigiloso do TJRS, todas textos curtos sem cabeçalho. A regra do trecho não precisou
   de ajuste.
