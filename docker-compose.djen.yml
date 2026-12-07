@@ -1,5 +1,5 @@
 # Leitor do DJEN numa máquina com IP do Brasil (AD-328), ponte até a Hosteg (AD-324): o DJEN bloqueia o IP da
-# Railway. Pega da fila de produção só a leitura dos tribunais (`djen_read_court`); o worker da Railway, com
+# Railway. Pega da fila de produção só os jobs que pedem ao DJEN (`djen_read_court` e `djen_read_cases`); o worker da Railway, com
 # WORKER_DJEN=skip, planeja às 04:00 e faz todo o resto. Reinicia sozinho quando o Docker Desktop volta a rodar.
 #
 #   docker compose -f docker-compose.djen.yml up --build -d

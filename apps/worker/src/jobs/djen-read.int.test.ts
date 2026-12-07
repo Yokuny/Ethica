@@ -57,6 +57,7 @@ const fakeDjen = (answer: (params: Search) => DjenPage[] | Error) => {
       if (pages instanceof Error) throw pages;
       yield* pages;
     },
+    async *byProcess() {},
   };
   return { djen, calls };
 };

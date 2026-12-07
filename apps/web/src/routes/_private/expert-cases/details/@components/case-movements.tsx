@@ -1,35 +1,56 @@
+import { isTrackedNumber } from '@ethica/contracts';
 import { Button } from '@ethica/ui/components/button';
+import { ItemDescription } from '@ethica/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@ethica/ui/components/table';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { History } from 'lucide-react';
 import { useState } from 'react';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
-import { DataTable, TableIdentity, TableStack } from '@/components/data-table.js';
+import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
+import { FormDialog } from '@/components/form-dialog.js';
 import { Panel } from '@/components/panel.js';
+import { PlanOffer } from '@/components/plan-offer.js';
 import { formatDate } from '@/lib/helpers/formatDate.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
+import { courtTimelineQuery } from '@/query/automation.js';
 import { type CaseRecord, removeMovementMutation } from '@/query/case.js';
+import { hasAutomationSession, sessionQuery } from '@/query/session.js';
+import { type MovementRow, movementRows } from '../@utils/movement-rows.js';
 import { MovementForm } from './movement-form.js';
 
-const day = (value: string) => formatDate(new Date(`${value}T12:00:00`));
+const ORIGINS: Record<MovementRow['origin'], string> = {
+  manual: 'entered_by_hand',
+  gazette: 'court_gazette',
+  court: 'court',
+};
 
-type Movement = CaseRecord['movements'][number];
-
-// Process movements (AD-121): with none for more than 60 days, the case shows up
-// in the stalled cases report. Tapping a row offers to remove it.
+// Everything that happened in the process, in one list (AD-360): the movements posted by hand (they count for the
+// stalled case, AD-121; tapping one offers to remove it), the publications of the DJEN (tapping one opens the whole
+// text) and the movements in code of the Datajud. The two court sources come with the Automação module (AD-276) and
+// only for a number the automation follows; without the module, the offer.
 export function CaseMovements({ legalCase }: { legalCase: CaseRecord }) {
   const queryClient = useQueryClient();
+  const session = useQuery(sessionQuery).data;
+  const tracked =
+    (legalCase.serviceType === 'expert_examination' || legalCase.serviceType === 'technical_assistance') &&
+    isTrackedNumber(legalCase.processNumber);
+  const timeline = useQuery({
+    ...courtTimelineQuery(legalCase.id),
+    enabled: tracked && Boolean(session && hasAutomationSession(session)),
+  }).data;
   const removeMutation = useMutation(removeMovementMutation(queryClient));
   const [isAdding, setIsAdding] = useState(false);
-  const [removing, setRemoving] = useState<Movement | null>(null);
+  const [opened, setOpened] = useState<MovementRow | null>(null);
+  const rows = movementRows(legalCase.movements, timeline);
+  const { manual, publication } = opened ?? {};
 
   function handleRemove() {
-    if (!removing || removeMutation.isPending) return;
+    if (!manual || removeMutation.isPending) return;
     removeMutation.mutate(
-      { caseId: legalCase.id, movementId: removing.id },
-      { onSuccess: () => setRemoving(null), onError: (error: Error) => toast.error(error.message) },
+      { caseId: legalCase.id, movementId: manual.id },
+      { onSuccess: () => setOpened(null), onError: (error: Error) => toast.error(error.message) },
     );
   }
 
@@ -37,7 +58,7 @@ export function CaseMovements({ legalCase }: { legalCase: CaseRecord }) {
     <Panel
       icon={<History />}
       title={t('movements')}
-      empty={!legalCase.movements.length}
+      empty={!rows.length}
       description={t('movements_panel_description')}
       actions={
         <Button variant="outline" onClick={() => setIsAdding(true)}>
@@ -45,7 +66,7 @@ export function CaseMovements({ legalCase }: { legalCase: CaseRecord }) {
         </Button>
       }
     >
-      {!legalCase.movements.length ? (
+      {!rows.length ? (
         <DefaultEmptyData title={t('no_movements_yet')} />
       ) : (
         <DataTable>
@@ -54,16 +75,29 @@ export function CaseMovements({ legalCase }: { legalCase: CaseRecord }) {
               <TableRow>
                 <TableHead>{t('case_movement')}</TableHead>
                 <TableHead>{t('date')}</TableHead>
+                <TableHead>{t('origin')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {legalCase.movements.map((movement) => (
-                <TableRow key={movement.id} className="cursor-pointer" onClick={() => setRemoving(movement)}>
+              {rows.map((row) => (
+                <TableRow
+                  key={row.key}
+                  className={row.origin === 'court' ? undefined : 'cursor-pointer'}
+                  onClick={row.origin === 'court' ? undefined : () => setOpened(row)}
+                >
                   <TableCell>
-                    <TableIdentity title={t(movement.type)} description={movement.notes} />
+                    <TableIdentity title={row.title} description={row.description} />
                   </TableCell>
                   <TableCell>
-                    <TableStack width="fit">{day(movement.data)}</TableStack>
+                    <TableStack width="fit">{formatDate(row.at)}</TableStack>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex flex-wrap gap-2">
+                      <TableStatus variant={row.origin === 'gazette' ? 'info' : 'neutral'}>
+                        {t(ORIGINS[row.origin])}
+                      </TableStatus>
+                      {row.rule && <TableStatus variant="info">{t('court_rule_movement')}</TableStatus>}
+                    </div>
                   </TableCell>
                 </TableRow>
               ))}
@@ -71,16 +105,35 @@ export function CaseMovements({ legalCase }: { legalCase: CaseRecord }) {
           </Table>
         </DataTable>
       )}
+      {tracked && <PlanOffer module="automation" />}
       {isAdding && <MovementForm caseId={legalCase.id} onClose={() => setIsAdding(false)} />}
-      {removing && (
+      {opened && manual && (
         <ConfirmDialog
           title={t('remove_movement_question')}
-          description={`${t(removing.type)} · ${day(removing.data)}`}
+          description={`${opened.title} · ${formatDate(opened.at)}`}
           confirmLabel={t('remove')}
           pending={removeMutation.isPending}
           onConfirm={handleRemove}
-          onClose={() => setRemoving(null)}
+          onClose={() => setOpened(null)}
         />
+      )}
+      {opened && publication && (
+        <FormDialog
+          title={publication.kind}
+          description={[publication.orgName, formatDate(opened.at)].filter(Boolean).join(' · ')}
+          size="lg"
+          onClose={() => setOpened(null)}
+        >
+          <ItemDescription className="line-clamp-none whitespace-pre-line">{publication.text}</ItemDescription>
+          {publication.link && (
+            <ItemDescription
+              className="link"
+              render={<a href={publication.link} target="_blank" rel="noopener noreferrer" />}
+            >
+              {t('open_publication')}
+            </ItemDescription>
+          )}
+        </FormDialog>
       )}
     </Panel>
   );

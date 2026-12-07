@@ -52,7 +52,7 @@ const DB_OWNERSHIP: Record<string, readonly string[]> = {
   documents: ['Report', 'Template', 'Signatory'],
   notifications: ['Notification'],
   // Read only: the worker writes them (AD-271).
-  automation: ['CourtProcess', 'CaseCourtSync', 'CourtSyncDay'],
+  automation: ['CourtProcess', 'CourtPublication', 'CaseCourtSync', 'CourtSyncDay'],
   // The worker writes the publications and processes (prospecção, AD-323); the areas and leads are the offices'.
   prospecting: ['ProspectArea', 'Lead', 'DjenPublication', 'ProspectProcess'],
 };

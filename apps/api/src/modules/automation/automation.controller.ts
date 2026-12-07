@@ -12,8 +12,8 @@ export const requireAutomation = async (req: Request, _res: Response, next: Next
   next();
 };
 
-export const getCaseCourtProcess = async (req: Request, res: Response): Promise<void> => {
-  res.json(respObj({ data: await automationService.getCaseCourtProcess(tenantOf(req), req.params.id as string) }));
+export const getCaseCourtTimeline = async (req: Request, res: Response): Promise<void> => {
+  res.json(respObj({ data: await automationService.getCaseCourtTimeline(tenantOf(req), req.params.id as string) }));
 };
 
 export const listTrackedCases = async (req: Request, res: Response): Promise<void> => {

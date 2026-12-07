@@ -32,6 +32,8 @@ const PAGE_SIZE = 50;
 
 export type DjenClient = {
   search: (params: { court: string; text: string; day: string }) => AsyncGenerator<DjenPage>;
+  // Every publication of one process (digits or CNJ mask), from a day on when given.
+  byProcess: (params: { processNumber: string; from?: string }) => AsyncGenerator<DjenPage>;
 };
 
 export const createDjenClient = (
@@ -62,35 +64,40 @@ export const createDjenClient = (
     return (await response.json()) as Answer;
   };
 
-  return {
-    async *search({ court, text, day }) {
-      let seen = 0;
-      for (let page = 1; ; page += 1) {
-        const query = new URLSearchParams({
-          texto: text,
-          siglaTribunal: court,
-          dataDisponibilizacaoInicio: day,
-          dataDisponibilizacaoFim: day,
-          pagina: String(page),
-          itensPorPagina: String(PAGE_SIZE),
-        });
-        const url = `${baseUrl}?${query}`;
-        let answer = await get(url);
-        let count = answer.count ?? 0;
-        // An empty page before the count is reached is not the end: repeat it once.
-        if (!answer.items?.length && seen < count) {
-          answer = await get(url);
-          count = answer.count ?? count;
-          if (!answer.items?.length) throw new DjenRetryableError(`página ${page} vazia no DJEN (${court}, ${day})`);
-        }
-        const items = (answer.items ?? []).map((item) =>
-          item.nomeClasse ? { ...item, nomeClasse: fixUpperCase(item.nomeClasse) } : item,
-        );
-        yield { items, count };
-        seen += items.length;
-        if (seen >= count || items.length === 0) return;
+  // Pages of 50 until the count is reached; `label` names the search in the error of an empty page.
+  async function* pages(params: Record<string, string>, label: string): AsyncGenerator<DjenPage> {
+    let seen = 0;
+    for (let page = 1; ; page += 1) {
+      const query = new URLSearchParams({ ...params, pagina: String(page), itensPorPagina: String(PAGE_SIZE) });
+      const url = `${baseUrl}?${query}`;
+      let answer = await get(url);
+      let count = answer.count ?? 0;
+      // An empty page before the count is reached is not the end: repeat it once.
+      if (!answer.items?.length && seen < count) {
+        answer = await get(url);
+        count = answer.count ?? count;
+        if (!answer.items?.length) throw new DjenRetryableError(`página ${page} vazia no DJEN (${label})`);
       }
-    },
+      const items = (answer.items ?? []).map((item) =>
+        item.nomeClasse ? { ...item, nomeClasse: fixUpperCase(item.nomeClasse) } : item,
+      );
+      yield { items, count };
+      seen += items.length;
+      if (seen >= count || items.length === 0) return;
+    }
+  }
+
+  return {
+    search: ({ court, text, day }) =>
+      pages(
+        { texto: text, siglaTribunal: court, dataDisponibilizacaoInicio: day, dataDisponibilizacaoFim: day },
+        `${court}, ${day}`,
+      ),
+    byProcess: ({ processNumber, from }) =>
+      pages(
+        { numeroProcesso: processNumber.replace(/\D/g, ''), ...(from && { dataDisponibilizacaoInicio: from }) },
+        processNumber,
+      ),
   };
 };
 
@@ -138,3 +145,16 @@ export const cleanText = (html: string): string =>
   )
     .replace(/\s+/g, ' ')
     .trim();
+
+// Where the act starts in a publication: the court header, the parties and the address come first and say nothing.
+const ACT = /\b(?:DESPACHO|DECISÃO|SENTENÇA|ATO ORDINATÓRIO)\b/;
+const NOTICE = /\bFicam?\b/;
+const SUMMARY_LENGTH = 300;
+
+// The start of what a publication says (already clean text): from the act when it names one, else from the notice
+// ("Fica intimado…"), else from the beginning.
+export const publicationSummary = (text: string): string => {
+  const start = text.match(ACT)?.index ?? text.match(NOTICE)?.index ?? 0;
+  const rest = text.slice(start);
+  return rest.length > SUMMARY_LENGTH ? `${rest.slice(0, SUMMARY_LENGTH).trimEnd()}…` : rest;
+};

@@ -30,13 +30,14 @@ export const enqueue = async (
   }
 };
 
-// Which jobs a worker claims (AD-328): the DJEN reading of a court runs only where the DJEN answers (`only`, a
-// machine with a Brazilian IP), the rest only where it does not (`skip`); `all` claims every job.
+// Which jobs a worker claims (AD-328): the jobs that ask the DJEN (a court and day of the prospecting, the
+// publications of the tracked cases) run only where it answers (`only`, a machine with a Brazilian IP), the rest only
+// where it does not (`skip`); `all` claims every job.
 export type DjenMode = 'all' | 'skip' | 'only';
-export type JobScope = { kind?: string | { $ne: string } };
-const DJEN_COURT_JOB = 'djen_read_court';
+export type JobScope = { kind?: { $in: string[] } | { $nin: string[] } };
+const DJEN_JOBS = ['djen_read_court', 'djen_read_cases'];
 export const jobScope = (mode: DjenMode): JobScope =>
-  mode === 'only' ? { kind: DJEN_COURT_JOB } : mode === 'skip' ? { kind: { $ne: DJEN_COURT_JOB } } : {};
+  mode === 'only' ? { kind: { $in: DJEN_JOBS } } : mode === 'skip' ? { kind: { $nin: DJEN_JOBS } } : {};
 
 // A queued job whose time came, or a running one whose worker died (lease over), within the worker's scope.
 export const claim = async (

@@ -37,9 +37,11 @@ describe('fila e trava de entrega do worker (AD-267)', () => {
 
   it('WORKER_DJEN separa a leitura do DJEN do resto da fila (AD-328)', async () => {
     await enqueue('djen_read_court', { court: 'TJSC', day: '2026-11-29' }, { priority: 50 });
+    await enqueue('djen_read_cases', {}, { priority: 45 });
     await enqueue('email_digest', {}, { priority: 20 });
     expect(await claim('railway', 60_000, new Date(), jobScope('skip'))).toMatchObject({ kind: 'email_digest' });
     expect(await claim('railway', 60_000, new Date(), jobScope('skip'))).toBeNull();
+    expect(await claim('mac', 60_000, new Date(), jobScope('only'))).toMatchObject({ kind: 'djen_read_cases' });
     expect(await claim('mac', 60_000, new Date(), jobScope('only'))).toMatchObject({ kind: 'djen_read_court' });
     expect(await claim('mac', 60_000, new Date(), jobScope('only'))).toBeNull();
   });

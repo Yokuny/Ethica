@@ -24,11 +24,11 @@ export const createAutomationRouter = (deps: AutomationRouterDeps): Router => {
     automationController.listTrackedCases,
   );
   router.get(
-    '/cases/:id/court-process',
+    '/cases/:id/court-timeline',
     ...guard,
     can('expert_cases', 'view'),
     validParams(automationCaseParamSchema),
-    automationController.getCaseCourtProcess,
+    automationController.getCaseCourtTimeline,
   );
   // Fill a case by its number, live (SGD-06): the same reading permission as the other automation routes.
   router.get(

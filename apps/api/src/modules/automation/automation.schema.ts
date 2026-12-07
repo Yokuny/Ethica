@@ -1,10 +1,4 @@
-import type {
-  AutomationDashboard,
-  CourtLookup,
-  CourtProcessView,
-  TrackedCase,
-  TrackedCasesList,
-} from '@ethica/contracts';
+import type { AutomationDashboard, CourtLookup, CourtTimeline, TrackedCase, TrackedCasesList } from '@ethica/contracts';
 import {
   idSchema,
   processNumberSchema,
@@ -17,7 +11,7 @@ import type { DatajudClient } from '@ethica/datajud';
 import type { RequestHandler } from 'express';
 import { z } from 'zod';
 
-export type { AutomationDashboard, CourtLookup, CourtProcessView, DatajudClient, TrackedCase, TrackedCasesList };
+export type { AutomationDashboard, CourtLookup, CourtTimeline, DatajudClient, TrackedCase, TrackedCasesList };
 
 export type AutomationRouterDeps = { validToken: RequestHandler; datajud?: DatajudClient };
 

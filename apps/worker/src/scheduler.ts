@@ -46,6 +46,13 @@ export const scheduleTick = async (now: Date = new Date()): Promise<string[]> =>
   ) {
     enqueued.push('djen_read');
   }
+  // The publications of the tracked cases (AD-360), one quick job a day, before the courts of the prospecting.
+  if (
+    hour >= DJEN_READ_FROM_HOUR &&
+    (await enqueue('djen_read_cases', {}, { dedupeKey: `djen_read_cases:${day}`, priority: 45 }))
+  ) {
+    enqueued.push('djen_read_cases');
+  }
   const monday = new Date(`${day}T00:00:00.000Z`).getUTCDay() === 1;
   if (
     monday &&

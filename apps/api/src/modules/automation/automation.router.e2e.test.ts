@@ -5,6 +5,7 @@ import {
   Case,
   CaseCourtSync,
   CourtProcess,
+  CourtPublication,
   CourtSyncDay,
   connect,
   dateInDisplayTz,
@@ -62,16 +63,25 @@ describe('Automação Datajud: linha do tempo no tribunal (ADT-02, AD-276)', () 
   });
   afterEach(async () => {
     await Promise.all(
-      [CaseCourtSync, CourtProcess, CourtSyncDay, Lead, Notification, Case, Session, User, Tenant].map((model) =>
-        (model as typeof Tenant).deleteMany({}),
-      ),
+      [
+        CaseCourtSync,
+        CourtProcess,
+        CourtPublication,
+        CourtSyncDay,
+        Lead,
+        Notification,
+        Case,
+        Session,
+        User,
+        Tenant,
+      ].map((model) => (model as typeof Tenant).deleteMany({})),
     );
   });
   afterAll(async () => {
     await disconnect();
   });
 
-  it('sem o módulo responde 403 automation_required; com ele traz os movimentos, do mais novo ao mais antigo', async () => {
+  it('sem o módulo responde 403 automation_required; com ele traz os movimentos e as publicações, do mais novo ao mais antigo', async () => {
     const { as, tenant } = await seedSession();
     const legalCase = (
       await as(request(app).post('/expert-cases')).send({
@@ -82,14 +92,14 @@ describe('Automação Datajud: linha do tempo no tribunal (ADT-02, AD-276)', () 
         subject: 'Insalubridade',
       })
     ).body.data;
-    const path = `/automation/cases/${legalCase.id}/court-process`;
+    const path = `/automation/cases/${legalCase.id}/court-timeline`;
 
     const blocked = await as(request(app).get(path));
     expect(blocked.status).toBe(403);
     expect(blocked.body.message).toBe('automation_required');
 
     await Tenant.updateOne({ _id: tenant._id }, { automationUntil: new Date(Date.now() + 86_400_000) });
-    expect((await as(request(app).get(path))).body.data).toBeNull();
+    expect((await as(request(app).get(path))).body.data).toEqual({ movements: [], publications: [] });
 
     await CourtProcess.create({
       court: 'TRT24',
@@ -102,9 +112,22 @@ describe('Automação Datajud: linha do tempo no tribunal (ADT-02, AD-276)', () 
         { key: 'b', code: 60, name: 'Expedição de documento', at: new Date('2022-11-29T10:00:00Z'), complements: [] },
       ],
     });
+    const publication = {
+      processNumber: NUMBER,
+      kind: 'Intimação',
+      summary: 'DESPACHO Vistos.',
+      text: 'DESPACHO Vistos.',
+    };
+    await CourtPublication.create([
+      { ...publication, djenId: 1, day: '2022-10-01' },
+      { ...publication, djenId: 2, day: '2022-11-30', orgName: 'Vara do Trabalho', link: 'https://pje.example/2' },
+    ]);
     const timeline = (await as(request(app).get(path))).body.data;
-    expect(timeline).toMatchObject({ court: 'TRT24', processNumber: NUMBER, className: 'Ação Trabalhista' });
     expect(timeline.movements.map((movement: { key: string }) => movement.key)).toEqual(['b', 'a']);
+    expect(timeline.publications).toMatchObject([
+      { day: '2022-11-30', kind: 'Intimação', orgName: 'Vara do Trabalho', link: 'https://pje.example/2' },
+      { day: '2022-10-01', summary: 'DESPACHO Vistos.', text: 'DESPACHO Vistos.' },
+    ]);
 
     const other = await seedSession();
     await Tenant.updateOne({ _id: other.tenant._id }, { automationUntil: new Date(Date.now() + 86_400_000) });

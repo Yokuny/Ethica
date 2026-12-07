@@ -5,6 +5,7 @@ import type { MailProvider } from '@ethica/mail';
 import type { PushSender } from '../push.js';
 import type { JobHandler } from '../queue/queue.js';
 import { enqueueCourtRefresh, runCourtBatch } from './court-refresh.js';
+import { readCasePublications } from './djen-cases.js';
 import { planDjenRead, readDjenCourt } from './djen-read.js';
 import { sendDjenTerms } from './djen-terms.js';
 import { sendDigest } from './email-digest.js';
@@ -48,6 +49,10 @@ export const buildHandlers = (deps: {
   // The DJEN reading (AD-323): the plan of the day at 04:00, then one job per court and day.
   djen_read: async (_payload, now) => {
     console.log(JSON.stringify({ event: 'worker.djen_read', ...(await planDjenRead(now)) }));
+  },
+  djen_read_cases: async (_payload, now) => {
+    const result = await readCasePublications(deps.djen, now);
+    console.log(JSON.stringify({ event: 'worker.djen_read_cases', ...result }));
   },
   djen_terms: async (_payload, now) => {
     console.log(JSON.stringify({ event: 'worker.djen_terms', ...(await sendDjenTerms(deps, now)) }));

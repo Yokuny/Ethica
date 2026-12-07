@@ -1,4 +1,4 @@
-import { type CaseProposal, isTrackedNumber } from '@ethica/contracts';
+import type { CaseProposal } from '@ethica/contracts';
 import { Button } from '@ethica/ui/components/button';
 import { DropdownMenuItem } from '@ethica/ui/components/dropdown-menu';
 import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
@@ -17,7 +17,6 @@ import { useFileDownload } from '@/hooks/useFileDownload.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { caseQuery } from '@/query/case.js';
 import { can, sessionQuery } from '@/query/session.js';
-import { CaseCourt } from './@components/case-court.js';
 import { CaseCourtDivision } from './@components/case-court-division.js';
 import { CaseDetailsView } from './@components/case-details-view.js';
 import { CaseEditForm } from './@components/case-edit-form.js';
@@ -113,12 +112,6 @@ export function CaseDetailsPage() {
               suggestions={suggestionsFor(suggestions, 'notifications_cancel')}
               reveal={reveal.count}
             />
-            {/* Only courts the automation follows today (TRT and TRF, AD-277). */}
-            {(legalCase.serviceType === 'expert_examination' || legalCase.serviceType === 'technical_assistance') &&
-              legalCase.processNumber &&
-              isTrackedNumber(legalCase.processNumber) && (
-                <CaseCourt caseId={legalCase.id} processNumber={legalCase.processNumber} />
-              )}
             <CaseInspections caseId={legalCase.id} />
             <CaseReports legalCase={legalCase} />
             <CaseMovements legalCase={legalCase} />

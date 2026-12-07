@@ -24,6 +24,8 @@ export type { CourtDivisionSuggestionDocument } from './models/court-division-su
 export { CourtDivisionSuggestion } from './models/court-division-suggestion.model.js';
 export type { CourtProcessDocument } from './models/court-process.model.js';
 export { CourtProcess } from './models/court-process.model.js';
+export type { CourtPublicationDocument } from './models/court-publication.model.js';
+export { CourtPublication } from './models/court-publication.model.js';
 export type { CourtSyncDayDocument } from './models/court-sync-day.model.js';
 export { CourtSyncDay } from './models/court-sync-day.model.js';
 export type { DjenPublicationDocument } from './models/djen-publication.model.js';
@@ -130,6 +132,7 @@ import { CourtDivision } from './models/court-division.model.js';
 import { CourtDivisionNote } from './models/court-division-note.model.js';
 import { CourtDivisionSuggestion } from './models/court-division-suggestion.model.js';
 import { CourtProcess } from './models/court-process.model.js';
+import { CourtPublication } from './models/court-publication.model.js';
 import { CourtSyncDay } from './models/court-sync-day.model.js';
 import { DjenPublication } from './models/djen-publication.model.js';
 import { DjenReadDay } from './models/djen-read-day.model.js';
@@ -196,6 +199,7 @@ export const syncWorkerIndexes = async (): Promise<void> => {
     WorkerHeartbeat.createIndexes(),
     NotificationDelivery.createIndexes(),
     CourtProcess.createIndexes(),
+    CourtPublication.createIndexes(),
     CaseCourtSync.createIndexes(),
     CourtSyncDay.createIndexes(),
     DjenPublication.createIndexes(),

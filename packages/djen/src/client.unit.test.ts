@@ -1,7 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { cleanText, createDjenClient, DjenBlockedError, DjenRetryableError, fixUpperCase } from './client.js';
+import {
+  cleanText,
+  createDjenClient,
+  DjenBlockedError,
+  DjenRetryableError,
+  fixUpperCase,
+  publicationSummary,
+} from './client.js';
 
 // Synthetic answer in the shape of the Comunica PJe: packages/djen/src/fixtures/.
 const sample = JSON.parse(readFileSync(join(import.meta.dirname, 'fixtures', 'page-sample.json'), 'utf8'));
@@ -141,5 +148,46 @@ describe('fixUpperCase', () => {
     expect(fixUpperCase('Cumprimento de Sentença de Ações Coletivas')).toBe(
       'Cumprimento de Sentença de Ações Coletivas',
     );
+  });
+});
+
+describe('createDjenClient.byProcess', () => {
+  it('pede pelo número só com dígitos, a partir do dia dado', async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValueOnce(answer(1, itemsOf(1, 1)));
+    await collect(client(fetch).byProcess({ processNumber: '0000101-11.2026.5.12.0001', from: '2026-10-01' }));
+    expect(Object.fromEntries(new URL(String(fetch.mock.calls[0]?.[0])).searchParams)).toEqual({
+      numeroProcesso: '00001011120265120001',
+      dataDisponibilizacaoInicio: '2026-10-01',
+      pagina: '1',
+      itensPorPagina: '50',
+    });
+  });
+
+  it('sem dia, pede o histórico inteiro', async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>().mockResolvedValueOnce(answer(0, []));
+    await collect(client(fetch).byProcess({ processNumber: '0000101-11.2026.5.12.0001' }));
+    expect(new URL(String(fetch.mock.calls[0]?.[0])).searchParams.has('dataDisponibilizacaoInicio')).toBe(false);
+  });
+});
+
+describe('publicationSummary', () => {
+  const HEADER = 'PODER JUDICIÁRIO JUSTIÇA DO TRABALHO VARA DO TRABALHO DE EXEMPLO ATOrd 0000101-11.2026.5.12.0001';
+
+  it('começa no ato, depois do cabeçalho e da intimação', () => {
+    const text = `${HEADER} INTIMAÇÃO Fica V. Sa. intimado do Despacho. DESPACHO Vistos. Defiro a prorrogação do prazo.`;
+    expect(publicationSummary(text)).toBe('DESPACHO Vistos. Defiro a prorrogação do prazo.');
+  });
+
+  it('sem ato, começa na notificação', () => {
+    expect(publicationSummary(`${HEADER} DESTINATÁRIO: Parte Exemplo Fica a parte notificada para manifestação.`)).toBe(
+      'Fica a parte notificada para manifestação.',
+    );
+  });
+
+  it('sem marca nenhuma, começa no início e corta o texto longo', () => {
+    expect(publicationSummary('Processo distribuído.')).toBe('Processo distribuído.');
+    const summary = publicationSummary('a'.repeat(500));
+    expect(summary).toHaveLength(301);
+    expect(summary.endsWith('…')).toBe(true);
   });
 });

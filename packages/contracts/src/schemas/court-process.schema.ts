@@ -42,16 +42,21 @@ export type CourtMovement = {
   complements: { code?: number; description?: string; value?: number; name?: string }[];
 };
 
-// What the case screen shows of the process in court (the timeline, newest first).
-export type CourtProcessView = {
-  court: string;
-  processNumber: string;
-  className?: string;
-  courtUnitName?: string;
-  sourceUpdatedAt?: string;
-  fetchedAt?: string;
-  movements: CourtMovement[];
+// One publication of the process in the DJEN (`CourtPublication`, glossary): the day the court published it, the
+// kind of communication, the organ, where the act starts (`summary`) and the whole text, already clean.
+export type CourtPublication = {
+  id: string;
+  day: string;
+  kind: string;
+  orgName?: string;
+  summary: string;
+  text: string;
+  link?: string;
 };
+
+// What the case screen shows of the process in court (AD-360), newest first: the movements in code of the Datajud
+// and the publications of the DJEN.
+export type CourtTimeline = { movements: CourtMovement[]; publications: CourtPublication[] };
 
 // What the court gives to fill a case by its number (SGD-06): sphere and court come from the number itself; the
 // division, the filing day and the subjects from the Datajud.

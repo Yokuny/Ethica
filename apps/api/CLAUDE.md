@@ -90,7 +90,7 @@ Grafo atual: `agenda`, `finance`, `notifications`, `automation` e `prospecting` 
 | `agenda` | `Appointment Inspection` (AD-130) `CalendarEntry` (itens de dia inteiro vindos de outros módulos, AD-169) |
 | `finance` | `Transaction` |
 | `documents` | `Report Template` (AD-126) `Signatory` (responsável técnico, AD-162) |
-| `automation` | `CourtProcess CaseCourtSync CourtSyncDay` (o `apps/worker` grava, AD-277, e o dia do acompanhamento, `painel-automacao`; a busca pelo número grava só a cópia do `CourtProcess`, AD-304) |
+| `automation` | `CourtProcess CourtPublication CaseCourtSync CourtSyncDay` (o `apps/worker` grava, AD-277, e as publicações do DJEN por processo, AD-360, e o dia do acompanhamento, `painel-automacao`; a busca pelo número grava só a cópia do `CourtProcess`, AD-304) |
 | `prospecting` | `ProspectArea Lead` (área e oportunidade de cada pessoa) `DjenPublication ProspectProcess` (o `apps/worker` grava a leitura do DJEN, AD-323; a API liga o órgão à vara) |
 | `notifications` | `Notification` (AD-263); o `case` lê o próximo prazo e os números da faixa pelas funções de leitura do `@ethica/db` (`notificationReads.ts`, AD-265) |
 

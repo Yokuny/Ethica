@@ -13,7 +13,7 @@ import * as automationRepository from './automation.repository.js';
 import type {
   AutomationDashboard,
   CourtLookup,
-  CourtProcessView,
+  CourtTimeline,
   DatajudClient,
   ListTrackedCasesQuery,
   TrackedCase,
@@ -23,12 +23,17 @@ import type {
 // Automação Datajud (AD-268 to AD-271): the BFF reads what the worker brought from the court; the live lookup by
 // number (SGD-06, AD-304) is the only call it makes to the Datajud.
 
-// Timeline of the case in court; null while the worker has not brought it yet (or the number has no court).
-export const getCaseCourtProcess = async (tenantId: string, caseId: string): Promise<CourtProcessView | null> => {
-  const legalCase = await caseService.getCase(tenantId, caseId);
-  const unit = legalCase.processNumber ? courtUnitFromNumber(legalCase.processNumber) : undefined;
-  if (!unit || !legalCase.processNumber) return null;
-  return automationRepository.findCourtProcess(unit.court, legalCase.processNumber);
+// The case in court (AD-360): the movements of the Datajud and the publications of the DJEN the worker brought,
+// newest first; both empty until the first reading (or when the number has no court).
+export const getCaseCourtTimeline = async (tenantId: string, caseId: string): Promise<CourtTimeline> => {
+  const { processNumber } = await caseService.getCase(tenantId, caseId);
+  const unit = processNumber ? courtUnitFromNumber(processNumber) : undefined;
+  if (!unit || !processNumber) return { movements: [], publications: [] };
+  const [movements, publications] = await Promise.all([
+    automationRepository.findCourtMovements(unit.court, processNumber),
+    automationRepository.findCourtPublications(processNumber),
+  ]);
+  return { movements, publications };
 };
 
 // A successful query older than this reads as "no answer from the court" (a weekend with a failed day still fits).

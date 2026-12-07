@@ -1,7 +1,7 @@
 import type {
   AutomationDashboard,
   CourtLookup,
-  CourtProcessView,
+  CourtTimeline,
   SortOrder,
   TrackedCaseSort,
   TrackedCaseStatus,
@@ -11,10 +11,10 @@ import { queryOptions } from '@tanstack/react-query';
 import { get } from '../lib/api/client.api.js';
 import { t } from '../lib/helpers/translate.helper.js';
 
-// Automação Datajud (AD-270): what the worker brought from the court for the case; null until the first query.
+// Automação (AD-270, AD-360): what the worker brought from the court for the case, empty until the first reading.
 export const automationKeys = {
   all: ['automation'] as const,
-  courtProcess: (caseId: string) => [...automationKeys.all, 'court-process', caseId] as const,
+  courtTimeline: (caseId: string) => [...automationKeys.all, 'court-timeline', caseId] as const,
   dashboard: () => [...automationKeys.all, 'dashboard'] as const,
   cases: (params: TrackedCasesParams) => [...automationKeys.all, 'cases', params] as const,
 };
@@ -37,13 +37,13 @@ const toQueryString = (params: Record<string, string | number | string[] | undef
   return qs ? `?${qs}` : '';
 };
 
-export const courtProcessQuery = (caseId: string) =>
+export const courtTimelineQuery = (caseId: string) =>
   queryOptions({
-    queryKey: automationKeys.courtProcess(caseId),
-    queryFn: async (): Promise<CourtProcessView | null> => {
-      const res = await get<CourtProcessView | null>(`/automation/cases/${encodeURIComponent(caseId)}/court-process`);
-      if (!res.success) throw new Error(res.message ?? t('load_error'));
-      return res.data ?? null;
+    queryKey: automationKeys.courtTimeline(caseId),
+    queryFn: async (): Promise<CourtTimeline> => {
+      const res = await get<CourtTimeline>(`/automation/cases/${encodeURIComponent(caseId)}/court-timeline`);
+      if (!res.success || !res.data) throw new Error(res.message ?? t('load_error'));
+      return res.data;
     },
   });
 

@@ -1,29 +1,38 @@
-import type { CourtMovement } from '@ethica/contracts';
+import type { CourtMovement, CourtPublication } from '@ethica/contracts';
 import type { CourtProcessData } from '@ethica/datajud';
-import { CaseCourtSync, CourtProcess, CourtSyncDay, tenantScoped, toObjectId } from '@ethica/db';
+import {
+  CaseCourtSync,
+  CourtProcess,
+  CourtPublication as CourtPublicationModel,
+  CourtSyncDay,
+  tenantScoped,
+  toObjectId,
+} from '@ethica/db';
 import { withDbTiming } from '../../metrics/db.metric.js';
 
-// CourtProcess is global public data (AD-271): no tenant filter here; the case of the office is checked before
-// by the service.
-export const findCourtProcess = async (court: string, processNumber: string) =>
-  withDbTiming('automation.findCourtProcess', async () => {
-    const docs = await CourtProcess.find({ court, processNumber }).lean();
-    if (docs.length === 0) return null;
-    const movements: CourtMovement[] = docs
+// CourtProcess and CourtPublication are global public data (AD-271, AD-360): no tenant filter here; the case of the
+// office is checked before by the service.
+export const findCourtMovements = async (court: string, processNumber: string): Promise<CourtMovement[]> =>
+  withDbTiming('automation.findCourtMovements', async () => {
+    const docs = await CourtProcess.find({ court, processNumber }).select('movements').lean();
+    return docs
       .flatMap((doc) => doc.movements)
       .map((movement) => ({ ...movement, at: movement.at.toISOString() }))
       .sort((a, b) => b.at.localeCompare(a.at));
-    const newest = (values: (Date | undefined)[]) =>
-      values.filter((value): value is Date => Boolean(value)).sort((a, b) => b.getTime() - a.getTime())[0];
-    return {
-      court,
-      processNumber,
-      className: docs[0]?.className,
-      courtUnitName: docs[0]?.courtUnitName,
-      sourceUpdatedAt: newest(docs.map((doc) => doc.sourceUpdatedAt))?.toISOString(),
-      fetchedAt: newest(docs.map((doc) => doc.fetchedAt))?.toISOString(),
-      movements,
-    };
+  });
+
+export const findCourtPublications = async (processNumber: string): Promise<CourtPublication[]> =>
+  withDbTiming('automation.findCourtPublications', async () => {
+    const docs = await CourtPublicationModel.find({ processNumber }).sort({ day: -1, djenId: -1 }).lean();
+    return docs.map((doc) => ({
+      id: doc._id.toString(),
+      day: doc.day,
+      kind: doc.kind,
+      summary: doc.summary,
+      text: doc.text,
+      ...(doc.orgName ? { orgName: doc.orgName } : {}),
+      ...(doc.link ? { link: doc.link } : {}),
+    }));
   });
 
 // Service deleted (AD-338): what the worker recorded of it leaves too.
