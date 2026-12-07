@@ -9,12 +9,10 @@ export interface CourtProcessDocument {
   // CNJ mask, as the cases keep it.
   processNumber: string;
   degree: string;
-  className?: string;
   courtUnitName?: string;
   // Filing day (calendar date) and the subjects of the process: fill the case by the number (SGD-06, SGD-07).
   filedAt?: string;
   subjects: string[];
-  sourceUpdatedAt?: Date;
   movements: {
     key: string;
     code: number;
@@ -29,11 +27,9 @@ const courtProcessSchema = new Schema<CourtProcessDocument>({
   court: { type: String, required: true },
   processNumber: { type: String, required: true },
   degree: { type: String, required: true },
-  className: { type: String },
   courtUnitName: { type: String },
   filedAt: { type: String },
   subjects: { type: [String], default: [] },
-  sourceUpdatedAt: { type: Date },
   movements: {
     type: [
       new Schema(

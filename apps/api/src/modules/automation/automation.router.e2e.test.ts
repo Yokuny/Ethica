@@ -105,7 +105,6 @@ describe('Automação Datajud: linha do tempo no tribunal (ADT-02, AD-276)', () 
       court: 'TRT24',
       processNumber: NUMBER,
       degree: 'G1',
-      className: 'Ação Trabalhista',
       fetchedAt: new Date(),
       movements: [
         { key: 'a', code: 26, name: 'Distribuição', at: new Date('2020-01-10T10:00:00Z'), complements: [] },

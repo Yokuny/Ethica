@@ -99,11 +99,9 @@ export const refreshCourtBatch = async (
       { court: process.court, processNumber: process.processNumber, degree: process.degree },
       {
         $set: {
-          className: process.className,
           courtUnitName: process.courtUnitName,
           filedAt: process.filedAt,
           subjects: process.subjects,
-          sourceUpdatedAt: process.sourceUpdatedAt ? new Date(process.sourceUpdatedAt) : undefined,
           movements: process.movements.map((movement) => ({ ...movement, at: new Date(movement.at) })),
           fetchedAt: now,
         },

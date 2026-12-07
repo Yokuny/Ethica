@@ -32,7 +32,6 @@ const courtProcess = (movements: CourtProcessData['movements']): CourtProcessDat
   processNumber: NUMBER,
   degree: 'G1',
   subjects: [],
-  className: 'Ação Trabalhista',
   movements,
 });
 

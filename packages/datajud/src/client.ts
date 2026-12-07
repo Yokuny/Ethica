@@ -13,13 +13,11 @@ export type CourtProcessData = {
   court: string;
   processNumber: string;
   degree: string;
-  className?: string;
   courtUnitName?: string;
   // Filing day as the court writes it (`dataAjuizamento` 20251106173840 → 2025-11-06, no time zone) and the names
   // of the subjects (`assuntos`): they fill the case by the number (SGD-06, SGD-07).
   filedAt?: string;
   subjects: string[];
-  sourceUpdatedAt?: string;
   movements: CourtMovement[];
 };
 
@@ -28,11 +26,9 @@ type Source = {
   numeroProcesso?: string;
   grau?: string;
   nivelSigilo?: number;
-  classe?: { nome?: string };
   orgaoJulgador?: { nome?: string };
   dataAjuizamento?: string;
   assuntos?: { nome?: string }[];
-  dataHoraUltimaAtualizacao?: string;
   movimentos?: { codigo?: number; nome?: string; dataHora?: string; complementosTabelados?: Complement[] }[];
 };
 type Answer = {
@@ -65,11 +61,9 @@ export const parseAnswer = (court: string, answer: Answer): CourtProcessData[] =
         court,
         processNumber: formatCnjNumber(source.numeroProcesso),
         degree: source.grau ?? 'G1',
-        className: source.classe?.nome,
         courtUnitName: source.orgaoJulgador?.nome,
         filedAt: filingDay(source.dataAjuizamento),
         subjects: (source.assuntos ?? []).flatMap((item) => (item.nome?.trim() ? [item.nome.trim()] : [])),
-        sourceUpdatedAt: source.dataHoraUltimaAtualizacao,
         movements: (source.movimentos ?? []).flatMap((movement) => {
           if (movement.codigo === undefined || !movement.dataHora) return [];
           const complements = movement.complementosTabelados ?? [];
