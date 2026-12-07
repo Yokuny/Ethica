@@ -159,7 +159,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
-- [x] 2026-12-06 — Movimentações conferida no navegador em produção, no serviço do TRT16 (lista, trecho, diálogo e link) — `movimentacoes-djen`
+- [x] 2026-12-06 — Movimentações conferida no navegador em produção, no serviço do TRT16 e em três do TJRS em tela larga (lista, trecho, diálogo, link, processo sigiloso e seção vazia) — `movimentacoes-djen`
 - [x] 2026-12-06 — Leitor do DJEN reconstruído e primeira leitura das publicações em produção: 67 publicações de 9 processos — `movimentacoes-djen`
 - [x] 2026-12-06 — Papel `ethica-worker` do Atlas com a collection `courtpublications` (find, insert, update, createIndex, remove), conferido nos privilégios do usuário do worker antes do deploy — `movimentacoes-djen`
 - [x] 2026-12-06 — Movimentações do serviço numa seção só, com as publicações do DJEN (texto e link), os movimentos do Datajud e o lançado à mão; a seção "No tribunal" saiu (AD-360) — `movimentacoes-djen`

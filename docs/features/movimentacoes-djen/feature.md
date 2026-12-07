@@ -68,6 +68,11 @@ dele ficam na mesma lista; vale para quem tem a Automação; a publicação **n�
 
 ## Histórico
 
+- 2026-12-06 — Conferido em tela larga (1440 px), em produção, em três serviços do TJRS: um com 12 publicações (atos
+  ordinatórios do eproc e despachos, trecho a partir de "ATO ORDINATÓRIO" e "DESPACHO/DECISÃO"), a tabela com as três
+  colunas sem rolagem lateral e o diálogo com o link do eproc; um só com intimações de processo sigiloso; um sem
+  publicação, com a seção vazia. O trecho quebra em 28 rem (largura do `TableIdentity`) e deixa espaço livre na coluna.
+  Nenhum serviço do TJRS tem movimento do Datajud ainda (aguardam a primeira consulta).
 - 2026-12-06 — Conferido no navegador, em produção (login do usuário, só leitura), no serviço do TRT16: "No tribunal"
   não existe mais; Movimentações mostra 41 linhas por data (11 do Diário de Justiça, 30 do tribunal), o trecho em duas
   linhas a partir do ato e, no clique, o órgão, o texto inteiro e o link do PJe em outra aba. A descrição da seção
