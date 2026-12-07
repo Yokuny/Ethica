@@ -3,7 +3,7 @@ feature: Temas
 slug: temas
 descricao: Sete temas na regra 60/30/10 escolhidos no menu do usuário; cada tema declara três cores e o resto é derivado
 data: 2026-12-06
-status: parcial
+status: concluido
 areas: [apps/web, packages/ui, tests]
 decisoes: [AD-237, AD-358, AD-359]
 spec: [.specs/features/temas, .specs/features/temas-tokens]
@@ -60,9 +60,8 @@ para pastel, `bg-status-*` para estado).
 ## Pendências
 
 - [ ] Decidir se as séries de gráfico deixam de ser pastel e se a bolinha de tom dos selos escurece.
-- [ ] Olhar cada tema nas telas que só passaram pela varredura automática de contraste (tabela em
-  `.specs/features/temas-tokens/validation.md`): a conta do texto está feita, falta o olho na composição.
 - [ ] Céu: o Coral do acento fica perto do vermelho de erro e de atraso.
+- [x] 2026-12-06 — Composição dos sete temas aprovada pelo usuário em produção.
 - [x] 2026-12-06 — Telas logadas conferidas no navegador (pendência da primeira versão).
 
 Limitações aceitas: pede navegador com `light-dark()` (2024 em diante); quem tinha Claro, Escuro ou Azul salvo voltou
@@ -70,6 +69,7 @@ ao padrão do aparelho.
 
 ## Histórico
 
+- 2026-12-06 — Concluída: o usuário viu os temas em produção com a borda única e aprovou ("ficou bom").
 - 2026-12-06 — Um token de borda só (AD-359): saem `--input` e `--sidebar-border`; campo, tabela, cartão, divisória
   e sidebar usam `--border`, discreto (15% do texto no fundo). O usuário viu as bordas em 3:1 e recusou.
 - 2026-12-06 — O fio (`--border`: tabela, cartão, painel, divisória) sobe também para 3:1, a pedido do usuário depois

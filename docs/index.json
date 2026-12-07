@@ -169,7 +169,7 @@
       "feature": "Temas",
       "descricao": "Sete temas na regra 60/30/10 escolhidos no menu do usuário; cada tema declara três cores e o resto é derivado",
       "data": "2026-12-06",
-      "status": "parcial",
+      "status": "concluido",
       "areas": [
         "apps/web",
         "packages/ui",

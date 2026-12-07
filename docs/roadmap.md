@@ -125,7 +125,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Conferir em `/court-divisions` criar uma vara, votar numa sugestão e salvar a nota (tela, botões Correto/Errado e formulários conferidos em 2026-12-06) — `contatos-varas`
 - [ ] Voto concorrente em sugestão de vara pode se perder e a gravação sugestão + vencedor não é atômica (baixo risco) — `contatos-varas`
 - [ ] Decidir, vendo os sete temas, se as séries de gráfico deixam de ser pastel (hoje 1,7 a 3,2:1) e se a bolinha de tom dos selos escurece (hoje a partir de 2,4:1) — `temas`
-- [ ] Olhar cada um dos sete temas nas telas que só passaram pela varredura automática de contraste (tabela "Screens seen" de `.specs/features/temas-tokens/validation.md`): o contraste do texto está conferido em todas, falta o olho na composição — `temas`
 - [ ] Conferir se o acento Coral do tema Céu não se confunde com o vermelho de atraso e de erro — `temas`
 - [ ] Conferir a Logística no navegador e no celular (hub, Mapa com a faixa de dias, Planejamento de rota, Serviços agendados, intervalo de datas, assinaturas e termo em PDF) e confirmar observações internas fora do PDF — `logistica-paginas`
 - [ ] Conferir no navegador a aba "Para perito" com resultado de verdade ("vi", "Cadastrar serviço" e a linha abrindo a página do processo) e o "Fechar" da página do processo até o serviço salvo — `prospeccao-djen`
@@ -155,6 +154,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Sete temas vistos em produção e aprovados pelo usuário, com a borda única discreta — `temas`
 - [x] 2026-12-06 — Borda decidida: o usuário viu campo e fios em 3:1 e recusou; um token de borda só, discreto, para tudo (AD-359) — `temas`
 - [x] 2026-12-06 — Sete temas novos na regra 60/30/10 (Neve, Pedra, Creme, Linho, Céu, Marinho, Carvão), tokens derivados de três cores por tema, padrão seguindo o aparelho e nenhum componente com cor fixa ou `dark:` (AD-358) — `temas`
 - [x] 2026-12-06 — Contraste das cores conferido com conta em cada tema: texto, link, botão, foco, status, selos e agenda em 4,5:1 ou mais sobre o fundo e as superfícies de hover e seleção (AD-358) — `temas`
