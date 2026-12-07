@@ -89,7 +89,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 ## Histórico
 
 - 2026-12-07 — Domínio `fielddesk.com.br` registrado pelo usuário no registro.br; os registros de DNS do Resend e da Vercel entram pelo "Modo avançado" da zona.
-- 2026-12-07 — Repositório no GitHub renomeado para `fielddesk` (AD-362).
+- 2026-12-07 — Repositório no GitHub renomeado para `FieldDesk` (AD-362): o usuário escreve o nome do projeto assim em todos os repositórios dele; pacotes, banco e demais identificadores continuam em `fielddesk`.
 - 2026-12-07 — Primeiro envio: pacotes `@fielddesk/*`, textos, chaves do navegador, ambiente local, skills e docs vivos; prompts dos provedores em `infra.md`. Divergência do plano de 2026-12-07: o plano propunha manter bucket, banco e usuários de produção e tratar a compatibilidade de quem já usa; o usuário respondeu que não há usuários e que tudo é renomeado, e a AD-362 passou a valer.
 - 2026-12-07 — Nome Field Desk decidido pelo usuário e plano da troca escrito (AD-361, `.specs/plans/2026-12-07-troca-nome-field-desk.md`).
 

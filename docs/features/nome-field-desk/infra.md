@@ -30,7 +30,7 @@ Endereços escolhidos (escolha do agente, ainda a confirmar pelo usuário, AD-36
 | 9 | Segundo envio do repositório | Agente de código | 7 |
 | 10 | Apagar os recursos antigos | Cada um no seu provedor, com confirmação | 9 conferido |
 
-O repositório no GitHub é renomeado pelo agente de código (`gh repo rename`), fora desta lista.
+O repositório no GitHub já foi renomeado para `FieldDesk` pelo agente de código, fora desta lista.
 
 ## 1. registro.br (usuário)
 
