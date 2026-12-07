@@ -48,14 +48,14 @@ describe('GuidedTour', () => {
 
   it('não abre para quem já viu o tour', () => {
     renderTour(['admin'], true);
-    expect(screen.queryByText('Boas-vindas ao Ethica')).not.toBeInTheDocument();
+    expect(screen.queryByText('Boas-vindas ao Field Desk')).not.toBeInTheDocument();
   });
 
   it('admin vê as seções, o escritório e a conta', () => {
     renderTour(['admin']);
     expect(screen.getByText('1 de 11')).toBeInTheDocument();
     expect(walkTitles()).toEqual([
-      'Boas-vindas ao Ethica',
+      'Boas-vindas ao Field Desk',
       'Serviços',
       'Notificações',
       'Agenda',
@@ -119,6 +119,6 @@ describe('GuidedTour', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Pular' }));
 
     await waitFor(() => expect(patch).toHaveBeenCalledWith('/me/preferences', { onboardingDismissed: true }));
-    await waitFor(() => expect(screen.queryByText('Boas-vindas ao Ethica')).not.toBeInTheDocument());
+    await waitFor(() => expect(screen.queryByText('Boas-vindas ao Field Desk')).not.toBeInTheDocument());
   });
 });

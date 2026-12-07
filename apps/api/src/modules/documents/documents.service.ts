@@ -259,7 +259,7 @@ export const exportData = async (ctx: DocumentContext): Promise<GeneratedFile> =
   };
   const zip = zipSync(Object.fromEntries(Object.entries(files).map(([name, csv]) => [name, strToU8(csv)])));
   return {
-    name: `ethica-data-${dateInDisplayTz(ctx.now)}.zip`,
+    name: `fielddesk-data-${dateInDisplayTz(ctx.now)}.zip`,
     type: 'application/zip',
     conteudo: Buffer.from(zip),
   };

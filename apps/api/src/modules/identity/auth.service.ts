@@ -103,11 +103,11 @@ export const requestAccessKey = async (email: string, mailProvider: MailProvider
   const link = `${accessUrl}?token=${token}`;
   const { sent } = await mailProvider.send(
     email,
-    `Sua chave de acesso ao Ethica: ${code}`,
-    `<p>Use o botão abaixo para entrar no Ethica:</p>
-<p><a href="${link}">Entrar no Ethica</a></p>
+    `Sua chave de acesso ao Field Desk: ${code}`,
+    `<p>Use o botão abaixo para entrar no Field Desk:</p>
+<p><a href="${link}">Entrar no Field Desk</a></p>
 <p>Ou digite este código na tela de acesso: <strong>${code}</strong></p>
-<p>Ao entrar, o Ethica pede para ativar o acesso no aparelho (digital, rosto ou PIN).</p>
+<p>Ao entrar, o Field Desk pede para ativar o acesso no aparelho (digital, rosto ou PIN).</p>
 <p>A chave vale por 15 minutos e só pode ser usada uma vez. Se não foi você quem pediu, ignore este e-mail.</p>`,
   );
   if (!sent) throw new CustomError('email_send_failed', 502);
@@ -201,7 +201,7 @@ export const passkeyRegistrationOptions = async (passkeyToken: string) => {
   if (!view) throw new CustomError('invalid_passkey', 401);
 
   const options = await generateRegistrationOptions({
-    rpName: 'Ethica',
+    rpName: 'Field Desk',
     rpID: RP_ID,
     userName: view.email,
     userDisplayName: view.name,

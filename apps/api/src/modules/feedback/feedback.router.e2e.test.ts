@@ -26,7 +26,7 @@ const PEOPLE: Record<string, { tenantUser: TenantUser; name: string; email: stri
 };
 
 const CONTEXT = {
-  url: 'https://app.ethica.com/parties?q=<João>',
+  url: 'https://app.fielddesk.com.br/parties?q=<João>',
   userAgent: 'Mozilla/5.0 (Macintosh)',
   screen: '1440x900',
   theme: 'dark',
@@ -42,7 +42,7 @@ const image = (content: Buffer, mime = 'image/png', name = 'tela.png') => ({
 });
 
 // `person` picks the session through a header; without it the request has no session (401), as `validToken` answers.
-const buildApp = (deps: { inbox?: string; sent?: boolean } = { inbox: 'admin@ethica.com' }) => {
+const buildApp = (deps: { inbox?: string; sent?: boolean } = { inbox: 'admin@fielddesk.com.br' }) => {
   const mailProvider: MailProvider = { send: vi.fn(async () => ({ sent: deps.sent ?? true })) };
   const record = vi.fn(async () => undefined);
   const validToken: RequestHandler = (req, _res, next) => {
@@ -93,14 +93,14 @@ describe('POST /feedback (AD-354)', () => {
     expect(res.status).toBe(200);
     expect(res.body.data).toEqual({ sent: true });
     const [to, subject, body, options] = send.mock.calls[0];
-    expect(to).toBe('admin@ethica.com');
+    expect(to).toBe('admin@fielddesk.com.br');
     expect(subject).toBe('Relato de problema: Perícias & Cia');
     expect(body).toContain('Ana &lt;b&gt;Perita&lt;/b&gt;');
     expect(body).toContain('ana@perita.com');
     expect(body).toContain('Admin');
     expect(body).toContain('Perícias &amp; Cia');
     expect(body).toContain('O filtro &lt;i&gt;some&lt;/i&gt; ao voltar.');
-    expect(body).toContain('https://app.ethica.com/parties?q=&lt;João&gt;');
+    expect(body).toContain('https://app.fielddesk.com.br/parties?q=&lt;João&gt;');
     for (const value of ['Mozilla/5.0 (Macintosh)', '1440x900', 'dark', 'abc1234', 'Data e hora'])
       expect(body).toContain(value);
     expect(options).toEqual({ replyTo: 'ana@perita.com', attachments: [] });
@@ -229,7 +229,7 @@ describe('POST /feedback (AD-354)', () => {
     const off = await post(buildApp({}).app, as('no-inbox'));
     expect([off.status, off.body.message]).toEqual([503, 'contact_not_configured']);
 
-    const failed = await post(buildApp({ inbox: 'admin@ethica.com', sent: false }).app, as('mail-down'));
+    const failed = await post(buildApp({ inbox: 'admin@fielddesk.com.br', sent: false }).app, as('mail-down'));
     expect([failed.status, failed.body.message]).toEqual([502, 'email_send_failed']);
   });
 

@@ -55,7 +55,7 @@ describe('sendDigest — prazos (PRZ-04, AD-110)', () => {
     vi.mocked(db.caseLabelsByIds).mockResolvedValue(new Map([['per-a', '0001']]));
     const send = vi.fn().mockResolvedValue({ sent: true });
 
-    const result = await sendDigest({ mail: { send }, appUrl: 'https://app.ethica' }, now);
+    const result = await sendDigest({ mail: { send }, appUrl: 'https://app.fielddesk' }, now);
 
     expect(db.listPendingDueOn).toHaveBeenCalledWith(['2026-11-25', '2026-11-10', '2026-11-09']);
     expect(db.listDeliveryRecipients).toHaveBeenCalledWith(['t1', 't2'], now);
@@ -73,7 +73,7 @@ describe('sendDigest — prazos (PRZ-04, AD-110)', () => {
     expect(html).toContain('Vencem hoje');
     expect(html).toContain('Vencem em 15 dias');
     expect(html).toContain('Prazo a');
-    expect(html).toContain('https://app.ethica/expert-cases/details?id=per-a');
+    expect(html).toContain('https://app.fielddesk/expert-cases/details?id=per-a');
     expect(html).not.toContain('Prazo d');
   });
 
@@ -85,7 +85,7 @@ describe('sendDigest — prazos (PRZ-04, AD-110)', () => {
     vi.mocked(lock.sentDeliveries).mockResolvedValueOnce(new Set(['u-ana@x.com:email', 'u-ana@x.com:push']));
     const send = vi.fn().mockResolvedValue({ sent: true });
 
-    const result = await sendDigest({ mail: { send }, appUrl: 'https://app.ethica' }, now);
+    const result = await sendDigest({ mail: { send }, appUrl: 'https://app.fielddesk' }, now);
 
     expect(lock.sentDeliveries).toHaveBeenCalledWith(['u-ana@x.com', 'u-bia@x.com'], 'digest:2026-11-10');
     expect(lock.deliverOnce).toHaveBeenCalledTimes(1);
@@ -147,7 +147,7 @@ describe('sendDigest — financeiro e preferências (CNT-03, CNT-05)', () => {
     vi.mocked(db.caseLabelsByIds).mockResolvedValue(new Map());
     const send = vi.fn().mockResolvedValue({ sent: true });
 
-    await sendDigest({ mail: { send }, appUrl: 'https://app.ethica' }, now);
+    await sendDigest({ mail: { send }, appUrl: 'https://app.fielddesk' }, now);
 
     expect(db.listFinanceDueUntil).toHaveBeenCalledWith('2026-11-17');
     expect(send.mock.calls.map((call) => call[0])).toEqual(['admin@x.com']);
@@ -212,7 +212,7 @@ describe('sendDigest — push (AVS-03)', () => {
     expect(push.send).toHaveBeenCalledTimes(1);
     const message = push.send.mock.calls[0]?.[1];
     expect(message).toEqual({
-      title: 'Ethica',
+      title: 'Field Desk',
       body: 'Hoje: 2 prazos e alertas e 1 lançamento.',
       url: '/notifications',
     });

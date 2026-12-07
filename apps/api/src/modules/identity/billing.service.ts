@@ -189,7 +189,7 @@ export const pay = async (
   }
 };
 
-// CHK-12, CHK-13: the PIX or boleto of a charge of this office, for the Ethica screen.
+// CHK-12, CHK-13: the PIX or boleto of a charge of this office, for the Field Desk screen.
 export const getPaymentView = async (
   deps: { asaas?: AsaasClient },
   tenantUser: TenantUser,
@@ -241,7 +241,7 @@ const PAID_EVENTS = ['PAYMENT_CONFIRMED', 'PAYMENT_RECEIVED'];
 // AD-232: refund and chargeback take back the period the payment paid. A partial refund does not.
 const REVOKED_EVENTS = ['PAYMENT_REFUNDED', 'PAYMENT_CHARGEBACK_REQUESTED'];
 
-// Plan and starting date of a payment of this office, or the reason it is not an Ethica charge.
+// Plan and starting date of a payment of this office, or the reason it is not an Field Desk charge.
 // The date is fixed in the payment, so the same event twice gives the same access.
 const periodOf = (
   payment: AsaasPaymentData,

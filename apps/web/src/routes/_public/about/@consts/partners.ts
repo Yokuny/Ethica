@@ -1,5 +1,5 @@
 // Partner logos of the About page, served from apps/web/public/partners. Still the logos of the
-// shadcnblocks model (real brands, not Ethica partners): the expert swaps them for the real partners.
+// shadcnblocks model (real brands, not Field Desk partners): the expert swaps them for the real partners.
 export const PARTNERS = [
   { name: 'Arc', logo: '/partners/arc.svg' },
   { name: 'Descript', logo: '/partners/descript.svg' },

@@ -21,7 +21,7 @@ const { ProspectingLayout } = await import('./route.js');
 const renderLayout = (prospectingUntil?: string) => {
   const session: SessionView = {
     tenant: { id: 't1', name: 'Escritório', status: 'active', prospectingUntil },
-    user: { id: 'u1', name: 'Bia', email: 'bia@ethica.test' },
+    user: { id: 'u1', name: 'Bia', email: 'bia@fielddesk.test' },
     role: ['operator'],
   };
   const queryClient = new QueryClient();

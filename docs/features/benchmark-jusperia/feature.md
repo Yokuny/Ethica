@@ -1,7 +1,7 @@
 ---
 feature: Benchmark da Jusperia
 slug: benchmark-jusperia
-descricao: Engenharia reversa funcional do app da Jusperia (concorrente) e gap analysis contra o Ethica, com priorização em ondas
+descricao: Engenharia reversa funcional do app da Jusperia (concorrente) e gap analysis contra o Field Desk, com priorização em ondas
 data: 2026-11-01
 status: concluido
 areas: [docs]
@@ -18,12 +18,12 @@ spec: [.specs/features/benchmark-jusperia]
 ## O que foi feito
 
 - Inventário funcional do app da Jusperia (`app.jusperia.com.br`), tela a tela, com campos, regras, endpoints, documentos gerados, integrações e evidências: `.specs/features/benchmark-jusperia/2026-10-31-jusperia-inventario.md`.
-- Gap analysis módulo × Ethica (tem/parcial/não tem, arquivo do Ethica, esforço P/M/G, valor) e priorização em 6 ondas: `.specs/features/benchmark-jusperia/2026-10-31-jusperia-gap-analysis.md`.
+- Gap analysis módulo × Field Desk (tem/parcial/não tem, arquivo do Field Desk, esforço P/M/G, valor) e priorização em 6 ondas: `.specs/features/benchmark-jusperia/2026-10-31-jusperia-gap-analysis.md`.
 - Specs das ondas escolhidas: `prazos-recebimentos`, `importacao-processos`, `documentos-pdf`, `laudos`.
 
 ## Por que
 
-Saber o que o concorrente direto entrega ao perito e onde o Ethica já está à frente (Datajud, validação CNJ, automações por evento, permissões por papel) antes de priorizar o roadmap. Nada foi implementado no Ethica nesta etapa.
+Saber o que o concorrente direto entrega ao perito e onde o Field Desk já está à frente (Datajud, validação CNJ, automações por evento, permissões por papel) antes de priorizar o roadmap. Nada foi implementado no Field Desk nesta etapa.
 
 ## Como
 

@@ -73,7 +73,7 @@ export type ReportRecord = {
   sections: ReportSectionRecord[];
   layout: ReportLayout;
   issues: { sectionId: string; variables: ReportVariable[] }[];
-  // PDF made outside the Ethica (ANL-02): completed, without sections.
+  // PDF made outside the Field Desk (ANL-02): completed, without sections.
   file?: { name: string; bytes: number };
   completedAt?: string;
   createdAt: string;
@@ -163,7 +163,7 @@ export const createReportMutation = (
   onSuccess: (report) => updatedReport(queryClient, report),
 });
 
-// ANL-02/03: PDF made outside the Ethica; with delivery it touches the case deadline, movements and phase.
+// ANL-02/03: PDF made outside the Field Desk; with delivery it touches the case deadline, movements and phase.
 export const attachReportMutation = (
   queryClient: QueryClient,
 ): UseMutationOptions<ReportRecord, Error, { caseId: string; file: File; recordDelivery: boolean }> => ({

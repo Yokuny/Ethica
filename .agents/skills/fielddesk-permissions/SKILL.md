@@ -1,18 +1,18 @@
 ---
-name: ethica-permissions
-description: Sistema de permissões do Ethica de ponta a ponta — onde o papel vive no banco (users.role, invites.role, isPlatformAdmin, sessions), como chega ao front (cookie de sessão → req.tenantUser → GET /auth/session), como é checado no apps/web (guards de rota, acesso de seção, ações escondidas) e rechecado no apps/api (validToken → tenantAssignmentCheck → checkRole → regra no service), o que cada papel libera e como criar uma permissão nova. Use ao criar rota, tela, botão ou ação que dependa de papel, ao revisar acesso, ao responder "quem pode fazer X", ou ao criar/alterar um papel. Trigger em "permissão", "papel", "role", "admin", "manager", "operator", "acesso", "403", "isAdmin", "checkRole", "canOperate", "quem pode", "restringir", "liberar para".
+name: fielddesk-permissions
+description: Sistema de permissões do Field Desk de ponta a ponta — onde o papel vive no banco (users.role, invites.role, isPlatformAdmin, sessions), como chega ao front (cookie de sessão → req.tenantUser → GET /auth/session), como é checado no apps/web (guards de rota, acesso de seção, ações escondidas) e rechecado no apps/api (validToken → tenantAssignmentCheck → checkRole → regra no service), o que cada papel libera e como criar uma permissão nova. Use ao criar rota, tela, botão ou ação que dependa de papel, ao revisar acesso, ao responder "quem pode fazer X", ou ao criar/alterar um papel. Trigger em "permissão", "papel", "role", "admin", "manager", "operator", "acesso", "403", "isAdmin", "checkRole", "canOperate", "quem pode", "restringir", "liberar para".
 ---
 
-# Permissões do Ethica
+# Permissões do Field Desk
 
 O controle de acesso é uma **matriz de permissões por membro, dentro de um tenant** (AD-137): o `User` carrega o papel (`admin`, `manager`, `operator`) e a matriz `permissions` (módulo → ações `view`/`create`/`update`/`delete`). O `admin` tem tudo; `manager` (Gestor) e `operator` (Operador) são perfis cujo **preset** preenche a matriz no convite, ajustável pelo admin. Cada rota de domínio declara módulo e ação com `can(module, action)`; áreas de administração (usuários, escritório, diário, exportação, permissões) seguem `isAdmin`. O front repete a regra só para não mostrar o que a API vai recusar. **A API é a fonte da verdade.**
 
 A matriz atual (rota → guardas, regras de service, checagens no front) é lida do código, não desta skill:
 
 ```bash
-node .agents/skills/ethica-permissions/scripts/matrix.mjs        # API + web
-node .agents/skills/ethica-permissions/scripts/matrix.mjs api    # só API
-node .agents/skills/ethica-permissions/scripts/matrix.mjs web    # só web
+node .agents/skills/fielddesk-permissions/scripts/matrix.mjs        # API + web
+node .agents/skills/fielddesk-permissions/scripts/matrix.mjs api    # só API
+node .agents/skills/fielddesk-permissions/scripts/matrix.mjs web    # só web
 ```
 
 Rode antes de responder "quem pode fazer X" ou de mexer em acesso. Os caminhos abaixo são a partir da raiz do repo.
@@ -145,7 +145,7 @@ Lacunas reais do código. Não corrija por conta própria: confirme com o usuár
 ## Verificação
 
 ```bash
-node .agents/skills/ethica-permissions/scripts/matrix.mjs
+node .agents/skills/fielddesk-permissions/scripts/matrix.mjs
 pnpm vitest run apps/api/src/middlewares apps/web/src/routes/_private/route.unit.test.ts apps/web/src/routes/_private/_admin/route.unit.test.ts
 pnpm vitest run apps/api/src/modules/<modulo>   # e2e do módulo alterado
 pnpm run check

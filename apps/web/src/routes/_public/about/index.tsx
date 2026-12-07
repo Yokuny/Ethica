@@ -8,7 +8,7 @@ import { PublicNav } from '../@components/public-nav.js';
 import { PARTNERS } from './@consts/partners.js';
 
 // About page in the shadcnblocks model of the expert: hero, two facts beside the story and who the
-// Ethica serves and the partner logos (still the ones of the model). The hero photo and the
+// Field Desk serves and the partner logos (still the ones of the model). The hero photo and the
 // founders of the model wait for the expert.
 export function AboutPage() {
   const facts = [

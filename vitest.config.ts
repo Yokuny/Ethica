@@ -14,7 +14,7 @@ const apiBaseEnv = {
 };
 
 // unit/structural do not connect to the database: MONGODB_URI only needs to pass the env parse.
-const apiTestEnv = { ...apiBaseEnv, MONGODB_URI: 'mongodb://localhost:37017/ethica_test?directConnection=true' };
+const apiTestEnv = { ...apiBaseEnv, MONGODB_URI: 'mongodb://localhost:37017/fielddesk_test?directConnection=true' };
 
 export default defineConfig({
   test: {

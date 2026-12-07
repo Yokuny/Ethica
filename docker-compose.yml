@@ -4,12 +4,12 @@ x-app: &app
     dockerfile: Dockerfile.dev
   env_file: .env
   environment:
-    MONGODB_URI: mongodb://mongo:27017/ethica?directConnection=true
+    MONGODB_URI: mongodb://mongo:27017/fielddesk?directConnection=true
     # Arquivos do tenant (AD-120) no s3 (RustFS) deste compose.
     S3_ENDPOINT: http://s3:9000
-    S3_BUCKET: ethica
-    S3_ACCESS_KEY_ID: ethica
-    S3_SECRET_ACCESS_KEY: ethica-dev-secret
+    S3_BUCKET: fielddesk
+    S3_ACCESS_KEY_ID: fielddesk
+    S3_SECRET_ACCESS_KEY: fielddesk-dev-secret
   depends_on:
     mongo:
       condition: service_healthy
@@ -30,7 +30,7 @@ services:
   # Atlas Local (Atlas Search). Porta do host 37017 para não colidir com um Mongo na 27017.
   mongo:
     image: mongodb/mongodb-atlas-local:8
-    container_name: ethica-mongo
+    container_name: fielddesk-mongo
     restart: unless-stopped
     ports:
       - '37017:27017'
@@ -44,14 +44,14 @@ services:
       start_period: 30s
 
   # Storage S3 compatível (AD-120): RustFS, porque as imagens públicas do MinIO saíram do
-  # Docker Hub. Console em http://localhost:19001 (ethica / ethica-dev-secret).
+  # Docker Hub. Console em http://localhost:19001 (fielddesk / fielddesk-dev-secret).
   s3:
     image: rustfs/rustfs:1.0.1
-    container_name: ethica-s3
+    container_name: fielddesk-s3
     restart: unless-stopped
     environment:
-      RUSTFS_ACCESS_KEY: ethica
-      RUSTFS_SECRET_KEY: ethica-dev-secret
+      RUSTFS_ACCESS_KEY: fielddesk
+      RUSTFS_SECRET_KEY: fielddesk-dev-secret
       RUSTFS_CONSOLE_ENABLE: 'true'
     ports:
       - '19000:9000'
@@ -59,28 +59,28 @@ services:
     volumes:
       - s3-data:/data
 
-  # Cria o bucket privado `ethica` (idempotente), tentando até o s3 responder, e libera o CORS para o web local
+  # Cria o bucket privado `fielddesk` (idempotente), tentando até o s3 responder, e libera o CORS para o web local
   # (15173 e o 15174 do web-s3): o navegador envia e baixa os arquivos direto do bucket (AD-334).
   s3-init:
     image: amazon/aws-cli:2.38.1
     depends_on:
       - s3
     environment:
-      AWS_ACCESS_KEY_ID: ethica
-      AWS_SECRET_ACCESS_KEY: ethica-dev-secret
+      AWS_ACCESS_KEY_ID: fielddesk
+      AWS_SECRET_ACCESS_KEY: fielddesk-dev-secret
       AWS_DEFAULT_REGION: us-east-1
       CORS: '{"CORSRules":[{"AllowedOrigins":["http://localhost:15173","http://localhost:15174"],"AllowedMethods":["GET","PUT","HEAD"],"AllowedHeaders":["content-type"],"MaxAgeSeconds":3000}]}'
     entrypoint: >
       sh -c "for i in $$(seq 1 30); do
-      (aws --endpoint-url http://s3:9000 s3api head-bucket --bucket ethica 2>/dev/null
-      || aws --endpoint-url http://s3:9000 s3 mb s3://ethica)
-      && aws --endpoint-url http://s3:9000 s3api put-bucket-cors --bucket ethica --cors-configuration \"$$CORS\"
+      (aws --endpoint-url http://s3:9000 s3api head-bucket --bucket fielddesk 2>/dev/null
+      || aws --endpoint-url http://s3:9000 s3 mb s3://fielddesk)
+      && aws --endpoint-url http://s3:9000 s3api put-bucket-cors --bucket fielddesk --cors-configuration \"$$CORS\"
       && exit 0;
       sleep 2; done; exit 1"
 
   api:
     <<: *app
-    container_name: ethica-api
+    container_name: fielddesk-api
     working_dir: /app/apps/api
     # Chama o tsx direto (em vez de `pnpm run dev`) — o `pnpm --filter` faz um
     # check de deps a cada start que quebra com "disk I/O error" no índice
@@ -93,10 +93,10 @@ services:
   # MAIL_PROVIDER=log no .env.
   worker:
     <<: *app
-    container_name: ethica-worker
+    container_name: fielddesk-worker
     working_dir: /app/apps/worker
     environment:
-      MONGODB_URI: mongodb://mongo:27017/ethica?directConnection=true
+      MONGODB_URI: mongodb://mongo:27017/fielddesk?directConnection=true
       APP_URL: http://localhost:15173
     command: /app/node_modules/.bin/tsx watch src/server.ts
     ports:
@@ -104,7 +104,7 @@ services:
 
   web:
     <<: *app
-    container_name: ethica-web
+    container_name: fielddesk-web
     working_dir: /app/apps/web
     # Caminho local a apps/web: `vite` é dependência direta só de apps/web, então
     # o bin da raiz não é garantido entre reinstalls.

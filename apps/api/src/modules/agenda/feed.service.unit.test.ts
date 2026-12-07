@@ -71,7 +71,7 @@ describe('buildIcs', () => {
   });
 
   it('compromisso: início e fim em UTC, local escapado e descrição completa', () => {
-    const event = eventOf(ics, 'compromisso-c1@ethica');
+    const event = eventOf(ics, 'compromisso-c1@fielddesk');
     expect(event).toContain('DTSTART:20261110T120000Z');
     expect(event).toContain('DTEND:20261110T133000Z');
     expect(event).toContain('SUMMARY:Vistoria na fábrica');
@@ -82,7 +82,7 @@ describe('buildIcs', () => {
   });
 
   it('prazo: evento de dia inteiro (fim exclusivo no dia seguinte) e sem local', () => {
-    const event = eventOf(ics, 'prazo-z1@ethica');
+    const event = eventOf(ics, 'prazo-z1@fielddesk');
     expect(event).toContain('DTSTART;VALUE=DATE:20261130');
     expect(event).toContain('DTEND;VALUE=DATE:20261201');
     expect(event).toContain('SUMMARY:Prazo: Entrega do laudo');

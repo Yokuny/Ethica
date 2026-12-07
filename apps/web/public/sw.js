@@ -1,8 +1,8 @@
-// Ethica service worker (AD-128): keeps the app so the field screen opens without a connection.
+// Field Desk service worker (AD-128): keeps the app so the field screen opens without a connection.
 // Navigation: network first, copy of index.html without network. Build-hashed files and fonts:
 // cache first. Inspection media (immutable, new id for each file): cache first. The rest
 // (the API) passes straight through; the field offline data lives in IndexedDB, not here.
-const VERSION = 'ethica-v1';
+const VERSION = 'fielddesk-v1';
 const ESSENCIAIS = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
@@ -62,7 +62,7 @@ self.addEventListener('fetch', (event) => {
 self.addEventListener('push', (event) => {
   const data = event.data ? event.data.json() : {};
   event.waitUntil(
-    self.registration.showNotification(data.title || 'Ethica', {
+    self.registration.showNotification(data.title || 'Field Desk', {
       body: data.body || '',
       icon: '/icons/icon-192.png',
       data: { url: data.url || '/' },

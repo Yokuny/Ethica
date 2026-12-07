@@ -1,9 +1,9 @@
 ---
-name: ethica-commit-standards
-description: Padrão de escrita e envio de commits do repo Ethica — Conventional Commits com subject em português, scope = slug da feature ou workspace, commits atômicos com a documentação sempre junto e push direto na main (AD-143). Use ao redigir mensagem de commit ou fazer push. Trigger em "commit", "mensagem de commit", "commita", "push", "branch", "PR".
+name: fielddesk-commit-standards
+description: Padrão de escrita e envio de commits do repo Field Desk — Conventional Commits com subject em português, scope = slug da feature ou workspace, commits atômicos com a documentação sempre junto e push direto na main (AD-143). Use ao redigir mensagem de commit ou fazer push. Trigger em "commit", "mensagem de commit", "commita", "push", "branch", "PR".
 ---
 
-# Commits do Ethica
+# Commits do Field Desk
 
 Quando commitar está em `AGENTS.md` (protocolo, passo 3): direto na `main`, sem branch nem PR, sem pedir autorização depois do gate técnico, da conferência de padrão e da validação (AD-143). Aqui fica só como escrever e enviar.
 

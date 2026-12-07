@@ -1,6 +1,6 @@
-# Ethica API — Regras do Back-End
+# Field Desk API — Regras do Back-End
 
-Back-end do Ethica: multi-tenant, Express 5 + Mongoose (via `@fielddesk/db`) sobre um único MongoDB, front-end em `apps/web`. Organizado em **módulos contidos** (AD-038) com um **event bus in-process** (AD-039) para efeitos colaterais entre módulos.
+Back-end do Field Desk: multi-tenant, Express 5 + Mongoose (via `@fielddesk/db`) sobre um único MongoDB, front-end em `apps/web`. Organizado em **módulos contidos** (AD-038) com um **event bus in-process** (AD-039) para efeitos colaterais entre módulos.
 
 ## Stack
 
@@ -31,7 +31,7 @@ apps/api/src/
     ├── prospecting/                # Prospecção: áreas da pessoa, cidade do órgão das publicações do DJEN (o worker lê, AD-323) e as listas; liga o órgão à vara pelo `case`
     ├── notifications/              # Notification — prazo, alerta, sugestão e aviso (AD-263); Central e prazo do laudo por `case:created` (AD-264)
     ├── finance/                    # Transaction — honorários (com installments, AD-111) e despesas; resumo, fluxo, categorias
-    ├── contact/                    # mensagem da página Contato por e-mail à caixa do Ethica (AD-249), sem model, ninguém depende dele
+    ├── contact/                    # mensagem da página Contato por e-mail à caixa do Field Desk (AD-249), sem model, ninguém depende dele
     ├── feedback/                   # relato de problema ou sugestão de quem está logado, por e-mail à caixa `ADMIN_EMAIL` (AD-354, AD-356), sem model; lê quem enviou e o escritório pelo `identity`
     └── documents/                  # PDFs (AD-119), exportação ZIP (AD-122) e laudos (Report + Template, AD-126) — ninguém depende dele
 ```

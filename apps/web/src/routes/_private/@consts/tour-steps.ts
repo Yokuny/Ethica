@@ -17,7 +17,7 @@ export const TOUR_SECTIONS: HomeSection['to'][] = [
 ];
 
 export const TOUR_WELCOME: TourStep = {
-  titleKey: 'welcome_to_ethica',
+  titleKey: 'welcome_to_app',
   descriptionKey: 'see_where_each_part_of_your_work_is',
 };
 

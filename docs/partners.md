@@ -1,6 +1,6 @@
 # Parceiros
 
-Serviços e dados de terceiros que o Ethica usa. A lista serve de base para a futura seção "Parceiros" da página de marketing, com as logos: o crédito sai das telas do sistema e fica reunido lá.
+Serviços e dados de terceiros que o Field Desk usa. A lista serve de base para a futura seção "Parceiros" da página de marketing, com as logos: o crédito sai das telas do sistema e fica reunido lá.
 
 Exceção: a atribuição que a licença exige no próprio recurso continua nele (o "© OpenStreetMap" no canto do mapa, `apps/web/src/routes/_private/field/@components/map-leaflet.tsx`).
 
@@ -13,7 +13,7 @@ grep -rhoE "https?://[a-zA-Z0-9.-]+\.[a-z]{2,}" apps packages --include='*.ts' -
   --exclude-dir=node_modules --exclude-dir=dist | sort | uniq -c | sort -rn
 ```
 
-Descarte domínios de teste (`example`, `evil.com`, `web.test`) e os do próprio Ethica. Confira também os provedores dos `package.json` (`@aws-sdk/*`, `leaflet`) e os `env.config.ts` de `apps/api` e `apps/worker`.
+Descarte domínios de teste (`example`, `evil.com`, `web.test`) e os do próprio Field Desk. Confira também os provedores dos `package.json` (`@aws-sdk/*`, `leaflet`) e os `env.config.ts` de `apps/api` e `apps/worker`.
 
 ## Lista
 

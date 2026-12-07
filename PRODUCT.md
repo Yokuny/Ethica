@@ -1,4 +1,4 @@
-# Ethica — produto
+# Field Desk — produto
 
 ## O que é
 
@@ -19,7 +19,7 @@ espalhados.
 | Assistente técnico | Acompanhar as perícias em que atua para uma das partes |
 | Equipe do escritório | Cadastrar processos, agendar, lançar despesas |
 
-Um tenant = um perito ou escritório. Papéis (`admin`, `manager`, `operator`) seguem `.agents/skills/ethica-permissions/SKILL.md`.
+Um tenant = um perito ou escritório. Papéis (`admin`, `manager`, `operator`) seguem `.agents/skills/fielddesk-permissions/SKILL.md`.
 
 ## Dores que o produto ataca
 

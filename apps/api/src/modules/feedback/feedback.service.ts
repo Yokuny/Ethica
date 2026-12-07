@@ -3,7 +3,7 @@ import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import * as authService from '../identity/auth.service.js';
 import type { Feedback, FeedbackRouterDeps, FeedbackType } from './feedback.schema.js';
 
-// AD-354: the feedback goes by e-mail to the Ethica inbox and is not stored. Who sent it and the office come from the
+// AD-354: the feedback goes by e-mail to the Field Desk inbox and is not stored. Who sent it and the office come from the
 // session, never from the body.
 
 const TYPE_LABELS: Record<FeedbackType, string> = { problem: 'Relato de problema', suggestion: 'Sugestão de melhoria' };

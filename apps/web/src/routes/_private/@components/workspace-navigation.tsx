@@ -91,7 +91,7 @@ export function WorkspaceNavigation() {
               <SidebarMenuButton
                 size="lg"
                 render={<Link to="/" activeOptions={{ exact: true }} />}
-                tooltip="Ethica"
+                tooltip="Field Desk"
                 className="group-data-[collapsible=icon]:hidden"
               >
                 <div className="grid size-8 shrink-0 place-items-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">

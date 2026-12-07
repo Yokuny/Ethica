@@ -53,7 +53,7 @@ export function BillingPage() {
     navigate({ to: '/auth' });
   };
 
-  // The card goes to the Asaas invoice; PIX and boleto to the Ethica screen (AD-251).
+  // The card goes to the Asaas invoice; PIX and boleto to the Field Desk screen (AD-251).
   const pay = async (plan: BillingPlan, method: BillingMethod) => {
     setErrorMessage(undefined);
     setPaying(plan);

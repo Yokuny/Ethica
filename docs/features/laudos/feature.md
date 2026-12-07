@@ -28,7 +28,7 @@ branches: [feat/laudos]
 
 ## Por que
 
-O laudo era escrito fora do Ethica, redigitando número, partes e datas e repetindo a fundamentação da NR-15/NR-16 (`.specs/features/laudos/spec.md`). O texto é HTML de um editor Tiptap saneado na API por uma allowlist única, a mesma que o PDF (Chromium, AD-119) e o Word sabem desenhar (AD-123, AD-125). As variáveis são resolvidas ao criar, de novo a cada abertura do rascunho (sem gravar), na exportação e na conclusão, para a tela mostrar as mesmas pendências que bloqueiam (AD-126). O número da seção é calculado pela posição e pelo nível, nunca gravado, o que torna a renumeração automática. Os modelos padrão vivem no código e o texto-base é para revisão do perito (AD-127). A IA de redação ficou fora por custo e LGPD (AD-124).
+O laudo era escrito fora do Field Desk, redigitando número, partes e datas e repetindo a fundamentação da NR-15/NR-16 (`.specs/features/laudos/spec.md`). O texto é HTML de um editor Tiptap saneado na API por uma allowlist única, a mesma que o PDF (Chromium, AD-119) e o Word sabem desenhar (AD-123, AD-125). As variáveis são resolvidas ao criar, de novo a cada abertura do rascunho (sem gravar), na exportação e na conclusão, para a tela mostrar as mesmas pendências que bloqueiam (AD-126). O número da seção é calculado pela posição e pelo nível, nunca gravado, o que torna a renumeração automática. Os modelos padrão vivem no código e o texto-base é para revisão do perito (AD-127). A IA de redação ficou fora por custo e LGPD (AD-124).
 
 ## Como
 
@@ -87,7 +87,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 - 2026-11-05 — A situação volta às abas acima da lista (AD-193).
 - 2026-11-05 — Lista ordena pelo clique nas colunas Modelo, Situação e Atualizado em; a situação sai das abas e vai para "Filtros"; a tabela passa ao molde de colunas (`@utils/report-columns.tsx`) (AD-192).
 - 2026-11-04 — **Detalhes do modelo** (ex.: "limpeza de banheiros") ao salvar o laudo como modelo, ao criar e em "Editar nome e detalhes" no "…" do modelo; aparecem na lista de modelos e na escolha do modelo do laudo (AD-181). `Template.details`; `PATCH /expert-reports/templates/:id` passa a gravar nome e detalhes.
-- 2026-11-03 — Laudo feito fora do Ethica anexado em PDF, concluído com a entrega e salvável como modelo, em `anexar-laudo` (AD-179).
+- 2026-11-03 — Laudo feito fora do Field Desk anexado em PDF, concluído com a entrega e salvável como modelo, em `anexar-laudo` (AD-179).
 - 2026-11-03 — Iniciar laudo aceita qualquer modelo; o tipo do documento vem do modelo (`partes-servico`, AD-165).
 - 2026-11-03 — Novo laudo com OS, responsável técnico, modelo trabalhista da perita, editor em rolagem, item novo, "Faz parte do laudo" e layout em `novo-laudo` (AD-161 a AD-163); modelos padrão viram lista.
 - 2026-11-01 — Seções e modelo editáveis no rascunho e marcar subseção marca a seção-mãe (resolve a pendência da numeração) em `laudo-montagem` (LMO-01).

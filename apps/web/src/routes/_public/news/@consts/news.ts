@@ -1,6 +1,6 @@
 import { t } from '@/lib/helpers/translate.helper.js';
 
-// What changed in the Ethica, newest first. A delivery the office notices gets a line here
+// What changed in the Field Desk, newest first. A delivery the office notices gets a line here
 // (date = the day it reached the main branch).
 export const NEWS = [
   { date: '2026-11-20', title: t('news_plans_title'), text: t('news_plans_text') },

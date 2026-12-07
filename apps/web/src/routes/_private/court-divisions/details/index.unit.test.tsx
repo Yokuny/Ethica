@@ -43,7 +43,7 @@ const renderPage = (actions: string[]) => {
   }));
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
   queryClient.setQueryData(sessionQuery.queryKey, {
-    user: { id: 'u1', name: 'Bia', email: 'bia@ethica.test' },
+    user: { id: 'u1', name: 'Bia', email: 'bia@fielddesk.test' },
     role: ['operator'],
     permissions: { court_divisions: actions } as SessionView['permissions'],
   } satisfies SessionView);

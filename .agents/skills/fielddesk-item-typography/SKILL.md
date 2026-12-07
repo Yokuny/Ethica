@@ -1,6 +1,6 @@
 ---
-name: ethica-item-typography
-description: Regra de texto do Ethica (AD-073 e AD-087). Todo texto visível em apps/web usa ItemTitle ou ItemDescription; a base visual fica nos primitivos e ajustes pontuais usam className. Use ao escrever ou revisar texto, tipografia e links no front.
+name: fielddesk-item-typography
+description: Regra de texto do Field Desk (AD-073 e AD-087). Todo texto visível em apps/web usa ItemTitle ou ItemDescription; a base visual fica nos primitivos e ajustes pontuais usam className. Use ao escrever ou revisar texto, tipografia e links no front.
 ---
 
 # Tipografia por ItemTitle e ItemDescription
@@ -25,7 +25,7 @@ Não escreva texto visível diretamente em `p`, `span`, `h1–h6`, `dt`, `dd`, `
 ## Verificação
 
 ```bash
-node .agents/skills/ethica-item-typography/scripts/scan.mjs --summary
+node .agents/skills/fielddesk-item-typography/scripts/scan.mjs --summary
 pnpm exec tsc --noEmit -p apps/web
 pnpm vitest run --project unit apps/web/src/components
 ```

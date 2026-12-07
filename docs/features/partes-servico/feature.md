@@ -23,7 +23,7 @@ branches: [main]
 - Sai o bloco **"Dados do laudo trabalhista"** do cadastro e da edição do serviço; o local da perícia digitado no cadastro vira o local do serviço.
 - **Data e hora da perícia** não são mais obrigatórias: em branco, o serviço salva sem compromisso; com data, a hora é pedida.
 - **Iniciar laudo pelo serviço**: a lista de modelos mostra todos os cadastrados (laudo e parecer); o documento segue o tipo do modelo escolhido.
-- **Seção Partes**: o mesmo nome não se repete (o Ethica reaproveita o cadastro sem diferença de maiúscula, acento ou espaço); botão **"Juntar repetidos"** (admin) junta os antigos; campo **CREA**; a coluna "Registro" mostra CPF/CNPJ, OAB e CREA, e a de contato, e-mail e telefone.
+- **Seção Partes**: o mesmo nome não se repete (o Field Desk reaproveita o cadastro sem diferença de maiúscula, acento ou espaço); botão **"Juntar repetidos"** (admin) junta os antigos; campo **CREA**; a coluna "Registro" mostra CPF/CNPJ, OAB e CREA, e a de contato, e-mail e telefone.
 - **Possível impedimento** (AD-343, AD-344): na lista e no detalhe de Partes e advogados, um ponto amarelo ao lado do nome, com tooltip "Já trabalhamos juntos (N)", mostra em quantos serviços do escritório o cadastro aparece, em qualquer polo, para o perito conferir a isenção antes de aceitar um serviço; a exportação traz o número na coluna Serviços.
 - **PDF do processo** lê CPF/CNPJ, OAB, CREA, e-mail e telefone ao lado do nome e completa o cadastro da parte sem apagar o que já existe.
 

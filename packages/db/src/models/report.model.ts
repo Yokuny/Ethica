@@ -36,7 +36,7 @@ export interface ReportMediaDocument {
   createdAt: Date;
 }
 
-// PDF of a report made outside the Ethica (ANL-02): the report is born completed, without sections.
+// PDF of a report made outside the Field Desk (ANL-02): the report is born completed, without sections.
 export interface ReportFileDocument {
   key: string;
   name: string;

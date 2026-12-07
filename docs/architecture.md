@@ -23,7 +23,7 @@ apps/web (React 19 + Vite 7)  ──HTTP + cookie de sessão──▶  apps/api 
 
 ## Front-end (`apps/web`)
 
-- Rotas por arquivo, pasta + `index.tsx`, `details/?id=`, pastas `@` por nível (AD-066, AD-067) — skill `ethica-web-standards`.
+- Rotas por arquivo, pasta + `index.tsx`, `details/?id=`, pastas `@` por nível (AD-066, AD-067) — skill `fielddesk-web-standards`.
 - TanStack Query é a única fonte de dados; filtro e paginação na URL (AD-028).
 - Página = `Card asPage` com loading/vazio/erro dentro do `CardContent`; tabelas server-driven no `DataTable` (AD-077, AD-078); criar/editar por página `/add` ou `FormDialog` (AD-070).
 - Gráficos pelo `chart` do `packages/ui` (recharts 3, AD-104).

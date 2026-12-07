@@ -30,7 +30,7 @@ Só existe a imagem de desenvolvimento, e as pastas do storage são por tipo de 
 
 ## Como
 
-- `Dockerfile` instala com `pnpm install --filter api... --filter ethica` e sobe `tsx src/server.ts`; variável obrigatória ausente derruba a subida com a lista no log (`apps/api/src/config/env.config.ts`).
+- `Dockerfile` instala com `pnpm install --filter api... --filter fielddesk` e sobe `tsx src/server.ts`; variável obrigatória ausente derruba a subida com a lista no log (`apps/api/src/config/env.config.ts`).
 - `VITE_API_URL=/api` na Vercel; `CORS_ORIGIN` na Railway é o endereço da Vercel (também usado nos links dos e-mails).
 - Chaves montadas no módulo dono: `attachmentKey` em `apps/api/src/modules/case/case.service.ts`, `mediaKey`/`caseFolder` em `apps/api/src/modules/agenda/inspection.service.ts`, `mediaKey`/`attachedKey` em `apps/api/src/modules/documents/report.service.ts`, logos em `identity/office.service.ts` e `documents/signatory.service.ts`.
 - `removeFolder` e `move` em `apps/api/src/providers/file-storage.ts` (e no bucket em memória dos testes). `caseService.deleteCase` apaga a pasta; os assinantes de `case:deleted` em `documents` e `agenda` (`inspectionService.deleteByCase`) só devolvem a cota dos próprios registros.
@@ -39,7 +39,7 @@ Só existe a imagem de desenvolvimento, e as pastas do storage são por tipo de 
 
 ## Como testar
 
-- Imagem: `docker build -t ethica-api-prod .` e `docker run` com `PORT`, `MONGODB_URI`, `SESSION_JWT_SECRET` e `CORS_ORIGIN`; `/health`, login do seed e PDF de um laudo.
+- Imagem: `docker build -t fielddesk-api-prod .` e `docker run` com `PORT`, `MONGODB_URI`, `SESSION_JWT_SECRET` e `CORS_ORIGIN`; `/health`, login do seed e PDF de um laudo.
 - Pastas por serviço: e2e de `inspection.router` (vistoria sem serviço recusada, troca de serviço move o arquivo, exclusão do serviço leva pasta, vistoria e cota) e de `report.router`; `removeFolder` e `move` conferidos contra o RustFS local em 2026-12-03.
 - Infra do bucket e troca do nome provisório: `RUN_BOOK.md` ("Arquivos em produção" e "Trocar o nome do produto na infra"). Isolamento conferido em 2026-11-09 com chave temporária (apagada depois): o usuário sozinho não acessa o bucket; sessão sem etiqueta ou com etiqueta extra é recusada; a sessão do escritório `t1` grava, lê, lista e apaga em `tenants/t1/` e é barrada em `tenants/t2/`, `tenants/t1x/` e na listagem do bucket inteiro; sem credencial, o arquivo não abre.
 

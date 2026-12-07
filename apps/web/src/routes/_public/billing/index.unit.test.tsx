@@ -128,7 +128,7 @@ describe('BillingPage (AD-230)', () => {
     expect(assign).toHaveBeenCalledWith('https://asaas/i/1');
   });
 
-  it('the trial asks the method; PIX opens the Ethica screen (CHK-11, AD-251)', async () => {
+  it('the trial asks the method; PIX opens the Field Desk screen (CHK-11, AD-251)', async () => {
     getMock.mockResolvedValue({ success: true, data: { firstPayment: true, trialAvailable: true, canPay: true } });
     postMock.mockResolvedValue({ success: true, data: { paymentId: 'pay_2', url: 'https://asaas/i/2' } });
     const user = userEvent.setup();

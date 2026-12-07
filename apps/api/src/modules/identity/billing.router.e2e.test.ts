@@ -481,7 +481,7 @@ describe('billing routes (AD-230)', () => {
     expect((await Tenant.findById(tenant._id).lean())?.billing?.pendingSince).toBeUndefined();
   });
 
-  it('PIX and boleto of a charge of the office for the Ethica screen; another office or no Pix key refused (CHK-12, CHK-13)', async () => {
+  it('PIX and boleto of a charge of the office for the Field Desk screen; another office or no Pix key refused (CHK-12, CHK-13)', async () => {
     const { cookie } = await seed();
     const asaas = fakeAsaas();
     const app = buildTestApp(asaas);

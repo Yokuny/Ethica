@@ -1,7 +1,7 @@
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
 import type { ContactMessage, ContactRouterDeps, ContactSubject } from './contact.schema.js';
 
-// AD-249: the message goes by e-mail to the Ethica inbox (never to an address of the form) and is not stored.
+// AD-249: the message goes by e-mail to the Field Desk inbox (never to an address of the form) and is not stored.
 
 const SUBJECT_LABELS: Record<ContactSubject, string> = {
   plans: 'Planos e pagamento',

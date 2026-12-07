@@ -44,7 +44,7 @@ const ITEM: ExpertItem = {
 };
 
 const session = (caseActions: string[]): SessionView => ({
-  user: { id: 'u1', name: 'José', email: 'jose@ethica.test' },
+  user: { id: 'u1', name: 'José', email: 'jose@fielddesk.test' },
   role: ['operator'],
   permissions: { prospecting: ['view'], expert_cases: caseActions } as SessionView['permissions'],
 });

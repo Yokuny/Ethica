@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// AD-354: what a signed-in person reports from the "…" menu of a page. It goes by e-mail to the Ethica and is not
+// AD-354: what a signed-in person reports from the "…" menu of a page. It goes by e-mail to the Field Desk and is not
 // stored. Who sent it and the office are read from the session on the server, so they have no field here.
 export const FEEDBACK_TYPES = ['problem', 'suggestion'] as const;
 export type FeedbackType = (typeof FEEDBACK_TYPES)[number];

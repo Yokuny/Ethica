@@ -439,7 +439,7 @@ describe('laudos (LAU-01..03, 05, 06)', () => {
     const legalCase = await admin.as(request(app).post('/expert-cases')).send({ ...CASE, reportDueDate: '2026-12-01' });
     const caseId = legalCase.body.data.id;
     const file = pdfOf([
-      'Laudo feito fora do Ethica.',
+      'Laudo feito fora do Field Desk.',
       '1. OBJETIVO',
       'Apurar a insalubridade alegada.',
       '1.1 Metodologia',

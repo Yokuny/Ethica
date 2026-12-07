@@ -25,7 +25,7 @@ export const envSchema = z.object({
   DATAJUD_API_KEY: optionalSecret,
   DATAJUD_BASE_URL: z.string().default('https://api-publica.datajud.cnj.jus.br'),
   DATAJUD_MIN_INTERVAL_MS: z.coerce.number().int().min(0).default(1000),
-  // Inbox of the Ethica team for the weekly e-mail of new terms of the Prospecção; without it only the log.
+  // Inbox of the Field Desk team for the weekly e-mail of new terms of the Prospecção; without it only the log.
   TERMS_INBOX: z
     .string()
     .email()

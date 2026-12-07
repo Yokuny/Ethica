@@ -12,18 +12,18 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/geist/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/geist-mono/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <title>Ethica</title>
+    <title>Field Desk</title>
     <!-- Tema (AD-358) e tamanho do texto salvos no aparelho, aplicados antes do React para a tela
          não piscar em outro tema nem mudar de escala no primeiro paint. Sem tema escolhido, segue o
          aparelho: as classes light e dark são os temas padrão de cada modo em theme.css. -->
     <script>
       (() => {
         try {
-          const theme = localStorage.getItem('ethica-theme');
+          const theme = localStorage.getItem('fielddesk-theme');
           const followsDevice = !theme || theme === 'system';
           const deviceTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           document.documentElement.classList.add(followsDevice ? deviceTheme : theme);
-          const themeColor = localStorage.getItem('ethica-theme-color');
+          const themeColor = localStorage.getItem('fielddesk-theme-color');
           if (themeColor && !followsDevice) {
             for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.setAttribute('content', themeColor);
           }

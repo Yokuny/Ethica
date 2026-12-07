@@ -218,7 +218,7 @@ export const getReportMedia =
     res.set('Cache-Control', 'private, max-age=600').redirect(302, url);
   };
 
-// Attached report: the signed link of the PDF sent (AD-334); report made in the Ethica: the PDF assembled here.
+// Attached report: the signed link of the PDF sent (AD-334); report made in the Field Desk: the PDF assembled here.
 export const reportPdf =
   (providers: Providers) =>
   async (req: Request, res: Response): Promise<void> => {

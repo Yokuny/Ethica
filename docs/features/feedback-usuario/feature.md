@@ -1,7 +1,7 @@
 ---
 feature: Feedback do usuário
 slug: feedback-usuario
-descricao: Relatar um problema ou sugerir melhoria pelos três pontinhos de toda página logada, com contexto e imagem, por e-mail ao Ethica
+descricao: Relatar um problema ou sugerir melhoria pelos três pontinhos de toda página logada, com contexto e imagem, por e-mail ao Field Desk
 data: 2026-12-06
 status: parcial
 areas: [apps/web, apps/api, packages/contracts, packages/mail]
@@ -27,7 +27,7 @@ spec: [.specs/features/feedback-usuario]
 
 ## Por que
 
-Quem usa o Ethica não tinha como avisar de um problema ou dar uma ideia de dentro do sistema; o único caminho era o Contato público, sem o contexto de quem está logado. O relato chega **só por e-mail**, sem ficar guardado e sem retorno a quem relatou (AD-354): não desfazer sem ler a decisão. A caixa é a de administração, não a do Contato (AD-356).
+Quem usa o Field Desk não tinha como avisar de um problema ou dar uma ideia de dentro do sistema; o único caminho era o Contato público, sem o contexto de quem está logado. O relato chega **só por e-mail**, sem ficar guardado e sem retorno a quem relatou (AD-354): não desfazer sem ler a decisão. A caixa é a de administração, não a do Contato (AD-356).
 
 ## Como
 

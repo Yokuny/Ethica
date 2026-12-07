@@ -8,7 +8,7 @@ import { MoneyInput } from '@/components/money-input.js';
 
 // Default form fields: `FormField` + label + control + message, wired
 // to react-hook-form. The screen only picks the field, the name and the texts; `placeholder`
-// is required on every field (crm-web-standards → ethica-web-standards).
+// is required on every field (crm-web-standards → fielddesk-web-standards).
 type BaseFieldProps<T extends FieldValues> = {
   control: Control<T>;
   name: FieldPath<T>;

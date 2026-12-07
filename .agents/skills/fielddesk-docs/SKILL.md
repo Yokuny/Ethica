@@ -1,11 +1,11 @@
 ---
-name: ethica-docs
-description: Fluxo de documentação do repo Ethica — descoberta do que já foi feito/planejado antes de qualquer tarefa, e registro de alterações, ajustes, decisões e planos ao concluí-la. Use no início de TODA tarefa (ler docs/index.md, feature.md e planos anteriores relacionados) e obrigatoriamente ao terminar uma implementação ou ajuste, antes de considerá-lo pronto. Trigger em "documentar", "registrar", "terminei", "feature concluída", "atualizar docs", "salvar plano", "arquivar plano", "o que já foi feito sobre X", "onde fica a doc de X", "retomar", "continuar de onde parou".
+name: fielddesk-docs
+description: Fluxo de documentação do repo Field Desk — descoberta do que já foi feito/planejado antes de qualquer tarefa, e registro de alterações, ajustes, decisões e planos ao concluí-la. Use no início de TODA tarefa (ler docs/index.md, feature.md e planos anteriores relacionados) e obrigatoriamente ao terminar uma implementação ou ajuste, antes de considerá-lo pronto. Trigger em "documentar", "registrar", "terminei", "feature concluída", "atualizar docs", "salvar plano", "arquivar plano", "o que já foi feito sobre X", "onde fica a doc de X", "retomar", "continuar de onde parou".
 ---
 
-# Documentação do Ethica — descoberta e registro
+# Documentação do Field Desk — descoberta e registro
 
-O resumo normativo está em `AGENTS.md` ("Protocolo de documentação"). Aqui está o detalhe dos dois momentos: **descoberta** (antes do código) e **registro** (ao concluir). Formato de `spec.md`/`design.md`/`tasks.md`: skill `ethica-spec-driven`.
+O resumo normativo está em `AGENTS.md` ("Protocolo de documentação"). Aqui está o detalhe dos dois momentos: **descoberta** (antes do código) e **registro** (ao concluir). Formato de `spec.md`/`design.md`/`tasks.md`: skill `fielddesk-spec-driven`.
 
 ## Vivo × congelado
 
@@ -89,7 +89,7 @@ pnpm docs:sync    # regrava docs/index.md e docs/index.json; falha com erro de v
 pnpm docs:check   # o que o CI roda
 ```
 
-A documentação vai no commit `docs(<slug>): registra <assunto>`, no mesmo push para a `main` do código (skill `ethica-commit-standards`).
+A documentação vai no commit `docs(<slug>): registra <assunto>`, no mesmo push para a `main` do código (skill `fielddesk-commit-standards`).
 
 ## O que NÃO entra no `feature.md`
 

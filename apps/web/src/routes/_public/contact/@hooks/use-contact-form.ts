@@ -6,7 +6,7 @@ import { t } from '@/lib/helpers/translate.helper.js';
 import { CONTACT_DEFAULTS } from '../@consts/contact.js';
 import { sendContactMessage } from '../@query/contact.js';
 
-// PUB-01/02 (AD-249): the message goes by e-mail to the Ethica; the page shows the confirmation.
+// PUB-01/02 (AD-249): the message goes by e-mail to the Field Desk; the page shows the confirmation.
 export function useContactForm() {
   const [sent, setSent] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string>();

@@ -8,7 +8,7 @@ import { t } from '@/lib/helpers/translate.helper.js';
 import { sessionQuery } from '@/query/session.js';
 
 // What shows in place of a page that broke (router `defaultErrorComponent`, AD-354): try again and, for who is signed
-// in, send the error to the Ethica. The session is read from the cache, never asked again here.
+// in, send the error to the Field Desk. The session is read from the cache, never asked again here.
 export function ErrorScreen({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
   const signedIn = Boolean(useQueryClient().getQueryData(sessionQuery.queryKey));

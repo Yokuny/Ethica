@@ -38,7 +38,7 @@ Por quê: o `Input` é `h-11` para ser confortável de preencher e tocar; a inte
 
 Os tokens semânticos ficam em `apps/web/src/theme.css`. `--background` é o canvas; `--surface-secondary` destaca um item sem cor forte; `--surface-raised` atende menus; `--primary` é o preenchimento de ação e `--highlight` o acento sobre o fundo; `--ring` é foco; `--status-*` e `--tone-*` guardam os tons de estado e de tipo. `--subtle-foreground` serve a pistas decorativas; informação pequena legível usa `--text-secondary`. Consulte o CSS para as fórmulas e aliases Tailwind atuais.
 
-Corpo, títulos, navegação e controles usam Geist Variable. Rótulos descritivos curtos e cabeçalhos de tabela usam Geist sans em caixa alta; Geist Mono fica reservado a atalhos e dados tabulares. Em texto de tela, use `ItemTitle` ou `ItemDescription` com classes locais pequenas quando necessário, conforme a skill `ethica-item-typography`. `Label` aplica o estilo de caption em formulários. Tema novo é um bloco em `apps/web/src/theme.css` e uma opção em `apps/web/src/components/user-menu.theme.tsx`; não crie variante por tema em componente.
+Corpo, títulos, navegação e controles usam Geist Variable. Rótulos descritivos curtos e cabeçalhos de tabela usam Geist sans em caixa alta; Geist Mono fica reservado a atalhos e dados tabulares. Em texto de tela, use `ItemTitle` ou `ItemDescription` com classes locais pequenas quando necessário, conforme a skill `fielddesk-item-typography`. `Label` aplica o estilo de caption em formulários. Tema novo é um bloco em `apps/web/src/theme.css` e uma opção em `apps/web/src/components/user-menu.theme.tsx`; não crie variante por tema em componente.
 
 ## Links e navegação
 

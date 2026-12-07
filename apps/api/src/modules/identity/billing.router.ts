@@ -23,7 +23,7 @@ export const createBillingRouter = (deps: BillingRouterDeps): Router => {
     validBody(billingPaySchema),
     billingController.pay(deps),
   );
-  // AD-251: the PIX or boleto of a charge, shown on the Ethica screen.
+  // AD-251: the PIX or boleto of a charge, shown on the Field Desk screen.
   router.get(
     '/payments/:id',
     deps.validSession,

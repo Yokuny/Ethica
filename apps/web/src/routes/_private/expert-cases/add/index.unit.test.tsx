@@ -48,7 +48,7 @@ const PREFILL: CreateCase = {
 };
 
 const SESSION: SessionView = {
-  user: { id: 'u1', name: 'Bia', email: 'bia@ethica.test' },
+  user: { id: 'u1', name: 'Bia', email: 'bia@fielddesk.test' },
   role: ['admin'],
   permissions: {},
 };

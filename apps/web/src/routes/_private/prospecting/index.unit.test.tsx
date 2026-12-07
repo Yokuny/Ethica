@@ -28,7 +28,7 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
 import { ProspectingPage } from './index.js';
 
 const SESSION: SessionView = {
-  user: { id: 'u1', name: 'Bia', email: 'bia@ethica.test' },
+  user: { id: 'u1', name: 'Bia', email: 'bia@fielddesk.test' },
   role: ['operator'],
   permissions: { prospecting: ['view'] } as SessionView['permissions'],
 };

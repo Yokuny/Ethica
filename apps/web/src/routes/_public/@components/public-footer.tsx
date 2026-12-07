@@ -23,7 +23,7 @@ export function PublicFooter() {
           </nav>
         ))}
       </div>
-      <ItemDescription>{`© ${new Date().getFullYear()} Ethica. ${t('all_rights_reserved')}`}</ItemDescription>
+      <ItemDescription>{`© ${new Date().getFullYear()} Field Desk. ${t('all_rights_reserved')}`}</ItemDescription>
     </footer>
   );
 }

@@ -36,7 +36,7 @@ A definir no `tasks.md`.
 ## Pendências
 
 - [ ] Confirmar com a perita a tabela "Assumptions & Open Questions" da spec.
-- [ ] `design.md` e `tasks.md` (skill `ethica-spec-driven`).
+- [ ] `design.md` e `tasks.md` (skill `fielddesk-spec-driven`).
 - [ ] Implementação, validação e UAT.
 
 ## Histórico

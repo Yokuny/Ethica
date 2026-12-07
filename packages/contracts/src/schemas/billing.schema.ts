@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// AD-230: the office pays the Ethica subscription in Asaas. Each confirmed payment extends the
+// AD-230: the office pays the Field Desk subscription in Asaas. Each confirmed payment extends the
 // office access; `trial` once, the first month without renewal (AD-247).
 export const BILLING_PLANS = [
   'trial',
@@ -60,7 +60,7 @@ export const BILLING_GRACE_DAYS = 5;
 export const billingPaySchema = z.object({ plan: z.enum(BILLING_PLANS) }).strict();
 export type BillingPay = z.infer<typeof billingPaySchema>;
 
-// AD-251: PIX and boleto are paid on the Ethica screen; the card (credit or debit) on the Asaas invoice. The
+// AD-251: PIX and boleto are paid on the Field Desk screen; the card (credit or debit) on the Asaas invoice. The
 // charge just created serves any of them: the web opens `url` for the card, its own screen for PIX and boleto.
 export type BillingCharge = { paymentId: string; url: string };
 

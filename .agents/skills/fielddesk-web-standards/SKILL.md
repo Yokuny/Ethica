@@ -1,6 +1,6 @@
 ---
-name: ethica-web-standards
-description: Padrão único de arquitetura do front-end apps/web do Ethica — estrutura de rotas (pasta + index.tsx, details/, route.tsx de layout, pastas @components/@consts/@hooks/@interface/@query/@utils por nível), camadas de src/, esqueleto de página (Card asPage), hub de módulo, listagem, detalhe com toggle de edição, formulário, camada query/, componentes obrigatórios, i18n t(), datas e identidade visual. Use SEMPRE que for criar ou alterar código em apps/web — nova página, novo módulo, nova sub-rota, componente, formulário, query — ou entender/revisar a arquitetura do front. Trigger em "nova página", "nova tela", "novo módulo", "nova rota", "front-end", "apps/web", "componente", "padrão do front", "arquitetura do front".
+name: fielddesk-web-standards
+description: Padrão único de arquitetura do front-end apps/web do Field Desk — estrutura de rotas (pasta + index.tsx, details/, route.tsx de layout, pastas @components/@consts/@hooks/@interface/@query/@utils por nível), camadas de src/, esqueleto de página (Card asPage), hub de módulo, listagem, detalhe com toggle de edição, formulário, camada query/, componentes obrigatórios, i18n t(), datas e identidade visual. Use SEMPRE que for criar ou alterar código em apps/web — nova página, novo módulo, nova sub-rota, componente, formulário, query — ou entender/revisar a arquitetura do front. Trigger em "nova página", "nova tela", "novo módulo", "nova rota", "front-end", "apps/web", "componente", "padrão do front", "arquitetura do front".
 ---
 
 # Padrões do apps/web
@@ -152,7 +152,7 @@ export const Route = createFileRoute('/_private/x/')({
 - Toda string visível passa por `t(key)`; chave plana `snake_case` que nomeia o texto, não o lugar;
   reaproveite antes de criar. → `references/i18n-dates.md`
 - Data/hora só via `@/lib/helpers/formatDate.helper.js`; `date-fns` só lá dentro.
-- Todo texto de tela usa `ItemTitle` ou `ItemDescription` (`@fielddesk/ui/components/item`); ajustes tipográficos pequenos podem usar `className` no próprio wrapper (AD-087). → skill `ethica-item-typography`
+- Todo texto de tela usa `ItemTitle` ou `ItemDescription` (`@fielddesk/ui/components/item`); ajustes tipográficos pequenos podem usar `className` no próprio wrapper (AD-087). → skill `fielddesk-item-typography`
 - Identidade visual e cor moram no primitivo: em rota, `className` só de layout (`grid`, `gap`,
   `flex-1`, `col-span`, largura). Nada de `border`/`rounded`/`shadow`/`ring` em `<div>` de rota. → `references/visual.md`
 - Altura de controle pelo contexto (AD-093): ação `h-8` (`Button`, `ToggleGroup`, `SelectTrigger size="compact"`),

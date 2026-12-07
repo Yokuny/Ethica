@@ -326,7 +326,7 @@ export const findByFileKey = async (tenantId: string, key: string): Promise<Repo
     return doc ? toRecord(doc) : null;
   });
 
-// A draft or an attached PDF is removed; a report completed in the Ethica stays (AD-126).
+// A draft or an attached PDF is removed; a report completed in the Field Desk stays (AD-126).
 // The deadline an attached PDF filed (ANL-02).
 export const setDeadline = async (tenantId: string, id: string, deadlineId: string): Promise<void> =>
   withDbTiming('report.setDeadline', async () => {

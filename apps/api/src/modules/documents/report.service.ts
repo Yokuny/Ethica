@@ -498,11 +498,11 @@ export const completeReport = async (
   const sections = resolveSections(report.sections, values);
   withoutIssues(sections);
   found(await reportRepository.complete(ctx, id, ctx.now, sections));
-  if (recordDelivery) await fileDelivery(ctx, legalCase, `${report.title} concluído no Ethica.`);
+  if (recordDelivery) await fileDelivery(ctx, legalCase, `${report.title} concluído no Field Desk.`);
   return getReport(ctx.tenantId, id);
 };
 
-// ANL-02/03, AD-334: PDF made outside the Ethica, sent straight to the bucket. The link reserves the quota;
+// ANL-02/03, AD-334: PDF made outside the Field Desk, sent straight to the bucket. The link reserves the quota;
 // confirming checks the file and creates the report, born completed. The type follows the role on the case, like
 // the title of the case panel (LAU-06). Confirming again returns the report already created.
 const attachedKey = (tenantId: string, caseId: string, uploadId: string) =>
@@ -557,7 +557,7 @@ export const attachReport = async (
     await officeService.returnFile(ctx.tenantId, bytes);
     throw error;
   }
-  const deadlineId = recordDelivery && (await fileDelivery(ctx, legalCase, `${report.title} anexado no Ethica.`));
+  const deadlineId = recordDelivery && (await fileDelivery(ctx, legalCase, `${report.title} anexado no Field Desk.`));
   if (deadlineId) await reportRepository.setDeadline(ctx.tenantId, report.id, deadlineId);
   return { ...report, caseNumber: caseLabel(legalCase) };
 };
@@ -584,7 +584,7 @@ const fileDelivery = async (
 };
 
 // A draft or an attached PDF (ANL-02) is removed; the photos and the PDF leave with it and give the quota
-// back (AD-120), and the deadline the PDF filed is pending again. A report completed in the Ethica stays.
+// back (AD-120), and the deadline the PDF filed is pending again. A report completed in the Field Desk stays.
 export const deleteReport = async (
   providers: Pick<Providers, 'storage'>,
   tenantId: string,
@@ -725,7 +725,7 @@ const fileName = (report: ReportRecord, legalCase: CaseRecord, extension: string
   `${report.type === 'technical_opinion' ? 'technical-opinion' : 'report'}-${legalCase.processNumber ?? legalCase.id}.${extension}`;
 
 // Attached report (ANL-02, AD-334): signed link of the PDF that was sent, with its name; null for a report made in
-// the Ethica, whose PDF the API assembles.
+// the Field Desk, whose PDF the API assembles.
 export const attachedPdfLink = async (
   providers: Pick<Providers, 'storage'>,
   tenantId: string,

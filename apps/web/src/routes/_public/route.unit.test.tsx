@@ -47,9 +47,9 @@ describe('public pages', () => {
     );
   });
 
-  it('about tells what the Ethica is and who it serves', () => {
+  it('about tells what the Field Desk is and who it serves', () => {
     render(<AboutPage />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Sobre o Ethica' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Sobre o Field Desk' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Perito judicial' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Arc' })).toHaveStyle('--logo: url(/partners/arc.svg)');
   });

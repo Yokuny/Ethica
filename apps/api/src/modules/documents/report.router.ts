@@ -195,7 +195,7 @@ export const createReportRouter = (deps: ReportRouterDeps): Router => {
     validBody(createReportSchema),
     reportController.createReport(providers),
   );
-  // Report made outside the Ethica (ANL-02): the PDF goes straight to the bucket (AD-334), then is confirmed.
+  // Report made outside the Field Desk (ANL-02): the PDF goes straight to the bucket (AD-334), then is confirmed.
   router.post(
     '/file/upload',
     ...guard,

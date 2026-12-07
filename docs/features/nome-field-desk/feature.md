@@ -3,58 +3,97 @@ feature: Troca do nome do produto para Field Desk
 slug: nome-field-desk
 descricao: Troca o nome provisório Ethica por Field Desk em telas, e-mails, domínio, código e documentação
 data: 2026-12-07
-status: planejado
+status: parcial
 areas: [apps/web, apps/api, apps/worker, packages/contracts, packages/db, packages/ui, packages/mail, infra, harness, docs]
-decisoes: [AD-361, AD-308, AD-324]
+decisoes: [AD-361, AD-362, AD-308]
+spec: [.specs/features/nome-field-desk]
 ---
 
 # Troca do nome do produto para Field Desk
 
-**Status**: planejado · **Atualizado**: 2026-12-07 · **Áreas**: `apps/web`, `apps/api`, `apps/worker`, `packages/*`, `infra`, `harness`, `docs`
+**Status**: parcial · **Atualizado**: 2026-12-07 · **Áreas**: `apps/web`, `apps/api`, `apps/worker`, `packages/*`, `infra`, `harness`, `docs`
 
-> Documento vivo. Ainda não implementado: só a decisão (AD-361) e o plano
-> (`.specs/plans/2026-12-07-troca-nome-field-desk.md`) existem. O código e os demais documentos continuam
-> dizendo "Ethica". Correlação com o git: `git log --oneline -i --grep='nome-field-desk'`.
+> Documento vivo. Onde divergir de `spec.md` e do plano (congelados), o código é a fonte da verdade.
+> Correlação com o git: `git log --oneline -i --grep='nome-field-desk'`.
 
 ## O que foi feito
 
-- Nada no produto ainda: o nome foi decidido e a troca foi planejada.
+- O usuário lê "Field Desk" em toda tela, no e-mail da chave de acesso, na agenda em iCal, no título, no manifest, no acesso por dispositivo e na descrição da cobrança.
+- Os pacotes são `@fielddesk/*` e o pacote da raiz é `fielddesk`.
+- Chaves do navegador, versão do cache, banco local e de teste, containers e segredo de desenvolvimento usam `fielddesk`.
+- As skills do projeto são `fielddesk-*` e a feature de base passou de `fundacao-ethica` para `fundacao`.
+- Os recursos de produção (bucket, banco, Railway, Vercel) **ainda têm o nome antigo**: a operação está descrita em `docs/features/nome-field-desk/infra.md`.
 
 ## Por que
 
-"Ethica" era um nome provisório. O usuário escolheu **Field Desk**, no domínio `fielddesk.com.br`, depois de
-quatro rodadas de nomes: o produto é gestor de serviços técnicos, não só de perícias (AD-308), e o nome novo
-descreve as duas metades do trabalho, o campo e o escritório. O que foi conferido no dia da escolha e os
-limites dessa conferência estão na AD-361.
+"Ethica" era um nome provisório. O usuário escolheu **Field Desk**, no domínio `fielddesk.com.br` (AD-361): o
+produto é gestor de serviços técnicos, não só de perícias (AD-308), e o nome descreve as duas metades do
+trabalho, o campo e o escritório.
 
-O ponto que um leitor futuro não deve subestimar: o nome aparece em pouco texto de tela, mas o **endereço do
-site** segura o acesso por digital, rosto ou PIN e o link da agenda de quem já usa. Por isso o plano separa a
-troca dos textos da troca do domínio, e propõe fazer a do domínio uma vez só, junto com a ida para a Hosteg
-(AD-324).
+A troca é inteira e sem compatibilidade (AD-362): o produto está em MVP e em produção só há testadores, então
+não há sessão, acesso por dispositivo, agenda assinada nem tema salvo a preservar. O que um leitor futuro não
+deve desfazer: a troca é em **dois envios**. O repositório só passa a citar o nome novo de um recurso de
+produção depois que o recurso existe com esse nome; por isso `vercel.json`, a parte de produção do
+`RUN_BOOK.md` e a seção de produção do `AGENTS.md` ainda citam os nomes antigos, de propósito.
 
 ## Como
 
-A definir na `spec.md`. O plano divide o trabalho em quatro etapas pela consequência de cada uma: o que o
-usuário lê, a troca do domínio, os identificadores internos (`@ethica/*`, skills, chaves do navegador, banco
-local) e os recursos externos com dado ou credencial, que a proposta é não renomear.
+### Regra da troca
+
+- Lido por pessoa: "Field Desk". Lido por máquina: `fielddesk` ou `FieldDesk` (User-Agent, UID do iCal, nome do arquivo de exportação).
+- A chave de tradução não leva o nome da marca: `welcome_to_app`, `what_you_would_like_app_to_do` em `apps/web/src/lib/helpers/translate.helper.ts`.
+- Não foram tocados: o conteúdo de `.specs/` (registros congelados), o escritório de teste "ETHICA" de produção (é dado) e as linhas datadas de histórico que nomeiam recurso real.
+
+### `apps/web`
+
+- `apps/web/index.html`, `apps/web/public/manifest.webmanifest` e `apps/web/public/sw.js` — título, nome do app instalado (com o descritor "gestão de serviços técnicos") e versão do cache.
+- `apps/web/src/main.tsx` — chaves `fielddesk-theme` e `fielddesk-theme-color` no navegador.
+
+### `apps/api`
+
+- `apps/api/src/modules/identity/auth.service.ts` — e-mail da chave de acesso e nome exibido no acesso por dispositivo. O identificador desse acesso continua sendo o endereço do site (`CORS_ORIGIN`): mudar o domínio pede ativar de novo em cada aparelho.
+- `apps/api/src/modules/agenda/feed.service.ts` — nome do calendário e identificadores dos eventos.
+- `apps/api/src/providers/asaas-client.ts` e `apps/api/src/config/env.config.ts` — descrição da assinatura e identificação nas chamadas a terceiros.
+
+### `infra` e `harness`
+
+- `docker-compose.yml`, `.env.example`, `.claude/launch.json`, `.github/workflows/ci.yml`, `vitest.config.ts` — banco `fielddesk` e `fielddesk_test`, containers e credenciais locais.
+- `.agents/skills/fielddesk-*` com symlink em `.claude/skills/`.
+- `docs/features/nome-field-desk/infra.md` — um prompt por provedor para o agente do navegador, e os passos de linha de comando do bucket e do banco.
 
 ## Como testar
 
-A definir no `tasks.md`.
+```
+pnpm run check
+(cd apps/web && pnpm run build)
+git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
+```
+
+- A busca só pode devolver: nomes de recursos reais de produção ainda não renomeados, o escritório de teste "ETHICA", linhas datadas de histórico e os registros desta troca.
+- UAT: abrir o sistema local e conferir o título da aba, a tela de entrada, o e-mail da chave de acesso e o tour de boas-vindas.
+- Ambiente local: o `.env` de cada máquina não é versionado e continua apontando para o banco e as credenciais antigas até ser ajustado pelo `.env.example`.
 
 ## Pendências
 
 - [ ] Usuário: registrar `fielddesk.com.br` no registro.br.
 - [ ] Usuário: busca por radical no INPI e decisão sobre o pedido de registro da marca.
-- [ ] Usuário: responder as perguntas em aberto do plano (grafia, endereço do sistema, data da troca, o que renomear fora do código).
-- [ ] `spec.md` e `tasks.md` (skill `ethica-spec-driven`).
-- [ ] Implementação por etapas, validação e UAT.
+- [ ] Usuário: operar os provedores com os prompts de `docs/features/nome-field-desk/infra.md` e dar o OK para a cópia do bucket e do banco.
+- [ ] Usuário: confirmar as escolhas do agente (sistema em `app.fielddesk.com.br`, remetente `noreply@fielddesk.com.br`, logotipo depois dos textos).
+- [ ] Segundo envio: `vercel.json`, produção no `RUN_BOOK.md` e no `AGENTS.md`, linhas dos `feature.md` que nomeiam recurso real, `validation.md` e plano arquivado.
+- [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308.
+- [ ] Logotipo e ícone novos.
+- [ ] Conferência visual no navegador (UAT acima).
+- [x] Perguntas do plano respondidas pelo usuário e spec escrita.
+- [x] Nome trocado em tudo que o repositório nomeia sozinho.
 
 ## Histórico
 
+- 2026-12-07 — Repositório no GitHub renomeado para `fielddesk` (AD-362).
+- 2026-12-07 — Primeiro envio: pacotes `@fielddesk/*`, textos, chaves do navegador, ambiente local, skills e docs vivos; prompts dos provedores em `infra.md`. Divergência do plano de 2026-12-07: o plano propunha manter bucket, banco e usuários de produção e tratar a compatibilidade de quem já usa; o usuário respondeu que não há usuários e que tudo é renomeado, e a AD-362 passou a valer.
 - 2026-12-07 — Nome Field Desk decidido pelo usuário e plano da troca escrito (AD-361, `.specs/plans/2026-12-07-troca-nome-field-desk.md`).
 
 ## Referências
 
-- Decisão: AD-361 em `.specs/STATE.md`.
-- Plano: `.specs/plans/2026-12-07-troca-nome-field-desk.md` (na caixa de entrada até a troca ser concluída).
+- Spec e tasks (congelados): `.specs/features/nome-field-desk/`
+- Plano: `.specs/plans/2026-12-07-troca-nome-field-desk.md` (na caixa de entrada até o segundo envio).
+- Operação nos provedores: `docs/features/nome-field-desk/infra.md`.

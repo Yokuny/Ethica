@@ -36,7 +36,7 @@ jobs:
       # run (suíte completa: unit/integration/e2e/structural + evals/).
       - run: pnpm run check
         env:
-          MONGODB_URI: mongodb://localhost:37017/ethica?directConnection=true
+          MONGODB_URI: mongodb://localhost:37017/fielddesk?directConnection=true
       # Gateway de documentação (AGENTS.md): docs/index.* em dia com os
       # feature.md e frontmatter válido (áreas, decisões AD-NNN, specs).
       - run: pnpm docs:check

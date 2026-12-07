@@ -4,7 +4,7 @@ Mode: Operate. O operador alterna entre conversas, clientes, agenda, quadros e p
 
 Constraints: a referência visual enviada pelo usuário e a AD-082 fixam um único tema claro. Preserve rotas, consultas, permissões e dados reais.
 
-Unresolved: a imagem contém companhia, cargo, cidade, séries, cinco métricas e ações em lote sem equivalentes garantidos no Ethica. Essas peças exigem dados e fluxos reais antes de entrar na interface.
+Unresolved: a imagem contém companhia, cargo, cidade, séries, cinco métricas e ações em lote sem equivalentes garantidos no Field Desk. Essas peças exigem dados e fluxos reais antes de entrar na interface.
 
 ## Direction contract
 

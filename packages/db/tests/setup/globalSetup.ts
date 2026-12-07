@@ -12,7 +12,7 @@ const ROOT_ENV = fileURLToPath(new URL('../../../../.env', import.meta.url));
 
 // The second pass already finds MONGODB_URI swapped for the test one; this marker (in the
 // environment, which persists) keeps the app's original URI to derive and compare.
-const APP_URI_MARK = 'ETHICA_TEST_DB_APP_URI';
+const APP_URI_MARK = 'FIELDDESK_TEST_DB_APP_URI';
 
 export default async function setup(): Promise<() => Promise<void>> {
   if (!process.env.MONGODB_TEST_URI && !process.env.MONGODB_URI) {

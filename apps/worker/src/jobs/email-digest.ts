@@ -129,7 +129,7 @@ export const sendDigest = async (
         const push = deps.push;
         await deliverOnce(
           { tenantId, userId: person.userId, channel: 'push', key },
-          () => push.send(subscriptions, { title: 'Ethica', body: `Hoje: ${body}.`, url: '/notifications' }),
+          () => push.send(subscriptions, { title: 'Field Desk', body: `Hoje: ${body}.`, url: '/notifications' }),
           now,
         );
       }
@@ -139,7 +139,7 @@ export const sendDigest = async (
       if (!html || !pending(person, 'email')) continue;
       const result = await deliverOnce(
         { tenantId, userId: person.userId, channel: 'email', key },
-        () => deps.mail.send(person.email, `Avisos do Ethica — ${formatDay(today)}`, html),
+        () => deps.mail.send(person.email, `Avisos do Field Desk — ${formatDay(today)}`, html),
         now,
       );
       if (result === 'sent') sent += 1;

@@ -188,7 +188,7 @@ export type ReportRecord = {
   sections: ReportSectionRecord[];
   layout: ReportLayout;
   issues: ReportIssue[];
-  // PDF made outside the Ethica (ANL-02); the storage key stays on the server.
+  // PDF made outside the Field Desk (ANL-02); the storage key stays on the server.
   file?: { name: string; bytes: number };
   completedAt?: Date;
   createdAt: Date;

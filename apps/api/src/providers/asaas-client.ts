@@ -65,7 +65,7 @@ export const createAsaasClient = (options: {
     try {
       response = await fetchImpl(`${options.baseUrl}${path}`, {
         method,
-        headers: { access_token: options.apiKey, 'Content-Type': 'application/json', 'User-Agent': 'Ethica' },
+        headers: { access_token: options.apiKey, 'Content-Type': 'application/json', 'User-Agent': 'FieldDesk' },
         body: body === undefined ? undefined : JSON.stringify(body),
         signal: AbortSignal.timeout(timeoutMs),
       });
@@ -106,7 +106,7 @@ export const createAsaasClient = (options: {
           cycle: data.cycle,
           nextDueDate: data.nextDueDate,
           externalReference: data.externalReference,
-          description: 'Assinatura do Ethica',
+          description: 'Assinatura do Field Desk',
           ...(data.successUrl ? { callback: { successUrl: data.successUrl } } : {}),
         })
       ).id,

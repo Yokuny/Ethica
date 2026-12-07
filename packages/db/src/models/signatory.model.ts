@@ -1,6 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
 
-// Technical responsible who signs reports (NLA-02): a registry of the office, without access to Ethica.
+// Technical responsible who signs reports (NLA-02): a registry of the office, without access to Field Desk.
 // Empty header, footer or logo fall back to the office ones (AD-121).
 export interface SignatoryDocument {
   _id: mongoose.Types.ObjectId;

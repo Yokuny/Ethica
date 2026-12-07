@@ -33,7 +33,7 @@ Onda 6 da gap analysis (`.specs/features/benchmark-jusperia/2026-10-31-jusperia-
 
 ### `apps/api`
 
-- `apps/api/src/middlewares/authorization.middleware.ts` — `can(module, ...actions)`; `authentication.middleware.ts` resolve `req.tenantUser.permissions` (`effectivePermissions`). Todos os routers de domínio usam `can`; o mapa está em `node .agents/skills/ethica-permissions/scripts/matrix.mjs api`.
+- `apps/api/src/middlewares/authorization.middleware.ts` — `can(module, ...actions)`; `authentication.middleware.ts` resolve `req.tenantUser.permissions` (`effectivePermissions`). Todos os routers de domínio usam `can`; o mapa está em `node .agents/skills/fielddesk-permissions/scripts/matrix.mjs api`.
 - `apps/api/src/modules/identity/auth.*` — `PATCH /auth/users/:id` (nome, perfil e matriz, `gestao-membros`), sessão e diretório com permissões; `platform.service.ts`/`invite.*` levam a matriz do convite ao usuário.
 - `apps/api/src/middlewares/activity-log.middleware.ts` (`describeRequest`) montado em `apps/api/src/app.ts` com `activityLogService.record`; `apps/api/src/modules/identity/activity-log.*` (`GET /tenant/activity-log`); o login registra em `auth.service.ts`; `office.service.ts` lê as exportações do diário.
 - `apps/api/src/modules/case/case.service.ts` — `resolveStatusAndPhase`, contratante válido, categoria do honorário no evento; `case.repository.ts` — situação na leitura e no filtro, paradas sem suspensas; `GET /expert-cases/stalled`.
@@ -56,7 +56,7 @@ Onda 6 da gap analysis (`.specs/features/benchmark-jusperia/2026-10-31-jusperia-
 
 ### `harness`
 
-- `.agents/skills/ethica-permissions/SKILL.md` e `scripts/matrix.mjs` descrevem a matriz.
+- `.agents/skills/fielddesk-permissions/SKILL.md` e `scripts/matrix.mjs` descrevem a matriz.
 
 ## Como testar
 
@@ -79,7 +79,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 - 2026-12-05 — Validação das entregas do dia com casos de uso e falhas, no teste e na tela: `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-12-05 — O diário de bordo vai na exportação ZIP, em `historico-auditoria.csv` (AD-349, `documentos-pdf`).
 - 2026-12-05 — Exclusões com nome no Histórico de auditoria: cada exclusão responde com o nome do que apagou (serviço, anexo, compromisso, lançamento, laudo, modelo, responsável técnico, prazo) e a linha da exclusão não vira link. A troca de permissões já saía com o nome do membro desde a `gestao-membros` (AD-348). Plano: `.specs/features/gestao-escritorio/plans/2026-12-05-quatro-decisoes.md`.
-- 2026-11-28 — Toda lista de itens vira tabela (`DataTable` + `Table*`, no formato do Mapa do campo): Início (próximos compromissos, serviços parados), blocos do serviço (prazos, No tribunal, vistorias, laudos, financeiro, movimentações), serviços da parte, modelos de laudo, regras da Automação, escolha do serviço, recebimentos (agenda e lançamento), importação de planilha, assinaturas da vistoria, apoio no trajeto e despesa de deslocamento repetida. Saem `ItemGroup`, `ItemMedia`, `ItemSeparator`, `ItemHeader` e `ItemFooter` do `@fielddesk/ui`; a skill `ethica-web-standards` e o `DESIGN.md` passam a ter um formato só de lista (AD-319). Plano: `.specs/features/gestao-escritorio/plans/2026-11-28-listas-em-tabela.md`.
+- 2026-11-28 — Toda lista de itens vira tabela (`DataTable` + `Table*`, no formato do Mapa do campo): Início (próximos compromissos, serviços parados), blocos do serviço (prazos, No tribunal, vistorias, laudos, financeiro, movimentações), serviços da parte, modelos de laudo, regras da Automação, escolha do serviço, recebimentos (agenda e lançamento), importação de planilha, assinaturas da vistoria, apoio no trajeto e despesa de deslocamento repetida. Saem `ItemGroup`, `ItemMedia`, `ItemSeparator`, `ItemHeader` e `ItemFooter` do `@fielddesk/ui`; a skill `fielddesk-web-standards` e o `DESIGN.md` passam a ter um formato só de lista (AD-319). Plano: `.specs/features/gestao-escritorio/plans/2026-11-28-listas-em-tabela.md`.
 - 2026-11-24 — Desfeito o grupo A da simplificação em Escritório, Minha conta, Relatórios e nos hubs de Laudos e Logística: voltam `StepList`, `PageIntro`, `HubIllustration`, `LinkCard` e `InfoCard` como estavam (AD-299).
 - 2026-11-24 — Faixa de números com colunas pelo número de células (linhas sempre equilibradas, medido de 390 a 1920 px), no lugar do `auto-fit` que deixava célula sozinha em larguras intermediárias (AD-298).
 - 2026-11-24 — Simplificação, grupo C: `Panel` simples vira `section` direto nas 29 telas; `Panel` fica só como o bloco recolhível do detalhe do serviço; sem `max-w-4xl` no app logado. `NumberedList`, `ProductSpecs` e `DefaultFormLayout` ficam por guardarem lógica (AD-297). Plano: `.specs/features/gestao-escritorio/plans/2026-11-24-simplificar-componentes.md`.

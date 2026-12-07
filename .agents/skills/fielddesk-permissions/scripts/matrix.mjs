@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 // Matriz de permissões lida do código (fonte da verdade): rota da API → guardas,
 // e pontos de checagem de papel no apps/web. Uso, da raiz do repo:
-//   node .agents/skills/ethica-permissions/scripts/matrix.mjs          # API + web
-//   node .agents/skills/ethica-permissions/scripts/matrix.mjs api      # só API
-//   node .agents/skills/ethica-permissions/scripts/matrix.mjs web      # só web
+//   node .agents/skills/fielddesk-permissions/scripts/matrix.mjs          # API + web
+//   node .agents/skills/fielddesk-permissions/scripts/matrix.mjs api      # só API
+//   node .agents/skills/fielddesk-permissions/scripts/matrix.mjs web      # só web
 import fs from 'node:fs';
 import path from 'node:path';
 

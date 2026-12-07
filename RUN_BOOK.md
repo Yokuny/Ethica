@@ -1,4 +1,4 @@
-# RUN_BOOK — subir o Ethica localmente (Docker Compose + MongoDB Atlas Local)
+# RUN_BOOK — subir o Field Desk localmente (Docker Compose + MongoDB Atlas Local)
 
 Sobe mongo (Atlas Local), `api` e `web` em containers, com hot-reload do código-fonte via bind mount. Uso local/dev. O banco é **sempre o motor MongoDB Atlas** (com Atlas Search): em dev e nos testes é o container `mongodb/mongodb-atlas-local:8` do compose; em produção, um cluster hospedado (AD-059).
 
@@ -37,7 +37,7 @@ Os scripts da API carregam o `.env` da raiz (`--env-file-if-exists`); o web lê 
 | api | http://localhost:18080 | `curl localhost:18080/health` |
 | worker (AD-267) | http://localhost:18090 | `curl localhost:18090/health` (200 com o banco conectado e o heartbeat em dia); `/metrics` para o Prometheus |
 | mongo (Atlas Local) | `localhost:37017` (host) / `mongo:27017` (rede do compose) | `docker compose ps` mostra `healthy` |
-| s3 (RustFS, AD-120) | `localhost:19000` (API S3) · console `http://localhost:19001` (`ethica` / `ethica-dev-secret`) | o `s3-init` termina com sucesso depois de criar o bucket `ethica` |
+| s3 (RustFS, AD-120) | `localhost:19000` (API S3) · console `http://localhost:19001` (`fielddesk` / `fielddesk-dev-secret`) | o `s3-init` termina com sucesso depois de criar o bucket `ethica` |
 
 Worker (AD-267): fala com a API só pelo banco. Com `DATAJUD_API_KEY` no `.env`, consulta uma vez por dia, a partir das 05:00 (AD-303), os processos (TRT e TRF) dos escritórios com o plano com Automação (AD-277); com `VAPID_PUBLIC_KEY` e `VAPID_PRIVATE_KEY` (gere com `npx web-push generate-vapid-keys`; a API usa só a pública), manda o resumo do dia por push aos aparelhos ligados em Conta → Notificações — o push só funciona no build de produção, onde o service worker roda (AD-280). De hora em hora cria os avisos de vencimento financeiro e, a partir das 07:00 de São Paulo, manda o e-mail do dia a quem ainda não recebeu (trava `NotificationDelivery`, uma por pessoa e dia). Em dev, `MAIL_PROVIDER=log` deixa o e-mail só no log. A fila é a collection `workerjobs`; um job preso volta sozinho quando o lease vence.
 
@@ -74,7 +74,7 @@ Enche a biblioteca do escritório com 19 modelos: uma cópia de cada modelo padr
 
 Conta antiga, ainda válida:
 
-Conta criada pelo cadastro aberto em 2026-11-04 para testar o sistema pela tela, sem os dados do `seed:demo`. Vive só no banco local (`ethica` em `localhost:37017`); `docker compose down -v` a apaga e basta refazer o cadastro com os mesmos dados.
+Conta criada pelo cadastro aberto em 2026-11-04 para testar o sistema pela tela, sem os dados do `seed:demo`. Vive só no banco local (`fielddesk` em `localhost:37017`); `docker compose down -v` a apaga e basta refazer o cadastro com os mesmos dados.
 
 | Campo | Valor |
 | --- | --- |
@@ -97,29 +97,29 @@ O caminho normal é o **cadastro aberto** (AD-155): a pessoa informa um e-mail n
    ```bash
    curl -X POST http://localhost:18080/auth/access-key \
      -H 'Content-Type: application/json' -d '{"email":"admin@platform.local"}'
-   curl -c /tmp/ethica.cookies -X POST http://localhost:18080/auth/access-key/verify \
+   curl -c /tmp/fielddesk.cookies -X POST http://localhost:18080/auth/access-key/verify \
      -H 'Content-Type: application/json' -d '{"email":"admin@platform.local","code":"<CÓDIGO>"}'
    ```
 3. Criar o tenant (`document` = CNPJ com 14 dígitos, único):
    ```bash
-   curl -b /tmp/ethica.cookies -X POST http://localhost:18080/platform/tenants \
+   curl -b /tmp/fielddesk.cookies -X POST http://localhost:18080/platform/tenants \
      -H 'Content-Type: application/json' -d '{"name":"Perícias Silva","document":"11222333000181"}'
    ```
 4. Convidar o admin do tenant:
    ```bash
-   curl -b /tmp/ethica.cookies -X POST http://localhost:18080/platform/tenants/<TENANT_ID>/invites \
+   curl -b /tmp/fielddesk.cookies -X POST http://localhost:18080/platform/tenants/<TENANT_ID>/invites \
      -H 'Content-Type: application/json' -d '{"email":"voce@teste.local","role":"admin"}'
    ```
 5. O link do convite sai no log (`MAIL_PROVIDER=log`): `grep mail.log_send` na saída da API → abra `http://localhost:15173/invite?token=...`.
 
 ## Banco de dados
 
-**Regra única:** o banco de testes é o banco da `MONGODB_URI` com sufixo `_test`, no mesmo servidor (`.../ethica` → `.../ethica_test`, AD-065).
+**Regra única:** o banco de testes é o banco da `MONGODB_URI` com sufixo `_test`, no mesmo servidor (`.../fielddesk` → `.../fielddesk_test`, AD-065).
 
 | Ambiente | Servidor | Banco |
 | --- | --- | --- |
-| Dev local | serviço `mongo` do compose, `localhost:37017` | `ethica` |
-| Testes (local e CI) | o mesmo servidor do dev | `ethica_test` |
+| Dev local | serviço `mongo` do compose, `localhost:37017` | `fielddesk` |
+| Testes (local e CI) | o mesmo servidor do dev | `fielddesk_test` |
 | Produção | cluster hospedado no MongoDB Atlas (`mongodb+srv://...`) | `ethica` |
 
 - Índices do Atlas Search (busca de serviços e de partes) não são índices Mongoose: a API cria ou atualiza os dois a cada subida, em segundo plano (AD-191). Logo após subir o container o `mongot` pode levar alguns segundos: se o log mostrar `search_indexes.failed` com `SearchIndexManagementHostUnreachable`, reinicie a API.
@@ -142,7 +142,7 @@ pnpm docs:check                # gateway de documentação em dia
 
 Infra em `infra/aws/file-storage.yml`, stack `ethica-files` em **sa-east-1** na conta pessoal do usuário (838329745472): bucket privado `ethica-files-838329745472`, usuário `ethica-files-api` sem acesso direto e papel `ethica-files-tenant`, que a API assume por escritório com a etiqueta `tenantId` e só alcança `tenants/<tenantId>/`. Todos os nomes saem do nome da stack. O modelo recusa outra região (toda a infra fica em São Paulo, AD-339).
 
-- Login de administrador na CLI: `aws login --profile yokuny` (conta 838329745472, região padrão sa-east-1). Os projetos do `settings.aws.com` não servem para o Ethica: só oferecem us-east-2, eu-north-1 e ap-southeast-2 (AD-339). Conferir antes de qualquer comando: `aws sts get-caller-identity --profile yokuny --query Account --output text`.
+- Login de administrador na CLI: `aws login --profile yokuny` (conta 838329745472, região padrão sa-east-1). Os projetos do `settings.aws.com` não servem para o Field Desk: só oferecem us-east-2, eu-north-1 e ap-southeast-2 (AD-339). Conferir antes de qualquer comando: `aws sts get-caller-identity --profile yokuny --query Account --output text`.
 - Publicar ou atualizar a infra: `aws cloudformation deploy --stack-name ethica-files --template-file infra/aws/file-storage.yml --capabilities CAPABILITY_NAMED_IAM --region sa-east-1 --profile yokuny --parameter-overrides AppOrigins=https://ethica-zeta.vercel.app`. Para revisar antes, `create-change-set` + `describe-change-set`.
 - Variáveis do serviço da API na Railway (o worker não usa o bucket): `S3_REGION=sa-east-1`, `S3_BUCKET` (saída `BucketName`), `S3_ROLE_ARN` (saída `TenantRoleArn`), `S3_ACCESS_KEY_ID` e `S3_SECRET_ACCESS_KEY` (chave de `ethica-files-api`). Sem `S3_ENDPOINT`. Sem `S3_BUCKET` o envio fica desligado. As mesmas no `.env.prod.local`.
 - Trocar a chave: `aws iam create-access-key --user-name ethica-files-api`, atualizar as duas variáveis, publicar e só então `aws iam delete-access-key` da antiga. O usuário aceita no máximo duas chaves.
@@ -153,7 +153,7 @@ Infra em `infra/aws/file-storage.yml`, stack `ethica-files` em **sa-east-1** na 
 
 ## Trocar o nome do produto na infra
 
-O nome "Ethica" é provisório. Onde ele aparece fora do código e como trocar sem perder nada:
+O produto se chamava "Ethica" e passou a Field Desk (AD-361, AD-362). O repositório já foi trocado; os recursos abaixo ainda têm o nome antigo até a operação nos provedores, descrita passo a passo em `docs/features/nome-field-desk/infra.md`. Esta tabela é o retrato de hoje e sai quando a troca terminar:
 
 | Onde | Hoje | Como trocar |
 | --- | --- | --- |
@@ -161,7 +161,7 @@ O nome "Ethica" é provisório. Onde ele aparece fora do código e como trocar s
 | CORS do bucket | `AppOrigins=https://ethica-zeta.vercel.app` | Domínio novo do web entra no `AppOrigins` (atualizar a stack) antes de o web mudar de endereço. |
 | Railway | serviços `Ethica API` e `worker`, domínio `ethica-api.up.railway.app` | Domínio novo da API → `vercel.json` (rewrite de `/api`). |
 | Vercel | projeto `ethica`, domínio `ethica-zeta.vercel.app` | Domínio novo → `CORS_ORIGIN` da API, `AppOrigins` do bucket e retorno do Asaas (`/billing`). |
-| Atlas | cluster em `SA_EAST_1` | Nome do banco está na `MONGODB_URI`; trocar exige copiar o banco, fica fora da troca de nome. |
+| Atlas | cluster em `SA_EAST_1`, banco `ethica`, usuário e papel `ethica-worker` | Nome do banco está na `MONGODB_URI`; trocar é copiar o banco para `fielddesk` e recriar o usuário e o papel (AD-362). |
 
 ## Comandos úteis
 

@@ -16,7 +16,7 @@ export const ACCOUNT_OWNER = 'me';
 type SignatoryPickerProps = { value: string; onChange: (value: string) => void };
 
 // NLA-02/NLA-03: who signs the report and their personal data. Another person is registered here
-// (data, logo, header and footer), without access to Ethica.
+// (data, logo, header and footer), without access to Field Desk.
 export function SignatoryPicker({ value, onChange }: SignatoryPickerProps) {
   const profile = useQuery(profileQuery);
   const signatories = useQuery(signatoriesQuery);

@@ -16,7 +16,7 @@ const textOf = (notice: NoticeForDelivery): string | undefined => {
   const { topic, params = {} } = notice;
   if (notice.kind === 'suggestion' && notice.proposal?.target === 'transaction_installment' && notice.evidence) {
     const { court, movement } = notice.evidence;
-    return `Pagamento liberado no tribunal (${escapeHtml(court)}: ${escapeHtml(movement.name)}, ${formatDay(movement.at.slice(0, 10))}). Confira se é seu e registre o recebimento no Ethica: o tribunal não informa o valor nem o beneficiário.`;
+    return `Pagamento liberado no tribunal (${escapeHtml(court)}: ${escapeHtml(movement.name)}, ${formatDay(movement.at.slice(0, 10))}). Confira se é seu e registre o recebimento no Field Desk: o tribunal não informa o valor nem o beneficiário.`;
   }
   if (topic === 'finance_due') {
     return `${escapeHtml(String(params.description ?? ''))} — ${formatMoney(Number(params.openCents ?? 0))} (${formatDay(String(params.dueDate ?? ''))})`;
@@ -46,7 +46,7 @@ export const sendImmediate = async (
   for (const person of people) {
     const result = await deliverOnce(
       { tenantId: notice.tenantId, userId: person.userId, channel: 'email', key: `immediate:${notice.id}` },
-      () => deps.mail.send(person.email, 'Aviso do Ethica', html),
+      () => deps.mail.send(person.email, 'Aviso do Field Desk', html),
       now,
     );
     if (result === 'sent') sent += 1;

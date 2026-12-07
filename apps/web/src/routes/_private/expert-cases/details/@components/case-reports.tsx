@@ -19,7 +19,7 @@ import { can, sessionQuery } from '@/query/session.js';
 import { SaveTemplateDialog } from '../../../expert-reports/@components/save-template-dialog.js';
 import { AttachReportDialog } from './attach-report-dialog.js';
 
-// Reports (or opinions, LAU-06) of the case: attach a PDF made outside the Ethica (ANL-02) or create one from
+// Reports (or opinions, LAU-06) of the case: attach a PDF made outside the Field Desk (ANL-02) or create one from
 // a template; right after attaching, the expert may save it as a template (ANL-04).
 export function CaseReports({ legalCase }: { legalCase: CaseRecord }) {
   const queryClient = useQueryClient();

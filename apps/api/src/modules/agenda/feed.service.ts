@@ -84,7 +84,7 @@ export const buildIcs = ({ appointments, deadlines, summaries, now }: FeedEntry)
       const summary = item.caseId ? summaries.get(item.caseId) : undefined;
       return [
         'BEGIN:VEVENT',
-        `UID:compromisso-${item.id}@ethica`,
+        `UID:compromisso-${item.id}@fielddesk`,
         `DTSTAMP:${stamp}`,
         `DTSTART:${utcStamp(item.start)}`,
         `DTEND:${utcStamp(item.end)}`,
@@ -98,7 +98,7 @@ export const buildIcs = ({ appointments, deadlines, summaries, now }: FeedEntry)
     // A deadline is a day (AD-103): all-day event, DTEND exclusive on the next day, no location.
     ...deadlines.map((deadline) => [
       'BEGIN:VEVENT',
-      `UID:prazo-${deadline.id}@ethica`,
+      `UID:prazo-${deadline.id}@fielddesk`,
       `DTSTAMP:${stamp}`,
       `DTSTART;VALUE=DATE:${dateValue(deadline.dueDate)}`,
       `DTEND;VALUE=DATE:${dateValue(nextDay(deadline.dueDate))}`,
@@ -111,10 +111,10 @@ export const buildIcs = ({ appointments, deadlines, summaries, now }: FeedEntry)
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Ethica//Agenda//PT-BR',
+    'PRODID:-//Field Desk//Agenda//PT-BR',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'X-WR-CALNAME:Ethica',
+    'X-WR-CALNAME:Field Desk',
     ...events.flat(),
     'END:VCALENDAR',
   ];

@@ -1,11 +1,11 @@
 ---
-name: ethica-spec-driven
-description: Convenções do repo Ethica para spec.md, design.md, tasks.md, context.md e decisões AD-NNN em .specs/ — quando o fluxo é obrigatório, onde salvar, prefixo de requisitos, numeração de decisões e ADRs. Use ao decidir se uma tarefa precisa de spec, ao escrever ou revisar spec/design/tasks, ao registrar uma decisão arquitetural ou de produto. Trigger em "spec", "design", "tasks", "planejar feature", "requisitos", "critérios de aceitação", "AD-", "ADR", "registrar decisão".
+name: fielddesk-spec-driven
+description: Convenções do repo Field Desk para spec.md, design.md, tasks.md, context.md e decisões AD-NNN em .specs/ — quando o fluxo é obrigatório, onde salvar, prefixo de requisitos, numeração de decisões e ADRs. Use ao decidir se uma tarefa precisa de spec, ao escrever ou revisar spec/design/tasks, ao registrar uma decisão arquitetural ou de produto. Trigger em "spec", "design", "tasks", "planejar feature", "requisitos", "critérios de aceitação", "AD-", "ADR", "registrar decisão".
 ---
 
-# Spec-driven no Ethica
+# Spec-driven no Field Desk
 
-Fluxo de uma feature média/grande: `spec.md` → `design.md` → `tasks.md` → código → `validation.md` (a prova do que foi entregue). O registro pós-implementação (`docs/features/<slug>/feature.md`) é da skill `ethica-docs`.
+Fluxo de uma feature média/grande: `spec.md` → `design.md` → `tasks.md` → código → `validation.md` (a prova do que foi entregue). O registro pós-implementação (`docs/features/<slug>/feature.md`) é da skill `fielddesk-docs`.
 
 ## Quando o fluxo é obrigatório
 
@@ -28,7 +28,7 @@ Em dúvida, pergunte ao usuário o tamanho antes de escrever código.
     └── plans/<YYYY-MM-DD>-<assunto>.md   # planos arquivados
 ```
 
-`<slug>` é o mesmo de `docs/features/<slug>/` e do scope dos commits. Uma feature por pasta; uma evolução grande de feature existente pode ganhar slug próprio (ex.: `laudos` sobre o que `fundacao-ethica` criou) — o `feature.md` da original cita a nova no "Histórico".
+`<slug>` é o mesmo de `docs/features/<slug>/` e do scope dos commits. Uma feature por pasta; uma evolução grande de feature existente pode ganhar slug próprio (ex.: `laudos` sobre o que `fundacao` criou) — o `feature.md` da original cita a nova no "Histórico".
 
 ## Convenções locais
 
@@ -57,4 +57,4 @@ ADR longo em `docs/adr/<NNNN>-<slug>.md` (número = número da AD) só quando a 
 
 ## Ao terminar
 
-O `validation.md` congela a prova; o `feature.md` (skill `ethica-docs`) passa a ser a fonte viva. Atualize o "Handoff" do `STATE.md` se a feature ficou pela metade.
+O `validation.md` congela a prova; o `feature.md` (skill `fielddesk-docs`) passa a ser a fonte viva. Atualize o "Handoff" do `STATE.md` se a feature ficou pela metade.

@@ -1,6 +1,6 @@
 ---
-name: ethica-mcp
-description: MCPs do harness do Ethica — Context7 (documentação de bibliotecas), shadcn (registry de componentes) e Asaas (documentação e chamadas à API de pagamentos) — e o que dizer ao usuário quando um deles está ausente ou falhando: onde criar a API key e como inseri-la no VS Code (.vscode/mcp.json) e no Claude Code (.mcp.json). Use quando a demanda precisar do Context7 ou do Asaas e as ferramentas do MCP não estiverem presentes, derem 401 ou erro de conexão. Trigger em "context7", "asaas", "mcp", "api key", "chave de API", "401".
+name: fielddesk-mcp
+description: MCPs do harness do Field Desk — Context7 (documentação de bibliotecas), shadcn (registry de componentes) e Asaas (documentação e chamadas à API de pagamentos) — e o que dizer ao usuário quando um deles está ausente ou falhando: onde criar a API key e como inseri-la no VS Code (.vscode/mcp.json) e no Claude Code (.mcp.json). Use quando a demanda precisar do Context7 ou do Asaas e as ferramentas do MCP não estiverem presentes, derem 401 ou erro de conexão. Trigger em "context7", "asaas", "mcp", "api key", "chave de API", "401".
 ---
 
 # MCPs do harness

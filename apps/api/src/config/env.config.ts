@@ -25,7 +25,7 @@ export const envSchema = z.object({
   // Live lookup of a process by its number (SGD-06, AD-304); without the key the lookup answers `court_unavailable`.
   DATAJUD_API_KEY: optionalSecret,
   DATAJUD_BASE_URL: z.string().default('https://api-publica.datajud.cnj.jus.br'),
-  GEOCODER_USER_AGENT: z.string().default('Ethica/1.0 (gestao de pericias)'),
+  GEOCODER_USER_AGENT: z.string().default('FieldDesk/1.0 (gestao de servicos tecnicos)'),
   // PDF (AD-119): system Chromium (Debian `chromium` package in Dockerfile.dev).
   CHROMIUM_PATH: z.string().default('/usr/bin/chromium'),
   // Tenant files (AD-120). Without a bucket, the logo upload answers `storage_not_configured`.
@@ -46,7 +46,7 @@ export const envSchema = z.object({
   ASAAS_RETURN_URL: optionalSecret,
   // Inbox of the Contact page (AD-249). Without it, sending answers `contact_not_configured`.
   CONTACT_EMAIL: optionalSecret,
-  // Administration inbox of the Ethica: gets the feedback of who is signed in (AD-356). Without it, sending
+  // Administration inbox of the Field Desk: gets the feedback of who is signed in (AD-356). Without it, sending
   // answers `contact_not_configured`.
   ADMIN_EMAIL: optionalSecret,
   // Push (AVS-03): the public VAPID key goes to the browser; the private one is the worker's. Empty = no push.

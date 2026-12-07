@@ -200,7 +200,7 @@ function renderIndexMd({ features, decisions, inbox, specsSemDoc, areas }) {
   const out = [];
   out.push('<!-- GERADO por scripts/docs/sync-docs.mjs — não edite à mão. Rode `pnpm docs:sync`. -->');
   out.push('');
-  out.push('# Gateway de documentação — Ethica');
+  out.push('# Gateway de documentação — Field Desk');
   out.push('');
   out.push('Ponto de entrada obrigatório antes de qualquer tarefa (protocolo em [`AGENTS.md`](../AGENTS.md)).');
   out.push('Cada feature tem **um** registro vivo em `docs/features/<slug>/feature.md`; spec, design, tasks,');
@@ -289,7 +289,7 @@ function renderContext({ features, inbox, specsSemDoc, errors }) {
   if (specsSemDoc.length) out.push(`[docs] .specs sem feature.md: ${specsSemDoc.join(', ')}`);
   if (errors.length) out.push(`[docs] ${errors.length} erro(s) de validação — rode pnpm docs:check.`);
   out.push(
-    '[docs] Antes de implementar: leia o feature.md e os planos/specs das features relacionadas. Ao concluir: skill ethica-docs.',
+    '[docs] Antes de implementar: leia o feature.md e os planos/specs das features relacionadas. Ao concluir: skill fielddesk-docs.',
   );
   return out.join('\n');
 }

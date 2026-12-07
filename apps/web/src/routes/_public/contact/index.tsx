@@ -9,7 +9,7 @@ import { ContactForm } from './@components/contact-form.js';
 import { useContactForm } from './@hooks/use-contact-form.js';
 
 // Contact page in the shadcnblocks model (AD-249): the title on the left, the form on the right. The
-// address, phone and e-mail block of the model waits for the Ethica channels (PUB-05).
+// address, phone and e-mail block of the model waits for the Field Desk channels (PUB-05).
 export function ContactPage() {
   const { form, sent, errorMessage, onSubmit, sendAnother } = useContactForm();
   return (

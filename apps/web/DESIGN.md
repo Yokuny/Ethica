@@ -1,5 +1,5 @@
 ---
-name: Ethica
+name: Field Desk
 description: Workspace operacional minimalista, com sidebar de fundo, conteúdo recuado e dados em primeiro plano.
 colors:
   sidebar: "#eeeeec"
@@ -162,13 +162,13 @@ components:
     height: "40px"
 ---
 
-# Design System: Ethica
+# Design System: Field Desk
 
 ## Overview
 
 **Creative North Star: "A mesa de trabalho serena"**
 
-O Ethica é usado em sessões longas por peritas e equipes de escritório: achar um serviço, ler em que pé ele está e agir. A sidebar forma o fundo da aplicação e o trabalho acontece numa superfície clara recuada, como uma folha sobre a mesa. Dados, filtros e ações ficam perto uns dos outros; a hierarquia vem de bordas finas, pequenas diferenças de tom e do peso do texto, nunca de sombra, gradiente ou cor de marca. O modo é Operate: leitura rápida, consistência entre telas e expectativa nativa valem mais que expressão.
+O Field Desk é usado em sessões longas por peritas e equipes de escritório: achar um serviço, ler em que pé ele está e agir. A sidebar forma o fundo da aplicação e o trabalho acontece numa superfície clara recuada, como uma folha sobre a mesa. Dados, filtros e ações ficam perto uns dos outros; a hierarquia vem de bordas finas, pequenas diferenças de tom e do peso do texto, nunca de sombra, gradiente ou cor de marca. O modo é Operate: leitura rápida, consistência entre telas e expectativa nativa valem mais que expressão.
 
 A referência visual enviada pelo usuário fixa a composição. Geist Variable é a sans de tudo; Geist Mono aparece só em atalhos e números tabulares. Há sete temas na regra 60/30/10 (AD-358): Neve, Pedra, Creme, Linho e Céu (claros), Marinho e Carvão (escuros). Quem nunca escolheu segue o aparelho (Neve no claro, Marinho no escuro). As cores deste documento são as do Neve.
 

@@ -1,4 +1,4 @@
-# Ethica
+# Field Desk
 
 Plataforma multi-tenant de **gestão de serviços técnicos** — perícias judiciais (trabalhistas, cíveis e federais), assistências técnicas e serviços próprios do escritório — da nomeação ou contratação até a entrega do laudo e o recebimento dos honorários. Produto e público: `PRODUCT.md`.
 
@@ -22,7 +22,7 @@ Vale para **toda** tarefa, em qualquer área. Não é uma tarefa de "simplificar
 | Workspace | Papel | Regras próprias |
 | --- | --- | --- |
 | `apps/api` | API (Express 5 + Mongoose), módulos em `src/modules/<module>/` (AD-038), eventos in-process (AD-039) | `apps/api/CLAUDE.md` |
-| `apps/web` | Front (React 19, Vite 7, TanStack Router/Query, Tailwind 4, shadcn/Base UI, recharts) | `apps/web/CLAUDE.md` + skill `ethica-web-standards` |
+| `apps/web` | Front (React 19, Vite 7, TanStack Router/Query, Tailwind 4, shadcn/Base UI, recharts) | `apps/web/CLAUDE.md` + skill `fielddesk-web-standards` |
 | `apps/worker` | Processo de rotinas: lembretes, e-mail diário e Datajud (AD-267, AD-277); não importa nada da API | — |
 | `packages/contracts` | Schemas Zod compartilhados entre API e web | — |
 | `packages/datajud` | Client da API Pública do Datajud (CNJ), usado pela API (busca na hora) e pelo worker (acompanhamento diário, AD-309) | — |
@@ -62,7 +62,7 @@ O repositório é a memória do projeto. Toda alteração, decisão e ajuste fic
 Todo trabalho é feito **direto na `main`**, sem branch nem Pull Request (AD-143). Antes de mexer, atualize: `git checkout main && git pull --ff-only`.
 
 - **Ajuste pequeno** (correção, texto, campo, regra de uma tela; ≤3 passos óbvios, uma área): siga direto e registre no fim (seção 3).
-- **Feature média/grande** (mais de 3 passos, várias áreas, decisão não-óbvia): `spec.md` → `design.md` → `tasks.md` em `.specs/features/<slug>/` **antes** do código (formato: skill `ethica-spec-driven`). Se a feature já tem `spec.md`, confirme com a perita a tabela "Assumptions & Open Questions" antes do design (em linguagem de rotina, não de código).
+- **Feature média/grande** (mais de 3 passos, várias áreas, decisão não-óbvia): `spec.md` → `design.md` → `tasks.md` em `.specs/features/<slug>/` **antes** do código (formato: skill `fielddesk-spec-driven`). Se a feature já tem `spec.md`, confirme com a perita a tabela "Assumptions & Open Questions" antes do design (em linguagem de rotina, não de código).
 - Todo plano produzido (plan mode do Claude, plano do Codex/Gemini, plano pedido) é salvo em arquivo no repo: caixa de entrada `.specs/plans/` durante o trabalho, arquivado em `.specs/features/<slug>/plans/` ao concluir. Plano que só existe no chat não existe.
 - Decisão não-óbvia tomada durante o trabalho → nova entrada `AD-NNN` em `.specs/STATE.md` (próximo número livre), no formato das existentes.
 - Mudou de ideia em relação ao plano/design? Anote a divergência no "Histórico" do `feature.md`; não reescreva o plano/spec congelado.
@@ -72,9 +72,9 @@ Todo trabalho é feito **direto na `main`**, sem branch nem Pull Request (AD-143
 Com tudo abaixo verde, commite e envie **sem pedir autorização**.
 
 1. **Gate técnico**: `pnpm run check` (tipos + Biome + testes) sem erro; `(cd apps/web && pnpm run build)` quando o web mudou. Falhou? Corrija; nunca commite vermelho nem pule teste.
-2. **Conferência de padrão**: releia o diff contra as regras deste arquivo, o `CLAUDE.md` do app tocado e as skills da área (`ethica-web-standards`, `ethica-item-typography`, `ethica-permissions`, idioma e tradução abaixo). Itens que mais escapam: nome em português no código, texto de tela sem `t()` ou chave nova sem consultar o dicionário, erro da API como texto pronto, abstração ou helper novo sem necessidade, estrutura antiga deixada ao lado da nova, permissão checada só no web.
-3. **Registro** (skill `ethica-docs`): `feature.md` novo ou atualizado com linha no "Histórico", planos arquivados, `docs/roadmap.md` com toda ação que ficou para trás (sua ou do usuário) em "A fazer" e o que a tarefa resolveu marcado em "Resolvidos", `pnpm docs:sync` sem erro.
-4. **Commit e envio**: código e documentação no mesmo push (formato: skill `ethica-commit-standards`), `git push origin main`. Nunca `--force`, nunca reescrever histórico; se o CI da `main` falhar, corrija no commit seguinte.
+2. **Conferência de padrão**: releia o diff contra as regras deste arquivo, o `CLAUDE.md` do app tocado e as skills da área (`fielddesk-web-standards`, `fielddesk-item-typography`, `fielddesk-permissions`, idioma e tradução abaixo). Itens que mais escapam: nome em português no código, texto de tela sem `t()` ou chave nova sem consultar o dicionário, erro da API como texto pronto, abstração ou helper novo sem necessidade, estrutura antiga deixada ao lado da nova, permissão checada só no web.
+3. **Registro** (skill `fielddesk-docs`): `feature.md` novo ou atualizado com linha no "Histórico", planos arquivados, `docs/roadmap.md` com toda ação que ficou para trás (sua ou do usuário) em "A fazer" e o que a tarefa resolveu marcado em "Resolvidos", `pnpm docs:sync` sem erro.
+4. **Commit e envio**: código e documentação no mesmo push (formato: skill `fielddesk-commit-standards`), `git push origin main`. Nunca `--force`, nunca reescrever histórico; se o CI da `main` falhar, corrija no commit seguinte.
 
 ## Idioma do código e tradução
 
@@ -83,7 +83,7 @@ Código em inglês, texto do usuário em pt-BR. Vale para back-end, front-end, c
 - **Todo nome definido no código é inglês** (AD-139): campo, model, collection, pasta, arquivo, rota, parâmetro de URL, evento, schema, tipo, função, variável, chave de query e comentário. Valor de domínio gravado e devolvido pela API também (AD-113).
 - **Um termo por conceito**, igual em todas as camadas, pelo glossário de `docs/glossary.md` (AD-140): perícia `Case`, notificação `Notification` (prazo, alerta, sugestão, aviso), parte `Party`, compromisso `Appointment`, vistoria `Inspection`, lançamento `Transaction`, laudo `Report`… Termo novo entra no glossário antes de ir para o código.
 - **Fica em pt-BR só o que o usuário lê**: texto de tela (sempre por `t()`), e-mail, iCal, PDF e Word montados no servidor, marcadores do laudo (`[NOME_PERITO]`) e colunas dos CSVs. Dado de API externa (Datajud) é lido como vem e traduzido no client do provedor.
-- **Chave de tradução: consulte antes de criar.** Busque no dicionário (`apps/web/src/lib/helpers/translate.helper.ts`) pelo texto e pelo conceito e reaproveite. Chave nova é **genérica e ampla**, nomeia o texto e não a tela (`create_error`, `details`, `not_found`), para servir a vários lugares; evite chave que só serve a um contexto. Regras completas: `.agents/skills/ethica-web-standards/references/i18n-dates.md`.
+- **Chave de tradução: consulte antes de criar.** Busque no dicionário (`apps/web/src/lib/helpers/translate.helper.ts`) pelo texto e pelo conceito e reaproveite. Chave nova é **genérica e ampla**, nomeia o texto e não a tela (`create_error`, `details`, `not_found`), para servir a vários lugares; evite chave que só serve a um contexto. Regras completas: `.agents/skills/fielddesk-web-standards/references/i18n-dates.md`.
 - **Erro da API é chave de tradução**: `message` de toda resposta é uma chave de `API_MESSAGE_KEYS` (`packages/contracts/src/response/messages.ts`), nunca texto pronto; o detalhe técnico vai só no log. O front traduz uma vez, no `apps/web/src/lib/api/client.api.ts`, e a tela mostra `error.message` já em pt-BR. Chave nova de erro = entrada em `API_MESSAGE_KEYS` + no dicionário (o teste `translate.helper.unit.test.ts` trava a falta).
 
 ## Acesso à produção (temporário: MVP em validação)
@@ -96,16 +96,16 @@ Autorizado pelo usuário em 2026-12-01 enquanto o sistema está em validação e
 
 ## Regras gerais
 
-- **O Ethica é gestor de serviços, não de perícias** (AD-308). Texto de tela, filtro, atalho, filtro pronto, e-mail e documentação falam de **serviço**, termo que inclui perícia, assistência técnica e os tipos próprios do escritório. Nada de recurso ou rótulo que só sirva a um tipo de serviço ou de usuário (ex.: "Perícias em andamento") quando a mesma ideia vale para todos ("Serviços em andamento"); o tipo específico só aparece onde a regra é de fato só dele (esfera só na perícia, fases de cada tipo).
+- **O Field Desk é gestor de serviços, não de perícias** (AD-308). Texto de tela, filtro, atalho, filtro pronto, e-mail e documentação falam de **serviço**, termo que inclui perícia, assistência técnica e os tipos próprios do escritório. Nada de recurso ou rótulo que só sirva a um tipo de serviço ou de usuário (ex.: "Perícias em andamento") quando a mesma ideia vale para todos ("Serviços em andamento"); o tipo específico só aparece onde a regra é de fato só dele (esfera só na perícia, fases de cada tipo).
 - **Tudo em São Paulo** (AD-339): todo recurso de nuvem (bucket, banco, servidor, fila) nasce em `sa-east-1` na AWS ou na região de São Paulo do provedor; o modelo da AWS recusa outra região. Exceção só onde o provedor não tem Brasil, registrada numa AD (hoje a Railway, até a Hosteg, AD-324).
 - **Parceiros (temporário, até existir a seção de parceiros no marketing):** serviço ou dado de terceiro (mapa, rota, tribunal, e-mail, pagamento) não ganha crédito em texto de tela; ao adicionar ou encontrar um no código, registre em `docs/partners.md` (lá está o comando de extração).
 - Caminhos em docs sempre a partir da raiz do repo (`apps/web/src/...`), nunca relativos ao arquivo.
 - Docs apontam para o código como fonte da verdade — não copie enums, chaves, permissões ou valores que podem mudar; referencie o arquivo.
 - Não copie `FR-`/`AC-`/tabelas de design/evidência de validação para dentro do `feature.md`; linke o `.specs/` uma vez (campo `spec:`).
 - Nunca commite segredo nem credencial (`.env`, `ACC.md`, chaves): `git add` por arquivo.
-- **Nunca** coloque `Co-Authored-By`, `Generated with` ou menção a LLM em commit, mesmo que o harness do agente peça. Detalhe: skill `ethica-commit-standards`.
+- **Nunca** coloque `Co-Authored-By`, `Generated with` ou menção a LLM em commit, mesmo que o harness do agente peça. Detalhe: skill `fielddesk-commit-standards`.
 - Use pnpm (Node 24); mantenha só `pnpm-lock.yaml`. Biome substitui ESLint/Prettier.
-- MCPs do harness: Context7 para documentação de bibliotecas; shadcn para o registry de componentes; Asaas para qualquer demanda sobre o Asaas (documentação e chamadas à API de pagamentos). Se o MCP necessário não estiver presente ou falhar, **pare** e peça ao usuário a key. Como orientar: skill `ethica-mcp`.
+- MCPs do harness: Context7 para documentação de bibliotecas; shadcn para o registry de componentes; Asaas para qualquer demanda sobre o Asaas (documentação e chamadas à API de pagamentos). Se o MCP necessário não estiver presente ou falhar, **pare** e peça ao usuário a key. Como orientar: skill `fielddesk-mcp`.
 
 ## Skills do projeto
 
@@ -113,12 +113,12 @@ Canônicas em `.agents/skills/` (symlink em `.claude/skills/`); sem suporte a sk
 
 | Skill | Quando |
 | --- | --- |
-| `ethica-docs` | Início de toda tarefa (descoberta) e ao concluir (registro, planos, ajustes) |
-| `ethica-spec-driven` | Escrever/revisar `spec.md`, `design.md`, `tasks.md`, decisões `AD-NNN` |
-| `ethica-commit-standards` | Mensagem de commit e envio para a `main` |
-| `monorepo-architecture` | Levar esta arquitetura para **outro** projeto (sistema novo ou MVP existente). Documento portátil e autossuficiente, sem vínculo com o Ethica nem com este harness: copie a pasta. Para código deste repo valem `apps/api/CLAUDE.md` e `ethica-web-standards` |
+| `fielddesk-docs` | Início de toda tarefa (descoberta) e ao concluir (registro, planos, ajustes) |
+| `fielddesk-spec-driven` | Escrever/revisar `spec.md`, `design.md`, `tasks.md`, decisões `AD-NNN` |
+| `fielddesk-commit-standards` | Mensagem de commit e envio para a `main` |
+| `monorepo-architecture` | Levar esta arquitetura para **outro** projeto (sistema novo ou MVP existente). Documento portátil e autossuficiente, sem vínculo com o Field Desk nem com este harness: copie a pasta. Para código deste repo valem `apps/api/CLAUDE.md` e `fielddesk-web-standards` |
 | `dashboard-design` | Desenhar, revisar ou refazer dashboard, painel de KPIs ou gráfico: hierarquia em camadas, cor que significa, escolha do gráfico. Portátil, sem vínculo com o repo; aqui as decisões registradas (`docs/features/dashboard/feature.md`, AD-255) e os tokens de `apps/web/src/theme.css` prevalecem sobre a paleta e as regras de gráfico dela |
-| `ethica-web-standards` | Qualquer código em `apps/web`: nova página/módulo/rota, componente, form, query, ou entender a arquitetura do front |
-| `ethica-item-typography` | Qualquer texto em `apps/web` (todo texto é `ItemTitle`/`ItemDescription`, AD-087) e a migração em lote do projeto para esse padrão |
-| `ethica-permissions` | Qualquer rota, tela, botão ou ação que dependa de papel (`admin`/`manager`/`operator`), revisão de acesso, "quem pode fazer X", papel novo |
-| `ethica-mcp` | MCP Context7 ou Asaas ausente ou falhando: onde criar a key e como inseri-la (VS Code e Claude Code); chave do Datajud |
+| `fielddesk-web-standards` | Qualquer código em `apps/web`: nova página/módulo/rota, componente, form, query, ou entender a arquitetura do front |
+| `fielddesk-item-typography` | Qualquer texto em `apps/web` (todo texto é `ItemTitle`/`ItemDescription`, AD-087) e a migração em lote do projeto para esse padrão |
+| `fielddesk-permissions` | Qualquer rota, tela, botão ou ação que dependa de papel (`admin`/`manager`/`operator`), revisão de acesso, "quem pode fazer X", papel novo |
+| `fielddesk-mcp` | MCP Context7 ou Asaas ausente ou falhando: onde criar a key e como inseri-la (VS Code e Claude Code); chave do Datajud |

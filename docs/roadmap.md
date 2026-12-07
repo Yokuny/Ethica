@@ -7,7 +7,7 @@ pendência fica no `feature.md` indicado; aqui só a ação, quem faz e a featur
 ## Prioridade — próximos a implementar
 
 Pedido do usuário em 2026-12-06: os mais urgentes, na frente de "Agora" e do checklist de lançamento. Os dois
-começam pela spec (`ethica-spec-driven`), com as perguntas respondidas antes do design. O terceiro pedido do dia, o
+começam pela spec (`fielddesk-spec-driven`), com as perguntas respondidas antes do design. O terceiro pedido do dia, o
 Datajud nos Tribunais de Justiça, foi entregue (AD-353, e o disjuntor por tribunal na AD-355): está em "Resolvidos", e o
 que falta dele (regras do cível com a perita, primeiras rodadas nos logs) em "Validar e confirmar".
 
@@ -31,8 +31,8 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 | --- | --- |
 | Automação DJEN: nomeação do próprio escritório na caixa de nomeações, intimações dos serviços com texto e prazo, partes e advogados no preenchimento | Módulo próprio, depois da Prospecção pelo DJEN (AD-320); o Datajud só acompanha os processos do escritório (AD-281) |
 | IA: leitura do PDF da ata, redação do laudo e transcrição do áudio | Spec própria com provedor, limite por tenant e LGPD (AD-114, AD-124); adiado (AD-145) |
-| Cartão dentro do Ethica em vez da fatura do Asaas | Dados do cartão passariam pela API (PCI-DSS); PIX e boleto já são no Ethica (AD-251, `cadastro-checkout`) |
-| Assinatura pelo Ethica: trocar de plano, cancelar e ver faturas | Hoje pelo suporte (`cadastro-checkout`, AD-230) |
+| Cartão dentro do Field Desk em vez da fatura do Asaas | Dados do cartão passariam pela API (PCI-DSS); PIX e boleto já são no Field Desk (AD-251, `cadastro-checkout`) |
+| Assinatura pelo Field Desk: trocar de plano, cancelar e ver faturas | Hoje pelo suporte (`cadastro-checkout`, AD-230) |
 | Trocar o e-mail da conta | `acesso-email` |
 | PDF escaneado (sem texto): OCR | Ata na importação e anexo do laudo (`importacao-processos`, `anexar-laudo`) |
 | Gerar PDF fora da requisição (fila) | Só com volume (`documentos-pdf`) |
@@ -48,20 +48,20 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 - [ ] Página de política de privacidade (a rota `/privacy` existe; falta o texto final, item em "Ir ao ar") — `paginas-publicas`
 - [ ] Página de termos e condições (a rota `/terms` existe; falta o texto final, item em "Ir ao ar") — `paginas-publicas`
-- [ ] Chaves secretas fora do front-end: conferir o bundle do `apps/web` e as variáveis `VITE_*` — `fundacao-ethica`
+- [ ] Chaves secretas fora do front-end: conferir o bundle do `apps/web` e as variáveis `VITE_*` — `fundacao`
 - [ ] Forçar o HTTPS (redirecionamento e HSTS na hospedagem do web e da API) — `producao-api`
 - [ ] Banner de consentimento de cookies — `paginas-publicas`
-- [ ] Meta títulos e descrições por página pública (hoje o `apps/web/index.html` tem só `<title>Ethica</title>`) — `paginas-publicas`
+- [ ] Meta títulos e descrições por página pública (hoje o `apps/web/index.html` tem só `<title>Field Desk</title>`) — `paginas-publicas`
 - [ ] Imagem de prévia para as redes sociais (Open Graph) — `paginas-publicas`
 - [ ] Favicon conferido em todos os tamanhos (hoje `apps/web/public/favicon.svg` e os ícones do manifest) — `paginas-publicas`
 - [ ] Sitemap e `robots.txt` — `paginas-publicas`
 - [ ] Texto alternativo nas imagens — `paginas-publicas`
 - [ ] Imagens comprimidas — `paginas-publicas`
-- [ ] Velocidade de carregamento conferida (Lighthouse nas páginas públicas e no app) — `fundacao-ethica`
+- [ ] Velocidade de carregamento conferida (Lighthouse nas páginas públicas e no app) — `fundacao`
 - [ ] Site bom no celular — `paginas-publicas`
 - [ ] Página 404 personalizada — `paginas-publicas`
 - [ ] Nenhum link quebrado — `paginas-publicas`
-- [ ] Validação nos formulários conferida (públicos e do app) — `fundacao-ethica`
+- [ ] Validação nos formulários conferida (públicos e do app) — `fundacao`
 - [ ] Proteção contra spam nos formulários públicos (contato e cadastro) — `paginas-publicas`
 - [ ] Analytics configurado — `paginas-publicas`
 - [ ] Uma chamada para ação bem clara nas páginas públicas — `paginas-publicas`
@@ -69,6 +69,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 ### Ir ao ar — você
 
 - [ ] Registrar o domínio `fielddesk.com.br` no registro.br (livre em 2026-12-07) — `nome-field-desk`
+- [ ] Operar a troca de nome nos provedores com os prompts de `docs/features/nome-field-desk/infra.md` (Resend, Vercel, Atlas, Railway, Asaas) e dar o OK para a cópia do bucket e do banco — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
 
 - [ ] Usuário: a API de produção entra no banco com um usuário `atlasAdmin`, com acesso de administrador a todo o cluster; trocar por um papel limitado ao banco `ethica` (visto em 2026-12-06 no Atlas) — `producao-api`
@@ -81,21 +82,21 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Escritório ETHICA em produção com assinatura só no banco (sem Asaas): `subscriptionPlan: automation_monthly`, acesso e Automação até 31/12/2027, gravados à mão em 2026-11-22. Antes dessa data, assinar de verdade pelo app ou estender a data, senão o acesso fecha — `automacao-datajud`
 - [ ] Conferir com a perita: aviso na intenção de pagamento (12548, 12165) e sugestão de recebimento no alvará emitido e na RPV ou precatório pago (AD-274, AD-279) — `automacao-datajud`
 - [ ] Perita: decidir se o Teste só permite uma pessoa (bloquear convites até o primeiro plano pago); hoje a diferença "Só você" × "Quantas pessoas quiser" está só no texto da tela de planos (AD-247) — `cadastro-checkout`
-- [ ] Perita: endereço, telefone e e-mail do Ethica para o topo da página Contato, como no modelo — `paginas-publicas`
-- [ ] Perita: trocar os logos da grade de parceiros da página Sobre pelos parceiros reais — hoje são marcas de outras empresas (OpenAI, Claude, Okta…) que não são parceiras do Ethica. Os serviços que o sistema de fato usa estão em `docs/partners.md`; montada a grade, apagar a linha temporária "Parceiros" do `AGENTS.md` — `paginas-publicas`
+- [ ] Perita: endereço, telefone e e-mail do Field Desk para o topo da página Contato, como no modelo — `paginas-publicas`
+- [ ] Perita: trocar os logos da grade de parceiros da página Sobre pelos parceiros reais — hoje são marcas de outras empresas (OpenAI, Claude, Okta…) que não são parceiras do Field Desk. Os serviços que o sistema de fato usa estão em `docs/partners.md`; montada a grade, apagar a linha temporária "Parceiros" do `AGENTS.md` — `paginas-publicas`
 - [ ] Perita: foto do topo e fundadores (foto, nome e cargo) para a página Sobre, como no modelo — `paginas-publicas`
 - [ ] Texto final de Termos de uso e Política de privacidade, revisado por advogado (LGPD: controlador, encarregado, compartilhamento com Asaas, e-mail e armazenamento, dados do formulário de contato) — `paginas-publicas`
 - [ ] Perita: revisar os textos da página de planos (posicionamento, perguntas frequentes) — `cadastro-checkout`
 - [ ] Validar com dinheiro de verdade em `https://ethica-zeta.vercel.app` — `cadastro-checkout`
   1. Janela anônima: criar um escritório novo (e-mail e CPF/CNPJ seus).
   2. Planos > Teste > PIX: aparecendo o QR Code, pagar os R$ 6 e ver a tela confirmar e entrar sozinha. Aparecendo "PIX indisponível", anotar e pagar por Cartão de crédito ou débito (fatura do Asaas).
-  3. Estornar a cobrança no painel do Asaas (Cobranças), recarregar o Ethica e ver o acesso fechar.
-  4. Asaas > Integrações > Webhooks > "Ethica billing": conferir nos logs que as entregas saíram com sucesso e que a fila não está pausada.
+  3. Estornar a cobrança no painel do Asaas (Cobranças), recarregar o Field Desk e ver o acesso fechar.
+  4. Asaas > Integrações > Webhooks > "Field Desk billing": conferir nos logs que as entregas saíram com sucesso e que a fila não está pausada.
   5. Trazer ao agente: QR Code ou "PIX indisponível", quanto tempo levou para entrar e se o estorno fechou o acesso. "PIX indisponível" com chave Pix cadastrada pede criar a cobrança do PIX como `PIX` (pendência do `cadastro-checkout`).
 
 ### Validar e confirmar — você (e a perita)
 
-- [ ] Responder as perguntas em aberto do plano da troca de nome (grafia "Field Desk", o que renomear fora do código, quando trocar o domínio) — `nome-field-desk`
+- [ ] Confirmar as escolhas do agente na troca de nome: sistema em `app.fielddesk.com.br`, remetente `noreply@fielddesk.com.br`, logotipo depois dos textos — `nome-field-desk`
 
 
 - [ ] Conferir o relato no navegador com a sua sessão: cabeçalho no celular (três pontinhos na linha do título, ações na linha de baixo), aviso com "Enviar erro" e tela de erro de uma página que quebra; e, com `ADMIN_EMAIL` configurado, o e-mail chegando com imagem anexada e "responder para" — `feedback-usuario`
@@ -124,7 +125,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 - [ ] Confirmar as perguntas em aberto das specs: `central-notificacoes`, `automacao-datajud`, `laudo-vistoria`, `rotas-vistoria`
 - [ ] Ativar e entrar com digital/PIN de verdade num computador e num celular — `acesso-aparelho`
-- [ ] Conferir as telas no navegador: `agenda-eventos`, `anexar-laudo`, `fase-assistencia`, `novo-laudo`, `partes-servico`, `preencher-pdfs`, `rotina-servico`, `servicos`, listas em tabela no celular (Início, serviço aberto, parte, modelos, Automação e regras — AD-319); ainda não renderizados pelo agente: apoio no trajeto (busca de lugares), aviso de despesa de deslocamento repetida e movimentações com dados; UAT geral com o seed — `fundacao-ethica`
+- [ ] Conferir as telas no navegador: `agenda-eventos`, `anexar-laudo`, `fase-assistencia`, `novo-laudo`, `partes-servico`, `preencher-pdfs`, `rotina-servico`, `servicos`, listas em tabela no celular (Início, serviço aberto, parte, modelos, Automação e regras — AD-319); ainda não renderizados pelo agente: apoio no trajeto (busca de lugares), aviso de despesa de deslocamento repetida e movimentações com dados; UAT geral com o seed — `fundacao`
 - [ ] Conferir no celular: gráfico de serviços (`dashboard`), telas e exportação das listas (`filtros-lista`)
 - [ ] PDF com a fonte Source Sans em produção — `biblioteca-modelos`
 - [ ] Revisar os textos das fases (`fase-servico`) e os textos-base do laudo e da biblioteca NR-15/NR-16 (`laudo-montagem`, `laudos`, `novo-laudo`)
@@ -140,7 +141,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Código que ficou para trás — agente
 
-- [ ] Escrever a `spec.md` da troca de nome a partir do plano, depois das respostas do usuário — `nome-field-desk`
+- [ ] Segundo envio da troca de nome, depois dos provedores: `vercel.json`, produção no `RUN_BOOK.md` e no `AGENTS.md`, `validation.md` e plano arquivado — `nome-field-desk`
+- [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
 
 - [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante) — `movimentacoes-djen`
 
@@ -161,11 +163,13 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Imagens do Word importado como modelo — `biblioteca-modelos`
 - [ ] Relatório financeiro separar as categorias novas (hoje em "Outras despesas"); excluir e renomear tipo de serviço e categoria — `servicos`
 - [ ] Confirmar a busca de endereço no formato novo quando o OpenStreetMap voltar a aceitar (AD-214) — `custo-deslocamento`
-- [ ] Investigar o estouro de tempo esporádico dos testes de tela — `fundacao-ethica`
+- [ ] Investigar o estouro de tempo esporádico dos testes de tela — `fundacao`
 - [ ] Etapa 3: a lista de `/court-divisions` devolve no máximo 500 varas e a busca pelo nome é feita no navegador; com a carga dos órgãos do DJEN (milhares de varas), a busca pelo nome precisa ir para o servidor — `prospeccao-djen`, `contatos-varas`
 
 ## Resolvidos
 
+- [x] 2026-12-07 — Perguntas da troca de nome respondidas pelo usuário (grafia Field Desk, sem compatibilidade, renomear tudo) e spec escrita — `nome-field-desk`
+- [x] 2026-12-07 — Nome trocado no repositório: pacotes `@fielddesk/*`, textos, chaves do navegador, ambiente local, skills `fielddesk-*` e docs vivos (AD-362) — `nome-field-desk`
 - [x] 2026-12-06 — Movimentações conferida no navegador em produção, no serviço do TRT16 e em três do TJRS em tela larga (lista, trecho, diálogo, link, processo sigiloso e seção vazia) — `movimentacoes-djen`
 - [x] 2026-12-06 — Leitor do DJEN reconstruído e primeira leitura das publicações em produção: 67 publicações de 9 processos — `movimentacoes-djen`
 - [x] 2026-12-06 — Papel `ethica-worker` do Atlas com a collection `courtpublications` (find, insert, update, createIndex, remove), conferido nos privilégios do usuário do worker antes do deploy — `movimentacoes-djen`
@@ -188,7 +192,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [x] 2026-12-06 — Asaas sandbox: conta aprovada pela API (`POST /v3/sandbox/myAccount/approve`, sem formulário), chave Pix aleatória criada e QR Code conferido numa cobrança `UNDEFINED` de teste (apagada em seguida); a API local já tinha subido depois do `ASAAS_WEBHOOK_TOKEN` novo, sem reinício — `cadastro-checkout`
 - [x] 2026-12-06 — Tour guiado com uma parada para Prospecção, depois de Laudos (escolha do usuário), conferida no navegador local — `tour-guiado`
 - [x] 2026-12-06 — Cidade "Itajaí/SC" preenchida em Escritório no escritório ETHICA de produção, pela tela (fica no histórico de auditoria) — `biblioteca-modelos`
-- [x] 2026-12-06 — Conferência na tela local (desktop, temas Claro, Escuro e Azul): Dashboard (faixa de cinco números, roscas, meta, mês no Mix), Início, Serviços (contratante da perícia cortado, filtros prontos, Visão completa, Importar planilha, linha da meta, detalhe com "Não preenchido"), Notificações (números nas abas, tooltip do Serviço, ações em ícone), Laudos (números nas abas), Logística (hub, "Editar" da rota abrindo o compromisso), Agenda (cores dos tipos novos, Recebimentos no diálogo), "Registrar recebimento" no serviço e no lançamento, Histórico de auditoria (filtros prontos), menu recolhido com ⌘B, meta em Escritório, painel da Automação (rosca filtrando a lista), Varas e "Visualizar PDF" na porta 18080 — `dashboard`, `filtros-lista`, `servicos`, `notificacoes-processo-unico`, `logistica-paginas`, `agenda-eventos`, `prazos-recebimentos`, `fundacao-ethica`, `meta-receita`, `painel-automacao`, `contatos-varas`, `documentos-pdf`, `temas`
+- [x] 2026-12-06 — Conferência na tela local (desktop, temas Claro, Escuro e Azul): Dashboard (faixa de cinco números, roscas, meta, mês no Mix), Início, Serviços (contratante da perícia cortado, filtros prontos, Visão completa, Importar planilha, linha da meta, detalhe com "Não preenchido"), Notificações (números nas abas, tooltip do Serviço, ações em ícone), Laudos (números nas abas), Logística (hub, "Editar" da rota abrindo o compromisso), Agenda (cores dos tipos novos, Recebimentos no diálogo), "Registrar recebimento" no serviço e no lançamento, Histórico de auditoria (filtros prontos), menu recolhido com ⌘B, meta em Escritório, painel da Automação (rosca filtrando a lista), Varas e "Visualizar PDF" na porta 18080 — `dashboard`, `filtros-lista`, `servicos`, `notificacoes-processo-unico`, `logistica-paginas`, `agenda-eventos`, `prazos-recebimentos`, `fundacao`, `meta-receita`, `painel-automacao`, `contatos-varas`, `documentos-pdf`, `temas`
 - [x] 2026-12-06 — Achados da conferência e corrigidos: coluna curta das listas (OS, data, valor) quebrava em duas linhas porque o `text-pretty` do título desfazia o `whitespace-nowrap`; eixo de valores do Fluxo de caixa e da Meta cortava o "R" de "R$ 13,5 mil" (eixo de 64 para 84 px) — `filtros-lista`, `dashboard`
 - [x] 2026-12-05 — Validação das entregas do dia com casos de uso e falhas, no teste e na tela; corrigidos o honorário zerado, a mensagem do motivo longo e as URLs com filtro inválido (AD-350) — `gestao-escritorio`, `prazos-recebimentos`, `automacao-datajud`, `filtros-lista`
 - [x] 2026-12-05 — Histórico de auditoria na exportação ZIP, `historico-auditoria.csv` (AD-349), conferido na API local — `documentos-pdf`, `gestao-escritorio`
@@ -313,7 +317,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [x] 2026-11-23 — Página Automação Datajud conferida no navegador local, com e sem o módulo (menu, sugestões, processo acompanhado com link, regras e oferta) — `automacao-datajud`
 - [x] 2026-11-22 — Produção: collection `opportunities` (vazia) apagada e `prospecting` tirado do único convite que tinha, depois da cópia em `ethica-backups` e da confirmação do usuário; nenhum serviço, usuário ou diário de bordo tinha dado da Prospecção — `prospeccao-datajud`
 - [x] 2026-11-22 — Página Automação Datajud no lugar da Prospecção; Prospecção removida inteira do código, sem shim (AD-281) — `automacao-datajud`, `prospeccao-datajud`
-- [x] 2026-11-22 — GitHub Actions habilitadas no repositório (estavam desligadas, por isso o CI nunca rodou); o workflow CI passa a rodar a cada push na main — `fundacao-ethica`
+- [x] 2026-11-22 — GitHub Actions habilitadas no repositório (estavam desligadas, por isso o CI nunca rodou); o workflow CI passa a rodar a cada push na main — `fundacao`
 - [x] 2026-11-22 — Collection antiga `deadlines` apagada na produção (já copiada para `notifications`); healthcheck da API conferido em Settings na Railway — `central-notificacoes`, `producao-api`
 - [x] 2026-11-22 — Configuração da Railway da API e do worker passada para Settings (config-as-code deixa de valer em 01/12/2026); `railway.json` e `railway.worker.json` saíram do repositório — `producao-api`
 - [x] 2026-11-22 — Worker no ar na Railway (Dockerfile.worker, healthcheck /health, Datajud e push ligados), usuário `ethica-worker` com role própria no Atlas e chaves VAPID na API e no worker — `central-notificacoes`, `automacao-datajud`
@@ -322,20 +326,20 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [x] 2026-11-22 — Conferir no navegador a Central (prazo criado, cancelado e visto na agenda e no serviço), a aba Avisos, o sino e Conta → Notificações — `central-notificacoes`
 - [x] 2026-11-22 — Meta de receita do ano: cadastro em Escritório, acompanhamento no Dashboard e, por escolha de cada pessoa, em Serviços (AD-258) — `meta-receita`
 - [x] 2026-11-22 — Editar honorário no Financeiro não dá mais erro 500 (`internal_error`) ao salvar — `prazos-recebimentos`
-- [x] 2026-11-22 — Texto que parece número sem aspas na URL em todas as telas (busca, paginação, período do Dashboard) (AD-257) — `fundacao-ethica`
+- [x] 2026-11-22 — Texto que parece número sem aspas na URL em todas as telas (busca, paginação, período do Dashboard) (AD-257) — `fundacao`
 - [x] 2026-11-22 — Dashboard e Início reformulados conferidos no navegador (6 e 12 meses, três temas, celular) — `dashboard`
 - [x] 2026-11-22 — Dashboard e Início reformulados com gráficos, hierarquia macro → micro e cores indicativas (AD-255) — `dashboard`
 - [x] 2026-11-22 — Rankings do Dashboard e do Início com contexto: barras pelo maior valor com drill-down, categorias no período do fluxo de caixa com o anterior e escala comum, composição por justiça com os sem justiça (AD-253) — `dashboard`
 - [x] 2026-11-21 — Lista de destinos (`LinkList`) no desenho sem moldura e na largura toda; Início com compromissos e serviços parados um embaixo do outro — `gestao-escritorio`
 - [x] 2026-11-21 — Modelo aberto (`/expert-reports/templates/details`) no mesmo padrão do laudo aberto: lista numerada, expandir/recolher, setas e "…" por seção — `biblioteca-modelos`
-- [x] 2026-11-21 — `seed:templates`: modelos de laudo e parecer de todas as áreas na biblioteca do escritório — `fundacao-ethica`
-- [x] 2026-11-21 — `seed:volume` com e-mails e links no formato real, sem `example.com`/`exemplo` — `fundacao-ethica`
-- [x] 2026-11-21 — Produção configurada: Railway com as variáveis do Asaas (URL, chave, token do webhook, retorno para `https://ethica-zeta.vercel.app/billing`), `CONTACT_EMAIL` e Resend conferido, `SMTP_*` removidas; Asaas com webhook "Ethica billing" (quatro eventos, envio sequencial, token), chave Pix e Site cadastrados — `cadastro-checkout`, `paginas-publicas`, `acesso-email`, `producao-api`
-- [x] 2026-11-21 — PIX e boleto na tela do Ethica, cartão na fatura do Asaas, e acesso aberto sem webhook pela conferência da tela de planos (AD-251) — `cadastro-checkout`
+- [x] 2026-11-21 — `seed:templates`: modelos de laudo e parecer de todas as áreas na biblioteca do escritório — `fundacao`
+- [x] 2026-11-21 — `seed:volume` com e-mails e links no formato real, sem `example.com`/`exemplo` — `fundacao`
+- [x] 2026-11-21 — Produção configurada: Railway com as variáveis do Asaas (URL, chave, token do webhook, retorno para `https://ethica-zeta.vercel.app/billing`), `CONTACT_EMAIL` e Resend conferido, `SMTP_*` removidas; Asaas com webhook "Field Desk billing" (quatro eventos, envio sequencial, token), chave Pix e Site cadastrados — `cadastro-checkout`, `paginas-publicas`, `acesso-email`, `producao-api`
+- [x] 2026-11-21 — PIX e boleto na tela do Field Desk, cartão na fatura do Asaas, e acesso aberto sem webhook pela conferência da tela de planos (AD-251) — `cadastro-checkout`
 - [x] 2026-11-21 — Conta de produção do Asaas aprovada (MEI) — `cadastro-checkout`
 - [x] 2026-11-21 — Página de planos no modelo da Vercel: preço por mês, avulsa dentro do Mensal e comparação em grupos (AD-250) — `cadastro-checkout`
 - [x] 2026-11-21 — Página Sobre (`/about`) no modelo da perita, com link na coluna Produto do rodapé — `paginas-publicas`
-- [x] 2026-11-21 — Página Contato com formulário enviado por e-mail ao Ethica (AD-249) — `paginas-publicas`
+- [x] 2026-11-21 — Página Contato com formulário enviado por e-mail ao Field Desk (AD-249) — `paginas-publicas`
 - [x] 2026-11-21 — Rodapé comum das páginas sem login e páginas Novidades, Segurança, Suporte, Contato, Termos de uso e Política de privacidade (AD-248) — `paginas-publicas`
 - [x] 2026-11-21 — Página de planos no modelo shadcnblocks da perita e teste pelo primeiro mês (AD-247) — `cadastro-checkout`
 - [x] 2026-11-20 — Tela de planos em `/billing` com os quatro planos em carrossel (AD-245, AD-246) — `cadastro-checkout`
@@ -343,13 +347,13 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [x] 2026-11-20 — Seletor de intervalo no cabeçalho da Logística com mês, ano, semana e mês inteiro (AD-243) — `logistica-paginas`
 - [x] 2026-11-20 — Faixa de dias na horizontal (dia, intervalo, dia da semana e fim de semana) nas três páginas da Logística, botões do mapa flutuando sobre ele e ações do cartão agrupadas (AD-242) — `logistica-paginas`
 - [x] 2026-11-20 — Logística em páginas por intenção, intervalo de datas e termo da vistoria assinado em PDF (AD-239) — `logistica-paginas`
-- [x] 2026-11-20 — `seed:volume`: dados em volume no escritório de um login para a conferência visual (`RUN_BOOK.md`) — `fundacao-ethica`
+- [x] 2026-11-20 — `seed:volume`: dados em volume no escritório de um login para a conferência visual (`RUN_BOOK.md`) — `fundacao`
 - [x] 2026-11-20 — Serviços: OS discreta abaixo da faixa, tabela normalizada e detalhe compacto com "Não preenchido" no fim (AD-238) — `servicos`
 - [x] 2026-11-20 — Temas Claro, Escuro e Azul (dourado) e cor de ação única nos botões e detalhes (AD-237) — `temas`
 - [x] 2026-11-19 — Serviços por mês/tipo e Início com número escrito: tabela por mês e rankings (AD-236) — `dashboard`
 - [x] 2026-11-19 — Dashboard com valores escritos: fluxo de caixa em tabela de calor e categorias em ranking (AD-235) — `dashboard`
 - [x] 2026-11-18 — Tutorial de uso para novos usuários: tour guiado do primeiro acesso, por permissão (AD-233) — `tour-guiado`
-- [x] 2026-11-18 — Rodar `integration`/`e2e` com o Mongo local (642 testes verdes) — `fundacao-ethica`
+- [x] 2026-11-18 — Rodar `integration`/`e2e` com o Mongo local (642 testes verdes) — `fundacao`
 - [x] 2026-11-18 — Estorno e chargeback tiram o período pago (AD-232) — `cadastro-checkout`
 - [x] 2026-11-18 — Teste com os 5 dias de carência (AD-231) — `cadastro-checkout`
 - [x] 2026-11-18 — Conferido no sandbox do Asaas: cartão salvo na assinatura após a primeira fatura e CNPJ inválido recusado (o cadastro passou a conferir o dígito) — `cadastro-checkout`

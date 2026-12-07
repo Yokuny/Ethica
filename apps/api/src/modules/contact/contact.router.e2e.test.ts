@@ -29,21 +29,21 @@ const post = (app: express.Express, ip: string, body: object = MESSAGE) =>
 
 describe('POST /contact (AD-249)', () => {
   it('sends the message to the configured inbox only, with the visitor text escaped (PUB-02)', async () => {
-    const { app, send } = buildApp({ inbox: 'contato@ethica.com' });
+    const { app, send } = buildApp({ inbox: 'contato@fielddesk.com.br' });
     const res = await post(app, '10.0.0.1', { ...MESSAGE, email: 'outro@destino.com' });
 
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({ success: true, data: { sent: true } });
     expect(send).toHaveBeenCalledTimes(1);
     const [to, subject, body] = send.mock.calls[0] as [string, string, string];
-    expect(to).toBe('contato@ethica.com');
+    expect(to).toBe('contato@fielddesk.com.br');
     expect(subject).toBe('Contato pelo site: Planos e pagamento');
     expect(body).toContain('Ana &lt;b&gt;Perita&lt;/b&gt;');
     expect(body).toContain('outro@destino.com');
   });
 
   it('refuses an invalid message (400) without sending', async () => {
-    const { app, send } = buildApp({ inbox: 'contato@ethica.com' });
+    const { app, send } = buildApp({ inbox: 'contato@fielddesk.com.br' });
     const res = await post(app, '10.0.0.2', { ...MESSAGE, subject: 'spam', to: 'x@y.com' });
     expect(res.status).toBe(400);
     expect(send).not.toHaveBeenCalled();
@@ -54,13 +54,13 @@ describe('POST /contact (AD-249)', () => {
     expect(off.status).toBe(503);
     expect(off.body.message).toBe('contact_not_configured');
 
-    const failed = await post(buildApp({ inbox: 'contato@ethica.com', sent: false }).app, '10.0.0.4');
+    const failed = await post(buildApp({ inbox: 'contato@fielddesk.com.br', sent: false }).app, '10.0.0.4');
     expect(failed.status).toBe(502);
     expect(failed.body.message).toBe('email_send_failed');
   });
 
   it('5 messages per IP every 15 minutes, whatever the e-mail of the form (PUB-04)', async () => {
-    const { app } = buildApp({ inbox: 'contato@ethica.com' });
+    const { app } = buildApp({ inbox: 'contato@fielddesk.com.br' });
     for (let i = 0; i < 5; i++) {
       expect((await post(app, '10.0.0.5', { ...MESSAGE, email: `v${i}@x.com` })).status).toBe(200);
     }

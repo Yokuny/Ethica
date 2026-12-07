@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// AD-249: what a visitor sends from the Contact page; it goes by e-mail to the Ethica, it is not stored.
+// AD-249: what a visitor sends from the Contact page; it goes by e-mail to the Field Desk, it is not stored.
 export const CONTACT_SUBJECTS = ['plans', 'support', 'suggestion', 'partnership'] as const;
 export type ContactSubject = (typeof CONTACT_SUBJECTS)[number];
 

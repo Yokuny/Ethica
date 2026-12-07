@@ -12,7 +12,7 @@ export const COURT_REFRESH_FROM_HOUR = 5;
 // The DJEN reading (AD-323) of the day before, from 04:00, after the others in the queue.
 export const DJEN_READ_FROM_HOUR = 4;
 
-// The weekly review of new terms, Monday from 08:00 (the Ethica team's inbox).
+// The weekly review of new terms, Monday from 08:00 (the Field Desk team's inbox).
 export const DJEN_TERMS_FROM_HOUR = 8;
 
 export const scheduleTick = async (now: Date = new Date()): Promise<string[]> => {

@@ -24,7 +24,7 @@ const syncThemeColor = () => {
   const background = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.setAttribute('content', background);
   try {
-    localStorage.setItem('ethica-theme-color', background);
+    localStorage.setItem('fielddesk-theme-color', background);
   } catch {
     // No storage: the status bar still follows the theme, only the next first paint does not.
   }
@@ -47,7 +47,7 @@ createRoot(rootElement).render(
     <ThemeProvider
       attribute="class"
       themes={[...THEMES.lights, ...THEMES.darks, 'light', 'dark']}
-      storageKey="ethica-theme"
+      storageKey="fielddesk-theme"
       // color-scheme comes from the block of each theme in theme.css.
       enableColorScheme={false}
       disableTransitionOnChange

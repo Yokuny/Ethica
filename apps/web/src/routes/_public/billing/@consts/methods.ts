@@ -3,7 +3,7 @@ import { t } from '@/lib/helpers/translate.helper.js';
 
 export type BillingMethod = 'pix' | 'boleto' | 'card';
 
-// AD-251: PIX and boleto on the Ethica screen; the card (credit or debit) on the Asaas invoice.
+// AD-251: PIX and boleto on the Field Desk screen; the card (credit or debit) on the Asaas invoice.
 export const BILLING_METHODS: { method: BillingMethod; icon: LucideIcon; name: string; help: string }[] = [
   { method: 'pix', icon: QrCodeIcon, name: t('pix'), help: t('billing_pix_help') },
   { method: 'boleto', icon: BarcodeIcon, name: t('boleto'), help: t('billing_boleto_help') },

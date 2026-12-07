@@ -56,7 +56,7 @@ const PROCESS: ProcessDetail = {
 };
 
 const session = (actions: string[], caseActions: string[] = []): SessionView => ({
-  user: { id: USER_ID, name: 'Bia', email: 'bia@ethica.test' },
+  user: { id: USER_ID, name: 'Bia', email: 'bia@fielddesk.test' },
   role: ['operator'],
   permissions: { prospecting: actions, expert_cases: caseActions } as SessionView['permissions'],
 });

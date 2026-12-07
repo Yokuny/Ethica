@@ -17,7 +17,7 @@ import { Brand } from '../../../@components/brand.js';
 import { billingPaymentQuery, billingQuery } from '../../@query/billing.js';
 import { CopyField } from './@components/copy-field.js';
 
-// CHK-12 (AD-251): PIX or boleto of a charge, paid without leaving the Ethica. The charge is read once; the
+// CHK-12 (AD-251): PIX or boleto of a charge, paid without leaving the Field Desk. The charge is read once; the
 // plans query keeps asking, and the office opens as soon as the payment is confirmed (webhook or the API check).
 export function BillingPaymentPage() {
   const { paymentId } = Route.useParams();

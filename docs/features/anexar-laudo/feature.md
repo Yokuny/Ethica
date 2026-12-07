@@ -1,7 +1,7 @@
 ---
 feature: Anexar laudo
 slug: anexar-laudo
-descricao: Laudo feito fora do Ethica anexado em PDF no serviço, concluído com a entrega e salvável como modelo
+descricao: Laudo feito fora do Field Desk anexado em PDF no serviço, concluído com a entrega e salvável como modelo
 data: 2026-12-05
 status: concluido
 areas: [apps/api, apps/web, packages/db]
@@ -20,7 +20,7 @@ branches: [main]
 ## O que foi feito
 
 - Na parte de laudos do serviço, dois botões lado a lado: **Anexar PDF / importar laudo** e **Criar a partir de modelo** (o antigo "Iniciar laudo"). Só aparecem para quem pode criar laudo.
-- **Anexar**: escolhe o PDF, confirma com "Registrar a entrega" (marcado) e o laudo entra **Concluído** com o nome do arquivo, na lista do serviço (ícone de clipe) e na tela Laudos. A entrega cumpre o prazo "Entrega do laudo", lança a movimentação e avança a fase, como concluir um laudo do Ethica.
+- **Anexar**: escolhe o PDF, confirma com "Registrar a entrega" (marcado) e o laudo entra **Concluído** com o nome do arquivo, na lista do serviço (ícone de clipe) e na tela Laudos. A entrega cumpre o prazo "Entrega do laudo", lança a movimentação e avança a fase, como concluir um laudo do Field Desk.
 - Logo depois, pergunta "Salvar este laudo como modelo na biblioteca?": os títulos numerados do PDF ("1. OBJETIVO", "2.1 Metodologia") viram itens e subitens, com o texto de cada um; o que vem antes do primeiro título vira um item sem número com o nome do arquivo. Também fica no "…" do laudo anexado.
 - **Laudo anexado aberto**: mostra o nome do arquivo; Visualizar PDF e Exportar PDF devolvem o arquivo enviado; sem Word e sem itens; "Excluir laudo" no "…" (volta para o serviço).
 

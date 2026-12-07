@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Varredura do padrão de tipografia (skill ethica-item-typography, AD-087).
+// Varredura do padrão de tipografia (skill fielddesk-item-typography, AD-087).
 //
 // Regra: todo texto de tela usa <ItemTitle> ou <ItemDescription>. Classes
 // locais nesses wrappers são permitidas; o scanner acusa tags cruas com texto.
@@ -11,7 +11,7 @@
 //           layout). Isentos: aria-hidden e sr-only.
 //
 // Uso:
-//   node .agents/skills/ethica-item-typography/scripts/scan.mjs [caminhos...] [--json] [--summary]
+//   node .agents/skills/fielddesk-item-typography/scripts/scan.mjs [caminhos...] [--json] [--summary]
 // Sem caminhos, varre apps/web/src. Ignora testes e os primitivos listados em
 // IGNORED_FILES (a tipografia interna deles É a identidade do componente).
 

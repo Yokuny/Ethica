@@ -289,7 +289,7 @@ export const addReportSectionSchema = z
   .strict();
 export type AddReportSection = z.infer<typeof addReportSectionSchema>;
 
-// Technical responsible who signs the report (NLA-02): a registry without access to Ethica. `''` clears.
+// Technical responsible who signs the report (NLA-02): a registry without access to Field Desk. `''` clears.
 export const signatorySchema = z
   .object({
     name: z

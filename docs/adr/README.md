@@ -5,7 +5,7 @@ consequências → alternativas). O log curto e completo fica em `.specs/STATE.m
 número da AD (`docs/adr/<NNNN>-<slug>.md`).
 
 As decisões herdadas do checkduplo (AD-010 … AD-098) têm o ADR longo, quando existe, no repositório
-de origem (`CRM/docs/adr/`). Nenhum ADR próprio do Ethica ainda.
+de origem (`CRM/docs/adr/`). Nenhum ADR próprio do Field Desk ainda.
 
 | AD | ADR | Título |
 | --- | --- | --- |

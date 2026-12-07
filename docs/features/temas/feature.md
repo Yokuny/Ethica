@@ -39,7 +39,7 @@ espalhava cor fixa com `dark:` pelos componentes.
   `--theme-accent`, `--primary-foreground`, `--highlight` e `--link`; o `:root` deriva todo o resto; o
   `@theme inline` expõe ao Tailwind; a utilidade `tone-<matiz>` faz selo e bloco da agenda.
 - `apps/web/src/components/user-menu.theme.tsx` — a única lista de temas (`THEMES`) e as opções do menu.
-- `apps/web/src/main.tsx` — `ThemeProvider` do `next-themes` (segue o aparelho, chave `ethica-theme`) e a cópia do
+- `apps/web/src/main.tsx` — `ThemeProvider` do `next-themes` (segue o aparelho, chave `fielddesk-theme`) e a cópia do
   fundo para a `theme-color`.
 - `apps/web/index.html` — aplica o tema e a `theme-color` salvos antes do primeiro paint.
 - `tests/structural/theme-tokens.structural.test.ts` — trava cor da paleta, hexadecimal e `dark:` em `apps/web/src`

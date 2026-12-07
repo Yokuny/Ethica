@@ -119,7 +119,7 @@ export function FeedbackDialog({ draft, onClose }: { draft: FeedbackDraft; onClo
                 ? 'tell_what_you_were_doing_if_you_want'
                 : draft.type === 'problem'
                   ? 'what_happened_and_what_you_expected'
-                  : 'what_you_would_like_ethica_to_do',
+                  : 'what_you_would_like_app_to_do',
             )}
           />
           <div className="flex flex-col items-start gap-2">

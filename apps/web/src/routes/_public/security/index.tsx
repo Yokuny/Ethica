@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { PublicDocument } from '../@components/public-document.js';
 
-// How the Ethica protects the data, only what the system does today (passkey, office isolation, roles,
+// How the Field Desk protects the data, only what the system does today (passkey, office isolation, roles,
 // private files, payments in Asaas).
 export function SecurityPage() {
   return (
