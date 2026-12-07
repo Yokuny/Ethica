@@ -29,6 +29,7 @@ Em paralelo: validação do que já existe pela perita, com pequenas correções
 
 | Item | Notas |
 | --- | --- |
+| Site de divulgação e apresentação do produto em `fielddesk.com.br` | Pasta reservada em `apps/site` (AD-363). Pede spec: tecnologia, o que migra das páginas públicas do `apps/web`, projeto próprio na Vercel e a raiz deixando de redirecionar para o `app.` (`nome-field-desk`) |
 | Automação DJEN: nomeação do próprio escritório na caixa de nomeações, intimações dos serviços com texto e prazo, partes e advogados no preenchimento | Módulo próprio, depois da Prospecção pelo DJEN (AD-320); o Datajud só acompanha os processos do escritório (AD-281) |
 | IA: leitura do PDF da ata, redação do laudo e transcrição do áudio | Spec própria com provedor, limite por tenant e LGPD (AD-114, AD-124); adiado (AD-145) |
 | Cartão dentro do Field Desk em vez da fatura do Asaas | Dados do cartão passariam pela API (PCI-DSS); PIX e boleto já são no Field Desk (AD-251, `cadastro-checkout`) |
@@ -95,7 +96,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a perita)
 
-- [ ] Confirmar as escolhas do agente na troca de nome: sistema em `app.fielddesk.com.br`, remetente `noreply@fielddesk.com.br`, logotipo depois dos textos — `nome-field-desk`
+- [ ] Confirmar as escolhas do agente na troca de nome: remetente `noreply@fielddesk.com.br`, logotipo depois dos textos — `nome-field-desk`
 
 
 - [ ] Conferir o relato no navegador com a sua sessão: cabeçalho no celular (três pontinhos na linha do título, ações na linha de baixo), aviso com "Enviar erro" e tela de erro de uma página que quebra; e, com `ADMIN_EMAIL` configurado, o e-mail chegando com imagem anexada e "responder para" — `feedback-usuario`
@@ -167,6 +168,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-07 — Endereços definidos pelo usuário: site na raiz, sistema em `app.fielddesk.com.br`, API em `api.fielddesk.com.br` (AD-363) — `nome-field-desk`
 - [x] 2026-12-07 — Domínio `fielddesk.com.br` registrado pelo usuário no registro.br, com o DNS do próprio registro.br — `nome-field-desk`
 - [x] 2026-12-07 — Perguntas da troca de nome respondidas pelo usuário (grafia Field Desk, sem compatibilidade, renomear tudo) e spec escrita — `nome-field-desk`
 - [x] 2026-12-07 — Nome trocado no repositório: pacotes `@fielddesk/*`, textos, chaves do navegador, ambiente local, skills `fielddesk-*` e docs vivos (AD-362) — `nome-field-desk`

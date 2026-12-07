@@ -23,6 +23,7 @@ Vale para **toda** tarefa, em qualquer área. Não é uma tarefa de "simplificar
 | --- | --- | --- |
 | `apps/api` | API (Express 5 + Mongoose), módulos em `src/modules/<module>/` (AD-038), eventos in-process (AD-039) | `apps/api/CLAUDE.md` |
 | `apps/web` | Front (React 19, Vite 7, TanStack Router/Query, Tailwind 4, shadcn/Base UI, recharts) | `apps/web/CLAUDE.md` + skill `fielddesk-web-standards` |
+| `apps/site` | Site de divulgação na raiz do domínio (AD-363). Só a pasta reservada: ainda sem código nem `package.json` | `apps/site/README.md` |
 | `apps/worker` | Processo de rotinas: lembretes, e-mail diário e Datajud (AD-267, AD-277); não importa nada da API | — |
 | `packages/contracts` | Schemas Zod compartilhados entre API e web | — |
 | `packages/datajud` | Client da API Pública do Datajud (CNJ), usado pela API (busca na hora) e pelo worker (acompanhamento diário, AD-309) | — |

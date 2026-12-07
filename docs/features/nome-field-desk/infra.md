@@ -11,11 +11,10 @@ Cada bloco abaixo é um prompt pronto para o agente do navegador, um por provedo
   o campo de variável da Railway.
 - No fim, devolver só a lista "Devolver" do bloco: nomes e endereços, nunca segredos.
 
-Endereços escolhidos (escolha do agente, ainda a confirmar pelo usuário, AD-362): sistema em
-`https://app.fielddesk.com.br`, raiz `fielddesk.com.br` redirecionando para ele (as páginas públicas hoje são
-do mesmo projeto do web), remetente `noreply@fielddesk.com.br`. A API fica em `https://api.fielddesk.com.br`
-(pedido do usuário em 2026-12-07): o navegador continua falando só com o endereço do web, que repassa `/api`
-para ela.
+Endereços (AD-363, confirmados pelo usuário em 2026-12-07): sistema em `https://app.fielddesk.com.br`, API em
+`https://api.fielddesk.com.br` e raiz `fielddesk.com.br` para o site de divulgação (`apps/site`, ainda a
+criar); até lá a raiz redireciona para o sistema. O navegador fala só com o endereço do web, que repassa `/api`
+para a API. O remetente `noreply@fielddesk.com.br` é escolha do agente, ainda a confirmar.
 
 ## Ordem geral
 

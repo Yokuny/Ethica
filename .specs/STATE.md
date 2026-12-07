@@ -2415,6 +2415,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-07
 - **Status**: active
 
+### AD-363
+- **Decision**: O Field Desk tem três endereços: a raiz `fielddesk.com.br` é o site de divulgação e apresentação do produto, `app.fielddesk.com.br` é o sistema (`apps/web`) e `api.fielddesk.com.br` é a API (`apps/api`). O site mora no monorepo, em `apps/site`, e não num repositório à parte; na Vercel é um projeto próprio ligado ao mesmo repositório. A pasta existe só com um `README.md` até a spec do site: sem `package.json` ela não entra no workspace. Enquanto o site não existe, a raiz redireciona para o `app.`. Fecha duas escolhas que a AD-362 deixava como do agente (endereço do sistema e uso da raiz).
+- **Reason**: o usuário confirmou em 2026-12-07 o sistema em `app.` porque haverá página de marketing, pediu a API em `api.` e perguntou onde o site deveria morar. No monorepo o site usa a mesma identidade visual (`packages/ui`) e os mesmos planos e preços (`packages/contracts`) sem cópia, passa pelo mesmo gate e fica no mesmo registro de decisões; um repositório à parte duplicaria tema, textos de plano e configuração para um ganho que a Vercel já dá (projeto e publicação independentes por pasta).
+- **Trade-off**: o gate do monorepo passa a cobrir mais um app, e o site pode pedir uma tecnologia diferente da do `apps/web` (páginas prontas no servidor, para busca), convivendo no mesmo workspace. As páginas públicas de hoje (Sobre, Segurança, Termos) continuam no `apps/web`; o que migra para o site é decidido na spec dele.
+- **Scope**: `apps/site`, `docs/features/nome-field-desk/infra.md`, `docs/roadmap.md`.
+- **Date**: 2026-12-07
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `nome-field-desk` — parcial: nome Field Desk (AD-361) trocado em tudo que o repositório nomeia sozinho (AD-362). Falta a operação nos provedores pelo usuário (`docs/features/nome-field-desk/infra.md`) e, depois dela, o segundo envio com os endereços e nomes novos de produção.

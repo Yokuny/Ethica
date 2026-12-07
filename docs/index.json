@@ -22,6 +22,7 @@
       "decisoes": [
         "AD-361",
         "AD-362",
+        "AD-363",
         "AD-308"
       ],
       "spec": [
@@ -3320,6 +3321,12 @@
     {
       "id": "AD-362",
       "decisao": "A troca para Field Desk (AD-361) é feita inteira e direta, sem camada de compatibilidade. Grafia de exibição confirmada pelo usuário: Field",
+      "data": "2026-12-07",
+      "status": "active"
+    },
+    {
+      "id": "AD-363",
+      "decisao": "O Field Desk tem três endereços: a raiz `fielddesk.com.br` é o site de divulgação e apresentação do produto, `app.fielddesk.com.br` é o sist",
       "data": "2026-12-07",
       "status": "active"
     }
