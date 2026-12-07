@@ -93,6 +93,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-07 — Com o OK do usuário, o que o worker criou no banco antigo depois da cópia foi levado para o novo, só por inclusão (duas sugestões, o acompanhamento de dois processos e as rotinas já executadas, para não repetirem). O worker seguia no banco antigo: a conferência se repete quando ele trocar.
 - 2026-12-07 — Railway operada pelo agente do navegador do usuário: projeto `Field Desk`, API em `https://api.fielddesk.com.br` com certificado e ligada ao banco novo. Segundo envio: `vercel.json` repassa `/api` para o endereço novo e o `RUN_BOOK.md` nomeia os recursos novos. Bucket e stack `ethica-files` apagados, com os dois buckets conferidos iguais antes. Divergências: o worker ainda grava no banco antigo e criou lá, depois da cópia, duas sugestões e o acompanhamento de dois processos; `ASAAS_RETURN_URL` segue fora da Railway de propósito; `validation.md` e o plano arquivado ficam para o fechamento.
 - 2026-12-07 — Banco copiado para `fielddesk` no cluster novo e conferido (36 collections, 36.158 documentos, 125 índices iguais). Produção segue no banco antigo até a Railway trocar as variáveis.
 - 2026-12-07 — Atlas: projeto `FieldDesk` e cluster `fielddesk-cluster` criados pelo agente do navegador do usuário, vazios. A cópia espera a cadeia de conexão do cluster novo no `.env.prod.local`.

@@ -144,7 +144,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Código que ficou para trás — agente
 
-- [ ] Depois do worker no banco novo: conferir o que ficou só no banco antigo (duas sugestões e o acompanhamento de dois processos criados depois da cópia), passar as cadeias `NEW_*` do `.env.prod.local` para `PROD_*`, apagar o projeto antigo do Atlas e o endereço gerado da Railway (este depois do Asaas), e fechar com `validation.md` e o plano arquivado — `nome-field-desk`
+- [ ] Depois do worker no banco novo: repetir a conferência do que ficou só no banco antigo (o criado até 2026-12-07 23:26 UTC já foi levado), passar as cadeias `NEW_*` do `.env.prod.local` para `PROD_*`, apagar o projeto antigo do Atlas e o endereço gerado da Railway (este depois do Asaas), e fechar com `validation.md` e o plano arquivado — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
 
 - [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante) — `movimentacoes-djen`
