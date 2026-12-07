@@ -68,6 +68,9 @@ dele ficam na mesma lista; vale para quem tem a Automação; a publicação **n�
 
 ## Histórico
 
+- 2026-12-07 — Segunda passada de limpeza: a descrição do complemento do movimento (`complements[].description`), que
+  ninguém lia, saiu do client do Datajud, do model e do contrato; dois `feature.md` (`painel-automacao`,
+  `sugestoes-datajud`) ainda apontavam para arquivos apagados e foram corrigidos.
 - 2026-12-07 — Limpeza do que sobrou da seção "No tribunal": a classe e a data de atualização do processo
   (`className`, `sourceUpdatedAt` do `CourtProcess`) só eram lidas pelo cabeçalho daquela seção; saíram do client do
   Datajud, do model e das duas gravações (API e worker). Em produção, os dois campos foram apagados do

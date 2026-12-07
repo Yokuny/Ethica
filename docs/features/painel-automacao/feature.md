@@ -43,7 +43,6 @@ A automação trabalha sozinha e a perita não via quanto ela fez nem se a consu
 
 - `apps/web/src/routes/_private/automation/` — página, faixa, gráfico com a fileira de consultas, tabela do mês a mês e lista.
 - `apps/web/src/lib/helpers/period.helper.ts` e `apps/web/src/components/month-details.tsx` — período e "Ver mês a mês", compartilhados com o Dashboard.
-- `apps/web/src/routes/_private/expert-cases/details/@components/case-court.tsx` — a situação do processo buscada pelo número na lista paginada.
 
 ### `apps/worker`
 

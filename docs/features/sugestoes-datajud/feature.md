@@ -32,7 +32,7 @@ ela muda, com caminho direto para o serviço ou o lançamento, e o cadastro pode
 - Busca pelo número: `apps/api/src/modules/automation/` (`lookupCourtProcess`, rota `/automation/court-lookup`).
 - Botão de sugestão e a sugestão simulada no campo (`SuggestionPreview`, AD-318): `apps/web/src/components/suggestion-button.tsx` (usado em `expert-cases/details` e `finance/details`); o bloco que tem a sugestão abre por `reveal` em `apps/web/src/components/panel.tsx`.
 - Detalhe do lançamento: `apps/web/src/routes/_private/finance/details/index.tsx`.
-- Busca no cadastro: `apps/web/src/routes/_private/expert-cases/@components/court-lookup-button.tsx`; lista do tribunal: `apps/web/src/routes/_private/expert-cases/details/@utils/court-movement-rows.ts`.
+- Busca no cadastro: `apps/web/src/routes/_private/expert-cases/@components/court-lookup-button.tsx`; movimentos do tribunal na seção Movimentações: `apps/web/src/routes/_private/expert-cases/details/@utils/movement-rows.ts`.
 - Client do Datajud: `packages/datajud/` (API e worker; fixtures reais em `packages/datajud/src/fixtures/`), com data de ajuizamento (`filedAt`) e assuntos (`subjects`) gravados no `CourtProcess`. O resto do mapa está em `.specs/features/sugestoes-datajud/design.md`.
 
 ## Como testar
