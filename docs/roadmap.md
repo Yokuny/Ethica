@@ -69,7 +69,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Operar a troca de nome nos provedores com os prompts de `docs/features/nome-field-desk/infra.md` (Resend, Vercel, Atlas, Railway, Asaas) e dar o OK para a cópia do bucket e do banco — `nome-field-desk`
+- [ ] Operar a troca de nome nos provedores com os prompts de `docs/features/nome-field-desk/infra.md` (Atlas, Railway, Asaas) e dar o OK para a cópia do bucket e do banco — `nome-field-desk`
+- [ ] Vercel: conferir se a ligação do projeto `fielddesk` com o repositório `FieldDesk` segue ativa — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
 
 - [ ] Usuário: a API de produção entra no banco com um usuário `atlasAdmin`, com acesso de administrador a todo o cluster; trocar por um papel limitado ao banco `ethica` (visto em 2026-12-06 no Atlas) — `producao-api`
@@ -168,6 +169,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-07 — Resend com `fielddesk.com.br` verificado (São Paulo) e Vercel respondendo em `app.fielddesk.com.br` — `nome-field-desk`
 - [x] 2026-12-07 — Endereços definidos pelo usuário: site na raiz, sistema em `app.fielddesk.com.br`, API em `api.fielddesk.com.br` (AD-363) — `nome-field-desk`
 - [x] 2026-12-07 — Domínio `fielddesk.com.br` registrado pelo usuário no registro.br, com o DNS do próprio registro.br — `nome-field-desk`
 - [x] 2026-12-07 — Perguntas da troca de nome respondidas pelo usuário (grafia Field Desk, sem compatibilidade, renomear tudo) e spec escrita — `nome-field-desk`

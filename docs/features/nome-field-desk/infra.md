@@ -21,8 +21,8 @@ para a API. O remetente `noreply@fielddesk.com.br` é escolha do agente, ainda a
 | # | Onde | Quem | Depende de |
 | --- | --- | --- | --- |
 | 1 | registro.br: registrar `fielddesk.com.br` | Feito pelo usuário em 2026-12-07 | nada |
-| 2 | Resend: domínio de envio | Agente do navegador | 1 |
-| 3 | Vercel: projeto e domínio | Agente do navegador | 1 |
+| 2 | Resend: domínio de envio | Feito em 2026-12-07 | 1 |
+| 3 | Vercel: projeto e domínio | Feito em 2026-12-07 | 1 |
 | 4 | AWS: stack e bucket novos | Linha de comando, com o OK do usuário | 3 (endereço do web) |
 | 5 | MongoDB Atlas: usuário e papel do banco novo | Agente do navegador | nada |
 | 6 | Cópia do banco `ethica` para `fielddesk` | Linha de comando, com o OK do usuário | 5 |
@@ -39,6 +39,17 @@ Feito em 2026-12-07: `fielddesk.com.br` registrado pelo usuário, com o DNS do p
 registros que os passos 2 e 3 pedem entram em DNS > Configurar endereçamento > **Modo avançado**, que aceita
 registros avulsos (CNAME, TXT, MX). Os campos simples "Endereço do site" e "Servidor de e-mail" ficam vazios:
 eles criam um apontamento só e não servem para `app.fielddesk.com.br` nem para a verificação do Resend.
+
+Estado em 2026-12-07, conferido por consulta pública de DNS: a zona está no Modo avançado, delegada a
+`b.sec.dns.br` e `c.sec.dns.br`, com os registros do Resend (`resend._domainkey`, `send`, `rsend`) e o `app`
+da Vercel. A raiz `fielddesk.com.br` não aponta para nada. A primeira ativação do Modo avançado levou cerca de
+2 horas para responder; registro novo (o `api` do passo 7) entra direto, sem voltar ao modo básico.
+
+Resultado dos passos 2 e 3: domínio `fielddesk.com.br` verificado no Resend, na região de São Paulo, só para
+envio (sem recebimento nem medição de abertura e clique); projeto `fielddesk` na Vercel respondendo em
+`https://app.fielddesk.com.br` com certificado, e `/api/health` respondendo por ele. Entrar por esse endereço
+só funciona depois do passo 7 (`CORS_ORIGIN`). O relatório não trouxe o endereço `.vercel.app` novo nem o
+estado da ligação com o repositório.
 
 ## 2. Resend
 

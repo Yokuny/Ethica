@@ -76,7 +76,8 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 ## Pendências
 
 - [ ] Usuário: busca por radical no INPI e decisão sobre o pedido de registro da marca.
-- [ ] Usuário: operar os provedores com os prompts de `docs/features/nome-field-desk/infra.md` e dar o OK para a cópia do bucket e do banco.
+- [ ] Usuário: operar Atlas, Railway e Asaas com os prompts de `docs/features/nome-field-desk/infra.md` e dar o OK para a cópia do bucket e do banco. Resend e Vercel feitos.
+- [ ] Usuário: conferir na Vercel se a ligação com o repositório `FieldDesk` segue ativa.
 - [ ] Usuário: confirmar as escolhas do agente que faltam (remetente `noreply@fielddesk.com.br`, logotipo depois dos textos).
 - [ ] Site de divulgação em `apps/site`, na raiz do domínio (AD-363): pede spec própria.
 - [ ] Segundo envio: `vercel.json`, produção no `RUN_BOOK.md` e no `AGENTS.md`, linhas dos `feature.md` que nomeiam recurso real, `validation.md` e plano arquivado.
@@ -89,6 +90,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-07 — Resend e Vercel operados pelo agente do navegador do usuário: domínio de envio verificado em São Paulo e sistema respondendo em `https://app.fielddesk.com.br`. Conferido por fora (DNS público e resposta do endereço). Faltam AWS, Atlas, cópia do banco, Railway e Asaas.
 - 2026-12-07 — Usuário confirmou o sistema em `app.fielddesk.com.br` porque haverá página de marketing; o site fica no monorepo, em `apps/site`, na raiz do domínio (AD-363). A pasta foi criada só com o `README.md`.
 - 2026-12-07 — A API passa a ter endereço próprio, `api.fielddesk.com.br`, a pedido do usuário, no lugar de um endereço `.up.railway.app` renomeado; o web segue em `app.fielddesk.com.br` e repassa `/api` para ela. O endereço antigo da API fica no ar até o segundo envio, sem intervalo.
 - 2026-12-07 — Domínio `fielddesk.com.br` registrado pelo usuário no registro.br; os registros de DNS do Resend e da Vercel entram pelo "Modo avançado" da zona.
