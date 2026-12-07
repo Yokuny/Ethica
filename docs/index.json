@@ -2,6 +2,33 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "nome-field-desk",
+      "feature": "Troca do nome do produto para Field Desk",
+      "descricao": "Troca o nome provisório Ethica por Field Desk em telas, e-mails, domínio, código e documentação",
+      "data": "2026-12-07",
+      "status": "planejado",
+      "areas": [
+        "apps/web",
+        "apps/api",
+        "apps/worker",
+        "packages/contracts",
+        "packages/db",
+        "packages/ui",
+        "packages/mail",
+        "infra",
+        "harness",
+        "docs"
+      ],
+      "decisoes": [
+        "AD-361",
+        "AD-308",
+        "AD-324"
+      ],
+      "spec": [],
+      "planos": [],
+      "doc": "features/nome-field-desk/feature.md"
+    },
+    {
       "slug": "automacao-datajud",
       "feature": "Automação Datajud (premium)",
       "descricao": "Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa",
@@ -1486,7 +1513,12 @@
       "doc": "features/rotas-vistoria/feature.md"
     }
   ],
-  "planos_nao_arquivados": [],
+  "planos_nao_arquivados": [
+    {
+      "arquivo": ".specs/plans/2026-12-07-troca-nome-field-desk.md",
+      "titulo": "Troca do nome do produto: de Ethica para Field Desk"
+    }
+  ],
   "specs_sem_registro": [],
   "decisoes": [
     {
@@ -3275,6 +3307,12 @@
       "id": "AD-360",
       "decisao": "A página do serviço tem uma seção só para o andamento do processo, \"Movimentações\", com três origens numa lista por data: a movimentação lan",
       "data": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "AD-361",
+      "decisao": "O nome do produto passa a ser Field Desk, no domínio `fielddesk.com.br`; \"Ethica\" era provisório e sai de tudo que o usuário lê. O descritor",
+      "data": "2026-12-07",
       "status": "active"
     }
   ]

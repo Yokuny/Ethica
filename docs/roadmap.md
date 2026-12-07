@@ -68,6 +68,9 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
+- [ ] Registrar o domínio `fielddesk.com.br` no registro.br (livre em 2026-12-07) — `nome-field-desk`
+- [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
+
 - [ ] Usuário: a API de produção entra no banco com um usuário `atlasAdmin`, com acesso de administrador a todo o cluster; trocar por um papel limitado ao banco `ethica` (visto em 2026-12-06 no Atlas) — `producao-api`
 
 - [ ] Política de privacidade citar os dados que vão no relato de quem está logado (conta, endereço da tela com filtros e busca, aparelho e imagens), junto com o texto final do advogado — `feedback-usuario`
@@ -91,6 +94,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
   5. Trazer ao agente: QR Code ou "PIX indisponível", quanto tempo levou para entrar e se o estorno fechou o acesso. "PIX indisponível" com chave Pix cadastrada pede criar a cobrança do PIX como `PIX` (pendência do `cadastro-checkout`).
 
 ### Validar e confirmar — você (e a perita)
+
+- [ ] Responder as perguntas em aberto do plano da troca de nome (grafia "Field Desk", o que renomear fora do código, quando trocar o domínio) — `nome-field-desk`
 
 
 - [ ] Conferir o relato no navegador com a sua sessão: cabeçalho no celular (três pontinhos na linha do título, ações na linha de baixo), aviso com "Enviar erro" e tela de erro de uma página que quebra; e, com `ADMIN_EMAIL` configurado, o e-mail chegando com imagem anexada e "responder para" — `feedback-usuario`
@@ -134,6 +139,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Conferir o tour guiado com o menu recolhido, no celular e como operador, e revisar os textos (menu aberto conferido em 2026-12-06) — `tour-guiado`
 
 ### Código que ficou para trás — agente
+
+- [ ] Escrever a `spec.md` da troca de nome a partir do plano, depois das respostas do usuário — `nome-field-desk`
 
 - [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante) — `movimentacoes-djen`
 

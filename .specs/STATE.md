@@ -2399,8 +2399,17 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-06
 - **Status**: active
 
+### AD-361
+- **Decision**: O nome do produto passa a ser **Field Desk**, no domínio `fielddesk.com.br`; "Ethica" era provisório e sai de tudo que o usuário lê. O descritor continua em português e segue a AD-308: "Field Desk, gestão de serviços técnicos". A grafia de exibição em duas palavras ("Field Desk"), com `fielddesk` só no domínio e em identificadores, é proposta do agente e ainda não foi confirmada pelo usuário. A troca no código, nos documentos e na infraestrutura é a feature `nome-field-desk`, que começa pela spec; até ela ser executada o código e os docs continuam dizendo "Ethica". Esta decisão não reescreve ADs, specs nem planos anteriores, que são registros congelados.
+- **Reason**: decisão do usuário em 2026-12-07, depois de quatro rodadas de nomes (português, linha latina, terminação "pape" e inglês). O nome precisava servir a qualquer serviço técnico, e não só à perícia (AD-308), e "Field Desk" descreve as duas metades do trabalho: campo e escritório. Conferido no dia: `fielddesk.com.br` livre no registro.br (ainda não registrado pelo usuário); a busca exata do usuário no INPI por "fielddesk" e por "field desk" não trouxe resultado; uma busca na web não achou software com esse nome.
+- **Trade-off**: nome em inglês para um público brasileiro; duas palavras comuns, com proteção de marca mais estreita; `fielddesk.com` já tem dono; o INPI só foi consultado na busca exata, sem a busca por radical; trocar o domínio desfaz o acesso por digital, rosto ou PIN dos aparelhos já cadastrados e os links de agenda já assinados, porque os dois são presos ao endereço do site (`apps/api/src/modules/identity/auth.service.ts`, `apps/web/src/query/account.ts`).
+- **Scope**: todo o projeto; plano em `.specs/plans/2026-12-07-troca-nome-field-desk.md`, registro vivo em `docs/features/nome-field-desk/feature.md`.
+- **Date**: 2026-12-07
+- **Status**: active
+
 ## Handoff
 
+- **Feature**: `nome-field-desk` — planejada: o produto passa a se chamar Field Desk (AD-361). Só a decisão e o plano (`.specs/plans/2026-12-07-troca-nome-field-desk.md`) estão registrados; falta o usuário registrar o domínio e responder as perguntas do plano, depois a `spec.md`.
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, conferência do push num aparelho real.
 - **Feature**: `logistica-paginas` — parcial: hub da Logística com Mapa, Planejamento de rota e Serviços agendados, intervalo de datas e termo da vistoria assinado em PDF (AD-239). Falta a conferência visual no navegador e confirmar com a perita o intervalo com todos os compromissos (ela tinha escolhido só vistorias fora do dia na AD-208) e as observações internas fora do PDF.
 - **Feature**: `temas` — concluída: sete temas 60/30/10 com tokens derivados (AD-358) e um token de borda só (AD-359), aprovados pelo usuário em produção. Ficam em aberto no roadmap as séries de gráfico pastel e o Coral do Céu.
