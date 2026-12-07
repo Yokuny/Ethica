@@ -1,0 +1,82 @@
+---
+feature: Movimentações com as publicações do DJEN
+slug: movimentacoes-djen
+descricao: A seção Movimentações do serviço junta o lançado à mão, as publicações do DJEN com o texto e os movimentos do Datajud
+data: 2026-12-06
+status: parcial
+areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db, packages/djen]
+decisoes: [AD-360]
+spec: [.specs/features/movimentacoes-djen]
+---
+
+# Movimentações com as publicações do DJEN
+
+**Status**: parcial · **Atualizado**: 2026-12-06 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`, `packages/djen`
+
+> Documento vivo. A intenção está em `.specs/features/movimentacoes-djen/spec.md`.
+> Correlação com o git: `git log --oneline -i --grep='movimentacoes-djen'`.
+
+## O que foi feito
+
+- A página do serviço tem uma seção só para o andamento do processo, **Movimentações**; a seção "No tribunal" saiu.
+- A lista junta, da mais nova para a mais antiga, três origens, cada linha com o selo da sua: lançada à mão, Diário
+  de Justiça (publicação do DJEN) e tribunal (movimento em código do Datajud, os 30 mais recentes, sem ruído).
+- A linha da publicação mostra o tipo da comunicação, o órgão e um trecho que começa no ato (despacho, decisão,
+  intimação), não no cabeçalho do tribunal. Clicar abre o texto inteiro e o link do documento.
+- O worker lê uma vez por dia as publicações de cada processo acompanhado pela Automação, pelo número; a primeira
+  leitura traz o histórico, as seguintes só o que saiu desde a última publicação guardada.
+- Publicações e movimentos do Datajud são do módulo Automação; sem ele, a seção mostra as lançadas à mão e a oferta.
+
+## Por que
+
+O usuário não sabia o que ia em "No tribunal" e o que ia em "Movimentações", e a lista do Datajud não dizia nada: só
+o nome do movimento em código ("Expedição de documento · Outros documentos"). O texto está no DJEN (AD-304). Decisões
+do usuário em 2026-12-06 (AD-360): o Datajud continua por trás (sugestões, avisos, página Automação) e os movimentos
+dele ficam na mesma lista; vale para quem tem a Automação; a publicação **não** conta para serviço parado (AD-121).
+
+## Como
+
+- `packages/djen/src/client.ts` — `byProcess` (busca pelo número, a partir de um dia) e `publicationSummary` (o
+  trecho a partir do ato).
+- `packages/db/src/models/court-publication.model.ts` — `CourtPublication`, sem tenant, única por `djenId`. Separada
+  da `DjenPublication`, que é da Prospecção e sai com a retenção dela (AD-326).
+- `apps/worker/src/jobs/djen-cases.ts` — job `djen_read_cases`, um por dia a partir das 04:00
+  (`apps/worker/src/scheduler.ts`). É do escopo do DJEN (`jobScope` em `apps/worker/src/queue/queue.ts`, AD-328): só
+  o leitor com IP do Brasil o pega. Publicação cancelada não é guardada.
+- `apps/api/src/modules/automation/` — `GET /automation/cases/:id/court-timeline` devolve `{ movements, publications }`
+  (tipo `CourtTimeline` em `packages/contracts/src/schemas/court-process.schema.ts`); a rota `/court-process` saiu.
+- `apps/web/src/routes/_private/expert-cases/details/@components/case-movements.tsx` monta a lista com
+  `@utils/movement-rows.ts`.
+
+## Como testar
+
+- `pnpm vitest run djen-cases movement-rows case-movements automation.router client.unit queue.int`.
+- Leitura real: de um IP brasileiro, rodar o worker contra o banco **local** com um serviço de número real e o módulo
+  ligado; o job deve gravar as publicações em `courtpublications`.
+
+## Pendências
+
+- [ ] Usuário, **antes do deploy do worker**: no Atlas, dar ao papel `ethica-worker` a collection `courtpublications`
+  (find, insert, update, createIndex, remove). Conferido em 2026-12-06 nos privilégios do usuário do worker de
+  produção: a collection não está lá, e o worker cria o índice ao iniciar.
+- [ ] Usuário: reconstruir o leitor do DJEN (`docker compose -f docker-compose.djen.yml up --build -d`). Até lá o
+  container antigo só pega `djen_read_court` e o job `djen_read_cases` fica esperando na fila.
+- [ ] Conferir a tela no navegador com publicações de verdade (não conferida: a sessão local pede passkey).
+- [ ] A situação "aguardando / não encontrado no tribunal" deixou de aparecer no serviço; fica só na página Automação.
+- [ ] Publicação cancelada depois de guardada continua na lista: a leitura seguinte só pede do último dia em diante.
+- [ ] Escala: um pedido ao DJEN por processo por dia (dois por segundo no máximo); com milhares de processos, ler
+  por tribunal e dia em vez de por número.
+- [ ] O trecho começa em "DESPACHO", "DECISÃO", "SENTENÇA", "ATO ORDINATÓRIO" ou "Fica(m)"; conferido só com
+  publicações do TRT16. Outros tribunais podem pedir outras marcas.
+- [ ] Prazo, aviso no sino e sugestão a partir da intimação continuam sem spec (`docs/roadmap.md`).
+
+## Histórico
+
+- 2026-12-06 — Implementado. Consulta real ao DJEN pelo número de um processo do TRT16: 11 publicações desde a
+  distribuição, com texto inteiro e link, contra cerca de 30 linhas em código do Datajud; o filtro
+  `dataDisponibilizacaoInicio` sozinho funciona. Divergência do pedido inicial ("remover a automação do Datajud desses
+  valores"): perguntado, o usuário escolheu manter os movimentos do Datajud na mesma lista.
+
+## Referências
+
+- Spec (congelada): `.specs/features/movimentacoes-djen/`

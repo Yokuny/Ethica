@@ -13,7 +13,7 @@ que falta dele (regras do cível com a perita, primeiras rodadas nos logs) em "V
 
 | Item | Feature | Notas |
 | --- | --- | --- |
-| Novo processo de intimação nos serviços já cadastrados | a criar | Sem spec. A intimação vem do DJEN (usuário, 2026-12-06). Definir com a perita o que ela gera no serviço (prazo, notificação, movimentação). É a parte de intimações da "Automação DJEN" de "Depois" (AD-320), puxada para a frente; cruza com as movimentações do serviço (`documentos-pdf`) |
+| Novo processo de intimação nos serviços já cadastrados | a criar | Sem spec. A intimação vem do DJEN (usuário, 2026-12-06). A publicação já aparece em Movimentações (`movimentacoes-djen`, AD-360); falta definir com a perita o prazo e a notificação que ela gera no serviço. É a parte de intimações da "Automação DJEN" de "Depois" (AD-320), puxada para a frente; cruza com as movimentações do serviço (`documentos-pdf`) |
 
 ## Agora — spec pronta, aguardando design
 
@@ -68,6 +68,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
+- [ ] **Antes do deploy do worker**: no Atlas, dar ao papel `ethica-worker` a collection `courtpublications` (find, insert, update, createIndex, remove). Sem isso o worker não sobe (cria o índice ao iniciar), como em 2026-11-30 — `movimentacoes-djen`
+
 - [ ] Política de privacidade citar os dados que vão no relato de quem está logado (conta, endereço da tela com filtros e busca, aparelho e imagens), junto com o texto final do advogado — `feedback-usuario`
 - [ ] Criar `ADMIN_EMAIL` na Railway (serviço da API) com a caixa de administração que recebe os relatos; sem ela "Reportar um problema" responde indisponível (AD-356) — `feedback-usuario`
 - [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
@@ -90,6 +92,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a perita)
 
+- [ ] Usuário: reconstruir o leitor do DJEN no computador (`docker compose -f docker-compose.djen.yml up --build -d`); até lá o job `djen_read_cases` espera na fila e nenhuma publicação entra em Movimentações — `movimentacoes-djen`
+
 - [ ] Conferir o relato no navegador com a sua sessão: cabeçalho no celular (três pontinhos na linha do título, ações na linha de baixo), aviso com "Enviar erro" e tela de erro de uma página que quebra; e, com `ADMIN_EMAIL` configurado, o e-mail chegando com imagem anexada e "responder para" — `feedback-usuario`
 - [ ] Perita: revisar a base de termos `.specs/features/prospeccao-djen/termos-especialidades.md` e escolher as especialidades do lançamento (antes da etapa 4) — `prospeccao-djen`
 - [ ] Em espera (decisão do usuário em 2026-12-03: o leitor do DJEN no notebook basta por enquanto). Usuário: migrar API, web e worker para a Hosteg, no Brasil (AD-324); até lá a leitura do DJEN roda no computador do usuário (AD-328) e, na migração, a variável `WORKER_DJEN` sai do worker — `prospeccao-djen`
@@ -110,8 +114,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Depois do deploy do worker, conferir nos logs que nenhum `court_refresh_batch` desiste antes das 23:00 e quantas chamadas leva um dia com o tribunal fora (AD-355) — `automacao-datajud`
 - [ ] Conferir com a perita a lista única de Notificações: Abertas/Resolvidas no lugar das cinco situações e o número do menu contando prazos vencidos, sugestões e avisos (AD-282) — `notificacoes-processo-unico`
 - [ ] Perita: conferir as regras das sugestões (suspensão, retomada, acordo, desistência, sentença → qual situação ou fase) e, nos processos cíveis (AD-353), se o alvará de levantamento (12548) deve sugerir o recebimento em vez de só avisar e se o trânsito em julgado é a hora de cobrar — `automacao-datajud`
-- [ ] Depois do deploy, conferir nos logs `datajud.request` as primeiras rodadas com TJ (tentativas por tribunal; o índice do CNJ estava de 4 a 7 semanas atrasado em 2026-12-06) e a seção No tribunal de um serviço cível — `automacao-datajud`
-- [ ] Conferir a seção No tribunal num serviço real com o plano com Automação e o aviso de movimentação no dia seguinte — `automacao-datajud`
+- [ ] Depois do deploy, conferir nos logs `datajud.request` as primeiras rodadas com TJ (tentativas por tribunal; o índice do CNJ estava de 4 a 7 semanas atrasado em 2026-12-06) e os movimentos de um serviço cível em Movimentações — `automacao-datajud`
+- [ ] Conferir a seção Movimentações num serviço real com o plano com Automação (publicações do DJEN com o trecho, o texto inteiro e o link; movimentos do Datajud) e o aviso de movimentação no dia seguinte — `automacao-datajud`, `movimentacoes-djen`
 - [ ] Conferir a meta do ano sem meta cadastrada e com o papel gestor (com meta e admin conferido em 2026-12-06) — `meta-receita`
 
 - [ ] Confirmar as perguntas em aberto das specs: `central-notificacoes`, `automacao-datajud`, `laudo-vistoria`, `rotas-vistoria`
@@ -131,6 +135,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Conferir o tour guiado com o menu recolhido, no celular e como operador, e revisar os textos (menu aberto conferido em 2026-12-06) — `tour-guiado`
 
 ### Código que ficou para trás — agente
+
+- [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante); e o trecho só foi conferido com publicações do TRT16 — `movimentacoes-djen`
 
 - [ ] No Histórico de auditoria, a linha "Criou" de um registro já excluído continua link e abre "não encontrado" — `gestao-escritorio`
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker`, o cadastro de serviço e os da Prospecção); sozinhos passam — `gestao-membros`
@@ -154,6 +160,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Movimentações do serviço numa seção só, com as publicações do DJEN (texto e link), os movimentos do Datajud e o lançado à mão; a seção "No tribunal" saiu (AD-360) — `movimentacoes-djen`
 - [x] 2026-12-06 — Sete temas vistos em produção e aprovados pelo usuário, com a borda única discreta — `temas`
 - [x] 2026-12-06 — Borda decidida: o usuário viu campo e fios em 3:1 e recusou; um token de borda só, discreto, para tudo (AD-359) — `temas`
 - [x] 2026-12-06 — Sete temas novos na regra 60/30/10 (Neve, Pedra, Creme, Linho, Céu, Marinho, Carvão), tokens derivados de três cores por tema, padrão seguindo o aparelho e nenhum componente com cor fixa ou `dark:` (AD-358) — `temas`

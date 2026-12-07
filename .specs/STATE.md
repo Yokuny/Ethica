@@ -2391,6 +2391,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-06
 - **Status**: active
 
+### AD-360
+- **Decision**: A página do serviço tem uma seção só para o andamento do processo, "Movimentações", com três origens numa lista por data: a movimentação lançada à mão, a publicação do DJEN (tipo, órgão, trecho a partir do ato, texto inteiro e link) e o movimento em código do Datajud. A seção "No tribunal" sai. O worker lê as publicações de cada processo acompanhado pelo número, uma vez por dia, num job do escopo do DJEN (AD-328), e as guarda em `CourtPublication`, sem tenant. As duas origens do tribunal são do módulo Automação. A publicação não conta para serviço parado (AD-121 continua). Supersede, da AD-277, só a seção "No tribunal"; o acompanhamento do Datajud, as sugestões e os avisos (AD-268, AD-304) não mudam.
+- **Reason**: pedido do usuário em 2026-12-06: duas seções que ele não sabia distinguir, e a lista do Datajud "não diz nada". O texto do despacho e da intimação está no DJEN (AD-304). As três respostas (Datajud por trás, as duas fontes na mesma lista, plano Automação sem contar para parado) são dele.
+- **Trade-off**: um pedido ao DJEN por processo por dia; a leitura depende do leitor com IP do Brasil estar ligado (AD-328); uma collection a mais, separada da `DjenPublication` da Prospecção para não sair com a retenção dela (AD-326); a situação "aguardando / não encontrado" some do serviço e fica só na página Automação.
+- **Scope**: `packages/djen`, `packages/db`, `packages/contracts`, `apps/worker`, `apps/api/src/modules/automation`, `apps/web/src/routes/_private/expert-cases/details`
+- **Date**: 2026-12-06
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, conferência do push num aparelho real.

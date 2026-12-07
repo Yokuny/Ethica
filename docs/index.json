@@ -165,6 +165,74 @@
       "doc": "features/feedback-usuario/feature.md"
     },
     {
+      "slug": "movimentacoes-djen",
+      "feature": "Movimentações com as publicações do DJEN",
+      "descricao": "A seção Movimentações do serviço junta o lançado à mão, as publicações do DJEN com o texto e os movimentos do Datajud",
+      "data": "2026-12-06",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "apps/worker",
+        "packages/contracts",
+        "packages/db",
+        "packages/djen"
+      ],
+      "decisoes": [
+        "AD-360"
+      ],
+      "spec": [
+        ".specs/features/movimentacoes-djen"
+      ],
+      "planos": [],
+      "doc": "features/movimentacoes-djen/feature.md"
+    },
+    {
+      "slug": "notificacoes-processo-unico",
+      "feature": "Notificações num processo só",
+      "descricao": "Prazos, alertas, sugestões e avisos numa lista só, abertas ou resolvidas, com uma leitura e um contador na API",
+      "data": "2026-12-06",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "docs"
+      ],
+      "decisoes": [
+        "AD-282",
+        "AD-311"
+      ],
+      "spec": [
+        ".specs/features/notificacoes-processo-unico"
+      ],
+      "planos": [],
+      "doc": "features/notificacoes-processo-unico/feature.md"
+    },
+    {
+      "slug": "processos-acompanhados",
+      "feature": "Processos acompanhados com a situação de cada um",
+      "descricao": "Página da Automação lista todo processo acompanhado, mesmo sem dado do tribunal, com a situação de cada um",
+      "data": "2026-12-06",
+      "status": "concluido",
+      "areas": [
+        "apps/web",
+        "apps/api",
+        "apps/worker",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-277",
+        "AD-286"
+      ],
+      "spec": [
+        ".specs/features/processos-acompanhados"
+      ],
+      "planos": [],
+      "doc": "features/processos-acompanhados/feature.md"
+    },
+    {
       "slug": "temas",
       "feature": "Temas",
       "descricao": "Sete temas na regra 60/30/10 escolhidos no menu do usuário; cada tema declara três cores e o resto é derivado",
@@ -651,28 +719,6 @@
       "doc": "features/logistica-paginas/feature.md"
     },
     {
-      "slug": "notificacoes-processo-unico",
-      "feature": "Notificações num processo só",
-      "descricao": "Prazos, alertas, sugestões e avisos numa lista só, abertas ou resolvidas, com uma leitura e um contador na API",
-      "data": "2026-11-28",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "docs"
-      ],
-      "decisoes": [
-        "AD-282",
-        "AD-311"
-      ],
-      "spec": [
-        ".specs/features/notificacoes-processo-unico"
-      ],
-      "planos": [],
-      "doc": "features/notificacoes-processo-unico/feature.md"
-    },
-    {
       "slug": "painel-automacao",
       "feature": "Painel da Automação Datajud",
       "descricao": "Página Automação como painel do que a automação fez no período, com a lista paginada dos processos acompanhados",
@@ -816,29 +862,6 @@
       ],
       "planos": [],
       "doc": "features/tipo-servico-proprio/feature.md"
-    },
-    {
-      "slug": "processos-acompanhados",
-      "feature": "Processos acompanhados com a situação de cada um",
-      "descricao": "Página da Automação lista todo processo acompanhado, mesmo sem dado do tribunal, com a situação de cada um",
-      "data": "2026-11-24",
-      "status": "concluido",
-      "areas": [
-        "apps/web",
-        "apps/api",
-        "apps/worker",
-        "packages/contracts",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-277",
-        "AD-286"
-      ],
-      "spec": [
-        ".specs/features/processos-acompanhados"
-      ],
-      "planos": [],
-      "doc": "features/processos-acompanhados/feature.md"
     },
     {
       "slug": "api-padrao-unico",
@@ -3244,6 +3267,12 @@
     {
       "id": "AD-359",
       "decisao": "Toda linha neutra do `apps/web` usa um token só, `--border` (15% da cor de suporte misturada à principal): campo, caixa de marcar, chave, bo",
+      "data": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "AD-360",
+      "decisao": "A página do serviço tem uma seção só para o andamento do processo, \"Movimentações\", com três origens numa lista por data: a movimentação lan",
       "data": "2026-12-06",
       "status": "active"
     }

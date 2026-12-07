@@ -2,7 +2,7 @@
 feature: Notificações num processo só
 slug: notificacoes-processo-unico
 descricao: Prazos, alertas, sugestões e avisos numa lista só, abertas ou resolvidas, com uma leitura e um contador na API
-data: 2026-11-28
+data: 2026-12-06
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, docs]
 decisoes: [AD-282, AD-311]
@@ -11,7 +11,7 @@ spec: [.specs/features/notificacoes-processo-unico]
 
 # Notificações num processo só
 
-**Status**: concluido · **Atualizado**: 2026-11-28 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `docs`
+**Status**: concluido · **Atualizado**: 2026-12-06 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `docs`
 
 > Documento vivo. Onde divergir de `spec.md` (congelado), **o código é a fonte da verdade**.
 > Correlação com o git: `git log --oneline -i --grep='notificacoes-processo-unico'`.
@@ -24,7 +24,7 @@ spec: [.specs/features/notificacoes-processo-unico]
 - Colunas: data, notificação, serviço (com o contratante), tipo de serviço e situação.
 - O item **Avisos** do menu saiu; **Notificações** aparece no menu para todos (cada um vê só os módulos que pode ver) e o número fica nele, e conta o que já chegou ao dia (prazo ou alerta vencido ou de hoje, sugestão pendente, aviso não lido).
 - API: uma leitura (`GET /notifications`, com `state`, `kind` repetível, `caseId`, `from`/`to`) e um contador (`GET /notifications/count`); saíram `/notices`, `/unread-count` e `/suggestions`. Quem vê o quê segue uma regra só: os módulos que a pessoa pode ver.
-- Detalhe do serviço ("Prazos" e as sugestões em "No tribunal"), agenda e Automação Datajud leem a mesma lista.
+- Detalhe do serviço ("Prazos" e as sugestões nos campos do serviço), agenda e Automação Datajud leem a mesma lista.
 
 ## Por que
 
@@ -52,6 +52,7 @@ pnpm vitest run apps/api/src/modules/notifications apps/web/src/routes/_private/
 
 ## Histórico
 
+- 2026-12-06 — A seção "No tribunal" do serviço saiu; os movimentos e as publicações do processo ficam em Movimentações (feature `movimentacoes-djen`, AD-360).
 - 2026-11-28 — Sai o "Marcar todos como lidos" (botão, `POST /notifications/read-all`, `markAllRead`; `markRead` exige o `id`) (AD-311). Coluna de ação em ícones com tooltip (`SuggestionActions` com `icons` em `apps/web/src/components/suggestions-list.tsx`) e coluna Serviço com o contratante em uma linha e os nomes no tooltip (`CaseCell` em `apps/web/src/routes/_private/notifications/@components/notifications-table.tsx`). Sem conferência na tela: o login local pede passkey.
 - 2026-11-23 — Testes de falha: data ilegível do tribunal derrubava a lista inteira (500 para todos) e agora entra pelo dia em que a notificação nasceu (`$convert` com `onError` na agregação e a mesma regra no `dayOf`); duas aprovações ao mesmo tempo aplicam uma vez só; banco fora devolve `internal_error` sem detalhe; entrada inválida para na borda (400); quem não vê nenhum módulo recebe lista vazia; aviso de serviço excluído aparece sem os dados do serviço; texto de aviso ou sugestão incompleto diz o tipo em vez de "Aviso". Volume medido à parte (20 mil notificações num escritório): lista em ~90 ms, contador em ~25 ms, sem índice novo.
 
