@@ -109,6 +109,7 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-364** (2026-12-07, active) — O banco de produção muda de cluster, não só de nome: nasce no Atlas um projeto `FieldDesk` com o cluster `fielddesk-cluster` em São Paulo, d
 - **AD-363** (2026-12-07, active) — O Field Desk tem três endereços: a raiz `fielddesk.com.br` é o site de divulgação e apresentação do produto, `app.fielddesk.com.br` é o sist
 - **AD-362** (2026-12-07, active) — A troca para Field Desk (AD-361) é feita inteira e direta, sem camada de compatibilidade. Grafia de exibição confirmada pelo usuário: Field
 - **AD-361** (2026-12-07, active) — O nome do produto passa a ser Field Desk, no domínio `fielddesk.com.br`; "Ethica" era provisório e sai de tudo que o usuário lê. O descritor
@@ -118,7 +119,6 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 - **AD-357** (2026-12-06, active) — O menu "…" da página é do cabeçalho: o `CardHeader` de `apps/web/src/components/page-card.tsx` monta o `PageMenu` em toda rota sob `/_privat
 - **AD-356** (2026-12-06, active) — Os relatos do Feedback (AD-354) chegam ao endereço da variável `ADMIN_EMAIL`, a caixa de administração do Ethica, e não à caixa do Contato (
 - **AD-355** (2026-12-06, active) — Disjuntor por tribunal no Datajud feito na fila que já existe, sem estado novo: (1) o lote `court_refresh_batch` tenta até o dia dele acabar
-- **AD-354** (2026-12-06, active) — O Feedback (relato de problema ou sugestão de melhoria feito por quem está logado) chega ao Ethica só por e-mail: não é guardado no banco ne
 
 ## Outros documentos
 

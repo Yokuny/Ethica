@@ -69,7 +69,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Operar a troca de nome nos provedores com os prompts de `docs/features/nome-field-desk/infra.md` (Atlas, Railway, Asaas) e dar o OK para a cópia do bucket e do banco — `nome-field-desk`
+- [ ] Operar a troca de nome nos provedores com os prompts de `docs/features/nome-field-desk/infra.md` (Atlas com projeto e cluster novos, Railway, Asaas) e gravar a `NEW_ADMIN_MONGODB_URI` no `.env.prod.local` para a cópia do banco (AD-364) — `nome-field-desk`
 - [ ] Vercel: conferir se a ligação do projeto `fielddesk` com o repositório `FieldDesk` segue ativa — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
 
@@ -142,6 +142,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Código que ficou para trás — agente
 
+- [ ] Copiar o banco `ethica` para o `fielddesk` do cluster novo assim que a `NEW_ADMIN_MONGODB_URI` existir (OK do usuário dado em 2026-12-07) — `nome-field-desk`
 - [ ] AWS: depois da Railway no bucket novo, repetir o `aws s3 sync`, esvaziar o bucket `ethica-files-838329745472` com as versões e apagar a stack `ethica-files` (apagar já autorizado pelo usuário em 2026-12-07) — `nome-field-desk`
 - [ ] Segundo envio da troca de nome, depois dos provedores: `vercel.json`, produção no `RUN_BOOK.md` e no `AGENTS.md`, `validation.md` e plano arquivado — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`

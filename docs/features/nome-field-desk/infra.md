@@ -24,8 +24,8 @@ para a API. O remetente `noreply@fielddesk.com.br` é escolha do agente, ainda a
 | 2 | Resend: domínio de envio | Feito em 2026-12-07 | 1 |
 | 3 | Vercel: projeto e domínio | Feito em 2026-12-07 | 1 |
 | 4 | AWS: stack e bucket novos | Feito em 2026-12-07 | 3 (endereço do web) |
-| 5 | MongoDB Atlas: usuário e papel do banco novo | Agente do navegador | nada |
-| 6 | Cópia do banco `ethica` para `fielddesk` | Linha de comando, com o OK do usuário | 5 |
+| 5 | MongoDB Atlas: projeto e cluster novos | Agente do navegador | nada |
+| 6 | Cópia do banco para o cluster novo | Linha de comando, OK dado em 2026-12-07 | 5 |
 | 7 | Railway: nomes, endereço e variáveis | Agente do navegador | 2, 3, 4, 6 |
 | 8 | Asaas: endereço do aviso de pagamento | Agente do navegador | 7 |
 | 9 | Segundo envio do repositório | Agente de código | 7 |
@@ -136,50 +136,77 @@ saídas `BucketName` e `TenantRoleArn` da stack nova são os valores de `S3_BUCK
 Por último, só depois do passo 9 conferido e com confirmação do usuário na hora: esvaziar o bucket antigo com
 as versões e apagar a stack `ethica-files`. Essa exclusão não tem volta.
 
-## 5. MongoDB Atlas: acesso ao banco novo
+## 5. MongoDB Atlas: projeto e cluster novos
+
+O cluster de produção se chama `ethica-cluster`, e o nome faz parte do endereço de conexão; o Atlas não
+renomeia cluster. Por isso o banco não é copiado dentro do mesmo cluster: nasce um projeto `FieldDesk` com o
+cluster `fielddesk-cluster`, e a cópia vai de um cluster para o outro (AD-364).
 
 ```
-Você está operando o painel do MongoDB Atlas (cloud.mongodb.com) na conta já logada, no projeto e cluster de
-produção (região SA_EAST_1).
+Você está operando o painel do MongoDB Atlas (cloud.mongodb.com) na conta já logada.
 
-Situação atual: o banco de produção se chama "ethica". Existe um papel personalizado chamado "ethica-worker"
-e um usuário de banco "ethica-worker" que usa esse papel, com permissões limitadas a collections do banco
-"ethica".
+Situação atual: existe um projeto com o cluster de produção "ethica-cluster" (AWS, região São Paulo,
+sa-east-1), com o banco "ethica".
 
-Objetivo: deixar pronto o acesso equivalente para um banco novo chamado "fielddesk". O banco em si é criado
-depois, por cópia, fora do painel.
+Objetivo: criar um projeto novo chamado "FieldDesk" com um cluster equivalente chamado "fielddesk-cluster",
+vazio, pronto para receber uma cópia do banco. A cópia é feita depois, fora do painel.
 
-Passos:
-1. Em Database Access > Custom Roles, abra o papel "ethica-worker" e anote todas as ações e as collections em
-   que cada uma vale.
-2. Crie um papel personalizado "fielddesk-worker" com exatamente as mesmas ações e collections, trocando só o
-   nome do banco de "ethica" para "fielddesk".
-3. Crie um usuário de banco "fielddesk-worker" com o papel "fielddesk-worker" e senha gerada pelo painel.
-   Não mostre a senha na conversa: o usuário vai copiá-la direto do painel para onde ela é usada.
-4. Não altere nem apague o papel e o usuário "ethica-worker".
-5. Liste os usuários de banco que existem e o papel de cada um (só nomes).
+Parte 1: ler o projeto atual, sem alterar nada
+1. Abra o projeto do cluster "ethica-cluster" e anote: o tipo do cluster (M0, Flex, M10...), a versão do
+   MongoDB, o provedor e a região.
+2. Em Database Access, anote os usuários de banco e o papel de cada um (só nomes).
+3. Em Network Access, anote a lista de endereços liberados.
+
+Parte 2: criar o projeto novo
+4. Na mesma organização, crie o projeto "FieldDesk".
+5. Nele, crie o cluster "fielddesk-cluster": provedor AWS, região São Paulo (sa-east-1), mesmo tipo e mesma
+   versão do MongoDB do cluster atual. Se a tela oferecer carregar dados de exemplo, recuse. Se a região São
+   Paulo não estiver disponível para esse tipo, pare e informe, sem escolher outra região.
+6. Em Network Access, crie as mesmas entradas anotadas no passo 3.
+7. Em Database Access > Custom Roles, crie o papel "fielddesk-worker" com estas permissões, todas no banco
+   "fielddesk":
+   - find: collections tenants, users, prospect_areas, transactions, cases
+   - find, insert, update: collection court_divisions
+   - find, remove: collection leads
+   - find, insert, update, createIndex, remove: collections workerjobs, djenpublications, courtprocesses,
+     notifications, courtpublications, courtsyncdays, casecourtsyncs, pushsubscriptions, djenreaddays,
+     workerheartbeats, notificationdeliveries, prospectprocesses
+8. Crie o usuário de banco "fielddesk-worker" com o papel "fielddesk-worker".
+9. Para cada outro usuário anotado no passo 2, crie no projeto novo um usuário com o mesmo papel. Onde o nome
+   tiver "ethica", use "fielddesk"; os demais nomes ficam iguais.
+10. Use senha gerada pelo painel em todos os usuários. Não mostre nenhuma senha na conversa: pare em cada
+    uma para o usuário copiar direto da tela.
+11. Espere o cluster ficar ativo e anote o endereço dele (a parte depois do "@" na cadeia de conexão, por
+    exemplo fielddesk-cluster.xxxxx.mongodb.net), sem usuário nem senha.
+12. Não altere nem apague nada no projeto antigo.
 
 Devolver:
-- a lista de ações e collections do papel "fielddesk-worker" criado;
-- os nomes dos usuários de banco e seus papéis;
-- o nome do cluster.
+- tipo, versão e região do cluster antigo e do novo;
+- o endereço do cluster novo, sem usuário nem senha;
+- os nomes dos usuários criados e o papel de cada um;
+- as entradas de Network Access criadas;
+- qualquer passo que não foi possível fazer.
 ```
+
+Depois do agente, o usuário grava no `.env.prod.local` a linha `NEW_ADMIN_MONGODB_URI=` com a cadeia de conexão
+do usuário administrador do cluster novo, terminando em `/fielddesk`. O valor não passa pela conversa.
 
 ## 6. Cópia do banco (linha de comando)
 
-O Atlas não renomeia banco. A cópia grava em produção, então o agente de código só a roda com o OK do usuário
-na hora, com a `PROD_ADMIN_MONGODB_URI` do `.env.prod.local` lida sem imprimir o valor:
+A cópia lê o cluster antigo e grava no novo, que está vazio. O usuário deu o OK em 2026-12-07; o agente de
+código a roda assim que a `NEW_ADMIN_MONGODB_URI` existir, lendo as duas cadeias do `.env.prod.local` sem
+imprimir os valores. Tamanho medido em 2026-12-07: 36 collections, cerca de 36 mil documentos, 153 MB.
 
-1. `mongodump` do banco `ethica` para uma pasta fora do repositório.
-2. `mongorestore` com `--nsFrom 'ethica.*' --nsTo 'fielddesk.*'`.
-3. Conferir a contagem de documentos de cada collection nos dois bancos.
-4. Criar os índices de busca no banco novo (`scripts/provision-search-indexes.ts` apontado para ele): índice de
-   busca não vem na cópia.
-5. A `MONGODB_URI` passa a terminar em `/fielddesk` em quatro lugares: serviço da API e serviço do worker na
-   Railway (passo 7), `.env.djen.local` e `.env.prod.local` na máquina do usuário.
+1. `mongodump` do banco `ethica` no cluster antigo, para uma pasta fora do repositório.
+2. `mongorestore` no cluster novo com `--nsFrom 'ethica.*' --nsTo 'fielddesk.*'`.
+3. Conferir a contagem de documentos de cada collection nos dois lados.
+4. Os dois índices de busca (`case_text` em `cases` e `party_text` em `parties`) não vêm na cópia: a API os
+   cria ao subir (AD-191), no passo 7.
+5. A `MONGODB_URI` passa a ser a do cluster novo, banco `fielddesk`, em quatro lugares: serviço da API e
+   serviço do worker na Railway (passo 7), `.env.djen.local` e `.env.prod.local` na máquina do usuário.
 
 Entre a cópia e a troca das variáveis ninguém deve gravar no banco antigo: com só testadores, basta avisar.
-O banco `ethica` só é apagado no passo 10.
+O projeto antigo do Atlas só é apagado no passo 10.
 
 ## 7. Railway
 
@@ -204,13 +231,13 @@ Passos:
    - S3_BUCKET = fielddesk-files-838329745472
    - S3_ROLE_ARN = (valor informado pelo usuário, saída TenantRoleArn da stack nova)
    - S3_ACCESS_KEY_ID e S3_SECRET_ACCESS_KEY = o usuário cola direto no campo; não leia nem repita o valor
-   - MONGODB_URI = o usuário ajusta direto no campo, trocando só o nome do banco no fim do endereço de
-     "ethica" para "fielddesk"; não leia nem repita o valor
+   - MONGODB_URI = o usuário cola direto no campo a cadeia de conexão do cluster novo "fielddesk-cluster",
+     com o banco "fielddesk" no fim; não leia nem repita o valor
 4. No serviço "worker", em Variables, altere:
    - APP_URL = https://app.fielddesk.com.br
    - MAIL_FROM = Field Desk <noreply@fielddesk.com.br>
-   - MONGODB_URI = o usuário ajusta direto no campo, com o usuário de banco "fielddesk-worker" e o banco
-     "fielddesk"; não leia nem repita o valor
+   - MONGODB_URI = o usuário cola direto no campo a cadeia de conexão do cluster novo, com o usuário de
+     banco "fielddesk-worker" e o banco "fielddesk" no fim; não leia nem repita o valor
 5. Publique as alterações e espere os dois serviços ficarem no ar.
 6. Abra https://api.fielddesk.com.br/health e confira que responde.
 
@@ -266,7 +293,7 @@ Com o que os blocos devolveram:
 Só depois de o sistema conferido no endereço novo, e cada exclusão com confirmação do usuário na hora:
 
 - AWS: esvaziar `ethica-files-838329745472` (com as versões) e apagar a stack `ethica-files`.
-- Atlas: apagar o banco `ethica`, o usuário e o papel `ethica-worker`.
+- Atlas: encerrar o cluster `ethica-cluster` e apagar o projeto antigo.
 - Vercel: remover o domínio `ethica-zeta.vercel.app`, se ainda existir.
 - Railway: remover o endereço gerado `ethica-api.up.railway.app` do serviço da API.
 - Resend: remover o domínio de envio antigo, se houver um.

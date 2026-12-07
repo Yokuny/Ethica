@@ -2423,6 +2423,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-07
 - **Status**: active
 
+### AD-364
+- **Decision**: O banco de produção muda de cluster, não só de nome: nasce no Atlas um projeto `FieldDesk` com o cluster `fielddesk-cluster` em São Paulo, do mesmo tipo e versão do atual, e o banco `ethica` é copiado para o banco `fielddesk` dele por `mongodump` e `mongorestore`. O projeto antigo, com o `ethica-cluster`, é apagado no fim. Supersede, da AD-362 e do plano de 2026-12-07, a cópia dentro do mesmo cluster.
+- **Reason**: o cluster se chama `ethica-cluster`, o nome faz parte do endereço de conexão e o Atlas não renomeia cluster; copiar o banco dentro dele deixaria o nome antigo em toda `MONGODB_URI`. O usuário pediu em 2026-12-07 o projeto novo no Atlas, e reafirmou que tudo que é antigo pode ser apagado.
+- **Trade-off**: senhas e usuários de banco novos, e a `MONGODB_URI` inteira troca em quatro lugares, não só o nome do banco no fim; os índices de busca são recriados pela API ao subir (AD-191); enquanto os dois clusters existem, se o tipo for pago, paga-se por dois.
+- **Scope**: `docs/features/nome-field-desk/infra.md` (passos 5, 6, 7 e 10).
+- **Date**: 2026-12-07
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `nome-field-desk` — parcial: nome Field Desk (AD-361) trocado em tudo que o repositório nomeia sozinho (AD-362). Falta a operação nos provedores pelo usuário (`docs/features/nome-field-desk/infra.md`) e, depois dela, o segundo envio com os endereços e nomes novos de produção.
