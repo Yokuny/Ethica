@@ -56,9 +56,6 @@ dele ficam na mesma lista; vale para quem tem a Automação; a publicação **n�
 
 ## Pendências
 
-- [ ] Usuário, **antes do deploy do worker**: no Atlas, dar ao papel `ethica-worker` a collection `courtpublications`
-  (find, insert, update, createIndex, remove). Conferido em 2026-12-06 nos privilégios do usuário do worker de
-  produção: a collection não está lá, e o worker cria o índice ao iniciar.
 - [ ] Usuário: reconstruir o leitor do DJEN (`docker compose -f docker-compose.djen.yml up --build -d`). Até lá o
   container antigo só pega `djen_read_court` e o job `djen_read_cases` fica esperando na fila.
 - [ ] Conferir a tela no navegador com publicações de verdade (não conferida: a sessão local pede passkey).
@@ -72,6 +69,8 @@ dele ficam na mesma lista; vale para quem tem a Automação; a publicação **n�
 
 ## Histórico
 
+- 2026-12-06 — Produção: o papel `ethica-worker` do Atlas ganhou a collection `courtpublications` (feito pelo usuário,
+  conferido nos privilégios do usuário do worker). Sem isso o worker não subiria, porque cria o índice ao iniciar.
 - 2026-12-06 — Divergência da spec (MVD-02): o órgão saiu da linha e ficou só no diálogo, porque a linha de apoio da
   tabela mostra duas linhas e o nome da vara, igual em quase toda linha, ocupava o começo do trecho. No mesmo dia a
   ordem é publicação, lançada à mão, tribunal.

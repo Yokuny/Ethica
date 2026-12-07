@@ -68,7 +68,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] **Antes do deploy do worker**: no Atlas, dar ao papel `ethica-worker` a collection `courtpublications` (find, insert, update, createIndex, remove). Sem isso o worker não sobe (cria o índice ao iniciar), como em 2026-11-30 — `movimentacoes-djen`
+- [ ] Usuário: a API de produção entra no banco com um usuário `atlasAdmin`, com acesso de administrador a todo o cluster; trocar por um papel limitado ao banco `ethica` (visto em 2026-12-06 no Atlas) — `producao-api`
 
 - [ ] Política de privacidade citar os dados que vão no relato de quem está logado (conta, endereço da tela com filtros e busca, aparelho e imagens), junto com o texto final do advogado — `feedback-usuario`
 - [ ] Criar `ADMIN_EMAIL` na Railway (serviço da API) com a caixa de administração que recebe os relatos; sem ela "Reportar um problema" responde indisponível (AD-356) — `feedback-usuario`
@@ -160,6 +160,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Papel `ethica-worker` do Atlas com a collection `courtpublications` (find, insert, update, createIndex, remove), conferido nos privilégios do usuário do worker antes do deploy — `movimentacoes-djen`
 - [x] 2026-12-06 — Movimentações do serviço numa seção só, com as publicações do DJEN (texto e link), os movimentos do Datajud e o lançado à mão; a seção "No tribunal" saiu (AD-360) — `movimentacoes-djen`
 - [x] 2026-12-06 — Sete temas vistos em produção e aprovados pelo usuário, com a borda única discreta — `temas`
 - [x] 2026-12-06 — Borda decidida: o usuário viu campo e fios em 3:1 e recusou; um token de borda só, discreto, para tudo (AD-359) — `temas`
