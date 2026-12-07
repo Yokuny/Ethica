@@ -75,7 +75,6 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Pendências
 
-- [ ] Usuário: registrar `fielddesk.com.br` no registro.br.
 - [ ] Usuário: busca por radical no INPI e decisão sobre o pedido de registro da marca.
 - [ ] Usuário: operar os provedores com os prompts de `docs/features/nome-field-desk/infra.md` e dar o OK para a cópia do bucket e do banco.
 - [ ] Usuário: confirmar as escolhas do agente (sistema em `app.fielddesk.com.br`, remetente `noreply@fielddesk.com.br`, logotipo depois dos textos).
@@ -83,11 +82,13 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308.
 - [ ] Logotipo e ícone novos.
 - [ ] Conferência visual no navegador (UAT acima).
+- [x] Domínio `fielddesk.com.br` registrado pelo usuário (2026-12-07), com o DNS do registro.br.
 - [x] Perguntas do plano respondidas pelo usuário e spec escrita.
 - [x] Nome trocado em tudo que o repositório nomeia sozinho.
 
 ## Histórico
 
+- 2026-12-07 — Domínio `fielddesk.com.br` registrado pelo usuário no registro.br; os registros de DNS do Resend e da Vercel entram pelo "Modo avançado" da zona.
 - 2026-12-07 — Repositório no GitHub renomeado para `fielddesk` (AD-362).
 - 2026-12-07 — Primeiro envio: pacotes `@fielddesk/*`, textos, chaves do navegador, ambiente local, skills e docs vivos; prompts dos provedores em `infra.md`. Divergência do plano de 2026-12-07: o plano propunha manter bucket, banco e usuários de produção e tratar a compatibilidade de quem já usa; o usuário respondeu que não há usuários e que tudo é renomeado, e a AD-362 passou a valer.
 - 2026-12-07 — Nome Field Desk decidido pelo usuário e plano da troca escrito (AD-361, `.specs/plans/2026-12-07-troca-nome-field-desk.md`).

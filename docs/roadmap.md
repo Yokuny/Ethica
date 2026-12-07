@@ -68,7 +68,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Registrar o domínio `fielddesk.com.br` no registro.br (livre em 2026-12-07) — `nome-field-desk`
 - [ ] Operar a troca de nome nos provedores com os prompts de `docs/features/nome-field-desk/infra.md` (Resend, Vercel, Atlas, Railway, Asaas) e dar o OK para a cópia do bucket e do banco — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
 
@@ -168,6 +167,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-07 — Domínio `fielddesk.com.br` registrado pelo usuário no registro.br, com o DNS do próprio registro.br — `nome-field-desk`
 - [x] 2026-12-07 — Perguntas da troca de nome respondidas pelo usuário (grafia Field Desk, sem compatibilidade, renomear tudo) e spec escrita — `nome-field-desk`
 - [x] 2026-12-07 — Nome trocado no repositório: pacotes `@fielddesk/*`, textos, chaves do navegador, ambiente local, skills `fielddesk-*` e docs vivos (AD-362) — `nome-field-desk`
 - [x] 2026-12-06 — Movimentações conferida no navegador em produção, no serviço do TRT16 e em três do TJRS em tela larga (lista, trecho, diálogo, link, processo sigiloso e seção vazia) — `movimentacoes-djen`

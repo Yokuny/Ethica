@@ -19,7 +19,7 @@ Endereços escolhidos (escolha do agente, ainda a confirmar pelo usuário, AD-36
 
 | # | Onde | Quem | Depende de |
 | --- | --- | --- | --- |
-| 1 | registro.br: registrar `fielddesk.com.br` | Usuário (é uma compra) | nada |
+| 1 | registro.br: registrar `fielddesk.com.br` | Feito pelo usuário em 2026-12-07 | nada |
 | 2 | Resend: domínio de envio | Agente do navegador | 1 |
 | 3 | Vercel: projeto e domínio | Agente do navegador | 1 |
 | 4 | AWS: stack e bucket novos | Linha de comando, com o OK do usuário | 3 (endereço do web) |
@@ -34,8 +34,10 @@ O repositório no GitHub é renomeado pelo agente de código (`gh repo rename`),
 
 ## 1. registro.br (usuário)
 
-Registrar `fielddesk.com.br`. É uma compra: o usuário faz. Os passos 2 e 3 pedem registros de DNS neste
-domínio; se o DNS ficar no próprio registro.br, é na zona dele que os registros entram.
+Feito em 2026-12-07: `fielddesk.com.br` registrado pelo usuário, com o DNS do próprio registro.br. Os
+registros que os passos 2 e 3 pedem entram em DNS > Configurar endereçamento > **Modo avançado**, que aceita
+registros avulsos (CNAME, TXT, MX). Os campos simples "Endereço do site" e "Servidor de e-mail" ficam vazios:
+eles criam um apontamento só e não servem para `app.fielddesk.com.br` nem para a verificação do Resend.
 
 ## 2. Resend
 
