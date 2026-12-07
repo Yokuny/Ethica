@@ -106,6 +106,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-359** (2026-12-06, active) — Toda linha neutra do `apps/web` usa um token só, `--border` (15% da cor de suporte misturada à principal): campo, caixa de marcar, chave, bo
 - **AD-358** (2026-12-06, active) — O `apps/web` passa a ter sete temas na regra 60/30/10 e um sistema de tokens derivados. Cada tema é um bloco em `apps/web/src/theme.css` que
 - **AD-357** (2026-12-06, active) — O menu "…" da página é do cabeçalho: o `CardHeader` de `apps/web/src/components/page-card.tsx` monta o `PageMenu` em toda rota sob `/_privat
 - **AD-356** (2026-12-06, active) — Os relatos do Feedback (AD-354) chegam ao endereço da variável `ADMIN_EMAIL`, a caixa de administração do Ethica, e não à caixa do Contato (
@@ -115,7 +116,6 @@ _Nenhum._
 - **AD-352** (2026-12-06, active) — A conferência das cobranças no Asaas pela tela de planos (CHK-14, AD-251) roda também com o acesso aberto enquanto houver uma cobrança criad
 - **AD-351** (2026-12-06, active) — A assinatura do escritório nasce no Asaas com o plano na `externalReference`, que toda cobrança dela herda. O pagamento, o estorno e o charg
 - **AD-350** (2026-12-05, active) — Na busca das listas do `apps/web`, filtro de valor fechado (enum, sozinho ou em lista) que chega fora do formato pela URL vira "sem filtro"
-- **AD-349** (2026-12-05, active) — A exportação de dados (DOC-04, AD-122) leva também o `historico-auditoria.csv`, o diário de bordo inteiro do escritório (AD-134), do mais no
 
 ## Outros documentos
 

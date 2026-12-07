@@ -160,7 +160,7 @@ function TableFilterChecklist({
                 <span
                   aria-hidden
                   className={cn(
-                    'flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input',
+                    'flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-border',
                     checked && 'border-highlight bg-primary text-primary-foreground',
                   )}
                 >

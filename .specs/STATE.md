@@ -2383,11 +2383,19 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-06
 - **Status**: active
 
+### AD-359
+- **Decision**: Toda linha neutra do `apps/web` usa um token só, `--border` (15% da cor de suporte misturada à principal): campo, caixa de marcar, chave, botão de contorno, grupo de botões, tabela, cartão, painel, divisória e sidebar. Saem `--input` e `--sidebar-border` e as classes `*-input` e `*-sidebar-border`. Os `--status-*-border` ficam: são a borda colorida dos selos, não um fio neutro.
+- **Reason**: pedido do usuário em 2026-12-06. Ele viu no ar a borda de controle e depois os fios em 3:1 e recusou os dois ("tudo ficou ruim"); pediu um padrão só, suave, no mesmo token. Fecha a decisão que a AD-358 deixou em aberto.
+- **Trade-off**: a borda de controle fica perto de 1,3:1 sobre o fundo, abaixo dos 3:1 do WCAG 1.4.11; o campo se apoia no rótulo, no placeholder e no foco (acento e anel). Não dá mais para ajustar o campo sem mexer nos fios.
+- **Scope**: `apps/web/src/theme.css`, `apps/web/DESIGN.md`, `packages/ui/src/components/{button,button-group,checkbox,input,input-group,radio-group,select,sidebar,switch,textarea,toggle-group}.tsx`, `apps/web/src/components/{data-table,period-nav,rich-text-editor}.tsx`, `apps/web/src/routes/_private/field/inspections/details/@components/signature-dialog.tsx`
+- **Date**: 2026-12-06
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, conferência do push num aparelho real.
 - **Feature**: `logistica-paginas` — parcial: hub da Logística com Mapa, Planejamento de rota e Serviços agendados, intervalo de datas e termo da vistoria assinado em PDF (AD-239). Falta a conferência visual no navegador e confirmar com a perita o intervalo com todos os compromissos (ela tinha escolhido só vistorias fora do dia na AD-208) e as observações internas fora do PDF.
-- **Feature**: `temas` — parcial: sete temas 60/30/10 com tokens derivados (AD-358, supersede AD-237). Gate verde e telas conferidas no navegador; as bordas (controles e fios) subiram para 3:1 para o usuário comparar; ficou com ele dizer se ela fica e conferir as telas que faltam em cada tema (`.specs/features/temas-tokens/validation.md`).
+- **Feature**: `temas` — parcial: sete temas 60/30/10 com tokens derivados (AD-358, supersede AD-237). Gate verde e telas conferidas no navegador; a borda ficou num token só, discreto (AD-359); ficou com o usuário conferir as telas que faltam em cada tema (`.specs/features/temas-tokens/validation.md`).
 - **Feature**: `biblioteca-modelos` — concluída: Biblioteca padrão e do escritório por área, importar PDF/Word e layout do anexo como padrão (AD-203 a AD-205). Conferido na tela local (abas, importar Word, PDF do laudo); falta a perita conferir o PDF com a fonte Source Sans em produção.
 - **Feature**: `anexar-laudo` — concluída: anexar PDF / importar laudo no serviço, concluído com a entrega e salvável como modelo (AD-179). Falta a conferência visual no navegador.
 - **Feature**: `fase-servico` — concluída: tipo Perícia/Assistência técnica/Cadastrar novo, esfera só na perícia, fase em grupos e status à parte (AD-178). Conferido no navegador; falta a perita conferir os textos das fases.

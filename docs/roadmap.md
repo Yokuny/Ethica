@@ -124,7 +124,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Assinar o feed num Google Agenda de verdade — `prazos-recebimentos`
 - [ ] Conferir em `/court-divisions` criar uma vara, votar numa sugestão e salvar a nota (tela, botões Correto/Errado e formulários conferidos em 2026-12-06) — `contatos-varas`
 - [ ] Voto concorrente em sugestão de vara pode se perder e a gravação sugestão + vencedor não é atômica (baixo risco) — `contatos-varas`
-- [ ] Comparar as bordas em 3:1 (controles e, em commit próprio, fios de tabela, cartão, painel e divisória; no ar desde 2026-12-06) com as discretas de antes (cerca de 1,5:1) e dizer se ficam; não gostou, reverte-se o commit — `temas`
 - [ ] Decidir, vendo os sete temas, se as séries de gráfico deixam de ser pastel (hoje 1,7 a 3,2:1) e se a bolinha de tom dos selos escurece (hoje a partir de 2,4:1) — `temas`
 - [ ] Olhar cada um dos sete temas nas telas que só passaram pela varredura automática de contraste (tabela "Screens seen" de `.specs/features/temas-tokens/validation.md`): o contraste do texto está conferido em todas, falta o olho na composição — `temas`
 - [ ] Conferir se o acento Coral do tema Céu não se confunde com o vermelho de atraso e de erro — `temas`
@@ -156,6 +155,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-06 — Borda decidida: o usuário viu campo e fios em 3:1 e recusou; um token de borda só, discreto, para tudo (AD-359) — `temas`
 - [x] 2026-12-06 — Sete temas novos na regra 60/30/10 (Neve, Pedra, Creme, Linho, Céu, Marinho, Carvão), tokens derivados de três cores por tema, padrão seguindo o aparelho e nenhum componente com cor fixa ou `dark:` (AD-358) — `temas`
 - [x] 2026-12-06 — Contraste das cores conferido com conta em cada tema: texto, link, botão, foco, status, selos e agenda em 4,5:1 ou mais sobre o fundo e as superfícies de hover e seleção (AD-358) — `temas`
 - [x] 2026-12-06 — Relato de problema e sugestão de melhoria nos três pontinhos de toda página logada, com imagens, tela de erro e "Enviar erro" nos avisos de falha do sistema (AD-354, AD-356, AD-357) — `feedback-usuario`

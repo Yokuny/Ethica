@@ -119,12 +119,8 @@
     color-mix(in oklab, var(--theme-main), var(--theme-accent) 15%),
     color-mix(in oklab, var(--theme-main), var(--theme-accent) 9%)
   );
-  /* Every line (table, card, panel, divider) and the edge of a control: 3:1 against the canvas and the surfaces. */
-  --border: light-dark(
-    color-mix(in oklab, var(--theme-main), var(--theme-support) 61%),
-    color-mix(in oklab, var(--theme-main), var(--theme-support) 66%)
-  );
-  --input: var(--border);
+  /* Every neutral line: table, card, panel, divider, sidebar and the edge of a control. */
+  --border: color-mix(in oklab, var(--theme-main), var(--theme-support) 15%);
 
   /* 30%: text. Impact pulls the support to the far end; secondary and subtle pull it to the canvas.
      Subtle is for non-essential cues only. */
@@ -208,7 +204,6 @@
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: var(--accent);
   --sidebar-accent-foreground: var(--impact);
-  --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 
   --font-fallback-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
@@ -255,7 +250,6 @@
   --color-disabled-foreground: var(--disabled-foreground);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
-  --color-input: var(--input);
   --color-ring: var(--ring);
   --color-status-success: var(--status-success);
   --color-status-success-foreground: var(--status-success-foreground);
@@ -319,7 +313,6 @@
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
   --shadow-2xs: var(--shadow-2xs);

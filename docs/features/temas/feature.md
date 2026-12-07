@@ -5,7 +5,7 @@ descricao: Sete temas na regra 60/30/10 escolhidos no menu do usuário; cada tem
 data: 2026-12-06
 status: parcial
 areas: [apps/web, packages/ui, tests]
-decisoes: [AD-237, AD-358]
+decisoes: [AD-237, AD-358, AD-359]
 spec: [.specs/features/temas, .specs/features/temas-tokens]
 ---
 
@@ -59,8 +59,6 @@ para pastel, `bg-status-*` para estado).
 
 ## Pendências
 
-- [ ] Comparar as bordas em 3:1 (controles e fios, um commit cada) com as discretas de antes e dizer se ficam (não
-  gostou, reverte-se o commit).
 - [ ] Decidir se as séries de gráfico deixam de ser pastel e se a bolinha de tom dos selos escurece.
 - [ ] Olhar cada tema nas telas que só passaram pela varredura automática de contraste (tabela em
   `.specs/features/temas-tokens/validation.md`): a conta do texto está feita, falta o olho na composição.
@@ -72,6 +70,8 @@ ao padrão do aparelho.
 
 ## Histórico
 
+- 2026-12-06 — Um token de borda só (AD-359): saem `--input` e `--sidebar-border`; campo, tabela, cartão, divisória
+  e sidebar usam `--border`, discreto (15% do texto no fundo). O usuário viu as bordas em 3:1 e recusou.
 - 2026-12-06 — O fio (`--border`: tabela, cartão, painel, divisória) sobe também para 3:1, a pedido do usuário depois
   de ver a borda de controle; `--input` passa a apontar para ele.
 - 2026-12-06 — Borda de controle (`--input`: campo, caixa, chave, botão de contorno, grupo de botões) sobe para 3:1

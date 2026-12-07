@@ -15,8 +15,7 @@ colors:
   secondary-ink: "#3b455c"
   subtle-ink: "#788090"
   link: "#6d2fd9"
-  border: "#dbdcdd"
-  input-border: "#c8cacf"
+  border: "#d4d5d8"
   focus: "#7c3aed"
   destructive: "#8f3038"
   status-success-bg: "#deecdc"
@@ -201,7 +200,7 @@ Um tema é um bloco em `apps/web/src/theme.css` com sete linhas; todo o resto é
 | `--highlight` | o acento desenhado sobre o fundo: ícone e aba ativos, foco, contorno de preenchimento, detalhe | `text-highlight`, `border-highlight` |
 | `--link` | texto de link | `text-link`, `link` |
 
-Derivados (fórmulas em `apps/web/src/theme.css`): superfícies (`--surface-secondary`, `--surface-raised`, `--accent`, `--selection`, `--sidebar*`), texto (`--impact`, `--text-secondary`, `--subtle-foreground`), fios (`--border`, `--input`), ação (`--primary-hover`, `--ring`), `--destructive`, status (`--status-*`), séries (`--chart-1..5`) e sombras. Selo e bloco da agenda usam a utilidade `tone-<matiz>` (fundo, texto e anel de um tom pastel); a bolinha é `bg-tone-<matiz>`.
+Derivados (fórmulas em `apps/web/src/theme.css`): superfícies (`--surface-secondary`, `--surface-raised`, `--accent`, `--selection`, `--sidebar*`), texto (`--impact`, `--text-secondary`, `--subtle-foreground`), fio (`--border`, um só para tudo), ação (`--primary-hover`, `--ring`), `--destructive`, status (`--status-*`), séries (`--chart-1..5`) e sombras. Selo e bloco da agenda usam a utilidade `tone-<matiz>` (fundo, texto e anel de um tom pastel); a bolinha é `bg-tone-<matiz>`.
 
 ### Os sete temas
 
@@ -233,7 +232,7 @@ Os valores estão nos blocos de `apps/web/src/theme.css`.
 - **Tinta Secundária** (secondary-ink): metadados e apoio pequeno que precisa ser lido.
 - **Tom Sutil** (subtle-ink): só pistas decorativas não essenciais.
 - **Link** (link): a cor do `AppLink`. É o acento onde ele tem contraste de texto (Neve, Marinho, Carvão) e a cor de suporte, sempre sublinhada, nos demais.
-- **Fio** (border) e **Fio do Campo** (input-border): bordas de 1px no mesmo tom, em 3:1 ou mais sobre o fundo.
+- **Fio** (border): toda linha neutra de 1px (campo, caixa, chave, botão de contorno, tabela, cartão, painel, divisória, sidebar) usa o mesmo token, discreto (AD-359).
 
 ### Status e gráficos
 - Status de domínio em pares fundo/tinta pastel com bolinha indicadora: sucesso (status-success-*), atenção (status-warning-*), erro (status-error-*), informação (status-info-*) e neutro (status-neutral-*). O `Badge` de `packages/ui/src/components/badge.tsx` e os blocos da agenda usam `tone-<matiz>`.
@@ -241,7 +240,7 @@ Os valores estão nos blocos de `apps/web/src/theme.css`.
 - **Vermelho Contido** (destructive): só ação destrutiva e erro, em fundo de 10% no botão.
 
 ### Contraste
-Texto em 4,5:1 ou mais sobre o fundo e sobre as superfícies de hover e de seleção; acento sobre o fundo em 3:1 ou mais. Fios e bordas de controle em 3:1 ou mais (em comparação com a versão discreta). Séries de gráfico ficam abaixo de 3:1 por escolha ainda em aberto. Medidas em `.specs/features/temas-tokens/validation.md`.
+Texto em 4,5:1 ou mais sobre o fundo e sobre as superfícies de hover e de seleção; acento sobre o fundo em 3:1 ou mais. O fio fica abaixo de 3:1 por escolha do usuário (AD-359); séries de gráfico, por escolha ainda em aberto. Medidas em `.specs/features/temas-tokens/validation.md`.
 
 ### Named Rules
 **The One Voice Rule.** A única cor de ação é o acento do tema, e ele ocupa perto de 10% da tela. Cor fora dele aparece só para dizer estado.

@@ -177,7 +177,8 @@
       ],
       "decisoes": [
         "AD-237",
-        "AD-358"
+        "AD-358",
+        "AD-359"
       ],
       "spec": [
         ".specs/features/temas",
@@ -3237,6 +3238,12 @@
     {
       "id": "AD-358",
       "decisao": "O `apps/web` passa a ter sete temas na regra 60/30/10 e um sistema de tokens derivados. Cada tema é um bloco em `apps/web/src/theme.css` que",
+      "data": "2026-12-06",
+      "status": "active"
+    },
+    {
+      "id": "AD-359",
+      "decisao": "Toda linha neutra do `apps/web` usa um token só, `--border` (15% da cor de suporte misturada à principal): campo, caixa de marcar, chave, bo",
       "data": "2026-12-06",
       "status": "active"
     }
