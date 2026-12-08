@@ -27,9 +27,9 @@ para a API. O remetente `noreply@fielddesk.com.br` é escolha do agente, ainda a
 | 5 | MongoDB Atlas: projeto e cluster novos | Feito em 2026-12-07 | nada |
 | 6 | Cópia do banco para o cluster novo | Feito em 2026-12-07 | 5 |
 | 7 | Railway: nomes, endereço e variáveis | Feito em 2026-12-07 | 2, 3, 4, 6 |
-| 8 | Asaas: endereço do aviso de pagamento | Agente do navegador | 7 |
+| 8 | Asaas: endereço do aviso de pagamento | Feito em 2026-12-07 | 7 |
 | 9 | Segundo envio do repositório | Feito em 2026-12-07 | 7 |
-| 10 | Apagar os recursos antigos | AWS feito em 2026-12-07; o resto com confirmação | 9 conferido |
+| 10 | Apagar os recursos antigos | AWS e Atlas feitos em 2026-12-07; falta o endereço gerado da Railway | 9 conferido |
 
 O repositório no GitHub já foi renomeado para `FieldDesk` pelo agente de código, fora desta lista.
 
@@ -302,7 +302,9 @@ Devolver:
 - o resultado do evento de teste, se houve.
 ```
 
-Se o Asaas de produção ainda estiver no ambiente de testes (sandbox), o mesmo vale para o painel do sandbox.
+Resultado (2026-12-07): o webhook fica na conta de produção do Asaas (o sandbox não tem nenhum). Só o endereço
+mudou, para `https://api.fielddesk.com.br/billing/webhook`; segue ativado, sem fila interrompida. O nome dele
+no painel ainda é "Ethica billing".
 
 ## 9. Segundo envio do repositório (agente de código)
 
@@ -321,10 +323,10 @@ Só depois de o sistema conferido no endereço novo, e cada exclusão com confir
 
 - AWS: feito em 2026-12-07 (bucket `ethica-files-838329745472` esvaziado com as versões e stack `ethica-files`
   apagada).
-- Railway: remover o endereço gerado `ethica-api.up.railway.app` do serviço da API, só depois de a Vercel
-  publicar o `vercel.json` novo e de o webhook do Asaas apontar para `api.fielddesk.com.br` (passo 8).
-- Atlas: encerrar o cluster `ethica-cluster` e apagar o projeto antigo. Os dois workers já estão no banco novo
-  e nada ficou só no antigo (conferido em 2026-12-07).
+- Railway: remover o endereço gerado `ethica-api.up.railway.app` do serviço da API. Liberado: a Vercel já
+  publicou o `vercel.json` novo e o webhook do Asaas já aponta para `api.fielddesk.com.br`.
+- Atlas: feito em 2026-12-07 (cluster `ethica-cluster` encerrado e projeto `Ethica` apagado, depois de os dois
+  workers estarem no banco novo e de nada ter ficado só no antigo). A organização ainda se chama "Ethica".
 - Vercel: remover o domínio `ethica-zeta.vercel.app`, se ainda existir.
 - Resend: remover o domínio de envio antigo, se houver um.
 
