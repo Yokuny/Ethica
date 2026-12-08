@@ -71,10 +71,9 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 - [ ] Criar as caixas `contato@fielddesk.com.br` e `admin@fielddesk.com.br` no Zoho Mail (registros MX, SPF e DKIM na zona do registro.br, sem tirar os do Resend em `send`); até lá o aviso de falha do webhook do Asaas e o `VAPID_SUBJECT` apontam para caixas que não existem. Trocar o Resend pelo Zoho no envio do sistema pede decisão: a Railway bloqueia SMTP no plano atual (AD-219) — `nome-field-desk`
 - [ ] Asaas: cadastrar o domínio `app.fielddesk.com.br` na conta e então criar `ASAAS_RETURN_URL=https://app.fielddesk.com.br/billing` na Railway — `nome-field-desk`
-- [ ] Railway: ler o log do deploy da API que falhou no build em 2026-12-07 e publicar de novo (o build do mesmo commit passou localmente) — `producao-api`
+- [ ] Railway: o deploy da API de 2026-12-07 falhou porque a `MONGODB_URI` dela ficou com um usuário que não cria collections no banco `fielddesk` (a publicação ativa ainda usa o valor anterior). Criar no Atlas o usuário `fielddesk-api` com `readWrite` só nesse banco, colar a cadeia dele na API e publicar de novo — `producao-api`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
 
-- [ ] Usuário: a API de produção entra no banco com um usuário `atlasAdmin`, com acesso de administrador a todo o cluster; trocar por um papel limitado ao banco `fielddesk` (visto em 2026-12-06 no Atlas) — `producao-api`
 
 - [ ] Política de privacidade citar os dados que vão no relato de quem está logado (conta, endereço da tela com filtros e busca, aparelho e imagens), junto com o texto final do advogado — `feedback-usuario`
 - [ ] Criar `ADMIN_EMAIL` na Railway (serviço da API) com a caixa de administração que recebe os relatos; sem ela "Reportar um problema" responde indisponível (AD-356) — `feedback-usuario`
