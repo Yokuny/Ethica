@@ -72,7 +72,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Criar as caixas `contato@fielddesk.com.br` e `admin@fielddesk.com.br` no Zoho Mail (registros MX, SPF e DKIM na zona do registro.br, sem tirar os do Resend em `send`); até lá o aviso de falha do webhook do Asaas e o `VAPID_SUBJECT` apontam para caixas que não existem. Trocar o Resend pelo Zoho no envio do sistema pede decisão: a Railway bloqueia SMTP no plano atual (AD-219) — `nome-field-desk`
 - [ ] Asaas: cadastrar o domínio `app.fielddesk.com.br` na conta e então criar `ASAAS_RETURN_URL=https://app.fielddesk.com.br/billing` na Railway — `nome-field-desk`
 - [ ] Railway: ler o log do deploy da API que falhou no build em 2026-12-07 e publicar de novo (o build do mesmo commit passou localmente) — `producao-api`
-- [ ] Abrir ou enviar um arquivo em `app.fielddesk.com.br` para confirmar as chaves `S3_*` da Railway — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
 
 - [ ] Usuário: a API de produção entra no banco com um usuário `atlasAdmin`, com acesso de administrador a todo o cluster; trocar por um papel limitado ao banco `fielddesk` (visto em 2026-12-06 no Atlas) — `producao-api`
@@ -170,6 +169,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-07 — Chaves `S3_*` da Railway confirmadas: a API de produção leu um arquivo do bucket novo — `nome-field-desk`
 - [x] 2026-12-07 — Webhook do Asaas renomeado para "FieldDesk billing" e organização do Atlas renomeada pelo usuário — `nome-field-desk`
 - [x] 2026-12-07 — Troca de nome fechada: endereço gerado da Railway removido, `validation.md` escrita e plano arquivado — `nome-field-desk`
 - [x] 2026-12-07 — Asaas de produção com o webhook em `api.fielddesk.com.br` e projeto antigo do Atlas apagado — `nome-field-desk`
