@@ -3,7 +3,7 @@ feature: Troca do nome do produto para Field Desk
 slug: nome-field-desk
 descricao: Troca o nome provisório Ethica por Field Desk em telas, e-mails, domínio, código e documentação
 data: 2026-12-07
-status: parcial
+status: concluido
 areas: [apps/web, apps/api, apps/worker, packages/contracts, packages/db, packages/ui, packages/mail, infra, harness, docs]
 decisoes: [AD-361, AD-362, AD-363, AD-364, AD-308]
 spec: [.specs/features/nome-field-desk]
@@ -11,7 +11,7 @@ spec: [.specs/features/nome-field-desk]
 
 # Troca do nome do produto para Field Desk
 
-**Status**: parcial · **Atualizado**: 2026-12-07 · **Áreas**: `apps/web`, `apps/api`, `apps/worker`, `packages/*`, `infra`, `harness`, `docs`
+**Status**: concluido · **Atualizado**: 2026-12-07 · **Áreas**: `apps/web`, `apps/api`, `apps/worker`, `packages/*`, `infra`, `harness`, `docs`
 
 > Documento vivo. Onde divergir de `spec.md` e do plano (congelados), o código é a fonte da verdade.
 > Correlação com o git: `git log --oneline -i --grep='nome-field-desk'`.
@@ -77,12 +77,10 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 - [ ] Usuário: busca por radical no INPI e decisão sobre o pedido de registro da marca.
 - [ ] Usuário: no Asaas, renomear o webhook "Ethica billing"; no Atlas, renomear a organização "Ethica".
-- [ ] Usuário: na Railway, serviço `worker`, tirar o contato de outro produto de `VAPID_SUBJECT` (sem a variável, o worker usa o `APP_URL`).
 - [ ] Usuário: abrir ou enviar um arquivo em `app.fielddesk.com.br` para confirmar as chaves `S3_*` da Railway.
-- [ ] Usuário: remover o endereço gerado `ethica-api.up.railway.app` na Railway.
 - [ ] Usuário: confirmar as escolhas do agente que faltam (remetente `noreply@fielddesk.com.br`, logotipo depois dos textos).
 - [ ] Site de divulgação em `apps/site`, na raiz do domínio (AD-363): pede spec própria.
-- [ ] Fechamento: `validation.md` e plano arquivado, depois de apagados os recursos antigos.
+- [x] Fechamento: `validation.md` e plano arquivado.
 - [x] Segundo envio: `vercel.json`, produção no `RUN_BOOK.md` e linhas dos `feature.md` que nomeiam recurso real.
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308.
 - [ ] Logotipo e ícone novos.
@@ -93,6 +91,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-07 — Troca concluída: endereço gerado da Railway removido, `VAPID_SUBJECT` do worker com contato do domínio novo, prova em `.specs/features/nome-field-desk/validation.md` e plano arquivado. Ficam em aberto só itens que não são da troca em si (marca no INPI, logotipo, site, rótulos "Ethica" no Asaas e na organização do Atlas, conferência no navegador).
 - 2026-12-07 — Asaas (conta de produção) com o webhook em `https://api.fielddesk.com.br/billing/webhook`, e projeto antigo do Atlas apagado com o cluster `ethica-cluster`, os dois pelo agente do navegador do usuário.
 - 2026-12-07 — Worker da Railway e leitor local do DJEN no banco novo (a `MONGODB_URI` do worker estava errada na Railway e a do `.env.djen.local` ainda era a antiga). Comparação final sem nada só no banco antigo; `.env.prod.local` com as cadeias do cluster novo nos nomes `PROD_*`. O container local passou a se chamar `fielddesk-djen-reader`.
 - 2026-12-07 — Com o OK do usuário, o que o worker criou no banco antigo depois da cópia foi levado para o novo, só por inclusão (duas sugestões, o acompanhamento de dois processos e as rotinas já executadas, para não repetirem). O worker seguia no banco antigo: a conferência se repete quando ele trocar.
@@ -112,5 +111,6 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 ## Referências
 
 - Spec e tasks (congelados): `.specs/features/nome-field-desk/`
-- Plano: `.specs/plans/2026-12-07-troca-nome-field-desk.md` (na caixa de entrada até o segundo envio).
+- Plano (arquivado): `.specs/features/nome-field-desk/plans/2026-12-07-troca-nome-field-desk.md`.
+- Validação: `.specs/features/nome-field-desk/validation.md`.
 - Operação nos provedores: `docs/features/nome-field-desk/infra.md`.

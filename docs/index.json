@@ -6,7 +6,7 @@
       "feature": "Troca do nome do produto para Field Desk",
       "descricao": "Troca o nome provisório Ethica por Field Desk em telas, e-mails, domínio, código e documentação",
       "data": "2026-12-07",
-      "status": "parcial",
+      "status": "concluido",
       "areas": [
         "apps/web",
         "apps/api",
@@ -29,7 +29,9 @@
       "spec": [
         ".specs/features/nome-field-desk"
       ],
-      "planos": [],
+      "planos": [
+        ".specs/features/nome-field-desk/plans/2026-12-07-troca-nome-field-desk.md"
+      ],
       "doc": "features/nome-field-desk/feature.md"
     },
     {
@@ -1517,12 +1519,7 @@
       "doc": "features/rotas-vistoria/feature.md"
     }
   ],
-  "planos_nao_arquivados": [
-    {
-      "arquivo": ".specs/plans/2026-12-07-troca-nome-field-desk.md",
-      "titulo": "Troca do nome do produto: de Ethica para Field Desk"
-    }
-  ],
+  "planos_nao_arquivados": [],
   "specs_sem_registro": [],
   "decisoes": [
     {

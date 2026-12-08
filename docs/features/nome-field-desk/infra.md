@@ -29,7 +29,7 @@ para a API. O remetente `noreply@fielddesk.com.br` é escolha do agente, ainda a
 | 7 | Railway: nomes, endereço e variáveis | Feito em 2026-12-07 | 2, 3, 4, 6 |
 | 8 | Asaas: endereço do aviso de pagamento | Feito em 2026-12-07 | 7 |
 | 9 | Segundo envio do repositório | Feito em 2026-12-07 | 7 |
-| 10 | Apagar os recursos antigos | AWS e Atlas feitos em 2026-12-07; falta o endereço gerado da Railway | 9 conferido |
+| 10 | Apagar os recursos antigos | Feito em 2026-12-07 | 9 conferido |
 
 O repositório no GitHub já foi renomeado para `FieldDesk` pelo agente de código, fora desta lista.
 
@@ -308,8 +308,7 @@ no painel ainda é "Ethica billing".
 
 ## 9. Segundo envio do repositório (agente de código)
 
-Feito em 2026-12-07, com o que os blocos devolveram (a `validation.md` e o plano arquivado ficam para o
-fechamento, depois do passo 10):
+Feito em 2026-12-07, com o que os blocos devolveram:
 
 - `vercel.json`: destino do rewrite de `/api` passa a ser `https://api.fielddesk.com.br/:path*`.
 - `RUN_BOOK.md`: seções "Arquivos em produção" e "Banco de dados" com os nomes novos.
@@ -323,8 +322,8 @@ Só depois de o sistema conferido no endereço novo, e cada exclusão com confir
 
 - AWS: feito em 2026-12-07 (bucket `ethica-files-838329745472` esvaziado com as versões e stack `ethica-files`
   apagada).
-- Railway: remover o endereço gerado `ethica-api.up.railway.app` do serviço da API. Liberado: a Vercel já
-  publicou o `vercel.json` novo e o webhook do Asaas já aponta para `api.fielddesk.com.br`.
+- Railway: feito em 2026-12-07 (endereço gerado `ethica-api.up.railway.app` removido do serviço da API, depois
+  de a Vercel publicar o `vercel.json` novo e de o webhook do Asaas apontar para `api.fielddesk.com.br`).
 - Atlas: feito em 2026-12-07 (cluster `ethica-cluster` encerrado e projeto `Ethica` apagado, depois de os dois
   workers estarem no banco novo e de nada ter ficado só no antigo). A organização ainda se chama "Ethica".
 - Vercel: remover o domínio `ethica-zeta.vercel.app`, se ainda existir.

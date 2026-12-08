@@ -37,7 +37,7 @@ Os scripts da API carregam o `.env` da raiz (`--env-file-if-exists`); o web lê 
 | api | http://localhost:18080 | `curl localhost:18080/health` |
 | worker (AD-267) | http://localhost:18090 | `curl localhost:18090/health` (200 com o banco conectado e o heartbeat em dia); `/metrics` para o Prometheus |
 | mongo (Atlas Local) | `localhost:37017` (host) / `mongo:27017` (rede do compose) | `docker compose ps` mostra `healthy` |
-| s3 (RustFS, AD-120) | `localhost:19000` (API S3) · console `http://localhost:19001` (`fielddesk` / `fielddesk-dev-secret`) | o `s3-init` termina com sucesso depois de criar o bucket `ethica` |
+| s3 (RustFS, AD-120) | `localhost:19000` (API S3) · console `http://localhost:19001` (`fielddesk` / `fielddesk-dev-secret`) | o `s3-init` termina com sucesso depois de criar o bucket `fielddesk` |
 
 Worker (AD-267): fala com a API só pelo banco. Com `DATAJUD_API_KEY` no `.env`, consulta uma vez por dia, a partir das 05:00 (AD-303), os processos (TRT e TRF) dos escritórios com o plano com Automação (AD-277); com `VAPID_PUBLIC_KEY` e `VAPID_PRIVATE_KEY` (gere com `npx web-push generate-vapid-keys`; a API usa só a pública), manda o resumo do dia por push aos aparelhos ligados em Conta → Notificações — o push só funciona no build de produção, onde o service worker roda (AD-280). De hora em hora cria os avisos de vencimento financeiro e, a partir das 07:00 de São Paulo, manda o e-mail do dia a quem ainda não recebeu (trava `NotificationDelivery`, uma por pessoa e dia). Em dev, `MAIL_PROVIDER=log` deixa o e-mail só no log. A fila é a collection `workerjobs`; um job preso volta sozinho quando o lease vence.
 

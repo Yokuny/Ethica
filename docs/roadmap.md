@@ -69,14 +69,13 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Railway, serviço `worker`: tirar o contato de outro produto de `VAPID_SUBJECT` (sem a variável, o worker usa o `APP_URL`) — `nome-field-desk`
 - [ ] Asaas: cadastrar o domínio `app.fielddesk.com.br` na conta e então criar `ASAAS_RETURN_URL=https://app.fielddesk.com.br/billing` na Railway; renomear o webhook "Ethica billing" — `nome-field-desk`
-- [ ] Railway: remover o endereço gerado `ethica-api.up.railway.app` do serviço da API — `nome-field-desk`
 - [ ] Atlas: renomear a organização "Ethica" para "FieldDesk" — `nome-field-desk`
+- [ ] Railway: ler o log do deploy da API que falhou no build em 2026-12-07 e publicar de novo (o build do mesmo commit passou localmente) — `producao-api`
 - [ ] Abrir ou enviar um arquivo em `app.fielddesk.com.br` para confirmar as chaves `S3_*` da Railway — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
 
-- [ ] Usuário: a API de produção entra no banco com um usuário `atlasAdmin`, com acesso de administrador a todo o cluster; trocar por um papel limitado ao banco `ethica` (visto em 2026-12-06 no Atlas) — `producao-api`
+- [ ] Usuário: a API de produção entra no banco com um usuário `atlasAdmin`, com acesso de administrador a todo o cluster; trocar por um papel limitado ao banco `fielddesk` (visto em 2026-12-06 no Atlas) — `producao-api`
 
 - [ ] Política de privacidade citar os dados que vão no relato de quem está logado (conta, endereço da tela com filtros e busca, aparelho e imagens), junto com o texto final do advogado — `feedback-usuario`
 - [ ] Criar `ADMIN_EMAIL` na Railway (serviço da API) com a caixa de administração que recebe os relatos; sem ela "Reportar um problema" responde indisponível (AD-356) — `feedback-usuario`
@@ -145,7 +144,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Código que ficou para trás — agente
 
-- [ ] Fechar a troca de nome com `validation.md` e o plano arquivado, depois de removido o endereço gerado da Railway — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
 
 - [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante) — `movimentacoes-djen`
@@ -172,6 +170,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-07 — Troca de nome fechada: endereço gerado da Railway removido, `validation.md` escrita e plano arquivado — `nome-field-desk`
 - [x] 2026-12-07 — Asaas de produção com o webhook em `api.fielddesk.com.br` e projeto antigo do Atlas apagado — `nome-field-desk`
 - [x] 2026-12-07 — Worker da Railway e leitor local do DJEN no banco novo, sem nada só no antigo; `.env.prod.local` com as cadeias novas nos nomes `PROD_*` — `nome-field-desk`
 - [x] 2026-12-07 — Vercel publica a partir do repositório `FieldDesk` (conferido no segundo envio) — `nome-field-desk`

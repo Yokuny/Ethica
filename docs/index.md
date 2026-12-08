@@ -8,7 +8,6 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Em andamento
 
-- [`nome-field-desk`](features/nome-field-desk/feature.md) — **parcial** — Troca o nome provisório Ethica por Field Desk em telas, e-mails, domínio, código e documentação
 - [`automacao-datajud`](features/automacao-datajud/feature.md) — **parcial** — Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa
 - [`cadastro-checkout`](features/cadastro-checkout/feature.md) — **parcial** — Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso
 - [`feedback-usuario`](features/feedback-usuario/feature.md) — **parcial** — Relatar um problema ou sugerir melhoria pelos três pontinhos de toda página logada, com contexto e imagem, por e-mail ao Field Desk
@@ -27,13 +26,13 @@ validação e planos (congelados) ficam em `.specs/features/<slug>/`. Decisões:
 
 ## Planos não arquivados (`.specs/plans/`)
 
-- [Troca do nome do produto: de Ethica para Field Desk](../.specs/plans/2026-12-07-troca-nome-field-desk.md)
+_Nenhum._
 
 ## Features (56)
 
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Troca do nome do produto para Field Desk](features/nome-field-desk/feature.md) | Troca o nome provisório Ethica por Field Desk em telas, e-mails, domínio, código e documentação | parcial | 2026-12-07 | `apps/web` `apps/api` `apps/worker` `packages/contracts` `packages/db` `packages/ui` `packages/mail` `infra` `harness` `docs` | [spec](../.specs/features/nome-field-desk) | — |
+| [Troca do nome do produto para Field Desk](features/nome-field-desk/feature.md) | Troca o nome provisório Ethica por Field Desk em telas, e-mails, domínio, código e documentação | concluido | 2026-12-07 | `apps/web` `apps/api` `apps/worker` `packages/contracts` `packages/db` `packages/ui` `packages/mail` `infra` `harness` `docs` | [spec](../.specs/features/nome-field-desk) | 1 |
 | [Automação Datajud (premium)](features/automacao-datajud/feature.md) | Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa | parcial | 2026-12-06 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/automacao-datajud) [spec](../.specs/features/disjuntor-datajud) | 3 |
 | [Biblioteca de modelos](features/biblioteca-modelos/feature.md) | Modelos de laudo em Biblioteca padrão e Biblioteca do escritório por área de atuação, importar PDF ou Word e layout da perita como padrão | concluido | 2026-12-06 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/biblioteca-modelos) | — |
 | [Cadastro com checkout](features/cadastro-checkout/feature.md) | Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso | parcial | 2026-12-06 | `apps/api` `apps/web` `packages/contracts` `packages/db` `harness` | [spec](../.specs/features/cadastro-checkout) | 1 |
