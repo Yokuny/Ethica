@@ -76,7 +76,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 ## Pendências
 
 - [ ] Usuário: busca por radical no INPI e decisão sobre o pedido de registro da marca.
-- [ ] Usuário: no webhook do Asaas, o e-mail de aviso de falha aponta para `admin@fielddesk.com.br`, que não recebe e-mail; trocar por uma caixa lida ou criar a caixa.
+- [ ] Usuário: criar as caixas `contato@fielddesk.com.br` e `admin@fielddesk.com.br` no Zoho Mail; até lá o aviso de falha do webhook do Asaas (`admin@`) e o `VAPID_SUBJECT` do worker (`contato@`) apontam para caixas que não existem. O envio do sistema segue no Resend enquanto a Railway bloquear SMTP (AD-219).
 - [ ] Usuário: abrir ou enviar um arquivo em `app.fielddesk.com.br` para confirmar as chaves `S3_*` da Railway.
 - [ ] Usuário: confirmar as escolhas do agente que faltam (remetente `noreply@fielddesk.com.br`, logotipo depois dos textos).
 - [ ] Site de divulgação em `apps/site`, na raiz do domínio (AD-363): pede spec própria.
@@ -91,6 +91,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-07 — Usuário entrou em `https://app.fielddesk.com.br` com a chave de acesso e ativou a digital; o painel abriu com os dados do banco novo. Decidiu criar as caixas `contato@` e `admin@` no Zoho Mail.
 - 2026-12-07 — Usuário renomeou o webhook do Asaas para "FieldDesk billing" e a organização do Atlas. O e-mail de aviso de falha do webhook ficou em `admin@fielddesk.com.br`, caixa que ainda não existe.
 - 2026-12-07 — Troca concluída: endereço gerado da Railway removido, `VAPID_SUBJECT` do worker com contato do domínio novo, prova em `.specs/features/nome-field-desk/validation.md` e plano arquivado. Ficam em aberto só itens que não são da troca em si (marca no INPI, logotipo, site, rótulos "Ethica" no Asaas e na organização do Atlas, conferência no navegador).
 - 2026-12-07 — Asaas (conta de produção) com o webhook em `https://api.fielddesk.com.br/billing/webhook`, e projeto antigo do Atlas apagado com o cluster `ethica-cluster`, os dois pelo agente do navegador do usuário.

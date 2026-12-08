@@ -69,7 +69,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Asaas: o e-mail de aviso de falha do webhook aponta para `admin@fielddesk.com.br`, que não recebe e-mail; trocar por uma caixa lida — `nome-field-desk`
+- [ ] Criar as caixas `contato@fielddesk.com.br` e `admin@fielddesk.com.br` no Zoho Mail (registros MX, SPF e DKIM na zona do registro.br, sem tirar os do Resend em `send`); até lá o aviso de falha do webhook do Asaas e o `VAPID_SUBJECT` apontam para caixas que não existem. Trocar o Resend pelo Zoho no envio do sistema pede decisão: a Railway bloqueia SMTP no plano atual (AD-219) — `nome-field-desk`
 - [ ] Asaas: cadastrar o domínio `app.fielddesk.com.br` na conta e então criar `ASAAS_RETURN_URL=https://app.fielddesk.com.br/billing` na Railway — `nome-field-desk`
 - [ ] Railway: ler o log do deploy da API que falhou no build em 2026-12-07 e publicar de novo (o build do mesmo commit passou localmente) — `producao-api`
 - [ ] Abrir ou enviar um arquivo em `app.fielddesk.com.br` para confirmar as chaves `S3_*` da Railway — `nome-field-desk`
