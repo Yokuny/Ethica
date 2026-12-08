@@ -76,7 +76,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 ## Pendências
 
 - [ ] Usuário: busca por radical no INPI e decisão sobre o pedido de registro da marca.
-- [ ] Usuário: no Asaas, renomear o webhook "Ethica billing"; no Atlas, renomear a organização "Ethica".
+- [ ] Usuário: no webhook do Asaas, o e-mail de aviso de falha aponta para `admin@fielddesk.com.br`, que não recebe e-mail; trocar por uma caixa lida ou criar a caixa.
 - [ ] Usuário: abrir ou enviar um arquivo em `app.fielddesk.com.br` para confirmar as chaves `S3_*` da Railway.
 - [ ] Usuário: confirmar as escolhas do agente que faltam (remetente `noreply@fielddesk.com.br`, logotipo depois dos textos).
 - [ ] Site de divulgação em `apps/site`, na raiz do domínio (AD-363): pede spec própria.
@@ -91,6 +91,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-07 — Usuário renomeou o webhook do Asaas para "FieldDesk billing" e a organização do Atlas. O e-mail de aviso de falha do webhook ficou em `admin@fielddesk.com.br`, caixa que ainda não existe.
 - 2026-12-07 — Troca concluída: endereço gerado da Railway removido, `VAPID_SUBJECT` do worker com contato do domínio novo, prova em `.specs/features/nome-field-desk/validation.md` e plano arquivado. Ficam em aberto só itens que não são da troca em si (marca no INPI, logotipo, site, rótulos "Ethica" no Asaas e na organização do Atlas, conferência no navegador).
 - 2026-12-07 — Asaas (conta de produção) com o webhook em `https://api.fielddesk.com.br/billing/webhook`, e projeto antigo do Atlas apagado com o cluster `ethica-cluster`, os dois pelo agente do navegador do usuário.
 - 2026-12-07 — Worker da Railway e leitor local do DJEN no banco novo (a `MONGODB_URI` do worker estava errada na Railway e a do `.env.djen.local` ainda era a antiga). Comparação final sem nada só no banco antigo; `.env.prod.local` com as cadeias do cluster novo nos nomes `PROD_*`. O container local passou a se chamar `fielddesk-djen-reader`.

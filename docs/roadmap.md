@@ -69,8 +69,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Asaas: cadastrar o domínio `app.fielddesk.com.br` na conta e então criar `ASAAS_RETURN_URL=https://app.fielddesk.com.br/billing` na Railway; renomear o webhook "Ethica billing" — `nome-field-desk`
-- [ ] Atlas: renomear a organização "Ethica" para "FieldDesk" — `nome-field-desk`
+- [ ] Asaas: o e-mail de aviso de falha do webhook aponta para `admin@fielddesk.com.br`, que não recebe e-mail; trocar por uma caixa lida — `nome-field-desk`
+- [ ] Asaas: cadastrar o domínio `app.fielddesk.com.br` na conta e então criar `ASAAS_RETURN_URL=https://app.fielddesk.com.br/billing` na Railway — `nome-field-desk`
 - [ ] Railway: ler o log do deploy da API que falhou no build em 2026-12-07 e publicar de novo (o build do mesmo commit passou localmente) — `producao-api`
 - [ ] Abrir ou enviar um arquivo em `app.fielddesk.com.br` para confirmar as chaves `S3_*` da Railway — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
@@ -170,6 +170,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-07 — Webhook do Asaas renomeado para "FieldDesk billing" e organização do Atlas renomeada pelo usuário — `nome-field-desk`
 - [x] 2026-12-07 — Troca de nome fechada: endereço gerado da Railway removido, `validation.md` escrita e plano arquivado — `nome-field-desk`
 - [x] 2026-12-07 — Asaas de produção com o webhook em `api.fielddesk.com.br` e projeto antigo do Atlas apagado — `nome-field-desk`
 - [x] 2026-12-07 — Worker da Railway e leitor local do DJEN no banco novo, sem nada só no antigo; `.env.prod.local` com as cadeias novas nos nomes `PROD_*` — `nome-field-desk`
