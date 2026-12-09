@@ -2439,6 +2439,18 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-09
 - **Status**: active
 
+### AD-366
+- **Decision**: O logo do Field Desk é o símbolo "Orla · concluído". Um mapa de cidade visto de cima fica dentro de um quadro retangular: água e avenida da orla à esquerda, quarteirões à direita. A rota passa por duas etapas e termina num check. Ao lado vai o nome em Geist 500 convertida em contorno.
+  - As cores são as do tema padrão do produto: azul-marinho `#1F2A44` para mapa, quadro e nome, e violeta `#7C3AED` para rota e check. Em fundo escuro, branco com lilás `#A78BFA`.
+  - Abaixo de 64 px vale um corte pequeno próprio, só com quadro, água, rota em L e check.
+  - O estado "em andamento" (rota parcial tracejada, destino em aberto) não é logo: fica reservado para status, carregamento e animação no produto.
+  - Os originais ficam em `brand/logo/`.
+- **Reason**: o nome em imagem, com o campo (mapa) dentro da mesa (quadro). As etapas e o check falam do ciclo do serviço até a entrega (AD-308), sem ser um pino genérico de app de mapas. A escolha foi do usuário depois de nove rodadas de conceitos: malha topográfica, cidade em malha 3D, curvas de nível, cidade vista de cima, e por fim a Orla com destino e etapas pedida por quem avaliou.
+- **Trade-off**: o símbolo completo tem detalhe demais para menos de 64 px, por isso existe um segundo desenho para tamanhos pequenos. As cores presas ao tema padrão não acompanham os outros seis temas, de propósito: a marca não muda com o tema escolhido pelo escritório. A marca ainda não foi buscada no INPI.
+- **Scope**: `brand/logo/` (originais, PNG, ícones web, prancha, guia de uso). A troca do favicon, dos ícones do app e do cabeçalho em `apps/web` fica para outro envio.
+- **Date**: 2026-12-09
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `nome-field-desk` — parcial: nome Field Desk (AD-361) trocado em tudo que o repositório nomeia sozinho (AD-362). Falta a operação nos provedores pelo usuário (`docs/features/nome-field-desk/infra.md`) e, depois dela, o segundo envio com os endereços e nomes novos de produção.

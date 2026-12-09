@@ -39,7 +39,7 @@
       "slug": "nome-field-desk",
       "feature": "Troca do nome do produto para Field Desk",
       "descricao": "Troca o nome provisório Ethica por Field Desk em telas, e-mails, domínio, código e documentação",
-      "data": "2026-12-07",
+      "data": "2026-12-09",
       "status": "concluido",
       "areas": [
         "apps/web",
@@ -59,6 +59,7 @@
         "AD-363",
         "AD-364",
         "AD-365",
+        "AD-366",
         "AD-308"
       ],
       "spec": [
@@ -3339,6 +3340,12 @@
     {
       "id": "AD-365",
       "decisao": "As caixas do domínio (`contato@fielddesk.com.br`, com `admin@` como alias) ficam no Zoho Mail, numa organização `FieldDesk` só do produto, n",
+      "data": "2026-12-09",
+      "status": "active"
+    },
+    {
+      "id": "AD-366",
+      "decisao": "O logo do Field Desk é o símbolo \"Orla · concluído\". Um mapa de cidade visto de cima fica dentro de um quadro retangular: água e avenida da",
       "data": "2026-12-09",
       "status": "active"
     }

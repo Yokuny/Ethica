@@ -2,16 +2,16 @@
 feature: Troca do nome do produto para Field Desk
 slug: nome-field-desk
 descricao: Troca o nome provisório Ethica por Field Desk em telas, e-mails, domínio, código e documentação
-data: 2026-12-07
+data: 2026-12-09
 status: concluido
 areas: [apps/web, apps/api, apps/worker, packages/contracts, packages/db, packages/ui, packages/mail, infra, harness, docs]
-decisoes: [AD-361, AD-362, AD-363, AD-364, AD-365, AD-308]
+decisoes: [AD-361, AD-362, AD-363, AD-364, AD-365, AD-366, AD-308]
 spec: [.specs/features/nome-field-desk]
 ---
 
 # Troca do nome do produto para Field Desk
 
-**Status**: concluido · **Atualizado**: 2026-12-07 · **Áreas**: `apps/web`, `apps/api`, `apps/worker`, `packages/*`, `infra`, `harness`, `docs`
+**Status**: concluido · **Atualizado**: 2026-12-09 · **Áreas**: `apps/web`, `apps/api`, `apps/worker`, `packages/*`, `infra`, `harness`, `docs`
 
 > Documento vivo. Onde divergir de `spec.md` e do plano (congelados), o código é a fonte da verdade.
 > Correlação com o git: `git log --oneline -i --grep='nome-field-desk'`.
@@ -87,8 +87,16 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 - [x] Perguntas do plano respondidas pelo usuário e spec escrita.
 - [x] Nome trocado em tudo que o repositório nomeia sozinho.
 
+## Logo
+
+- **Marca (AD-366):** símbolo "Orla · concluído" mais o nome em Geist 500. Os originais, as versões em uma cor e em negativo, o corte pequeno, os PNGs, o favicon e os ícones de app, a prancha e o guia de uso ficam em `brand/logo/`.
+- **Guia:** área de proteção, tamanhos mínimos, cores e o que não fazer estão em `brand/logo/README.md`.
+- **Ainda não aplicado:** o favicon, os ícones do manifest e o cabeçalho de `apps/web` ainda são os anteriores. A troca é o próximo envio.
+- **Rascunhos:** as rodadas de conceitos ficaram fora do repositório (`brand/logo-concepts/`, só local).
+
 ## Histórico
 
+- 2026-12-09 — Logo definido e kit montado em `brand/logo/` (AD-366). Foram nove rodadas de conceitos, de malha topográfica a cidade vista de cima, até o usuário escolher a Orla com etapas e check (pedido de quem avaliou: etapas de progresso no lugar do pino). Recortes reais nos SVG, ou seja, sem branco pintado: funcionam em uma cor e em negativo.
 - 2026-12-09 — Caixas do domínio no Zoho Mail (AD-365): organização `FieldDesk` em nome do Gmail da empresa `fielddeskbr@gmail.com`, plano Mail Lite com uma licença, caixa `contato@` com `admin@` como alias. Zona do registro.br com MX, SPF e DKIM do Zoho na raiz e DMARC em `p=none`, conferida por fora ao lado dos registros do Resend, da Vercel e da Railway. Divergência: o plano gratuito não foi usado.
 - 2026-12-07 — Chaves `S3_*` da Railway confirmadas: com a sessão do usuário em `app.fielddesk.com.br`, a API devolveu o logotipo do escritório (200, PNG, 439.226 bytes, o tamanho do objeto no bucket novo). Era o item em aberto de `.specs/features/nome-field-desk/validation.md`.
 - 2026-12-07 — Usuário entrou em `https://app.fielddesk.com.br` com a chave de acesso e ativou a digital; o painel abriu com os dados do banco novo. Decidiu criar as caixas `contato@` e `admin@` no Zoho Mail.

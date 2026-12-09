@@ -33,7 +33,7 @@ _Nenhum._
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Base de documentos](features/documentos-pdf/feature.md) | Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP | concluido | 2026-12-09 | `apps/api` `apps/web` `packages/contracts` `packages/db` `infra` | [spec](../.specs/features/documentos-pdf) | — |
-| [Troca do nome do produto para Field Desk](features/nome-field-desk/feature.md) | Troca o nome provisório Ethica por Field Desk em telas, e-mails, domínio, código e documentação | concluido | 2026-12-07 | `apps/web` `apps/api` `apps/worker` `packages/contracts` `packages/db` `packages/ui` `packages/mail` `infra` `harness` `docs` | [spec](../.specs/features/nome-field-desk) | 1 |
+| [Troca do nome do produto para Field Desk](features/nome-field-desk/feature.md) | Troca o nome provisório Ethica por Field Desk em telas, e-mails, domínio, código e documentação | concluido | 2026-12-09 | `apps/web` `apps/api` `apps/worker` `packages/contracts` `packages/db` `packages/ui` `packages/mail` `infra` `harness` `docs` | [spec](../.specs/features/nome-field-desk) | 1 |
 | [Automação Datajud (premium)](features/automacao-datajud/feature.md) | Módulo premium que acompanha os processos no Datajud e gera avisos e sugestões que só valem com a aprovação da pessoa | parcial | 2026-12-06 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/automacao-datajud) [spec](../.specs/features/disjuntor-datajud) | 3 |
 | [Biblioteca de modelos](features/biblioteca-modelos/feature.md) | Modelos de laudo em Biblioteca padrão e Biblioteca do escritório por área de atuação, importar PDF ou Word e layout da perita como padrão | concluido | 2026-12-06 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/biblioteca-modelos) | — |
 | [Cadastro com checkout](features/cadastro-checkout/feature.md) | Criar conta termina na assinatura paga no Asaas; sem pagamento ou mensalidade vencida, o escritório fica suspenso | parcial | 2026-12-06 | `apps/api` `apps/web` `packages/contracts` `packages/db` `harness` | [spec](../.specs/features/cadastro-checkout) | 1 |
@@ -108,6 +108,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-366** (2026-12-09, active) — O logo do Field Desk é o símbolo "Orla · concluído". Um mapa de cidade visto de cima fica dentro de um quadro retangular: água e avenida da
 - **AD-365** (2026-12-09, active) — As caixas do domínio (`contato@fielddesk.com.br`, com `admin@` como alias) ficam no Zoho Mail, numa organização `FieldDesk` só do produto, n
 - **AD-364** (2026-12-07, active) — O banco de produção muda de cluster, não só de nome: nasce no Atlas um projeto `FieldDesk` com o cluster `fielddesk-cluster` em São Paulo, d
 - **AD-363** (2026-12-07, active) — O Field Desk tem três endereços: a raiz `fielddesk.com.br` é o site de divulgação e apresentação do produto, `app.fielddesk.com.br` é o sist
@@ -117,7 +118,6 @@ _Nenhum._
 - **AD-359** (2026-12-06, active) — Toda linha neutra do `apps/web` usa um token só, `--border` (15% da cor de suporte misturada à principal): campo, caixa de marcar, chave, bo
 - **AD-358** (2026-12-06, active) — O `apps/web` passa a ter sete temas na regra 60/30/10 e um sistema de tokens derivados. Cada tema é um bloco em `apps/web/src/theme.css` que
 - **AD-357** (2026-12-06, active) — O menu "…" da página é do cabeçalho: o `CardHeader` de `apps/web/src/components/page-card.tsx` monta o `PageMenu` em toda rota sob `/_privat
-- **AD-356** (2026-12-06, active) — Os relatos do Feedback (AD-354) chegam ao endereço da variável `ADMIN_EMAIL`, a caixa de administração do Ethica, e não à caixa do Contato (
 
 ## Outros documentos
 
