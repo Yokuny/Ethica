@@ -101,6 +101,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-09 — Pedido do usuário: a faixa detalhada ficou complexa demais. Agora mostra o mapa de perto, com quatro avenidas, quatro ruas e uma diagonal, sem o bairro girado nem a via expressa. A rota anda sobre as avenidas, e as ruas continuam além de cada curva.
 - 2026-12-09 — Pedido do usuário, com mapas de referência: a faixa do menu ganha mais detalhe. Agora tem vias em três pesos (via expressa curva, avenidas e ruas finas), quadras e um bairro em grade girada. A rota e a orla não mudaram.
 - 2026-12-09 — Pedido do usuário: a rota da faixa do menu volta a sair pela direita. O ponto inicial sai: na primeira curva, a rota desce reta e sai por baixo. São três etapas.
 - 2026-12-09 — Pedido do usuário: a rota da faixa do menu sobe e sai por cima depois da segunda transversal, em vez de virar e sair pela direita. Divergência do texto da AD-369, que fala em quatro etapas e saída pela direita: agora são três etapas e a saída é por cima.
