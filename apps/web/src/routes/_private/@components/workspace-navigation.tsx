@@ -94,11 +94,11 @@ export function WorkspaceNavigation() {
               <Link
                 to="/"
                 aria-label="Field Desk"
-                className="min-w-0 flex-1 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-[collapsible=icon]:hidden"
+                className="min-w-0 flex-1 outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-[collapsible=icon]:hidden"
               >
                 <FieldDeskMark
                   variant="banner"
-                  className="h-auto w-full [mask-image:linear-gradient(to_right,black_75%,transparent)]"
+                  className="h-auto w-full rounded-md [mask-image:linear-gradient(to_right,black_75%,transparent)]"
                 />
               </Link>
               {/* Collapsed, the trigger shows its shortcut instead of the panel icon. */}
