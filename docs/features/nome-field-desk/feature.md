@@ -101,6 +101,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-09 — Pedido do usuário, com mapas de referência: a faixa do menu ganha mais detalhe. Agora tem vias em três pesos (via expressa curva, avenidas e ruas finas), quadras e um bairro em grade girada. A rota e a orla não mudaram.
 - 2026-12-09 — Pedido do usuário: a rota da faixa do menu volta a sair pela direita. O ponto inicial sai: na primeira curva, a rota desce reta e sai por baixo. São três etapas.
 - 2026-12-09 — Pedido do usuário: a rota da faixa do menu sobe e sai por cima depois da segunda transversal, em vez de virar e sair pela direita. Divergência do texto da AD-369, que fala em quatro etapas e saída pela direita: agora são três etapas e a saída é por cima.
 - 2026-12-09 — Topo do menu lateral com a faixa do mapa no lugar do logo com nome (AD-369). Conferido numa réplica na tela local, nos temas Linho, Neve e Marinho.
