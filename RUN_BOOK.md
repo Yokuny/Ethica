@@ -68,25 +68,25 @@ pnpm --filter api run seed:templates <e-mail do login>
 
 Enche a biblioteca do escritório com 19 modelos: uma cópia de cada modelo padrão e modelos de laudo e de parecer em todas as áreas (trabalhista, cível, federal, assistência técnica, os tipos próprios `Parceria`, `Vistoria cautelar`, `Laudo de avaliação` e `Consultoria`, e sem área), alguns com diagramação própria. Também só acrescenta e recusa rodar em produção.
 
-## Conta de teste em tela
+## Contas de teste em tela
 
-**Conta em uso para conferir as telas: `felipe.vni@hotmail.com`** (escritório com volume de dados no banco local). Em `http://localhost:15173/auth`, informe o e-mail; o código de 6 dígitos sai no log da API (`mail.log_send`, com `MAIL_PROVIDER=log`) e, confirmado, a tela pede a passkey do aparelho (AD-220). Para conferência automática com o Playwright, o Chromium cria a passkey com o autenticador virtual (CDP `WebAuthn.addVirtualAuthenticator`) e o script guarda o `storageState`; use sempre o mesmo `userAgent`, porque a sessão é presa ao aparelho e um `User-Agent` diferente derruba todas as sessões do usuário. **Atenção:** cada conta tem uma passkey de computador e uma de celular (APA-05, `apps/api/src/modules/identity/auth.service.ts`); a passkey virtual do Playwright, criada com um `userAgent` de computador, **substitui a passkey do seu computador e encerra as sessões dele** — depois de usar o Playwright, entre de novo pelo e-mail no seu navegador (o que, por sua vez, derruba a sessão do Playwright). Para conferir sem perder a sua sessão, use outra conta de teste. O mesmo vale para o navegador do app de agente: emular celular troca o `User-Agent` e encerra as sessões da conta que estava logada; confira o layout de celular só estreitando a janela.
+As três contas ficam no mesmo escritório do banco local (`fielddesk` em `localhost:37017`), uma por papel (AD-107, presets em `packages/contracts/src/schemas/permission.schema.ts`):
 
-Conta antiga, ainda válida:
+| Papel | E-mail (login) | O que vê |
+| --- | --- | --- |
+| admin | `felipe.vni@hotmail.com` | Tudo, inclusive excluir serviço e gerir usuários |
+| manager | `a@a.com` | Tudo, menos usuários e exclusão de serviço |
+| operator | `b@b.com` | Sem o financeiro |
 
-Conta criada pelo cadastro aberto em 2026-11-04 para testar o sistema pela tela, sem os dados do `seed:demo`. Vive só no banco local (`fielddesk` em `localhost:37017`); `docker compose down -v` a apaga e basta refazer o cadastro com os mesmos dados.
-
-| Campo | Valor |
+| Escritório | Valor |
 | --- | --- |
-| E-mail (login) | `a@a.com` |
-| Nome | Perita Teste |
-| Escritório | Escritório Teste |
+| Nome | Escritório Teste |
 | CNPJ | `98765432000198` (fictício, dígitos válidos) |
-| Papel | admin |
+| Dados | volume do `seed:volume` (80 serviços, 70 compromissos, 14 meses de lançamentos, laudos) |
 
-O escritório tem os mesmos dados de demonstração do `seed:demo` (seis serviços em fases diferentes, prazos, agenda com vistorias hoje, lançamentos de seis meses, um laudo em rascunho; as oportunidades da época saíram com a Prospecção, AD-281), gerados em 2026-11-04 com datas relativas àquele dia.
+Não há senha (AD-155): em `http://localhost:15173/auth`, informe o e-mail; o código de 6 dígitos sai no log da API (`mail.log_send`, com `MAIL_PROVIDER=log`) e, confirmado, a tela pede a passkey do aparelho (AD-220). A sessão dura 30 dias. As contas vivem só no banco local: `docker compose down -v` as apaga, e nenhum seed as recria com esses papéis.
 
-Não há senha (AD-155): em `http://localhost:15173/auth`, informe o e-mail e use o código de 6 dígitos que sai no log da API (`mail.log_send`, com `MAIL_PROVIDER=log`). A sessão dura 30 dias.
+Para conferência automática com o Playwright, o Chromium cria a passkey com o autenticador virtual (CDP `WebAuthn.addVirtualAuthenticator`) e o script guarda o `storageState`; use sempre o mesmo `userAgent`, porque a sessão é presa ao aparelho e um `User-Agent` diferente derruba todas as sessões do usuário. **Atenção:** cada conta tem uma passkey de computador e uma de celular (APA-05, `apps/api/src/modules/identity/auth.service.ts`); a passkey virtual do Playwright, criada com um `userAgent` de computador, **substitui a passkey do seu computador e encerra as sessões dele** — depois de usar o Playwright, entre de novo pelo e-mail no seu navegador (o que, por sua vez, derruba a sessão do Playwright). Para conferir sem perder a sua sessão, use outra conta de teste. O mesmo vale para o navegador do app de agente: emular celular troca o `User-Agent` e encerra as sessões da conta que estava logada; confira o layout de celular só estreitando a janela.
 
 ## Primeiro acesso (tenant real)
 
