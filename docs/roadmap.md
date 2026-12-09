@@ -141,7 +141,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Código que ficou para trás — agente
 
-- [ ] Aplicar o logo novo (AD-366) no `apps/web`: `public/favicon.svg`, ícones do manifest e `apple-touch-icon` a partir de `brand/logo/web/`, cabeçalho e páginas públicas com `brand/logo/field-desk-horizontal.svg`, e logo nos e-mails — `nome-field-desk`
+- [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores de Neve, já que e-mail não lê os tokens (AD-367) — `nome-field-desk`
+- [ ] Conferir na tela o logo do menu lateral, nos temas claro e escuro (o local pede passkey, AD-367) — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
 
 - [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante) — `movimentacoes-djen`
@@ -168,6 +169,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-09 — Logo aplicado no app, nas cores do tema: menu lateral, páginas públicas, tela de acesso, favicon e ícones (AD-367) — `nome-field-desk`
 - [x] 2026-12-09 — Logo do Field Desk definido e kit em `brand/logo/`: originais, uma cor, negativo, corte pequeno, favicon e ícones, prancha e guia de uso (AD-366) — `nome-field-desk`
 - [x] 2026-12-09 — Nome do escritório editável pelo admin no Escritório (`/office`) — `documentos-pdf`
 - [x] 2026-12-09 — Rodapé das páginas públicas fala de serviços, não de perícias (AD-308) — `paginas-publicas`

@@ -2451,6 +2451,24 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-09
 - **Status**: active
 
+### AD-367
+- **Decision**: Dentro do app, o logo (AD-366) segue o tema escolhido (AD-358) em vez de ter cor fixa. O desenho fica num componente só, `apps/web/src/components/field-desk-mark.tsx`, um SVG em linha com duas áreas:
+  - a **tinta** usa `--foreground`, o suporte do tema;
+  - o **acento** usa `--highlight`, o acento do tema já ajustado para o contraste sobre o fundo.
+
+  O componente tem duas variantes: o símbolo completo, que aparece na tela de acesso, e o corte pequeno, que aparece no menu lateral e na marca das páginas públicas.
+
+  O que não lê tokens fica nas cores de Neve:
+  - o favicon, que troca para as cores de Marinho quando o aparelho está no modo escuro;
+  - os ícones do manifest e o `apple-touch-icon`;
+  - os arquivos de `brand/logo/`.
+- **Reason**: pedido do usuário. O logo tem de se adaptar aos tokens de cor do sistema, como o resto da interface. Com a regra da AD-358, nenhum componente conhece um tema.
+- **Trade-off**: fora do app (aba do navegador, ícone instalado, impresso), a marca aparece com as cores de Neve ou Marinho, mesmo para quem escolheu outro tema. Trocar o favicon por tema pediria gerar a imagem no navegador a cada troca de tema, e ficou de fora.
+- **Scope**: `apps/web/src/components/field-desk-mark.tsx`, `apps/web/src/routes/_private/@components/workspace-navigation.tsx`, `apps/web/src/routes/_public/@components/brand.tsx`, `apps/web/src/routes/_public/auth/index.tsx`, `apps/web/public/` (favicon, manifest, ícones, versão do cache do service worker).
+- **Supersedes**: a parte de cor da AD-366 dentro do app. Fora dele, a cor fixa da AD-366 continua valendo.
+- **Date**: 2026-12-09
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `nome-field-desk` — parcial: nome Field Desk (AD-361) trocado em tudo que o repositório nomeia sozinho (AD-362). Falta a operação nos provedores pelo usuário (`docs/features/nome-field-desk/infra.md`) e, depois dela, o segundo envio com os endereços e nomes novos de produção.

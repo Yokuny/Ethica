@@ -5,7 +5,7 @@ descricao: Troca o nome provisório Ethica por Field Desk em telas, e-mails, dom
 data: 2026-12-09
 status: concluido
 areas: [apps/web, apps/api, apps/worker, packages/contracts, packages/db, packages/ui, packages/mail, infra, harness, docs]
-decisoes: [AD-361, AD-362, AD-363, AD-364, AD-365, AD-366, AD-308]
+decisoes: [AD-361, AD-362, AD-363, AD-364, AD-365, AD-366, AD-367, AD-308]
 spec: [.specs/features/nome-field-desk]
 ---
 
@@ -91,11 +91,17 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 - **Marca (AD-366):** símbolo "Orla · concluído" mais o nome em Geist 500. Os originais, as versões em uma cor e em negativo, o corte pequeno, os PNGs, o favicon e os ícones de app, a prancha e o guia de uso ficam em `brand/logo/`.
 - **Guia:** área de proteção, tamanhos mínimos, cores e o que não fazer estão em `brand/logo/README.md`.
-- **Ainda não aplicado:** o favicon, os ícones do manifest e o cabeçalho de `apps/web` ainda são os anteriores. A troca é o próximo envio.
+- **No app (AD-367):** o componente `apps/web/src/components/field-desk-mark.tsx` desenha o logo nas cores do tema: a tinta em `--foreground` e a rota em `--highlight`. Aparece em três lugares:
+  - menu lateral, com o corte pequeno no lugar do ícone de balança;
+  - marca das páginas públicas (`apps/web/src/routes/_public/@components/brand.tsx`);
+  - tela de acesso, com o símbolo completo acima do título.
+- **Fora do alcance dos tokens:** o favicon (`apps/web/public/favicon.svg`) usa as cores de Neve e as de Marinho no modo escuro do aparelho; os ícones do manifest e o `apple-touch-icon` usam as cores de Neve. O cache do service worker subiu para `fielddesk-v2`, para os ícones novos chegarem a quem já instalou o app.
+- **E-mails:** seguem sem imagem.
 - **Rascunhos:** as rodadas de conceitos ficaram fora do repositório (`brand/logo-concepts/`, só local).
 
 ## Histórico
 
+- 2026-12-09 — Logo aplicado no app, nas cores do tema (AD-367): menu lateral, páginas públicas, tela de acesso, favicon, ícones do manifest e cache do service worker. Conferido no navegador local nos sete temas e nas páginas públicas. O menu lateral não foi conferido na tela, porque a entrada local pede a passkey do aparelho.
 - 2026-12-09 — Logo definido e kit montado em `brand/logo/` (AD-366). Foram nove rodadas de conceitos, de malha topográfica a cidade vista de cima, até o usuário escolher a Orla com etapas e check (pedido de quem avaliou: etapas de progresso no lugar do pino). Recortes reais nos SVG, ou seja, sem branco pintado: funcionam em uma cor e em negativo.
 - 2026-12-09 — Caixas do domínio no Zoho Mail (AD-365): organização `FieldDesk` em nome do Gmail da empresa `fielddeskbr@gmail.com`, plano Mail Lite com uma licença, caixa `contato@` com `admin@` como alias. Zona do registro.br com MX, SPF e DKIM do Zoho na raiz e DMARC em `p=none`, conferida por fora ao lado dos registros do Resend, da Vercel e da Railway. Divergência: o plano gratuito não foi usado.
 - 2026-12-07 — Chaves `S3_*` da Railway confirmadas: com a sessão do usuário em `app.fielddesk.com.br`, a API devolveu o logotipo do escritório (200, PNG, 439.226 bytes, o tamanho do objeto no bucket novo). Era o item em aberto de `.specs/features/nome-field-desk/validation.md`.

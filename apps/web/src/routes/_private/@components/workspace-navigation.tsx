@@ -17,8 +17,9 @@ import {
 } from '@fielddesk/ui/components/sidebar';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation } from '@tanstack/react-router';
-import { Home, PanelLeft, Scale, Search } from 'lucide-react';
+import { Home, PanelLeft, Search } from 'lucide-react';
 import { useCallback, useState } from 'react';
+import { FieldDeskMark } from '@/components/field-desk-mark.js';
 import { UserMenu } from '@/components/user-menu.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { notificationCountQuery } from '@/query/notification.js';
@@ -94,9 +95,7 @@ export function WorkspaceNavigation() {
                 tooltip="Field Desk"
                 className="group-data-[collapsible=icon]:hidden"
               >
-                <div className="grid size-8 shrink-0 place-items-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                  <Scale aria-hidden="true" className="size-4.5" strokeWidth={2.25} />
-                </div>
+                <FieldDeskMark className="size-8" />
                 <span className="min-w-0">
                   <ItemTitle className="line-clamp-1 block">{session.tenant?.name ?? t('workspace')}</ItemTitle>
                 </span>
