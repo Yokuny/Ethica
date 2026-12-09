@@ -89,17 +89,14 @@ export function WorkspaceNavigation() {
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem className="flex items-center gap-1">
-              <SidebarMenuButton
-                size="lg"
-                render={<Link to="/" activeOptions={{ exact: true }} />}
-                tooltip="Field Desk"
-                className="group-data-[collapsible=icon]:hidden"
+              {/* The Field Desk logo, wide, back to the start (AD-368); collapsed, only the trigger stays. */}
+              <Link
+                to="/"
+                className="flex min-w-0 flex-1 items-center gap-2.5 rounded-md p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-[collapsible=icon]:hidden"
               >
-                <FieldDeskMark className="size-8" />
-                <span className="min-w-0">
-                  <ItemTitle className="line-clamp-1 block">{session.tenant?.name ?? t('workspace')}</ItemTitle>
-                </span>
-              </SidebarMenuButton>
+                <FieldDeskMark variant="full" className="h-12 w-auto" />
+                <ItemTitle className="text-lg font-semibold">Field Desk</ItemTitle>
+              </Link>
               {/* Collapsed, the trigger shows its shortcut instead of the panel icon. */}
               <SidebarTrigger label={t('toggle_sidebar')}>
                 <PanelLeft aria-hidden="true" className="group-data-[collapsible=icon]:hidden" />

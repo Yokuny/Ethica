@@ -108,6 +108,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-368** (2026-12-09, active) — São três mudanças.
 - **AD-367** (2026-12-09, active) — Dentro do app, o logo (AD-366) segue o tema escolhido (AD-358) em vez de ter cor fixa. O desenho fica num componente só, `apps/web/src/compo
 - **AD-366** (2026-12-09, active) — O logo do Field Desk é o símbolo "Orla · concluído". Um mapa de cidade visto de cima fica dentro de um quadro retangular: água e avenida da
 - **AD-365** (2026-12-09, active) — As caixas do domínio (`contato@fielddesk.com.br`, com `admin@` como alias) ficam no Zoho Mail, numa organização `FieldDesk` só do produto, n
@@ -117,7 +118,6 @@ _Nenhum._
 - **AD-361** (2026-12-07, active) — O nome do produto passa a ser Field Desk, no domínio `fielddesk.com.br`; "Ethica" era provisório e sai de tudo que o usuário lê. O descritor
 - **AD-360** (2026-12-06, active) — A página do serviço tem uma seção só para o andamento do processo, "Movimentações", com três origens numa lista por data: a movimentação lan
 - **AD-359** (2026-12-06, active) — Toda linha neutra do `apps/web` usa um token só, `--border` (15% da cor de suporte misturada à principal): campo, caixa de marcar, chave, bo
-- **AD-358** (2026-12-06, active) — O `apps/web` passa a ter sete temas na regra 60/30/10 e um sistema de tokens derivados. Cada tema é um bloco em `apps/web/src/theme.css` que
 
 ## Outros documentos
 

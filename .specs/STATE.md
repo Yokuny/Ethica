@@ -2469,6 +2469,21 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-09
 - **Status**: active
 
+### AD-368
+- **Decision**: São três mudanças.
+  - **Cores fixas da marca:** fora do app, a marca usa as cores do tema **Linho**: tinta `#14213D`, âmbar escuro `#A66800` sobre fundo claro, âmbar `#FFB020` sobre a tinta e fundo `#F1ECE3`.
+  - **Ícone da aba e do app:** a aba do navegador e o ícone do app instalado ganham um desenho próprio, `brand/logo/field-desk-tab.svg`. É uma placa na cor da tinta com as linhas internas do mapa (a orla e duas ruas) e a rota em âmbar até o check.
+  - **Topo do menu lateral:** sai o botão com o nome do escritório e entra só o logo amplo, com o símbolo completo e o nome "Field Desk", que leva ao início.
+  - Dentro do app, o logo segue o tema (AD-367).
+- **Reason**: pedido do usuário.
+  - O corte pequeno, com o quadro vazado, deixava faixas vazias na aba e se perdia em 16 px. A placa cheia ocupa o quadrado inteiro e se lê em aba clara e escura.
+  - O nome do escritório já aparece no menu do usuário e no título da navegação do celular.
+- **Trade-off**: o âmbar puro some sobre fundo claro (1,9:1), por isso os arquivos para fundo claro usam o âmbar escuro, que é o acento do Linho ajustado. No menu lateral, sem o nome do escritório, quem tem acesso a mais de um escritório confere qual está aberto no menu do usuário.
+- **Supersedes**: na AD-366, as cores fixas (marinho e violeta do tema Neve) e o uso do corte pequeno como favicon. Na AD-367, o favicon nas cores de Neve e Marinho.
+- **Scope**: `brand/logo/`, `apps/web/public/` (favicon, ícones, versão do cache do service worker), `apps/web/src/routes/_private/@components/workspace-navigation.tsx`.
+- **Date**: 2026-12-09
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `nome-field-desk` — parcial: nome Field Desk (AD-361) trocado em tudo que o repositório nomeia sozinho (AD-362). Falta a operação nos provedores pelo usuário (`docs/features/nome-field-desk/infra.md`) e, depois dela, o segundo envio com os endereços e nomes novos de produção.

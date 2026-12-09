@@ -13,7 +13,8 @@ Os arquivos SVG desta pasta são os originais. Tudo o mais é exportado a partir
 | Horizontal (principal) | `field-desk-horizontal.svg` | Cabeçalho, site, e-mail, documentos |
 | Empilhada | `field-desk-stacked.svg` | Espaço quadrado ou estreito: capa, crachá, tela de login |
 | Símbolo | `field-desk-symbol.svg` | Quando o nome já aparece ao lado ou o espaço é pequeno |
-| Corte pequeno | `field-desk-symbol-small.svg` | De 16 a 48 px: favicon, aba, ícone de app, avatar |
+| Corte pequeno | `field-desk-symbol-small.svg` | De 24 a 48 px sobre fundo do produto: marca das páginas públicas, avatar |
+| Ícone da aba e do app | `field-desk-tab.svg` (`-square` sem cantos) | Favicon, ícone do app instalado, apple-touch: placa cheia com as linhas internas do mapa, a rota e o check |
 | Só o nome | `field-desk-wordmark.svg` | Texto corrido, rodapé, onde o símbolo não cabe |
 
 Cada versão também existe em negativo (`-reversed`, para fundo escuro) e em uma cor (`-black`, `-white` e, no símbolo, `-navy`).
@@ -33,28 +34,29 @@ Deixe no mínimo **1 X** livre em volta do logo, em todos os lados, sem texto, b
 | Versão | Mínimo |
 | --- | --- |
 | Símbolo completo | 64 px de largura (tela) ou 18 mm (impresso) |
-| Corte pequeno | 16 px |
+| Corte pequeno | 24 px |
+| Ícone da aba | 16 px |
 | Horizontal | 140 px de largura (tela) ou 35 mm (impresso) |
 | Empilhada | 80 px de largura |
 
-Abaixo de 64 px use sempre o corte pequeno.
+Abaixo de 64 px use o corte pequeno; na aba do navegador e no ícone do app, use o ícone da aba.
 
 ## 4. Cor
 
-As cores do logo são as do tema padrão do produto (`apps/web/src/theme.css`).
+**Fora do app:** arquivos, impressos, favicon e ícones usam as cores do tema **Linho** (`apps/web/src/theme.css`).
+
+**Dentro do app:** o logo segue o tema escolhido. A tinta usa `--foreground` e a rota usa `--highlight` (AD-367).
 
 | Papel | Cor | HEX | RGB |
 | --- | --- | --- | --- |
-| Tinta: mapa, quadro, nome | Azul-marinho | `#1F2A44` | 31 42 68 |
-| Acento: rota e check | Violeta | `#7C3AED` | 124 58 237 |
-| Acento sobre fundo escuro | Lilás | `#A78BFA` | 167 139 250 |
-| Fundo claro recomendado | Papel | `#F8F7F4` | 248 247 244 |
-| Fundo escuro recomendado | Noite | `#0F1B2D` | 15 27 45 |
+| Tinta: mapa, quadro, nome, placa do ícone | Marinho do Linho | `#14213D` | 20 33 61 |
+| Acento sobre fundo claro: rota e check | Âmbar escuro | `#A66800` | 166 104 0 |
+| Acento sobre a tinta ou fundo escuro | Âmbar | `#FFB020` | 255 176 32 |
+| Linhas do ícone e fundo claro recomendado | Linho | `#F1ECE3` | 241 236 227 |
 
-- Use as duas cores (marinho e violeta) sobre fundo claro.
-- Use branco com lilás sobre fundo escuro.
+- Sobre fundo claro, use a tinta com o âmbar escuro. O âmbar puro some no claro (1,9:1), por isso o escuro é o acento do Linho já ajustado para o contraste.
+- Sobre fundo escuro, use o negativo: branco com âmbar.
 - Use a versão em uma cor (preto, branco ou marinho) para gravação, carimbo, fax, bordado e impressão em uma cor.
-- O violeta sobre branco e o marinho sobre papel passam no contraste AA.
 - CMYK e Pantone: peça à gráfica a conversão a partir do HEX e confira numa prova impressa antes da tiragem.
 
 ## 5. Tipografia

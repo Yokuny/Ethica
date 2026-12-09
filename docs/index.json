@@ -61,6 +61,7 @@
         "AD-365",
         "AD-366",
         "AD-367",
+        "AD-368",
         "AD-308"
       ],
       "spec": [
@@ -3354,6 +3355,12 @@
     {
       "id": "AD-367",
       "decisao": "Dentro do app, o logo (AD-366) segue o tema escolhido (AD-358) em vez de ter cor fixa. O desenho fica num componente só, `apps/web/src/compo",
+      "data": "2026-12-09",
+      "status": "active"
+    },
+    {
+      "id": "AD-368",
+      "decisao": "São três mudanças.",
       "data": "2026-12-09",
       "status": "active"
     }

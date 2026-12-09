@@ -3,12 +3,12 @@
   "tagline": "Gestão de serviços técnicos, do campo à mesa",
   "brief": "Plataforma de gestão de serviços técnicos — perícias, assistências técnicas e serviços próprios do escritório — da nomeação ou contratação até o laudo entregue e os honorários recebidos. O nome junta as duas metades do trabalho: o campo (vistoria) e a mesa (escritório).",
   "adjectives": ["preciso", "técnico", "organizado", "confiável"],
-  "criteria": "Sucesso: lê como mapa de campo e não como ícone genérico de app de mapas; reconhecível a 16 px; funciona em uma cor e em negativo; conversa com o tema do produto (azul-marinho e violeta).",
+  "criteria": "Sucesso: lê como mapa de campo e não como ícone genérico de app de mapas; reconhecível a 16 px; funciona em uma cor e em negativo; nas cores do tema Linho fora do app e nas do tema escolhido dentro dele.",
   "industry": "saas",
   "mockups": ["website", "favicon-tab", "app-icon", "business-card", "badge", "social"],
   "nav": ["Serviços", "Agenda", "Financeiro"],
-  "brand_color": "#1F2A44",
-  "tile_color": "#F8F7F4",
+  "brand_color": "#14213D",
+  "tile_color": "#F1ECE3",
   "greyscale": false,
   "designer": "Field Desk",
   "round": 10,
@@ -17,21 +17,17 @@
       "name": "Orla · concluído",
       "symbol": "../field-desk-symbol.svg",
       "lockup": "../field-desk-horizontal.svg",
-      "symbol_on_tile": "../field-desk-symbol-small.svg",
+      "symbol_on_tile": "../field-desk-tab.svg",
       "lockup_on_dark": "../field-desk-horizontal-reversed.svg",
       "idea": "Um mapa de cidade visto de cima, dentro de um quadro: a rota passa pelas etapas do serviço e termina no check da entrega.",
       "rationale": [
         "Campo (o mapa e a orla) dentro da mesa (o quadro): o nome em imagem",
         "As etapas da rota são as fases do serviço; o check é o laudo entregue",
-        "Cores do tema padrão do produto: azul-marinho para o mapa, violeta para a rota",
+        "Cores do tema Linho: marinho para o mapa, âmbar para a rota; no app, as do tema escolhido",
         "Recortes reais: funciona em uma cor, em negativo e sobre foto"
       ]
     }
   ],
   "recommendation": "Orla · concluído — escolhida na rodada 9. Estado 'em andamento' fica como variação do sistema (status, carregamento, animação).",
-  "next_steps": [
-    "Trocar favicon e ícones do app (apps/web/public)",
-    "Aplicar o lockup no cabeçalho, e-mails e páginas públicas",
-    "Busca de marca (INPI) antes de registrar"
-  ]
+  "next_steps": ["Logo nos e-mails", "Busca de marca (INPI) antes de registrar"]
 }
