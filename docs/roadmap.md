@@ -69,7 +69,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Ir ao ar — você
 
-- [ ] Railway: decidir se `TERMS_INBOX` do worker e `CONTACT_EMAIL` da API passam para `contato@fielddesk.com.br` — `nome-field-desk`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
 - [ ] Asaas: confirmar que a troca do site da conta para `https://app.fielddesk.com.br` está valendo (enviada em 2026-12-08, dependia de código por SMS). `ASAAS_RETURN_URL` já existe na Railway com `https://app.fielddesk.com.br/billing`: enquanto o site novo não valer, o Asaas recusa as cobranças; testar uma cobrança pelo sistema — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
@@ -168,6 +167,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-09 — `TERMS_INBOX` do worker e `CONTACT_EMAIL` da API em `contato@fielddesk.com.br` (antes um e-mail pessoal e um de outro produto), API e worker publicados e no ar — `nome-field-desk`
 - [x] 2026-12-09 — Troca de e-mails entre as caixas do usuário e `contato@fielddesk.com.br` testada nos dois sentidos — `nome-field-desk`
 - [x] 2026-12-09 — Caixas `contato@` e `admin@fielddesk.com.br` no Zoho Mail, com MX, SPF, DKIM e DMARC no registro.br, conferidos por fora (AD-365) — `nome-field-desk`
 - [x] 2026-12-08 — Usuário de banco `fielddesk-api` (`readWrite` só em `fielddesk`) criado no Atlas e API publicada de novo com sucesso — `producao-api`
