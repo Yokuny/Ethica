@@ -5,7 +5,7 @@ descricao: Troca o nome provisório Ethica por Field Desk em telas, e-mails, dom
 data: 2026-12-09
 status: concluido
 areas: [apps/web, apps/api, apps/worker, packages/contracts, packages/db, packages/ui, packages/mail, infra, harness, docs]
-decisoes: [AD-361, AD-362, AD-363, AD-364, AD-365, AD-366, AD-367, AD-368, AD-308]
+decisoes: [AD-361, AD-362, AD-363, AD-364, AD-365, AD-366, AD-367, AD-368, AD-369, AD-308]
 spec: [.specs/features/nome-field-desk]
 ---
 
@@ -95,12 +95,13 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
   - marca das páginas públicas (`apps/web/src/routes/_public/@components/brand.tsx`);
   - tela de acesso, com o símbolo completo acima do título.
 - **Fora do app (AD-368):** as cores fixas são as do tema Linho. A aba do navegador e o ícone do app instalado usam um desenho próprio, `brand/logo/field-desk-tab.svg`: placa marinho com as linhas internas do mapa e a rota em âmbar até o check. O cache do service worker está em `fielddesk-v3`, para os ícones novos chegarem a quem já instalou o app.
-- **Menu lateral (AD-368):** o topo mostra só o logo amplo (símbolo completo e nome), sem o botão com o nome do escritório.
+- **Menu lateral (AD-369):** o topo mostra a faixa do mapa (variante `banner`): o mapa sem moldura, mais largo, com a rota saindo pela direita. É um link para o início, sem o nome do escritório.
 - **E-mails:** seguem sem imagem.
 - **Rascunhos:** as rodadas de conceitos ficaram fora do repositório (`brand/logo-concepts/`, só local).
 
 ## Histórico
 
+- 2026-12-09 — Topo do menu lateral com a faixa do mapa no lugar do logo com nome (AD-369). Conferido numa réplica na tela local, nos temas Linho, Neve e Marinho.
 - 2026-12-09 — Ajustes pedidos pelo usuário (AD-368):
   - cores fixas da marca passam a ser as do tema Linho;
   - ícone próprio para a aba e para o app (placa com as linhas internas do mapa);

@@ -1,4 +1,4 @@
-import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
+import { ItemDescription } from '@fielddesk/ui/components/item';
 import { Kbd } from '@fielddesk/ui/components/kbd';
 import {
   Sidebar,
@@ -89,13 +89,17 @@ export function WorkspaceNavigation() {
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem className="flex items-center gap-1">
-              {/* The Field Desk logo, wide, back to the start (AD-368); collapsed, only the trigger stays. */}
+              {/* The map of the Field Desk logo widened into the top of the sidebar, back to the start (AD-369);
+                  it fades on the right, where the route goes on. Collapsed, only the trigger stays. */}
               <Link
                 to="/"
-                className="flex min-w-0 flex-1 items-center gap-2.5 rounded-md p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-[collapsible=icon]:hidden"
+                aria-label="Field Desk"
+                className="min-w-0 flex-1 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-[collapsible=icon]:hidden"
               >
-                <FieldDeskMark variant="full" className="h-12 w-auto" />
-                <ItemTitle className="text-lg font-semibold">Field Desk</ItemTitle>
+                <FieldDeskMark
+                  variant="banner"
+                  className="h-auto w-full [mask-image:linear-gradient(to_right,black_75%,transparent)]"
+                />
               </Link>
               {/* Collapsed, the trigger shows its shortcut instead of the panel icon. */}
               <SidebarTrigger label={t('toggle_sidebar')}>

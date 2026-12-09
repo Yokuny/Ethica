@@ -108,6 +108,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-369** (2026-12-09, active) — O topo do menu lateral mostra a faixa do mapa (`brand/logo/field-desk-banner.svg`, variante `banner` de `apps/web/src/components/field-desk-
 - **AD-368** (2026-12-09, active) — São três mudanças.
 - **AD-367** (2026-12-09, active) — Dentro do app, o logo (AD-366) segue o tema escolhido (AD-358) em vez de ter cor fixa. O desenho fica num componente só, `apps/web/src/compo
 - **AD-366** (2026-12-09, active) — O logo do Field Desk é o símbolo "Orla · concluído". Um mapa de cidade visto de cima fica dentro de um quadro retangular: água e avenida da
@@ -117,7 +118,6 @@ _Nenhum._
 - **AD-362** (2026-12-07, active) — A troca para Field Desk (AD-361) é feita inteira e direta, sem camada de compatibilidade. Grafia de exibição confirmada pelo usuário: Field
 - **AD-361** (2026-12-07, active) — O nome do produto passa a ser Field Desk, no domínio `fielddesk.com.br`; "Ethica" era provisório e sai de tudo que o usuário lê. O descritor
 - **AD-360** (2026-12-06, active) — A página do serviço tem uma seção só para o andamento do processo, "Movimentações", com três origens numa lista por data: a movimentação lan
-- **AD-359** (2026-12-06, active) — Toda linha neutra do `apps/web` usa um token só, `--border` (15% da cor de suporte misturada à principal): campo, caixa de marcar, chave, bo
 
 ## Outros documentos
 

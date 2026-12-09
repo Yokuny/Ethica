@@ -142,7 +142,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 ### Código que ficou para trás — agente
 
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
-- [ ] Conferir na tela o topo do menu lateral com o logo amplo, nos temas claro e escuro (o local pede passkey, AD-368) — `nome-field-desk`
+- [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
 
 - [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante) — `movimentacoes-djen`
@@ -169,6 +169,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-09 — Faixa do mapa no topo do menu lateral, no lugar do logo com nome (AD-369) — `nome-field-desk`
 - [x] 2026-12-09 — Marca nas cores do Linho, ícone próprio da aba e do app, topo do menu lateral só com o logo (AD-368) — `nome-field-desk`
 - [x] 2026-12-09 — Logo aplicado no app, nas cores do tema: menu lateral, páginas públicas, tela de acesso, favicon e ícones (AD-367) — `nome-field-desk`
 - [x] 2026-12-09 — Logo do Field Desk definido e kit em `brand/logo/`: originais, uma cor, negativo, corte pequeno, favicon e ícones, prancha e guia de uso (AD-366) — `nome-field-desk`

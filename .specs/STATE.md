@@ -2484,6 +2484,19 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-09
 - **Status**: active
 
+### AD-369
+- **Decision**: O topo do menu lateral mostra a **faixa do mapa** (`brand/logo/field-desk-banner.svg`, variante `banner` de `apps/web/src/components/field-desk-mark.tsx`). É o mesmo mapa do logo, sem moldura e mais largo:
+  - tem a água, a avenida da orla, cinco ruas, três transversais e uma diagonal;
+  - a rota passa por quatro etapas e sai pela direita, sem o check, e some num degradê;
+  - as cores vêm do tema (AD-367);
+  - é um link para o início.
+- **Reason**: pedido do usuário. O topo tinha o símbolo com o nome (AD-368), e ele queria ali um desenho próprio que preenchesse o espaço como continuação do logo.
+- **Trade-off**: sem nome, o topo não diz "Field Desk" em texto. Quem lê tela recebe o nome pelo `aria-label` do link, e a marca escrita aparece nas páginas públicas e na tela de acesso.
+- **Supersedes**: na AD-368, o logo amplo com o nome no topo do menu lateral.
+- **Scope**: `apps/web/src/components/field-desk-mark.tsx`, `apps/web/src/routes/_private/@components/workspace-navigation.tsx`, `brand/logo/`.
+- **Date**: 2026-12-09
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `nome-field-desk` — parcial: nome Field Desk (AD-361) trocado em tudo que o repositório nomeia sozinho (AD-362). Falta a operação nos provedores pelo usuário (`docs/features/nome-field-desk/infra.md`) e, depois dela, o segundo envio com os endereços e nomes novos de produção.
