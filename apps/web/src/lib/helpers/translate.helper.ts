@@ -112,7 +112,7 @@ const translations: Record<string, string> = {
   billing_help_title: 'Precisa de ajuda?',
   billing_help_subtitle: 'Estamos aqui para ajudar.',
   billing_help_text: 'Ainda tem dúvidas? Escreva para a gente em',
-  product_promise: 'Mais perícias, menos tempo com burocracia.',
+  product_promise: 'Mais serviços, menos tempo com burocracia.',
   all_rights_reserved: 'Todos os direitos reservados.',
   product: 'Produto',
   help: 'Ajuda',

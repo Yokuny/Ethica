@@ -981,7 +981,8 @@
       ],
       "decisoes": [
         "AD-248",
-        "AD-249"
+        "AD-249",
+        "AD-308"
       ],
       "spec": [
         ".specs/features/paginas-publicas"

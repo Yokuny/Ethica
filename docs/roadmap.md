@@ -167,7 +167,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
-- [x] 2026-12-09 — Página de contato de produção testada: mensagem enviada pelo sistema para `contato@fielddesk.com.br` ("Mensagem enviada") — `nome-field-desk`
+- [x] 2026-12-09 — Rodapé das páginas públicas fala de serviços, não de perícias (AD-308) — `paginas-publicas`
+- [x] 2026-12-09 — Página de contato de produção testada: mensagem enviada pelo sistema e recebida em `contato@fielddesk.com.br` — `nome-field-desk`
 - [x] 2026-12-09 — `TERMS_INBOX` do worker e `CONTACT_EMAIL` da API em `contato@fielddesk.com.br` (antes um e-mail pessoal e um de outro produto), API e worker publicados e no ar — `nome-field-desk`
 - [x] 2026-12-09 — Troca de e-mails entre as caixas do usuário e `contato@fielddesk.com.br` testada nos dois sentidos — `nome-field-desk`
 - [x] 2026-12-09 — Caixas `contato@` e `admin@fielddesk.com.br` no Zoho Mail, com MX, SPF, DKIM e DMARC no registro.br, conferidos por fora (AD-365) — `nome-field-desk`

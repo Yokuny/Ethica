@@ -5,7 +5,7 @@ descricao: Rodapé comum das páginas sem login com Sobre, Novidades, Segurança
 data: 2026-11-21
 status: parcial
 areas: [apps/web, apps/api, packages/contracts]
-decisoes: [AD-248, AD-249]
+decisoes: [AD-248, AD-249, AD-308]
 spec: [.specs/features/paginas-publicas]
 ---
 
@@ -76,6 +76,7 @@ páginas e elas valem para qualquer visitante, logado ou não (AD-248).
 
 ## Histórico
 
+- 2026-12-09 — Rodapé das páginas públicas: a promessa passa de "Mais perícias" para "Mais serviços, menos tempo com burocracia." (AD-308), achado no teste da página de contato em produção.
 - 2026-11-21 — Criadas as seis páginas e o rodapé comum do `_public`; o rodapé próprio da tela de planos sai (AD-248).
 - 2026-11-21 — Contato no modelo `contact.html` da perita (o arquivo de referência fica fora do commit): formulário com envio por e-mail à `CONTACT_EMAIL`, módulo `contact` na API e `trust proxy` (AD-249). Saem `CONTACT_CHANNELS` e o aviso "canais em breve"; Suporte, Segurança e a ajuda dos planos levam ao formulário.
 - 2026-11-21 — Página Sobre (`/about`) no modelo `design.html` da perita (o arquivo de referência fica fora do commit), com link na coluna Produto do rodapé. Sem foto, fundadores e parceiros reais, o topo usa o gradiente do tema e a grade de fundadores vira "Para quem é o Field Desk"; a grade de logos fica de fora até a perita enviar o material.
