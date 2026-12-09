@@ -2,7 +2,7 @@
 feature: Base de documentos
 slug: documentos-pdf
 descricao: Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP
-data: 2026-12-05
+data: 2026-12-09
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db, infra]
 decisoes: [AD-103, AD-107, AD-113, AD-118, AD-119, AD-120, AD-121, AD-122, AD-172, AD-216, AD-217, AD-224, AD-349]
@@ -19,7 +19,7 @@ branches: [feat/documentos-pdf]
 
 ## O que foi feito
 
-- **Escritório** (`/office`, só admin): logo, cabeçalho e rodapé dos documentos com marcadores e com fonte, tamanho e alinhamento de cada um (PDF e Word), uso do armazenamento e exportação de dados com as últimas exportações.
+- **Escritório** (`/office`, só admin): nome do escritório, logo, cabeçalho e rodapé dos documentos com marcadores e com fonte, tamanho e alinhamento de cada um (PDF e Word), uso do armazenamento e exportação de dados com as últimas exportações.
 - **Dados profissionais** na conta de cada usuário: CPF, registro profissional e formação.
 - **PDFs** gerados no servidor com a identidade do escritório: ficha da perícia e checklist de campo (menu "…" do detalhe da perícia); cronograma de prazos, perícias paradas e relatório financeiro do período em `/reports`.
 - **Movimentações** da perícia (entrega do laudo, notificação de honorários, intimação para esclarecimentos ou laudo complementar), lançadas no detalhe; definem a perícia parada.
@@ -35,7 +35,7 @@ O perito precisava de papel para a vistoria, relatórios para o escritório e o 
 
 - `apps/api/src/modules/documents/` — módulo novo (desde `laudos`, dono de `Report` e `Template`, AD-126): `documents.router.ts` (`/documents/*`, papéis por rota), `documents.service.ts` (junta os dados pelos services de `case`, `agenda`, `finance`, `prospecting`, `identity`; CSV e ZIP da exportação), `documents.templates.ts` (um documento = função pura dados → HTML) e `document.layout.ts` (CSS de impressão, escape, rótulos pt-BR e a troca dos marcadores no cabeçalho/rodapé).
 - `apps/api/src/providers/pdf-renderer.ts` — Chromium via `puppeteer-core`, um navegador por processo, sem JavaScript na página. `apps/api/src/providers/file-storage.ts` — bucket privado S3 (`@aws-sdk/client-s3`). Os dois são criados em `apps/api/src/app.ts` e injetáveis nos testes; o CORS expõe `Content-Disposition` para o web ler o nome do arquivo.
-- `apps/api/src/modules/identity/office.*` — `/tenant/office` (texto, logo com cota reservada no mesmo update, registro de exportação, identidade para os PDFs). `account.*` ganhou `GET /me/profile` e os dados profissionais.
+- `apps/api/src/modules/identity/office.*` — `/tenant/office` (nome em `PUT /tenant/office/name`, texto, logo com cota reservada no mesmo update, registro de exportação, identidade para os PDFs). `account.*` ganhou `GET /me/profile` e os dados profissionais.
 - `apps/api/src/modules/case/` — `POST/DELETE /expert-cases/:id/movements` e `listStalled` (regra dos 60 dias em `case.service.ts`); funções `listForExport` nos services de cada módulo e `reportPeriod`/`caseSummary` em `finance/transaction.service.ts`.
 
 ### `apps/web`
@@ -71,6 +71,7 @@ pnpm vitest run apps/api/src/modules/documentos apps/api/src/modules/identity pa
 
 ## Histórico
 
+- 2026-12-09 — Nome do escritório editável: primeira etapa do Escritório, com rota própria (`PUT /tenant/office/name`, só admin) e a mesma regra do cadastro (`officeNameSchema`, 3 a 120 caracteres). Ao salvar, o menu troca o nome na hora. Antes o nome só era definido no cadastro.
 - 2026-12-05 — A exportação ZIP leva o `historico-auditoria.csv` com o diário de bordo do escritório (AD-349).
 - 2026-12-05 — Marcador `[NUMERO_OS]` no cabeçalho e no rodapé do Escritório e de quem assina: vira a OS do serviço na ficha, no checklist e no laudo (PDF e Word); fica vazio nos documentos de vários serviços e no termo de vistoria. A lista de marcadores da tela sai de `DOCUMENT_MARKERS` (`packages/contracts/src/schemas/document.schema.ts`). Conferido na ficha local e, depois do deploy, em produção: o rodapé do escritório ETHICA passou a usar `[NUMERO_OS]` (com o OK do usuário) e a ficha sai com "OS: 024-2026-ETH".
 - 2026-12-05 — PDFs falam de serviço (AD-308): "Perícias paradas" vira "Serviços parados" (arquivo `servicos-parados.pdf`, "Nenhum serviço parado.") e "Ficha da perícia" vira "Ficha do serviço", como na tela.

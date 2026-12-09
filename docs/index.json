@@ -2,6 +2,40 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "documentos-pdf",
+      "feature": "Base de documentos",
+      "descricao": "Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP",
+      "data": "2026-12-09",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db",
+        "infra"
+      ],
+      "decisoes": [
+        "AD-103",
+        "AD-107",
+        "AD-113",
+        "AD-118",
+        "AD-119",
+        "AD-120",
+        "AD-121",
+        "AD-122",
+        "AD-172",
+        "AD-216",
+        "AD-217",
+        "AD-224",
+        "AD-349"
+      ],
+      "spec": [
+        ".specs/features/documentos-pdf"
+      ],
+      "planos": [],
+      "doc": "features/documentos-pdf/feature.md"
+    },
+    {
       "slug": "nome-field-desk",
       "feature": "Troca do nome do produto para Field Desk",
       "descricao": "Troca o nome provisório Ethica por Field Desk em telas, e-mails, domínio, código e documentação",
@@ -381,40 +415,6 @@
         ".specs/features/central-notificacoes/plans/2026-11-22-automacao-datajud-notificacoes.md"
       ],
       "doc": "features/central-notificacoes/feature.md"
-    },
-    {
-      "slug": "documentos-pdf",
-      "feature": "Base de documentos",
-      "descricao": "Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP",
-      "data": "2026-12-05",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db",
-        "infra"
-      ],
-      "decisoes": [
-        "AD-103",
-        "AD-107",
-        "AD-113",
-        "AD-118",
-        "AD-119",
-        "AD-120",
-        "AD-121",
-        "AD-122",
-        "AD-172",
-        "AD-216",
-        "AD-217",
-        "AD-224",
-        "AD-349"
-      ],
-      "spec": [
-        ".specs/features/documentos-pdf"
-      ],
-      "planos": [],
-      "doc": "features/documentos-pdf/feature.md"
     },
     {
       "slug": "gestao-escritorio",

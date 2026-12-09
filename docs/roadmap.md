@@ -167,6 +167,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-09 — Nome do escritório editável pelo admin no Escritório (`/office`) — `documentos-pdf`
 - [x] 2026-12-09 — Rodapé das páginas públicas fala de serviços, não de perícias (AD-308) — `paginas-publicas`
 - [x] 2026-12-09 — Página de contato de produção testada: mensagem enviada pelo sistema e recebida em `contato@fielddesk.com.br` — `nome-field-desk`
 - [x] 2026-12-09 — `TERMS_INBOX` do worker e `CONTACT_EMAIL` da API em `contato@fielddesk.com.br` (antes um e-mail pessoal e um de outro produto), API e worker publicados e no ar — `nome-field-desk`
