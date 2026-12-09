@@ -1,12 +1,20 @@
-import type { DocumentTextStyle, ServiceOrderSettings, UpdateOffice, UpdateRevenueGoal } from '@fielddesk/contracts';
+import type {
+  DocumentTextStyle,
+  ServiceOrderSettings,
+  UpdateOffice,
+  UpdateOfficeName,
+  UpdateRevenueGoal,
+} from '@fielddesk/contracts';
 import type { QueryClient, UseMutationOptions } from '@tanstack/react-query';
 import { queryOptions } from '@tanstack/react-query';
 import { del, get, put, sendFile } from '@/lib/api/client.api.js';
 import { t } from '@/lib/helpers/translate.helper.js';
+import { sessionKeys } from '@/query/session.js';
 import { transactionKeys } from '@/query/transaction.js';
 
 // Mirrors OfficeView of apps/api/src/modules/identity/office.schema.ts.
 export type OfficeView = {
+  name: string;
   header: string;
   footer: string;
   headerStyle: DocumentTextStyle;
@@ -43,6 +51,21 @@ export const updateOfficeMutation = (
     return res.data;
   },
   onSuccess: setOffice(queryClient),
+});
+
+// The name also lives in the session (menu), so the session is read again.
+export const renameOfficeMutation = (
+  queryClient: QueryClient,
+): UseMutationOptions<OfficeView, Error, UpdateOfficeName> => ({
+  mutationFn: async (data) => {
+    const res = await put<OfficeView>('/tenant/office/name', data);
+    if (!res.success || !res.data) throw new Error(res.message ?? t('save_error'));
+    return res.data;
+  },
+  onSuccess: (data) => {
+    setOffice(queryClient)(data);
+    void queryClient.invalidateQueries({ queryKey: sessionKeys.all });
+  },
 });
 
 // Revenue goal of a year (MRA-01, AD-259); 0 removes that year's goal. The Dashboard reads it with the realized.

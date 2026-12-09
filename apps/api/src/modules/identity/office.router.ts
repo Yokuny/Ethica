@@ -7,6 +7,7 @@ import { validBody } from '../../middlewares/validation.middleware.js';
 import * as officeController from './office.controller.js';
 import {
   type OfficeRouterDeps,
+  updateOfficeNameSchema,
   updateOfficeSchema,
   updateRevenueGoalSchema,
   updateScheduleNoticeSchema,
@@ -18,6 +19,7 @@ export const createOfficeRouter = (deps: OfficeRouterDeps): Router => {
   const guard = [deps.validToken, tenantAssignmentCheck, isAdmin];
   router.get('/', ...guard, officeController.getOffice);
   router.put('/', ...guard, validBody(updateOfficeSchema), officeController.updateOffice);
+  router.put('/name', ...guard, validBody(updateOfficeNameSchema), officeController.renameOffice);
   router.get('/logo', ...guard, officeController.getLogo(deps.storage));
   router.post('/logo', ...guard, fileBody('image/png', TENANT_LOGO_MAX_BYTES), officeController.setLogo(deps.storage));
   router.delete('/logo', ...guard, officeController.removeLogo(deps.storage));

@@ -120,6 +120,21 @@ describe('identidade do escritório (DOC-01)', () => {
     expect((await Tenant.findById(admin.tenant).lean())?.city).toBeUndefined();
   });
 
+  it('só admin troca o nome do escritório; nome curto é recusado e nada muda', async () => {
+    const admin = await seedSession(['admin']);
+    const manager = await seedSession(['manager'], admin.tenant);
+    const before = (await Tenant.findById(admin.tenant).lean())?.name;
+
+    expect((await manager.as(request(app).put('/tenant/office/name')).send({ name: 'Outro nome' })).status).toBe(403);
+    expect((await admin.as(request(app).put('/tenant/office/name')).send({ name: 'ab' })).status).toBe(400);
+    expect((await Tenant.findById(admin.tenant).lean())?.name).toBe(before);
+
+    const renamed = await admin.as(request(app).put('/tenant/office/name')).send({ name: '  Escritório Novo  ' });
+    expect(renamed.status).toBe(200);
+    expect(renamed.body.data.name).toBe('Escritório Novo');
+    expect((await Tenant.findById(admin.tenant).lean())?.name).toBe('Escritório Novo');
+  });
+
   it('logo PNG vai para o storage, conta na cota, troca apaga o anterior e entra no cabeçalho', async () => {
     const admin = await seedSession(['admin']);
     const first = await admin.as(request(app).post('/tenant/office/logo')).set('Content-Type', 'image/png').send(PNG);

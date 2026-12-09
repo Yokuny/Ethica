@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { officeNameSchema } from './access.schema.js';
 import { calendarDateSchema } from './date.schema.js';
 import { REPORT_FONTS } from './report.schema.js';
 
@@ -81,6 +82,10 @@ export const updateOfficeSchema = z
   })
   .strict();
 export type UpdateOffice = z.infer<typeof updateOfficeSchema>;
+
+// Office name in the menu, the invites and the [ESCRITORIO_NOME] marker; its own step on the office page.
+export const updateOfficeNameSchema = z.object({ name: officeNameSchema }).strict();
+export type UpdateOfficeName = z.infer<typeof updateOfficeNameSchema>;
 
 // Service order sequence of the office (NLA-01): `pattern` with markers, `last` the last number already
 // used (0 when the sequence starts now). With `[ANO]` in the pattern the number goes back to 1 in January;

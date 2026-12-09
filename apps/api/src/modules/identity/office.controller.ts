@@ -1,7 +1,7 @@
 import { respObj } from '@fielddesk/contracts';
 import type { Request, Response } from 'express';
 import type { FileStorage } from '../../providers/file-storage.js';
-import type { UpdateOffice, UpdateRevenueGoal } from './office.schema.js';
+import type { UpdateOffice, UpdateOfficeName, UpdateRevenueGoal } from './office.schema.js';
 import * as officeService from './office.service.js';
 
 export const getOffice = async (req: Request, res: Response): Promise<void> => {
@@ -40,6 +40,11 @@ export const getScheduleNotice = async (req: Request, res: Response): Promise<vo
 
 export const updateScheduleNotice = async (req: Request, res: Response): Promise<void> => {
   res.json(respObj({ data: await officeService.updateScheduleNotice(req.tenantUser.tenant as string, req.body) }));
+};
+
+export const renameOffice = async (req: Request, res: Response): Promise<void> => {
+  const data = await officeService.renameOffice(req.tenantUser.tenant as string, req.body as UpdateOfficeName);
+  res.json(respObj({ data }));
 };
 
 export const updateRevenueGoal = async (req: Request, res: Response): Promise<void> => {

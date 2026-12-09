@@ -8,6 +8,7 @@ import { StepItem, StepList } from '@/components/step-list.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { OfficeExport } from './@components/office-export.js';
 import { OfficeLogo } from './@components/office-logo.js';
+import { OfficeName } from './@components/office-name.js';
 import { OfficeRevenueGoal } from './@components/office-revenue-goal.js';
 import { OfficeScheduleNotice } from './@components/office-schedule-notice.js';
 import { OfficeServiceOrder } from './@components/office-service-order.js';
@@ -34,6 +35,9 @@ export function OfficePage() {
           />
         ) : (
           <StepList title={t('your_office_in_every_document')} description={t('office_hub_text')}>
+            <StepItem title={t('office_name')} description={t('office_name_description')}>
+              <OfficeName name={office.name} />
+            </StepItem>
             <StepItem title={t('logo')} description={t('logo_description')}>
               <OfficeLogo logo={office.logo} />
             </StepItem>

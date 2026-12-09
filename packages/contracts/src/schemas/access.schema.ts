@@ -4,6 +4,13 @@ import { practiceSchema } from './account.schema.js';
 // ACE-01: login and sign-up start from the e-mail alone (AD-155).
 const emailSchema = z.string().trim().toLowerCase().email('e-mail inválido');
 
+// Office name: given at sign-up and changed later by the admin on the office page.
+export const officeNameSchema = z
+  .string()
+  .trim()
+  .min(3, 'nome deve ter entre 3 e 120 caracteres')
+  .max(120, 'nome deve ter entre 3 e 120 caracteres');
+
 export const accessKeyRequestSchema = z.object({ email: emailSchema }).strict();
 
 // ACE-03: the e-mail button carries the token; the screen sends the e-mail and the 6-digit code.
@@ -74,11 +81,7 @@ export const signupSchema = z
       .trim()
       .min(3, 'nome deve ter entre 3 e 80 caracteres')
       .max(80, 'nome deve ter entre 3 e 80 caracteres'),
-    officeName: z
-      .string()
-      .trim()
-      .min(3, 'nome deve ter entre 3 e 120 caracteres')
-      .max(120, 'nome deve ter entre 3 e 120 caracteres'),
+    officeName: officeNameSchema,
     document: tenantDocumentSchema,
     practice: practiceSchema,
   })

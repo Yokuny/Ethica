@@ -22,6 +22,11 @@ export const updateTexts = async (tenantId: string, data: UpdateOffice): Promise
     );
   });
 
+export const updateName = async (tenantId: string, name: string): Promise<void> =>
+  withDbTiming('office.updateName', async () => {
+    await Tenant.updateOne({ _id: tenantId }, { $set: { name } });
+  });
+
 // Swaps the logo reserving the size difference in the quota (AD-120). The condition on the current
 // logo prevents two simultaneous swaps from counting wrong. `false`: the quota does not fit it.
 export const replaceLogo = async (tenantId: string, logo: TenantLogo, current?: TenantLogo): Promise<boolean> =>

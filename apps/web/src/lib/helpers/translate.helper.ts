@@ -413,6 +413,7 @@ const translations: Record<string, string> = {
   invalid_access_key: 'Chave de acesso inválida ou vencida. Peça uma nova.',
   invalid_passkey: 'Não foi possível confirmar o acesso neste aparelho. Tente de novo.',
   office_name: 'Nome do escritório',
+  office_name_description: 'Aparece no menu, nos convites e no lugar de [ESCRITORIO_NOME] nos modelos de laudo.',
   resend_code: 'Reenviar código',
   send_access_key: 'Enviar chave de acesso',
   use_another_email: 'Usar outro e-mail',
@@ -1094,7 +1095,7 @@ const translations: Record<string, string> = {
   your_office_in_every_document: 'O escritório em cada documento',
   you_in_every_routine: 'Sua identidade na rotina',
   office_hub_text:
-    'Defina o logo, o cabeçalho e o rodapé que saem nos PDFs e no Word, a sigla da OS, quem assina os laudos e o e-mail do aviso de vistoria. Acompanhe o espaço usado e exporte os dados quando precisar.',
+    'Defina o nome, o logo, o cabeçalho e o rodapé que saem nos PDFs e no Word, a sigla da OS, quem assina os laudos e o e-mail do aviso de vistoria. Acompanhe o espaço usado e exporte os dados quando precisar.',
   logo: 'Logo',
   logo_description: 'PNG ou JPG; reduzido para até 600 px. Entra no lugar de [LOGO].',
   no_logo_yet: 'Nenhum logo enviado.',

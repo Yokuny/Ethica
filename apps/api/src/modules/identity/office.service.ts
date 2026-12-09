@@ -16,6 +16,7 @@ import type {
   RevenueGoalEntry,
   TenantLogo,
   UpdateOffice,
+  UpdateOfficeName,
   UpdateRevenueGoal,
   UpdateScheduleNotice,
 } from './office.schema.js';
@@ -43,6 +44,7 @@ export const getOffice = async (tenantId: string, now: Date = new Date()): Promi
   // The latest exports come from the activity log (AD-134).
   const exports = await activityLogService.latestExports(tenantId, EXPORTS_SHOWN);
   return {
+    name: tenant.name,
     header: tenant.header ?? '',
     footer: tenant.footer ?? '',
     headerStyle: tenant.headerStyle ?? DOCUMENT_TEXT_STYLE_DEFAULT,
@@ -59,6 +61,11 @@ export const getOffice = async (tenantId: string, now: Date = new Date()): Promi
 
 export const updateOffice = async (tenantId: string, data: UpdateOffice): Promise<OfficeView> => {
   await officeRepository.updateTexts(tenantId, data);
+  return getOffice(tenantId);
+};
+
+export const renameOffice = async (tenantId: string, { name }: UpdateOfficeName): Promise<OfficeView> => {
+  await officeRepository.updateName(tenantId, name);
   return getOffice(tenantId);
 };
 

@@ -1,16 +1,28 @@
-import type { DocumentTextStyle, UpdateOffice, UpdateRevenueGoal, UpdateScheduleNotice } from '@fielddesk/contracts';
-import { updateOfficeSchema, updateRevenueGoalSchema, updateScheduleNoticeSchema } from '@fielddesk/contracts';
+import type {
+  DocumentTextStyle,
+  UpdateOffice,
+  UpdateOfficeName,
+  UpdateRevenueGoal,
+  UpdateScheduleNotice,
+} from '@fielddesk/contracts';
+import {
+  updateOfficeNameSchema,
+  updateOfficeSchema,
+  updateRevenueGoalSchema,
+  updateScheduleNoticeSchema,
+} from '@fielddesk/contracts';
 import type { RequestHandler } from 'express';
 import type { FileStorage } from '../../providers/file-storage.js';
 
-export type { UpdateOffice, UpdateRevenueGoal, UpdateScheduleNotice };
-export { updateOfficeSchema, updateRevenueGoalSchema, updateScheduleNoticeSchema };
+export type { UpdateOffice, UpdateOfficeName, UpdateRevenueGoal, UpdateScheduleNotice };
+export { updateOfficeNameSchema, updateOfficeSchema, updateRevenueGoalSchema, updateScheduleNoticeSchema };
 
 export type OfficeRouterDeps = { validToken: RequestHandler; storage?: FileStorage };
 
 // Office configuration for the admin (DOC-01, DOC-04). `logo` is the versioned path
 // of GET /tenant/office/logo, missing without a logo.
 export type OfficeView = {
+  name: string;
   header: string;
   footer: string;
   headerStyle: DocumentTextStyle;
