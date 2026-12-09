@@ -108,6 +108,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-365** (2026-12-09, active) — As caixas do domínio (`contato@fielddesk.com.br`, com `admin@` como alias) ficam no Zoho Mail, numa organização `FieldDesk` só do produto, n
 - **AD-364** (2026-12-07, active) — O banco de produção muda de cluster, não só de nome: nasce no Atlas um projeto `FieldDesk` com o cluster `fielddesk-cluster` em São Paulo, d
 - **AD-363** (2026-12-07, active) — O Field Desk tem três endereços: a raiz `fielddesk.com.br` é o site de divulgação e apresentação do produto, `app.fielddesk.com.br` é o sist
 - **AD-362** (2026-12-07, active) — A troca para Field Desk (AD-361) é feita inteira e direta, sem camada de compatibilidade. Grafia de exibição confirmada pelo usuário: Field
@@ -117,7 +118,6 @@ _Nenhum._
 - **AD-358** (2026-12-06, active) — O `apps/web` passa a ter sete temas na regra 60/30/10 e um sistema de tokens derivados. Cada tema é um bloco em `apps/web/src/theme.css` que
 - **AD-357** (2026-12-06, active) — O menu "…" da página é do cabeçalho: o `CardHeader` de `apps/web/src/components/page-card.tsx` monta o `PageMenu` em toda rota sob `/_privat
 - **AD-356** (2026-12-06, active) — Os relatos do Feedback (AD-354) chegam ao endereço da variável `ADMIN_EMAIL`, a caixa de administração do Ethica, e não à caixa do Contato (
-- **AD-355** (2026-12-06, active) — Disjuntor por tribunal no Datajud feito na fila que já existe, sem estado novo: (1) o lote `court_refresh_batch` tenta até o dia dele acabar
 
 ## Outros documentos
 

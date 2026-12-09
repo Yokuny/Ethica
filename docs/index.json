@@ -24,6 +24,7 @@
         "AD-362",
         "AD-363",
         "AD-364",
+        "AD-365",
         "AD-308"
       ],
       "spec": [
@@ -3332,6 +3333,12 @@
       "id": "AD-364",
       "decisao": "O banco de produção muda de cluster, não só de nome: nasce no Atlas um projeto `FieldDesk` com o cluster `fielddesk-cluster` em São Paulo, d",
       "data": "2026-12-07",
+      "status": "active"
+    },
+    {
+      "id": "AD-365",
+      "decisao": "As caixas do domínio (`contato@fielddesk.com.br`, com `admin@` como alias) ficam no Zoho Mail, numa organização `FieldDesk` só do produto, n",
+      "data": "2026-12-09",
       "status": "active"
     }
   ]

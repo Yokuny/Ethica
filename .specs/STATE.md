@@ -2431,6 +2431,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-07
 - **Status**: active
 
+### AD-365
+- **Decision**: As caixas do domínio (`contato@fielddesk.com.br`, com `admin@` como alias) ficam no **Zoho Mail**, numa organização `FieldDesk` só do produto, no data center dos EUA (`zoho.com`), plano Mail Lite pago com uma licença. O Zoho fica com a raiz da zona (MX, SPF `include:zohomail.com`, DKIM `zmail._domainkey`); o envio do sistema continua no Resend pelo subdomínio `send` (AD-219), fora do SPF da raiz. DMARC em `_dmarc` com `p=none`, relatórios para `admin@`. A conta dona da organização é o Gmail da empresa, `fielddeskbr@gmail.com`, que também serve de cadastro e recuperação de outras contas da empresa. Exceção à regra de São Paulo (AD-339): o Zoho Mail não tem data center no Brasil.
+- **Reason**: o usuário já usa o Zoho em outros produtos; a organização que ele tinha (plano grátis) só aceita um domínio, e uma organização própria separa a cobrança e o acesso de cada produto. O Zoho envia por SMTP, que a Railway bloqueia no plano atual, por isso o sistema não troca de provedor.
+- **Trade-off**: e-mail das caixas guardado nos EUA; dois provedores de e-mail no mesmo domínio (cada um autentica no seu nome); endereço novo sem custo só como alias ou grupo, porque outra caixa pede outra licença; o DMARC só endurece depois de os relatórios mostrarem Zoho e Resend alinhados.
+- **Scope**: zona DNS de `fielddesk.com.br` no registro.br, `docs/partners.md`.
+- **Date**: 2026-12-09
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `nome-field-desk` — parcial: nome Field Desk (AD-361) trocado em tudo que o repositório nomeia sozinho (AD-362). Falta a operação nos provedores pelo usuário (`docs/features/nome-field-desk/infra.md`) e, depois dela, o segundo envio com os endereços e nomes novos de produção.
