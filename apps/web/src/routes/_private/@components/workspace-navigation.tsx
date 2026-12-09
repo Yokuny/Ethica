@@ -90,7 +90,7 @@ export function WorkspaceNavigation() {
           <SidebarMenu>
             <SidebarMenuItem className="flex items-center gap-1">
               {/* The map of the Field Desk logo widened into the top of the sidebar, back to the start (AD-369);
-                  it fades on the right, where the route goes on. Collapsed, only the trigger stays. */}
+                  it fades on the right, where the map goes on. Collapsed, only the trigger stays. */}
               <Link
                 to="/"
                 aria-label="Field Desk"
