@@ -214,16 +214,16 @@ def along(poly, frac):
     return poly[-1]
 
 
-def ring(c, r_out=5.6, r_in=2.3):
-    def circle(r, rev):
-        pts = [(c[0] + r * math.cos(t), c[1] + r * math.sin(t))
-               for t in [2 * math.pi * k / 24 * (-1 if rev else 1) for k in range(24)]]
-        return fmt(pts) + 'Z'
-    return circle(r_out, False) + circle(r_in, True)
+# Stops on a white background (the route does not run through them). The first two are done (filled, a white
+# check), the third is open (a ring) and the last is the delivery still open (a ring with the check, not filled).
+stop_points = [tuple(round(c, 1) for c in along(route, f)) for f in (0.12, 0.3, 0.47, 0.63)]
+STOP_R, STOP_W = 10, 2.8
+CHECK = ((-4.6, 0.3), (-1.4, 3.5), (4.8, -3.1))
 
 
-stop_points = [tuple(round(c, 1) for c in along(route, f)) for f in (0.12, 0.3, 0.5, 0.68)]
-stops = ''.join(ring(p) for p in stop_points)
+def check(c):
+    return fmt([(c[0] + x, c[1] + y) for x, y in CHECK])
+
 
 banner = {
     'viewBox': f'0 0 {W} {H}',
@@ -231,11 +231,23 @@ banner = {
     'avenues': ''.join(fmt(simplify(a, 0.15)) for a in avenues),
     'streets': ''.join(fmt(simplify(s)) for s in streets),
     'route': fmt(simplify(route, 0.15)),
-    'stops': stops,
     'stopPoints': stop_points,
 }
 with open('banner.json', 'w') as f:
     json.dump(banner, f)
+
+
+def accent_layer(accent):
+    done, last = stop_points[:2], stop_points[3]
+    white = ''.join(f'<circle cx="{x}" cy="{y}" r="{STOP_R}"/>' for x, y in stop_points)
+    rings = ''.join(f'<circle cx="{x}" cy="{y}" r="{STOP_R - STOP_W / 2}"/>' for x, y in stop_points[2:])
+    return f'''<path fill="none" stroke="{accent}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" d="{banner['route']}"/>
+<g fill="#FFFFFF">{white}</g>
+<g fill="{accent}">{''.join(f'<circle cx="{x}" cy="{y}" r="{STOP_R}"/>' for x, y in done)}</g>
+<g fill="none" stroke-width="{STOP_W}" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#FFFFFF">{''.join(f'<path d="{check(p)}"/>' for p in done)}</g>
+<g stroke="{accent}">{rings}<path d="{check(last)}"/></g>
+</g>'''
 
 
 def svg(ink, accent, bg):
@@ -243,8 +255,7 @@ def svg(ink, accent, bg):
 <path fill="{ink}" fill-opacity="0.2" d="{banner['water']}"/>
 <path fill="none" stroke="{ink}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.5" d="{banner['streets']}"/>
 <path fill="none" stroke="{ink}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="{banner['avenues']}"/>
-<path fill="none" stroke="{accent}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" d="{banner['route']}"/>
-<path fill="{accent}" fill-rule="evenodd" d="{banner['stops']}"/>
+{accent_layer(accent)}
 </svg>'''
 
 
@@ -264,7 +275,6 @@ with open('field-desk-banner.svg', 'w') as f:
 <path fill="#14213D" fill-opacity="0.2" d="{banner['water']}"/>
 <path fill="none" stroke="#14213D" stroke-opacity="0.5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="{banner['streets']}"/>
 <path fill="none" stroke="#14213D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="{banner['avenues']}"/>
-<path fill="none" stroke="#A66800" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" d="{banner['route']}"/>
-<path fill="#A66800" fill-rule="evenodd" d="{banner['stops']}"/>
+{accent_layer('#A66800')}
 </svg>
 ''')
