@@ -5,7 +5,7 @@ descricao: Troca o nome provisório Ethica por Field Desk em telas, e-mails, dom
 data: 2026-12-09
 status: concluido
 areas: [apps/web, apps/api, apps/worker, packages/contracts, packages/db, packages/ui, packages/mail, infra, harness, docs]
-decisoes: [AD-361, AD-362, AD-363, AD-364, AD-365, AD-366, AD-367, AD-368, AD-369, AD-370, AD-308]
+decisoes: [AD-361, AD-362, AD-363, AD-364, AD-365, AD-366, AD-367, AD-368, AD-369, AD-370, AD-371, AD-308]
 spec: [.specs/features/nome-field-desk]
 ---
 
@@ -96,11 +96,13 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
   - tela de acesso, com o símbolo completo acima do título.
 - **Fora do app (AD-368):** as cores fixas são as do tema Linho. A aba do navegador e o ícone do app instalado usam um desenho próprio, `brand/logo/field-desk-tab.svg`: placa marinho com as linhas internas do mapa e a rota em âmbar até o check. O cache do service worker está em `fielddesk-v3`, para os ícones novos chegarem a quem já instalou o app.
 - **Menu lateral (AD-369, AD-370):** o topo mostra a faixa do mapa (`FieldDeskBanner`). É uma cidade vista de cima, com rio, avenidas curvas e bairros de ruas irregulares, gerada por `brand/logo/banner-map.py`. A rota entra por baixo e sai pela direita, com as etapas sobre fundo branco: duas concluídas e duas abertas, todas com check. A faixa é um link para o início e não mostra o nome do escritório.
+- **Rodapé (AD-371):** `FieldDeskFooter` continua o mapa da faixa do menu numa cidade densa (rio, lagos, parques, trem e vias em quatro espessuras, gerada por `brand/logo/footer-map.py`). A rota chega à entrega, e o topo some num degradê. Por enquanto só na página de Automação.
 - **E-mails:** seguem sem imagem.
 - **Rascunhos:** as rodadas de conceitos ficaram fora do repositório (`brand/logo-concepts/`, só local).
 
 ## Histórico
 
+- 2026-12-10 — Rodapé com a continuação do mapa (AD-371), por enquanto só na página de Automação. A primeira versão repetia a malha simples da faixa do menu e ficou pobre no tamanho do rodapé. O usuário mandou dois mapas reais de referência, e o mapa foi refeito com ruas geradas por crescimento, quatro espessuras de via, rio, lagos, parques e trem. O anel de estádio foi removido a pedido do usuário. A prévia foi conferida em fundo claro e escuro e em tamanho real; o usuário aprovou na tela local.
 - 2026-12-09 — Pedido do usuário: a terceira etapa da rota também ganha o check. As duas etapas abertas ficam iguais (anel com check, sem preenchimento).
 - 2026-12-09 — Pedido do usuário: as etapas da rota da faixa do menu ficam sobre fundo branco, e a rota não passa por dentro delas. As duas primeiras estão concluídas (cheias, com check branco), a terceira está aberta (só o anel) e a última é a entrega, ainda aberta (anel com check, sem preenchimento). A prévia foi conferida em fundo claro e escuro. O branco é fixo em todos os temas, também a pedido do usuário, e por isso o arquivo entrou na lista de cores fixas do teste do AD-358.
 - 2026-12-09 — Pedido do usuário: a faixa do menu tinha linhas retas repetidas demais e não parecia uma vista de cima real. O mapa foi refeito por script, com rio, avenidas curvas e bairros em ângulos diferentes, um deles em arcos (AD-370). Divergência da entrada anterior: a rota volta a sair pela direita, com quatro etapas. A prévia foi conferida em fundo claro e escuro, na largura do menu e com o degradê. O menu lateral real não foi conferido na tela, porque a entrada pede a passkey do aparelho.

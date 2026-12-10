@@ -2511,6 +2511,19 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-09
 - **Status**: active
 
+### AD-371
+- **Decision**: As páginas ganham um **rodapé com a continuação do mapa da faixa do menu** (`FieldDeskFooter`, `apps/web/src/components/field-desk-footer.tsx`, mestre `brand/logo/field-desk-footer.svg`). É uma cidade densa vista de cima, no estilo de um mapa real:
+  - rio largo e lagos;
+  - parques e praças;
+  - uma linha de trem;
+  - rodovias, avenidas, ruas longas e ruas comuns em quatro espessuras.
+  As ruas são geradas por crescimento (`brand/logo/footer-map.py`): partem das avenidas, curvam ou seguem a malha do bairro, se ramificam nas esquinas e param ao encostar em outra rua, na água ou num parque. A rota entra pela esquerda, passa por três etapas concluídas e termina no check grande da entrega. O topo do rodapé some num degradê. Por enquanto o rodapé está só na página de Automação.
+- **Reason**: pedido do usuário: um rodapé que continuasse o desenho da faixa do menu. A primeira versão, com a malha simples da faixa, ficou pobre nesse tamanho, e o usuário mandou mapas reais de referência.
+- **Trade-off**: o desenho tem cerca de 40 KB de caminhos SVG num componente próprio. Só se muda pelo script.
+- **Scope**: `apps/web/src/components/field-desk-footer.tsx`, `apps/web/src/routes/_private/automation/index.tsx`, `brand/logo/`, `tests/structural/theme-tokens.structural.test.ts`.
+- **Date**: 2026-12-10
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `nome-field-desk` — parcial: nome Field Desk (AD-361) trocado em tudo que o repositório nomeia sozinho (AD-362). Falta a operação nos provedores pelo usuário (`docs/features/nome-field-desk/infra.md`) e, depois dela, o segundo envio com os endereços e nomes novos de produção.

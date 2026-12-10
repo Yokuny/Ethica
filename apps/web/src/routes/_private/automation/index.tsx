@@ -20,6 +20,7 @@ import { CompositionDonut, NEUTRAL_COLOR } from '@/components/composition-donut.
 import { DataTable } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
+import { FieldDeskFooter } from '@/components/field-desk-footer.js';
 import { MonthDetails } from '@/components/month-details.js';
 import { Card, CardContent, CardHeader } from '@/components/page-card.js';
 import { PlanOffer } from '@/components/plan-offer.js';
@@ -220,6 +221,9 @@ export function AutomationPage() {
           </>
         )}
       </CardContent>
+      <footer className="mt-auto">
+        <FieldDeskFooter className="h-auto w-full" />
+      </footer>
     </Card>
   );
 }

@@ -64,6 +64,7 @@
         "AD-368",
         "AD-369",
         "AD-370",
+        "AD-371",
         "AD-308"
       ],
       "spec": [
@@ -3376,6 +3377,12 @@
       "id": "AD-370",
       "decisao": "A faixa do topo do menu lateral é um mapa de cidade vista de cima, gerado por script (`brand/logo/banner-map.py`), e não mais um recorte do",
       "data": "2026-12-09",
+      "status": "active"
+    },
+    {
+      "id": "AD-371",
+      "decisao": "As páginas ganham um rodapé com a continuação do mapa da faixa do menu (`FieldDeskFooter`, `apps/web/src/components/field-desk-footer.tsx`,",
+      "data": "2026-12-10",
       "status": "active"
     }
   ]
