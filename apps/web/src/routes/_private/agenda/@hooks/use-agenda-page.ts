@@ -1,11 +1,10 @@
-import { APPOINTMENT_TYPES, type AppointmentType, type CalendarEntryType } from '@fielddesk/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearch } from '@tanstack/react-router';
 import { useState } from 'react';
 import { formatDisplayDate } from '@/lib/helpers/displayTime.helper.js';
 import { type AppointmentRecord, appointmentsQuery } from '@/query/appointment.js';
 import { type CalendarEntryRecord, calendarEntriesQuery } from '@/query/calendar-entry.js';
-import { ALL_FILTER_VALUE, DEFAULT_VIEW } from '../@consts/calendar.js';
+import { DEFAULT_VIEW } from '../@consts/calendar.js';
 import type { CalendarSearch, CalendarView, PanelState } from '../@interface/calendar.interface.js';
 import { rangeForView, shiftDate } from '../@utils/calendar-navigation.js';
 
@@ -17,15 +16,12 @@ export function useAgendaPage() {
   const view = search.view ?? DEFAULT_VIEW;
   const date = search.date ?? formatDisplayDate(new Date());
   const { from, to } = rangeForView(view, date);
-  // The filter is an appointment type or an all-day entry type (AD-169): the other side disappears.
-  const appointmentType = (APPOINTMENT_TYPES as readonly string[]).includes(search.type ?? '')
-    ? (search.type as AppointmentType)
-    : undefined;
-  const entryType = search.type && !appointmentType ? (search.type as CalendarEntryType) : undefined;
-  const query = useQuery({ ...appointmentsQuery({ from, to, type: appointmentType }), enabled: !entryType });
-  const entriesQuery = useQuery({ ...calendarEntriesQuery({ from, to, type: entryType }), enabled: !appointmentType });
-  const items = entryType ? [] : (query.data ?? []);
-  const entries = appointmentType ? [] : (entriesQuery.data ?? []);
+  // The period comes whole; the type filter (appointment and all-day entry types, AD-169) only picks what is shown.
+  const query = useQuery(appointmentsQuery({ from, to }));
+  const entriesQuery = useQuery(calendarEntriesQuery({ from, to }));
+  const shown = (type: string) => !search.type || (search.type as string[]).includes(type);
+  const items = (query.data ?? []).filter((item) => shown(item.type));
+  const entries = (entriesQuery.data ?? []).filter((entry) => shown(entry.type));
   // The appointment linked from the logistics opens in edit as soon as the period loads.
   const linked = search.appointmentId ? items.find((item) => item.id === search.appointmentId) : undefined;
   const panel: PanelState = chosen ?? (linked ? { kind: 'edit', appointment: linked } : null);
@@ -41,7 +37,6 @@ export function useAgendaPage() {
     view,
     date,
     from,
-    // Both queries count: with an entry type the appointments one is off, and the other way around.
     isLoading: query.isLoading || entriesQuery.isLoading,
     isError: query.isError || entriesQuery.isError,
     refetch: () => {
@@ -54,11 +49,12 @@ export function useAgendaPage() {
     handlePrevious: () => updateSearch((prev) => ({ ...prev, date: shiftDate(view, date, -1) })),
     handleNext: () => updateSearch((prev) => ({ ...prev, date: shiftDate(view, date, 1) })),
     handleToday: () => updateSearch((prev) => ({ ...prev, date: formatDisplayDate(new Date()) })),
-    handleTypeChange: (value: string | null) =>
-      updateSearch((prev) => ({
-        ...prev,
-        type: !value || value === ALL_FILTER_VALUE ? undefined : (value as CalendarSearch['type']),
-      })),
+    // Marks or unmarks one type; none marked is the same as all.
+    handleTypeToggle: (value: NonNullable<CalendarSearch['type']>[number], checked: boolean) =>
+      updateSearch((prev) => {
+        const next = (prev.type ?? []).filter((type) => type !== value).concat(checked ? [value] : []);
+        return { ...prev, type: next.length ? next : undefined };
+      }),
     handleSelectItem: (appointment: AppointmentRecord) => setPanel({ kind: 'detail', appointment }),
     // A deadline opens the deadline; a finance entry opens the transactions of its case.
     handleSelectEntry: (entry: CalendarEntryRecord) =>

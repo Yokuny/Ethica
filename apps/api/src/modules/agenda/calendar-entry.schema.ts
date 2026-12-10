@@ -1,5 +1,4 @@
 import {
-  CALENDAR_ENTRY_TYPES,
   type CalendarEntryInput,
   type CalendarEntrySource,
   type CalendarEntryStatus,
@@ -15,7 +14,6 @@ export const listCalendarEntriesQuerySchema = z
   .object({
     from: calendarDateSchema,
     to: calendarDateSchema,
-    type: z.enum(CALENDAR_ENTRY_TYPES).optional(),
   })
   .strict()
   .refine((query) => query.from < query.to, { message: 'from precisa ser antes de to', path: ['to'] });

@@ -30,7 +30,7 @@ export type AppointmentRecord = {
 };
 
 // `from`/`to`: calendar dates of the display time zone, [from, to) range.
-export type AppointmentsQueryParams = { from: string; to: string; type?: AppointmentType; caseId?: string };
+export type AppointmentsQueryParams = { from: string; to: string; caseId?: string };
 
 export const appointmentKeys = {
   all: ['appointment'] as const,
@@ -44,7 +44,6 @@ export const appointmentsQuery = (params: AppointmentsQueryParams) =>
     queryKey: appointmentKeys.list(params),
     queryFn: async (): Promise<AppointmentRecord[]> => {
       const search = new URLSearchParams({ from: params.from, to: params.to });
-      if (params.type) search.set('type', params.type);
       if (params.caseId) search.set('caseId', params.caseId);
       const res = await get<AppointmentRecord[]>(`/agenda?${search.toString()}`);
       if (!res.success || !res.data) throw new Error(res.message ?? t('load_error'));

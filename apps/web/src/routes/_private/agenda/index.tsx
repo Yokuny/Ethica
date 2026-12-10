@@ -1,10 +1,5 @@
 import { Button } from '@fielddesk/ui/components/button';
-import {
-  DropdownMenuGroup,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-} from '@fielddesk/ui/components/dropdown-menu';
+import { DropdownMenuCheckboxItem, DropdownMenuGroup, DropdownMenuLabel } from '@fielddesk/ui/components/dropdown-menu';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { useQuery } from '@tanstack/react-query';
@@ -24,7 +19,7 @@ import { AppointmentForm } from './@components/appointment-form.js';
 import { MonthView } from './@components/month-view.js';
 import { NotificationEntryDialog } from './@components/notification-entry-dialog.js';
 import { TimeGridView } from './@components/time-grid-view.js';
-import { ALL_FILTER_VALUE, CALENDAR_VIEWS, TYPE_COLORS } from './@consts/calendar.js';
+import { CALENDAR_VIEWS, TYPE_COLORS } from './@consts/calendar.js';
 import { useAgendaPage } from './@hooks/use-agenda-page.js';
 import { type CalendarSearch, calendarSearchSchema } from './@interface/calendar.interface.js';
 
@@ -50,7 +45,7 @@ export function AgendaIndexPage() {
     handleSelectItem,
     handleSelectEntry,
     handleViewChange,
-    handleTypeChange,
+    handleTypeToggle,
     handlePrevious,
     handleNext,
     handleToday,
@@ -58,11 +53,7 @@ export function AgendaIndexPage() {
   } = useAgendaPage();
   const session = useQuery(sessionQuery).data;
   // Appointment types and the all-day entry types; finance only for whoever sees finance (AD-137).
-  const typeItems = [
-    { value: ALL_FILTER_VALUE, label: t('all_types') },
-    ...APPOINTMENT_TYPE_ITEMS,
-    ...calendarEntryTypeItems(Boolean(session && can(session, 'finance'))),
-  ];
+  const typeItems = [...APPOINTMENT_TYPE_ITEMS, ...calendarEntryTypeItems(Boolean(session && can(session, 'finance')))];
   const day = new Date(`${date}T12:00:00Z`);
   const entryProps = {
     entries,
@@ -77,21 +68,22 @@ export function AgendaIndexPage() {
         title={t('agenda')}
         description={t('inspections_hearings_and_deadlines_in_one_calendar')}
         menu={
-          // The type filter; its dots are the color legend.
+          // The type filter, several at once; its dots are the color legend.
           <DropdownMenuGroup>
             <DropdownMenuLabel>{t('type')}</DropdownMenuLabel>
-            <DropdownMenuRadioGroup value={search.type ?? ALL_FILTER_VALUE} onValueChange={handleTypeChange}>
-              {typeItems.map((item) => (
-                <DropdownMenuRadioItem key={item.value} value={item.value}>
-                  {item.value !== ALL_FILTER_VALUE && (
-                    <span
-                      className={cn('size-2 rounded-full', TYPE_COLORS[item.value as keyof typeof TYPE_COLORS].dot)}
-                    />
-                  )}
-                  {item.label}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
+            <DropdownMenuCheckboxItem checked={!search.type} onCheckedChange={clearFilters}>
+              {t('all_types')}
+            </DropdownMenuCheckboxItem>
+            {typeItems.map((item) => (
+              <DropdownMenuCheckboxItem
+                key={item.value}
+                checked={Boolean(search.type?.includes(item.value))}
+                onCheckedChange={(checked) => handleTypeToggle(item.value, checked)}
+              >
+                <span className={cn('size-2 rounded-full', TYPE_COLORS[item.value].dot)} />
+                {item.label}
+              </DropdownMenuCheckboxItem>
+            ))}
           </DropdownMenuGroup>
         }
       >

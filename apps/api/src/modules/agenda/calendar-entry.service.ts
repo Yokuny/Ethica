@@ -1,4 +1,4 @@
-import { CALENDAR_ENTRY_TYPES, type CalendarEntryType, caseLabel, FINANCE_ENTRY_TYPES } from '@fielddesk/contracts';
+import { CALENDAR_ENTRY_TYPES, caseLabel, FINANCE_ENTRY_TYPES } from '@fielddesk/contracts';
 import * as caseService from '../case/case.service.js';
 import * as calendarEntryRepository from './calendar-entry.repository.js';
 import type { CalendarEntriesSync, CalendarEntryRecord, ListCalendarEntriesQuery } from './calendar-entry.schema.js';
@@ -21,10 +21,9 @@ export const deleteNotificationsOfCase = (tenantId: string, caseId: string) =>
 // The finance entries only for whoever sees finance (AD-137).
 export const listEntries = async (
   tenantId: string,
-  { from, to, type }: ListCalendarEntriesQuery,
+  { from, to }: ListCalendarEntriesQuery,
   canSeeFinance: boolean,
 ): Promise<CalendarEntryRecord[]> => {
-  const allowed = CALENDAR_ENTRY_TYPES.filter((item) => canSeeFinance || !FINANCE_ENTRY_TYPES.includes(item));
-  const types: CalendarEntryType[] = type ? allowed.filter((item) => item === type) : allowed;
+  const types = CALENDAR_ENTRY_TYPES.filter((item) => canSeeFinance || !FINANCE_ENTRY_TYPES.includes(item));
   return withCaseNumber(tenantId, await calendarEntryRepository.listInRange(tenantId, { from, to }, types));
 };

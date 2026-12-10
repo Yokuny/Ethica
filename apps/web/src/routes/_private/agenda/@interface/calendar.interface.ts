@@ -24,9 +24,9 @@ export const calendarSearchSchema = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/)
     .optional()
     .catch(undefined),
-  // An appointment type or an all-day entry type (AD-169): the filter shows only that one.
+  // Appointment types and all-day entry types (AD-169) to show; absent = all of them.
   type: z
-    .enum([...APPOINTMENT_TYPES, ...CALENDAR_ENTRY_TYPES])
+    .array(z.enum([...APPOINTMENT_TYPES, ...CALENDAR_ENTRY_TYPES]))
     .optional()
     .catch(undefined),
   // Shortcut from the case detail: opens the "new appointment" already linked.

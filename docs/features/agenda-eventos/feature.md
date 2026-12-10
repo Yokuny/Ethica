@@ -63,6 +63,7 @@ pnpm vitest run apps/api/src/modules/agenda packages/db/src/models/calendar-entr
 
 ## Histórico
 
+- 2026-12-10 — Filtro de tipo da agenda com vários tipos ao mesmo tempo (`?type=[...]`); nenhum marcado = todos. A agenda busca o período inteiro e filtra na tela, então `GET /agenda/entries` perde o parâmetro `type`, que ficou sem uso (o `type` de `GET /agenda` continua, usado pelas vistorias).
 - 2026-12-10 — Link da agenda com `view`, `date` ou `type` inválido (antigo ou digitado à mão, ex.: `?type=["meeting","appraisal"]`) abre o calendário no padrão em vez de quebrar a página com o erro cru do Zod.
 - 2026-12-10 — Cabeçalho da agenda: o filtro de tipo vai para o menu "…" (opções marcáveis, com a bolinha de cor de cada tipo, no padrão do período do Painel); o seletor dia/semana/mês desce para a linha do dia, antes da navegação do calendário. No topo fica só Novo compromisso.
 - 2026-11-25 — Tipos de compromisso Inspeção, Avaliação e Perícia, além de Vistoria, Audiência, Reunião e Outro, com cor própria na agenda, no iCal e no PDF (AD-302). `?appointmentId=` abre o compromisso em edição (vindo da Logística). O aviso às partes volta a dizer "vistoria"/"compromisso" em vez de "inspection"/"appointment" (escapou da AD-140).
