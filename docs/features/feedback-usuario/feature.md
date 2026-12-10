@@ -11,7 +11,7 @@ spec: [.specs/features/feedback-usuario]
 
 # Feedback do usuário
 
-**Status**: parcial (implementado; falta configurar a caixa em produção e conferir no navegador) · **Atualizado**: 2026-12-06 · **Áreas**: `apps/web`, `apps/api`, `packages/contracts`, `packages/mail`
+**Status**: parcial (implementado e com a caixa em produção; falta conferir no navegador) · **Atualizado**: 2026-12-10 · **Áreas**: `apps/web`, `apps/api`, `packages/contracts`, `packages/mail`
 
 > Documento vivo. Intenção e requisitos em `.specs/features/feedback-usuario/` (spec, design, tasks e validation, congelados).
 > Correlação com o git: `git log --oneline -i --grep='feedback-usuario'`.
@@ -48,13 +48,13 @@ Quem usa o Field Desk não tinha como avisar de um problema ou dar uma ideia de 
 
 ## Pendências
 
-- [ ] `ADMIN_EMAIL` na Railway (sem ela o relato responde indisponível).
 - [ ] Conferir no navegador o cabeçalho no celular, o aviso com "Enviar erro", a tela de erro e um e-mail real com anexo (ver `.specs/features/feedback-usuario/validation.md`).
 - [ ] Política de privacidade citar os dados do relato (texto com o advogado, junto com o de `paginas-publicas`).
 - Limitação aceita: o botão "Enviar erro" só aparece quando o aviso mostra o mesmo texto que o cliente HTTP devolveu até 10 segundos antes; tela que troca a mensagem fica sem o botão.
 
 ## Histórico
 
+- 2026-12-10 — `ADMIN_EMAIL` criada na Railway (serviço da API, produção) e deploy ativo; o envio respondia `contact_not_configured` por falta dela. No local, a API precisa ser reiniciada depois de mudar o `.env`: o `tsx watch` só recarrega quando o código muda.
 - 2026-12-06 — A pedido do usuário, a janela deixa de mostrar o aviso do que vai junto com o relato e a frase de que a imagem é enviada como está (diverge da spec, que pedia o aviso). "Importar modelo" (Modelos) e o período de 6/12 meses (Dashboard) passam para os três pontinhos, como na Automação.
 - 2026-12-06 — Implementado (T1 a T7 do `tasks.md`). Divergências do design: o tamanho da imagem é barrado só pelo schema (comprimento do base64), sem checagem repetida no service; a anotação da falha do sistema ficou em arquivo próprio (`system-failure.ts`) porque os testes do web simulam o `client.api` inteiro.
 - 2026-12-06 — Usuário respondeu os padrões que faltavam: caixa de destino em `ADMIN_EMAIL` (não a do Contato, AD-356), "responder para" quem relatou, descrição de 10 a 5.000 caracteres, falha do sistema só erro inesperado e servidor sem resposta, 3 imagens PNG ou JPG de 5 MB, tudo numa entrega. Toda página logada já tinha o cabeçalho padrão (a de adicionar usuário, dentro do formulário).

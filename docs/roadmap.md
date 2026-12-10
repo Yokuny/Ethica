@@ -75,7 +75,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 
 - [ ] Política de privacidade citar os dados que vão no relato de quem está logado (conta, endereço da tela com filtros e busca, aparelho e imagens), junto com o texto final do advogado — `feedback-usuario`
-- [ ] Criar `ADMIN_EMAIL` na Railway (serviço da API) com a caixa de administração que recebe os relatos; sem ela "Reportar um problema" responde indisponível (AD-356) — `feedback-usuario`
 - [ ] Deploy do worker e da API juntos para o painel da Automação: a linha do dia (`CourtSyncDay`) só começa a ser gravada com o worker novo — `painel-automacao`
 - [ ] Conferir na tela, depois do deploy, o cadastro com os quatro tipos de serviço, a fase por tipo e o filtro pronto "Serviços finalizados" (AD-310) — `servico-enums`
 - [ ] Conferir a primeira rodada do worker com a `sugestoes-datajud` (05:00 de 28/11): linha de base do TRT16 com data de autuação e assuntos, sugestão de preencher se faltar vara ou autuação — `sugestoes-datajud`
@@ -169,6 +168,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-10 — `ADMIN_EMAIL` criada na Railway, no serviço da API (produção), com novo deploy ativo; `MAIL_PROVIDER` lá é `resend` (AD-356) — `feedback-usuario`
 - [x] 2026-12-09 — Faixa do mapa no topo do menu lateral, no lugar do logo com nome (AD-369) — `nome-field-desk`
 - [x] 2026-12-09 — Marca nas cores do Linho, ícone próprio da aba e do app, topo do menu lateral só com o logo (AD-368) — `nome-field-desk`
 - [x] 2026-12-09 — Logo aplicado no app, nas cores do tema: menu lateral, páginas públicas, tela de acesso, favicon e ícones (AD-367) — `nome-field-desk`
