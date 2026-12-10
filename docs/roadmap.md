@@ -95,6 +95,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a perita)
 
+- [ ] Prévia social do GitHub (Settings > Social preview): falta a imagem 1280×640 com a logo — `nome-field-desk`
 - [ ] Confirmar as escolhas do agente na troca de nome: remetente `noreply@fielddesk.com.br`, logotipo depois dos textos — `nome-field-desk`
 
 
@@ -168,6 +169,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-10 — Nome, logo e descrição do Field Desk aplicados no GitHub, Railway, Resend, Zoho Mail, Asaas e Atlas — `nome-field-desk`
 - [x] 2026-12-10 — Relato conferido: o usuário recebeu em produção o e-mail com a imagem anexada; no navegador (local, com sessão), cabeçalho no celular com os três pontinhos na linha do título, aviso de servidor sem resposta com "Enviar erro" e tela de erro com "Enviar este erro", os dois abrindo a janela com os dados da falha — `feedback-usuario`
 - [x] 2026-12-10 — `ADMIN_EMAIL` criada na Railway, no serviço da API (produção), com novo deploy ativo; `MAIL_PROVIDER` lá é `resend` (AD-356) — `feedback-usuario`
 - [x] 2026-12-09 — Faixa do mapa no topo do menu lateral, no lugar do logo com nome (AD-369) — `nome-field-desk`

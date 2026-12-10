@@ -87,6 +87,8 @@ Esse estado não é o logo. Fica reservado para indicar status no produto, como 
 - `web/`: favicon (`favicon.svg`, `favicon.ico`, 16/32/48 px), `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `maskable-512.png`, `site.webmanifest` e `head-snippet.html`.
 - `board/`: prancha de apresentação (`slides/*.png`, gerada de `board/spec.json`).
 
+- O avatar do workspace e o ícone do serviço da API na Railway apontam para `png/field-desk-tab-1024.png` no GitHub: não renomeie nem mova esse arquivo, e o repositório precisa seguir público.
+
 ## 9. Antes de registrar
 
 Este guia não garante que a marca esteja livre. Antes de registrar no INPI, faça uma busca de anterioridade e uma busca reversa de imagem.
