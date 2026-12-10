@@ -1,4 +1,10 @@
 import { Button } from '@fielddesk/ui/components/button';
+import {
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+} from '@fielddesk/ui/components/dropdown-menu';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { useQuery } from '@tanstack/react-query';
@@ -67,28 +73,37 @@ export function AgendaIndexPage() {
 
   return (
     <Card asPage>
-      <CardHeader title={t('agenda')} description={t('inspections_hearings_and_deadlines_in_one_calendar')}>
-        {/* The view (day/week/month) and the new commitment, the page's primary action. */}
-        <CardAction>
-          <Select items={VIEW_ITEMS} value={view} onValueChange={(next) => next && handleViewChange(next)}>
-            <SelectTrigger size="compact" aria-label={t('view')} className="w-28">
-              <SelectValue placeholder={t('view')} />
-            </SelectTrigger>
-            <SelectContent>
-              {VIEW_ITEMS.map((item) => (
-                <SelectItem key={item.value} value={item.value}>
+      <CardHeader
+        title={t('agenda')}
+        description={t('inspections_hearings_and_deadlines_in_one_calendar')}
+        menu={
+          // The type filter; its dots are the color legend.
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>{t('type')}</DropdownMenuLabel>
+            <DropdownMenuRadioGroup value={search.type ?? ALL_FILTER_VALUE} onValueChange={handleTypeChange}>
+              {typeItems.map((item) => (
+                <DropdownMenuRadioItem key={item.value} value={item.value}>
+                  {item.value !== ALL_FILTER_VALUE && (
+                    <span
+                      className={cn('size-2 rounded-full', TYPE_COLORS[item.value as keyof typeof TYPE_COLORS].dot)}
+                    />
+                  )}
                   {item.label}
-                </SelectItem>
+                </DropdownMenuRadioItem>
               ))}
-            </SelectContent>
-          </Select>
+            </DropdownMenuRadioGroup>
+          </DropdownMenuGroup>
+        }
+      >
+        {/* The new commitment, the page's primary action. */}
+        <CardAction>
           <Button type="button" onClick={() => setPanel({ kind: 'create', date })}>
             {t('new_commitment')}
           </Button>
         </CardAction>
       </CardHeader>
       <CardContent>
-        {/* The day shown, big, and on its right the type filter (its dots are the color legend) and the period navigation. */}
+        {/* The day shown, big, and on its right the view (day/week/month) and the period navigation. */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-baseline gap-2">
             <ItemTitle className="text-2xl text-impact">
@@ -97,18 +112,13 @@ export function AgendaIndexPage() {
             <ItemDescription className="line-clamp-none text-base">{monthYearName.format(day)}</ItemDescription>
           </div>
           <div className="flex items-center gap-2">
-            <Select items={typeItems} value={search.type ?? ALL_FILTER_VALUE} onValueChange={handleTypeChange}>
-              <SelectTrigger size="compact" aria-label={t('type')}>
-                <SelectValue placeholder={t('type')} />
+            <Select items={VIEW_ITEMS} value={view} onValueChange={(next) => next && handleViewChange(next)}>
+              <SelectTrigger size="compact" aria-label={t('view')} className="w-28">
+                <SelectValue placeholder={t('view')} />
               </SelectTrigger>
               <SelectContent>
-                {typeItems.map((item) => (
+                {VIEW_ITEMS.map((item) => (
                   <SelectItem key={item.value} value={item.value}>
-                    {item.value !== ALL_FILTER_VALUE && (
-                      <span
-                        className={cn('size-2 rounded-full', TYPE_COLORS[item.value as keyof typeof TYPE_COLORS].dot)}
-                      />
-                    )}
                     {item.label}
                   </SelectItem>
                 ))}
