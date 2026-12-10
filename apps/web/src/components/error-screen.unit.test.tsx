@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { SearchParamError } from '@tanstack/react-router';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { z } from 'zod';
 import { sessionQuery } from '@/query/session.js';
 import { ErrorScreen } from './error-screen.js';
 
@@ -12,7 +14,11 @@ vi.mock('@tanstack/react-router', async (importOriginal) => ({
   useRouter: () => ({ invalidate }),
 }));
 
-const renderScreen = (session: boolean, reset = vi.fn()) => {
+const renderScreen = (
+  session: boolean,
+  reset = vi.fn(),
+  error: unknown = new Error("Cannot read properties of undefined (reading 'name')"),
+) => {
   const queryClient = new QueryClient();
   if (session)
     queryClient.setQueryData(sessionQuery.queryKey, {
@@ -21,7 +27,7 @@ const renderScreen = (session: boolean, reset = vi.fn()) => {
     });
   render(
     <QueryClientProvider client={queryClient}>
-      <ErrorScreen error={new Error("Cannot read properties of undefined (reading 'name')")} reset={reset} />
+      <ErrorScreen error={error as Error} reset={reset} />
     </QueryClientProvider>,
   );
   return reset;
@@ -50,6 +56,16 @@ describe('ErrorScreen (AD-354)', () => {
 
     expect(await screen.findByRole('heading', { name: 'Reportar um problema' })).toBeInTheDocument();
     expect(screen.getByText("Cannot read properties of undefined (reading 'name')")).toBeInTheDocument();
+  });
+
+  it('names the refused fields of an invalid link instead of the raw Zod issues', async () => {
+    const zodError = z.object({ id: z.string(), page: z.number() }).safeParse({ page: 'x' }).error;
+    renderScreen(true, vi.fn(), new SearchParamError(zodError?.message, { cause: zodError }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Enviar este erro' }));
+
+    expect(await screen.findByText('Link inválido. Campos: id, page')).toBeInTheDocument();
+    expect(screen.queryByText(/invalid_type/)).toBeNull();
   });
 
   it('offers only to try again without a session', () => {
