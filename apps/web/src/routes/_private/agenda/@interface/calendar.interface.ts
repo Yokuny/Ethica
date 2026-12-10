@@ -16,14 +16,19 @@ export type PanelState =
 
 // `view`/`date`/`type` are the only source of truth for what is rendered:
 // every change goes through navigate() and redoes the server query.
+// An invalid value (old or hand-typed link) falls back to the default instead of breaking the page.
 export const calendarSearchSchema = z.object({
-  view: z.enum(CALENDAR_VIEWS).optional(),
+  view: z.enum(CALENDAR_VIEWS).optional().catch(undefined),
   date: z
     .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'date inválida (YYYY-MM-DD)')
-    .optional(),
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .optional()
+    .catch(undefined),
   // An appointment type or an all-day entry type (AD-169): the filter shows only that one.
-  type: z.enum([...APPOINTMENT_TYPES, ...CALENDAR_ENTRY_TYPES]).optional(),
+  type: z
+    .enum([...APPOINTMENT_TYPES, ...CALENDAR_ENTRY_TYPES])
+    .optional()
+    .catch(undefined),
   // Shortcut from the case detail: opens the "new appointment" already linked.
   caseId: z.string().optional(),
   // Shortcut from the logistics (route planning, scheduled services): opens that appointment already in edit.
