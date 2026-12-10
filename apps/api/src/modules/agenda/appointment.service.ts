@@ -1,8 +1,8 @@
-import { caseLabel } from '@fielddesk/contracts';
+import { caseLabel, parseCoordinates } from '@fielddesk/contracts';
 import { dateInDisplayTz, timeInDisplayTz, wallClockToUtc } from '@fielddesk/db';
 import type { MailProvider } from '@fielddesk/mail';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
-import type { Geocoder } from '../../providers/geocoder.js';
+import type { Coordinates, Geocoder } from '../../providers/geocoder.js';
 import * as caseService from '../case/case.service.js';
 import * as partyService from '../case/party.service.js';
 import * as accountService from '../identity/account.service.js';
@@ -120,6 +120,18 @@ export const geocode = async (geocoder: Geocoder, tenantId: string, id: string):
   if (!coordinates) return appointment;
   await appointmentRepository.setCoordinates(tenantId, id, { ...coordinates, address });
   return getAppointment(tenantId, id);
+};
+
+// Starting point of the route (ROT-01): coordinates typed as text skip the provider; an address not found is null.
+// Nothing is stored: the browser keeps the chosen point.
+export const geocodeAddress = async (geocoder: Geocoder, address: string): Promise<Coordinates | null> => {
+  const typed = parseCoordinates(address);
+  if (typed) return typed;
+  try {
+    return await geocoder.geocode(address);
+  } catch (error) {
+    throw new CustomError('geocoding_unavailable', 503, error instanceof Error ? error.message : undefined);
+  }
 };
 
 // Text of the e-mail to the parties ("Informo que a [TIPO_EVENTO]…"), in pt-BR like the rest of the message.

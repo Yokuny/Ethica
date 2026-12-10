@@ -717,7 +717,7 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Trade-off**: o container de rota pede vários GB de RAM para o mapa do Brasil; o geocode continua no Nominatim por provider (trocável por configuração).
 - **Scope**: `apps/api/src/providers/`, `apps/api/src/modules/agenda/`, `apps/api/src/modules/identity/office.*`, `apps/web/src/routes/_private/field/map/`, `docker-compose.yml`. Supersede, na AD-131, o OSRM público pelo navegador e o endereço de partida no `localStorage`.
 - **Date**: 2026-11-01
-- **Status**: active
+- **Status**: active (ponto de partida: endereço no servidor e opção "Escritório" superseded by AD-372)
 
 ### AD-151
 - **Decision**: A agenda de contatos das varas (do trabalho e cíveis) é um **cadastro do escritório**, que começa vazio e cresce pela tela ou por planilha; o Ethica não mantém uma base nacional pronta. Detalhe em `.specs/features/contatos-varas/spec.md`.
@@ -2521,6 +2521,14 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Reason**: pedido do usuário: um rodapé que continuasse o desenho da faixa do menu. A primeira versão, com a malha simples da faixa, ficou pobre nesse tamanho, e o usuário mandou mapas reais de referência.
 - **Trade-off**: o desenho tem cerca de 40 KB de caminhos SVG num componente próprio. Só se muda pelo script.
 - **Scope**: `apps/web/src/components/field-desk-footer.tsx`, `apps/web/src/routes/_private/automation/index.tsx`, `brand/logo/`, `tests/structural/theme-tokens.structural.test.ts`.
+- **Date**: 2026-12-10
+- **Status**: active
+
+### AD-372
+- **Decision**: O Planejamento de rota (`/field/route`) ganha o **ponto de partida digitado** (endereço ou `lat, long`), ao lado de "Partir da minha localização". A API transforma o endereço em coordenadas (`POST /agenda/geocode`, permissão `agenda` `view`, pelo mesmo provider de geocode). Escolhido o ponto, a ordem das paradas é refeita a partir dele. O endereço e o ponto ficam guardados **só no `localStorage` do aparelho**, sem `zustand` e sem gravar no servidor. Sem endereço do escritório por enquanto. Usar a localização apaga o endereço guardado.
+- **Reason**: escolha do usuário em 2026-12-10: "localização e digitado", guardado "no localStorage no máximo".
+- **Trade-off**: o endereço não acompanha a pessoa de um aparelho para outro (ROT-01 AC-4 fica de fora). O serviço de rota próprio (ROT-02) continua pendente.
+- **Scope**: `apps/api/src/modules/agenda/appointment.*`, `apps/web/src/routes/_private/field/route/@components/field-route.tsx`, `apps/web/src/query/inspection.ts`. Supersede, na AD-150, o endereço de partida lembrado no servidor e a opção "Escritório".
 - **Date**: 2026-12-10
 - **Status**: active
 

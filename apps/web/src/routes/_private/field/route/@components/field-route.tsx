@@ -1,11 +1,12 @@
 import { caseLabel } from '@fielddesk/contracts';
 import { Button } from '@fielddesk/ui/components/button';
+import { InputGroup, InputGroupInput } from '@fielddesk/ui/components/input-group';
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@fielddesk/ui/components/table';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { ArrowDown, ArrowUp, ArrowUpRight, LocateFixed, Mail } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { ArrowDown, ArrowUp, ArrowUpRight, LocateFixed, Mail, MapPin, Search } from 'lucide-react';
+import { type FormEvent, useMemo, useState } from 'react';
 import { Checkbox } from '@/components/checkbox.js';
 import { DataTable, TableIdentity, TableStack, TableStatus } from '@/components/data-table.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
@@ -13,7 +14,7 @@ import { formatDisplayDate, formatDisplayTime } from '@/lib/helpers/displayTime.
 import { formatDateTime } from '@/lib/helpers/formatDate.helper.js';
 import { toast } from '@/lib/helpers/toast.helper.js';
 import { t } from '@/lib/helpers/translate.helper.js';
-import { type DayInspection, sendNoticeMutation } from '@/query/inspection.js';
+import { type DayInspection, geocodeAddressMutation, sendNoticeMutation } from '@/query/inspection.js';
 import { LocateAddresses } from '../../@components/locate-addresses.js';
 import { MapLeaflet } from '../../@components/map-leaflet.js';
 import { conflictingStops, type Point, sortByProximity } from '../../@utils/itinerary.js';
@@ -39,17 +40,40 @@ const itineraryOsrm = async (points: Point[]): Promise<{ path: Point[]; km?: num
     : { path: points };
 };
 
-// Route planning (CAM-08, CAM-09, AD-239): start from the device location, suggested order, time conflict, street
+// Typed starting point (ROT-01, AD-372): kept on this device, so the route opens from it next time.
+const START_KEY = 'route-start';
+type TypedStart = { address: string; point: Point };
+const readStart = (): TypedStart | undefined => {
+  try {
+    return JSON.parse(localStorage.getItem(START_KEY) ?? 'null') ?? undefined;
+  } catch {
+    return undefined;
+  }
+};
+
+// Route planning (CAM-08, CAM-09, AD-239): start from the device location or a typed address (ROT-01), suggested order, time conflict, street
 // route, return trip, notice to the parties, travel cost and support on the route. `withDate` (range of more than one
 // day): each stop shows its day besides the time.
 export function FieldRoute({ data, withDate }: { data: DayInspection[]; withDate: boolean }) {
   const queryClient = useQueryClient();
   const notice = useMutation(sendNoticeMutation(queryClient));
-  const [origin, setOrigin] = useState<Point>();
-  const [order, setOrder] = useState<string[]>([]);
+  const geocode = useMutation(geocodeAddressMutation());
   const [locating, setLocating] = useState(false);
+  const [address, setAddress] = useState(() => readStart()?.address ?? '');
 
   const items = useMemo(() => data.filter((item) => item.appointment.status !== 'canceled'), [data]);
+  // Order by proximity from the starting point, with the days in order.
+  const orderFrom = (point: Point) =>
+    sortByProximity(
+      point,
+      items.map((item) => ({
+        id: item.appointment.id,
+        day: formatDisplayDate(item.appointment.start),
+        coordinates: item.appointment.coordinates,
+      })),
+    ).map((item) => item.id);
+  const [origin, setOrigin] = useState<Point | undefined>(() => readStart()?.point);
+  const [order, setOrder] = useState<string[]>(() => (origin ? orderFrom(origin) : []));
   const sorted = useMemo(() => {
     const position = new Map(order.map((id, index) => [id, index]));
     return [...items].sort((a, b) => (position.get(a.appointment.id) ?? 999) - (position.get(b.appointment.id) ?? 999));
@@ -90,27 +114,42 @@ export function FieldRoute({ data, withDate }: { data: DayInspection[]; withDate
   // The days of the route, in order: the travel expense is due on the first one (AD-301).
   const routeDays = items.map((item) => formatDisplayDate(item.appointment.start)).sort();
 
+  function startFrom(point: Point) {
+    setOrigin(point);
+    setOrder(orderFrom(point));
+  }
+
   function applyMyLocation() {
     setLocating(true);
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        const point = { lat: position.coords.latitude, lng: position.coords.longitude };
-        setOrigin(point);
-        setOrder(
-          sortByProximity(
-            point,
-            items.map((item) => ({
-              id: item.appointment.id,
-              day: formatDisplayDate(item.appointment.start),
-              coordinates: item.appointment.coordinates,
-            })),
-          ).map((item) => item.id),
-        );
+        // The device location replaces the typed address, also on the next visit.
+        localStorage.removeItem(START_KEY);
+        setAddress('');
+        startFrom({ lat: position.coords.latitude, lng: position.coords.longitude });
         setLocating(false);
       },
       () => {
         toast.error(t('location_unavailable'));
         setLocating(false);
+      },
+    );
+  }
+
+  function applyAddress(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const typed = address.trim();
+    if (!typed) return;
+    geocode.mutate(
+      { address: typed },
+      {
+        // Not found keeps the previous starting point.
+        onSuccess: (point) => {
+          if (!point) return toast.error(t('address_not_located'));
+          localStorage.setItem(START_KEY, JSON.stringify({ address: typed, point } satisfies TypedStart));
+          startFrom(point);
+        },
+        onError: (error) => toast.error(error.message),
       },
     );
   }
@@ -152,6 +191,28 @@ export function FieldRoute({ data, withDate }: { data: DayInspection[]; withDate
           <LocateFixed />
           {t('start_from_my_location')}
         </Button>
+        <form className="flex w-80 max-w-full gap-2" onSubmit={applyAddress}>
+          <InputGroup className="shadow-sm">
+            <MapPin />
+            <InputGroupInput
+              value={address}
+              onChange={(event) => setAddress(event.target.value)}
+              placeholder={t('start_from_address')}
+              aria-label={t('start_from_address')}
+              maxLength={200}
+            />
+          </InputGroup>
+          <Button
+            type="submit"
+            size="field"
+            variant="outline"
+            className="shadow-sm"
+            aria-label={t('apply')}
+            disabled={geocode.isPending || !items.length || address.trim().length < 3}
+          >
+            <Search />
+          </Button>
+        </form>
         {origin && (
           <div className="rounded-md border bg-card px-3 py-2 shadow-sm">
             <Checkbox

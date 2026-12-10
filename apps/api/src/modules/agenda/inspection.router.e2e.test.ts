@@ -360,6 +360,16 @@ describe('campo e vistorias (CAM-01..09)', () => {
     const withoutPoint = await operator.as(request(app).post(`/agenda/${id}/geocode`));
     expect(withoutPoint.body.data.coordinates).toBeUndefined();
 
+    // Starting point of the route (ROT-01): typed coordinates skip the provider; an address not found is null.
+    const start = await operator.as(request(app).post('/agenda/geocode')).send({ address: 'Rua das Flores, 10' });
+    expect(start.body.data).toEqual({ lat: -23.55, lng: -46.63 });
+    const typed = await operator.as(request(app).post('/agenda/geocode')).send({ address: '-27.1, -48.6' });
+    expect(typed.body.data).toEqual({ lat: -27.1, lng: -48.6 });
+    const missing = await operator.as(request(app).post('/agenda/geocode')).send({ address: 'Rua inexistente, 2' });
+    expect(missing.status).toBe(200);
+    expect(missing.body.data).toBeNull();
+    expect(geocoded).not.toContain('-27.1, -48.6');
+
     const notice = await operator.as(request(app).post(`/agenda/${id}/notice`));
     expect(notice.status).toBe(200);
     expect(sent.map((email) => email.to).sort()).toEqual(['ana@x.com', 'dra@x.com']);

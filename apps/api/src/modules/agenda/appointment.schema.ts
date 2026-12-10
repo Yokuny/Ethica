@@ -26,6 +26,10 @@ export const MAX_RANGE_DAYS = 62;
 
 export const appointmentIdParamSchema = z.object({ id: idSchema }).strict();
 
+// Starting point of the route typed by the person (ROT-01): an address or "lat, long".
+export const geocodeAddressSchema = z.object({ address: z.string().trim().min(3).max(200) }).strict();
+export type GeocodeAddress = z.infer<typeof geocodeAddressSchema>;
+
 // [from, to) range in calendar dates of the display time zone; the agenda month
 // view asks for at most 6 weeks.
 export const listAppointmentsQuerySchema = z

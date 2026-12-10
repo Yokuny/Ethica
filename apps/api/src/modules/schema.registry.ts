@@ -1,6 +1,7 @@
 import type { ZodType } from 'zod';
 import {
   appointmentIdParamSchema,
+  geocodeAddressSchema,
   listAppointmentsQuerySchema,
   upcomingAppointmentsQuerySchema,
 } from './agenda/appointment.schema.js';
@@ -135,6 +136,7 @@ export const apiSchemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }>
   { name: 'courtLookupQuerySchema', schema: courtLookupQuerySchema },
   { name: 'listTrackedCasesQuerySchema', schema: listTrackedCasesQuerySchema },
   { name: 'appointmentIdParamSchema', schema: appointmentIdParamSchema },
+  { name: 'geocodeAddressSchema', schema: geocodeAddressSchema },
   { name: 'listAppointmentsQuerySchema', schema: listAppointmentsQuerySchema },
   { name: 'upcomingAppointmentsQuerySchema', schema: upcomingAppointmentsQuerySchema },
   { name: 'feedTokenParamSchema', schema: feedTokenParamSchema },

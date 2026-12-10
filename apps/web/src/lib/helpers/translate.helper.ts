@@ -1498,6 +1498,7 @@ const translations: Record<string, string> = {
   send_photos: 'Enviar fotos',
   sending: 'Enviando…',
   start_from_my_location: 'Partir da minha localização',
+  start_from_address: 'Partir de um endereço',
   locate_addresses: 'Localizar endereços',
   locate_addresses_hint: 'Coloca no mapa os compromissos com endereço que ainda não aparecem nele.',
   location_unavailable: 'Não foi possível obter sua localização.',

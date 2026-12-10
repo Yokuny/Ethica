@@ -89,6 +89,19 @@ export const geocodeMutation = (
   onSuccess: () => queryClient.invalidateQueries({ queryKey: inspectionKeys.all }),
 });
 
+// Starting point of the route typed by the person (ROT-01): null when the address is not found.
+export const geocodeAddressMutation = (): UseMutationOptions<
+  { lat: number; lng: number } | null,
+  Error,
+  { address: string }
+> => ({
+  mutationFn: async (body) => {
+    const res = await post<{ lat: number; lng: number } | null>('/agenda/geocode', body);
+    if (!res.success) throw new Error(res.message ?? t('action_error'));
+    return res.data ?? null;
+  },
+});
+
 export const sendNoticeMutation = (
   queryClient: QueryClient,
 ): UseMutationOptions<AppointmentRecord, Error, { id: string }> => ({

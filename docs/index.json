@@ -2,6 +2,27 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "rotas-vistoria",
+      "feature": "Rotas de vistoria com ponto de partida",
+      "descricao": "Planejamento de rota saindo da localização ou de um endereço digitado; rota calculada por serviço de rota próprio (pendente)",
+      "data": "2026-12-10",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "apps/web"
+      ],
+      "decisoes": [
+        "AD-131",
+        "AD-150",
+        "AD-372"
+      ],
+      "spec": [
+        ".specs/features/rotas-vistoria"
+      ],
+      "planos": [],
+      "doc": "features/rotas-vistoria/feature.md"
+    },
+    {
       "slug": "documentos-pdf",
       "feature": "Base de documentos",
       "descricao": "Identidade do escritório, dados profissionais, PDFs (ficha, checklist, prazos, financeiro, paradas) e exportação ZIP",
@@ -1505,27 +1526,6 @@
       ],
       "planos": [],
       "doc": "features/laudo-vistoria/feature.md"
-    },
-    {
-      "slug": "rotas-vistoria",
-      "feature": "Rotas de vistoria com ponto de partida",
-      "descricao": "Mapa do dia saindo de um endereço escolhido (localização, escritório ou digitado) com a rota calculada por serviço de rota próprio",
-      "data": "2026-11-01",
-      "status": "planejado",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-131",
-        "AD-150"
-      ],
-      "spec": [
-        ".specs/features/rotas-vistoria"
-      ],
-      "planos": [],
-      "doc": "features/rotas-vistoria/feature.md"
     }
   ],
   "planos_nao_arquivados": [],
@@ -2057,7 +2057,7 @@
       "id": "AD-150",
       "decisao": "O mapa do dia ganha ponto de partida escolhido (localização, endereço do escritório ou endereço digitado, lembrado por pessoa no servidor) e",
       "data": "2026-11-01",
-      "status": "active"
+      "status": "active (ponto de partida: endereço no servidor e opção \"Escritório\" superseded by AD-372)"
     },
     {
       "id": "AD-151",
@@ -3382,6 +3382,12 @@
     {
       "id": "AD-371",
       "decisao": "As páginas ganham um rodapé com a continuação do mapa da faixa do menu (`FieldDeskFooter`, `apps/web/src/components/field-desk-footer.tsx`,",
+      "data": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "AD-372",
+      "decisao": "O Planejamento de rota (`/field/route`) ganha o ponto de partida digitado (endereço ou `lat, long`), ao lado de \"Partir da minha localização",
       "data": "2026-12-10",
       "status": "active"
     }

@@ -8,6 +8,7 @@ import type { AgendaRouterDeps } from './appointment.schema.js';
 import {
   appointmentIdParamSchema,
   createAppointmentSchema,
+  geocodeAddressSchema,
   listAppointmentsQuerySchema,
   upcomingAppointmentsQuerySchema,
   updateAppointmentSchema,
@@ -64,6 +65,14 @@ export const createAgendaRouter = (deps: AgendaRouterDeps): Router => {
     can('agenda', 'delete'),
     validParams(appointmentIdParamSchema),
     appointmentController.deleteAppointment(deps.storage),
+  );
+  // Starting point of the route planning typed by the person (ROT-01).
+  router.post(
+    '/geocode',
+    ...guard,
+    can('agenda', 'view'),
+    validBody(geocodeAddressSchema),
+    appointmentController.geocodeAddress(deps.geocoder),
   );
   // Field map and notice to the parties (AD-131).
   router.post(

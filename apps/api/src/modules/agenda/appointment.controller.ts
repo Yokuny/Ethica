@@ -3,7 +3,7 @@ import type { MailProvider } from '@fielddesk/mail';
 import type { Request, Response } from 'express';
 import type { FileStorage } from '../../providers/file-storage.js';
 import type { Geocoder } from '../../providers/geocoder.js';
-import type { ListAppointmentsQuery, UpcomingAppointmentsQuery } from './appointment.schema.js';
+import type { GeocodeAddress, ListAppointmentsQuery, UpcomingAppointmentsQuery } from './appointment.schema.js';
 import * as appointmentService from './appointment.service.js';
 import type { ListCalendarEntriesQuery } from './calendar-entry.schema.js';
 import * as calendarEntryService from './calendar-entry.service.js';
@@ -53,6 +53,13 @@ export const geocode =
   (geocoder: Geocoder) =>
   async (req: Request, res: Response): Promise<void> => {
     res.json(respObj({ data: await appointmentService.geocode(geocoder, tenantOf(req), req.params.id as string) }));
+  };
+
+export const geocodeAddress =
+  (geocoder: Geocoder) =>
+  async (req: Request, res: Response): Promise<void> => {
+    const { address } = req.body as GeocodeAddress;
+    res.json(respObj({ data: await appointmentService.geocodeAddress(geocoder, address) }));
   };
 
 export const sendNotice =
