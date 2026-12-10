@@ -10,6 +10,7 @@ const ROOTS = [join(REPO_ROOT, 'apps', 'web', 'src'), join(REPO_ROOT, 'packages'
 // Colors of an object of the world, not of the interface: they stay fixed in every theme.
 const FIXED = [
   'apps/web/src/theme.css', // where the source colors of each theme are declared
+  'apps/web/src/components/field-desk-mark.tsx', // white behind the route steps of the sidebar map, in every theme
   'apps/web/src/lib/offline/photo.ts', // stamp burned into the photo
   'apps/web/src/routes/_private/field/@components/navigation-icons.tsx', // brand icons of the map apps
   'apps/web/src/routes/_private/field/inspections/details/@components/signature-dialog.tsx', // ink on paper
