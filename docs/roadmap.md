@@ -95,7 +95,6 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a perita)
 
-- [ ] Prévia social do GitHub (Settings > Social preview): falta a imagem 1280×640 com a logo — `nome-field-desk`
 - [ ] Confirmar as escolhas do agente na troca de nome: remetente `noreply@fielddesk.com.br`, logotipo depois dos textos — `nome-field-desk`
 
 
