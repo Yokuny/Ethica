@@ -13,7 +13,7 @@ que falta dele (regras do cível com a perita, primeiras rodadas nos logs) em "V
 
 | Item | Feature | Notas |
 | --- | --- | --- |
-| Novo processo de intimação nos serviços já cadastrados | a criar | Sem spec. A intimação vem do DJEN (usuário, 2026-12-06). A publicação já aparece em Movimentações (`movimentacoes-djen`, AD-360); falta definir com a perita o prazo e a notificação que ela gera no serviço. É a parte de intimações da "Automação DJEN" de "Depois" (AD-320), puxada para a frente; cruza com as movimentações do serviço (`documentos-pdf`) |
+| Novo processo de intimação nos serviços já cadastrados | `intimacoes-djen` | Spec escrita em 2026-12-10 (`.specs/features/intimacoes-djen/spec.md`), aguardando as respostas da perita (questões 1 a 14) e do usuário (15 e 16) antes do design. A publicação já aparece em Movimentações (`movimentacoes-djen`, AD-360); a intimação vira sugestão de prazo, só com aprovação (AD-268). É a parte de intimações da "Automação DJEN" de "Depois" (AD-320), puxada para a frente; inclui a publicação cancelada depois de guardada |
 
 ## Agora — spec pronta, aguardando design
 
@@ -95,6 +95,8 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a perita)
 
+- [ ] Perita: responder as questões 1 a 14 da spec das intimações (como reconhece que a publicação é para ela, tipos de intimação, prazo de cada um, dias úteis ou corridos, a partir de quando) — `intimacoes-djen`
+- [ ] Usuário: responder as questões 15 (plano que libera as sugestões de intimação) e 16 (quantos dias a leitura volta para ver publicação cancelada) da spec — `intimacoes-djen`
 - [ ] Confirmar as escolhas do agente na troca de nome: remetente `noreply@fielddesk.com.br`, logotipo depois dos textos — `nome-field-desk`
 
 
@@ -144,7 +146,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
 
-- [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante) — `movimentacoes-djen`
+- [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante); entra na spec das intimações (INT-04) — `movimentacoes-djen`, `intimacoes-djen`
 
 - [ ] No Histórico de auditoria, a linha "Criou" de um registro já excluído continua link e abre "não encontrado" — `gestao-escritorio`
 - [ ] Testes de tela que estouram 5 s só com a suíte inteira rodando (`apps/web/src/routes/_private/_admin/users/add/index.unit.test.tsx` e, às vezes, `auth`, `range-picker`, o cadastro de serviço e os da Prospecção); sozinhos passam — `gestao-membros`

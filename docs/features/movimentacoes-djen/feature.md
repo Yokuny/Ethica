@@ -2,7 +2,7 @@
 feature: Movimentações com as publicações do DJEN
 slug: movimentacoes-djen
 descricao: A seção Movimentações do serviço junta o lançado à mão, as publicações do DJEN com o texto e os movimentos do Datajud
-data: 2026-12-06
+data: 2026-12-10
 status: parcial
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db, packages/djen]
 decisoes: [AD-360]
@@ -11,7 +11,7 @@ spec: [.specs/features/movimentacoes-djen]
 
 # Movimentações com as publicações do DJEN
 
-**Status**: parcial · **Atualizado**: 2026-12-06 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`, `packages/djen`
+**Status**: parcial · **Atualizado**: 2026-12-10 · **Áreas**: `apps/api`, `apps/web`, `apps/worker`, `packages/contracts`, `packages/db`, `packages/djen`
 
 > Documento vivo. A intenção está em `.specs/features/movimentacoes-djen/spec.md`.
 > Correlação com o git: `git log --oneline -i --grep='movimentacoes-djen'`.
@@ -58,16 +58,19 @@ dele ficam na mesma lista; vale para quem tem a Automação; a publicação **n�
 
 - [ ] A situação "aguardando / não encontrado no tribunal" deixou de aparecer no serviço; fica só na página Automação.
 - [ ] Publicação cancelada depois de guardada continua na lista: a leitura seguinte só pede do último dia em diante.
+  Entra na spec `intimacoes-djen` (INT-04).
 - [ ] Escala: um pedido ao DJEN por processo por dia (dois por segundo no máximo); com milhares de processos, ler
   por tribunal e dia em vez de por número.
 - [ ] O trecho começa em "DESPACHO", "DECISÃO", "SENTENÇA", "ATO ORDINATÓRIO" ou "Fica(m)"; conferido na primeira
   leitura de produção (TRT16, TJRS, TJSC). Outros tribunais podem pedir outras marcas.
 - [ ] Intimação de processo sigiloso vem do DJEN só com "Processo sigiloso. Para visualização do documento, consulte os
   autos digitais" e aparece assim na lista (11 das 67 primeiras, todas do TJRS): mostra a data, não o conteúdo.
-- [ ] Prazo, aviso no sino e sugestão a partir da intimação continuam sem spec (`docs/roadmap.md`).
+- [ ] Prazo, aviso no sino e sugestão a partir da intimação: spec em `intimacoes-djen`, aguardando as respostas da perita.
 
 ## Histórico
 
+- 2026-12-10 — Prazo e sugestão a partir da intimação e a publicação cancelada passaram para a spec
+  `.specs/features/intimacoes-djen/spec.md` (feature `intimacoes-djen`).
 - 2026-12-07 — Segunda passada de limpeza: a descrição do complemento do movimento (`complements[].description`), que
   ninguém lia, saiu do client do Datajud, do model e do contrato; dois `feature.md` (`painel-automacao`,
   `sugestoes-datajud`) ainda apontavam para arquivos apagados e foram corrigidos. Em produção, a descrição foi

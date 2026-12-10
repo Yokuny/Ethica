@@ -2,6 +2,56 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "intimacoes-djen",
+      "feature": "Intimações do DJEN nos serviços cadastrados",
+      "descricao": "A intimação do DJEN que pede algo do escritório vira sugestão de prazo no serviço, com a aprovação da pessoa",
+      "data": "2026-12-10",
+      "status": "planejado",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "apps/worker",
+        "packages/contracts",
+        "packages/db",
+        "packages/djen"
+      ],
+      "decisoes": [
+        "AD-268",
+        "AD-282",
+        "AD-320",
+        "AD-328",
+        "AD-360"
+      ],
+      "spec": [
+        ".specs/features/intimacoes-djen"
+      ],
+      "planos": [],
+      "doc": "features/intimacoes-djen/feature.md"
+    },
+    {
+      "slug": "movimentacoes-djen",
+      "feature": "Movimentações com as publicações do DJEN",
+      "descricao": "A seção Movimentações do serviço junta o lançado à mão, as publicações do DJEN com o texto e os movimentos do Datajud",
+      "data": "2026-12-10",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "apps/worker",
+        "packages/contracts",
+        "packages/db",
+        "packages/djen"
+      ],
+      "decisoes": [
+        "AD-360"
+      ],
+      "spec": [
+        ".specs/features/movimentacoes-djen"
+      ],
+      "planos": [],
+      "doc": "features/movimentacoes-djen/feature.md"
+    },
+    {
       "slug": "rotas-vistoria",
       "feature": "Rotas de vistoria com ponto de partida",
       "descricao": "Planejamento de rota saindo da localização ou de um endereço digitado; rota calculada por serviço de rota próprio (pendente)",
@@ -260,29 +310,6 @@
       ],
       "planos": [],
       "doc": "features/feedback-usuario/feature.md"
-    },
-    {
-      "slug": "movimentacoes-djen",
-      "feature": "Movimentações com as publicações do DJEN",
-      "descricao": "A seção Movimentações do serviço junta o lançado à mão, as publicações do DJEN com o texto e os movimentos do Datajud",
-      "data": "2026-12-06",
-      "status": "parcial",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "apps/worker",
-        "packages/contracts",
-        "packages/db",
-        "packages/djen"
-      ],
-      "decisoes": [
-        "AD-360"
-      ],
-      "spec": [
-        ".specs/features/movimentacoes-djen"
-      ],
-      "planos": [],
-      "doc": "features/movimentacoes-djen/feature.md"
     },
     {
       "slug": "notificacoes-processo-unico",
