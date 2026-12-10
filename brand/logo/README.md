@@ -14,7 +14,7 @@ Os arquivos SVG desta pasta são os originais. Tudo o mais é exportado a partir
 | Empilhada | `field-desk-stacked.svg` | Espaço quadrado ou estreito: capa, crachá, tela de login |
 | Símbolo | `field-desk-symbol.svg` | Quando o nome já aparece ao lado ou o espaço é pequeno |
 | Corte pequeno | `field-desk-symbol-small.svg` | De 24 a 48 px sobre fundo do produto: marca das páginas públicas, avatar |
-| Faixa do menu | `field-desk-banner.svg` | Só no topo do menu lateral do app: o mapa sem moldura, visto de perto (poucas avenidas e ruas, uma diagonal), com a rota andando pelas avenidas, com a rota entrando por baixo e saindo pela direita |
+| Faixa do menu | `field-desk-banner.svg` | Só no topo do menu lateral do app. É uma cidade vista de cima, com rio, avenidas curvas e bairros de ruas irregulares, e a rota entra por baixo e sai pela direita. É gerada por `banner-map.py` (`python3 banner-map.py` grava o SVG e uma prévia); copie os caminhos para `FieldDeskBanner` em `apps/web/src/components/field-desk-mark.tsx` |
 | Ícone da aba e do app | `field-desk-tab.svg` (`-square` sem cantos) | Favicon, ícone do app instalado, apple-touch: placa cheia com as linhas internas do mapa, a rota e o check |
 | Só o nome | `field-desk-wordmark.svg` | Texto corrido, rodapé, onde o símbolo não cabe |
 

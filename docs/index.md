@@ -108,6 +108,7 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-370** (2026-12-09, active) — A faixa do topo do menu lateral é um mapa de cidade vista de cima, gerado por script (`brand/logo/banner-map.py`), e não mais um recorte do
 - **AD-369** (2026-12-09, active) — O topo do menu lateral mostra a faixa do mapa (`brand/logo/field-desk-banner.svg`, variante `banner` de `apps/web/src/components/field-desk-
 - **AD-368** (2026-12-09, active) — São três mudanças.
 - **AD-367** (2026-12-09, active) — Dentro do app, o logo (AD-366) segue o tema escolhido (AD-358) em vez de ter cor fixa. O desenho fica num componente só, `apps/web/src/compo
@@ -117,7 +118,6 @@ _Nenhum._
 - **AD-363** (2026-12-07, active) — O Field Desk tem três endereços: a raiz `fielddesk.com.br` é o site de divulgação e apresentação do produto, `app.fielddesk.com.br` é o sist
 - **AD-362** (2026-12-07, active) — A troca para Field Desk (AD-361) é feita inteira e direta, sem camada de compatibilidade. Grafia de exibição confirmada pelo usuário: Field
 - **AD-361** (2026-12-07, active) — O nome do produto passa a ser Field Desk, no domínio `fielddesk.com.br`; "Ethica" era provisório e sai de tudo que o usuário lê. O descritor
-- **AD-360** (2026-12-06, active) — A página do serviço tem uma seção só para o andamento do processo, "Movimentações", com três origens numa lista por data: a movimentação lan
 
 ## Outros documentos
 

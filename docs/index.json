@@ -63,6 +63,7 @@
         "AD-367",
         "AD-368",
         "AD-369",
+        "AD-370",
         "AD-308"
       ],
       "spec": [
@@ -3368,6 +3369,12 @@
     {
       "id": "AD-369",
       "decisao": "O topo do menu lateral mostra a faixa do mapa (`brand/logo/field-desk-banner.svg`, variante `banner` de `apps/web/src/components/field-desk-",
+      "data": "2026-12-09",
+      "status": "active"
+    },
+    {
+      "id": "AD-370",
+      "decisao": "A faixa do topo do menu lateral é um mapa de cidade vista de cima, gerado por script (`brand/logo/banner-map.py`), e não mais um recorte do",
       "data": "2026-12-09",
       "status": "active"
     }

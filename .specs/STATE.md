@@ -2497,6 +2497,20 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-09
 - **Status**: active
 
+### AD-370
+- **Decision**: A faixa do topo do menu lateral é um **mapa de cidade vista de cima, gerado por script** (`brand/logo/banner-map.py`), e não mais um recorte do mapa do logo. É o componente `FieldDeskBanner` de `apps/web/src/components/field-desk-mark.tsx`, que é a mesma arte de `brand/logo/field-desk-banner.svg`. O desenho tem:
+  - um rio sinuoso;
+  - avenidas curvas, uma delas acompanhando a margem do rio;
+  - bairros com ruas em ângulos e tamanhos de quarteirão próprios, e um deles em arcos;
+  - a rota, que entra por baixo por uma avenida, passa por quatro etapas e sai pela direita.
+  O desenho é feito de traços, e não de quarteirões recortados. Rio e ruas usam a cor do texto com transparência, e as cores continuam vindo do tema (AD-367).
+- **Reason**: pedido do usuário. A faixa anterior tinha muitas linhas retas repetidas, na horizontal e na vertical, e não parecia a vista de cima real das ruas e do rio de uma cidade.
+- **Trade-off**: a faixa deixa de ser um recorte do símbolo e passa a ter arte e componente próprios. O mapa só pode ser mudado pelo script.
+- **Supersedes**: na AD-369, o desenho da faixa (água, orla, cinco ruas, três transversais e uma diagonal) e a variante `banner` de `FieldDeskMark`.
+- **Scope**: `apps/web/src/components/field-desk-mark.tsx`, `apps/web/src/routes/_private/@components/workspace-navigation.tsx`, `brand/logo/`.
+- **Date**: 2026-12-09
+- **Status**: active
+
 ## Handoff
 
 - **Feature**: `nome-field-desk` — parcial: nome Field Desk (AD-361) trocado em tudo que o repositório nomeia sozinho (AD-362). Falta a operação nos provedores pelo usuário (`docs/features/nome-field-desk/infra.md`) e, depois dela, o segundo envio com os endereços e nomes novos de produção.

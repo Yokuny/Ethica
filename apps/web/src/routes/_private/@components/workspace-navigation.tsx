@@ -19,7 +19,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useLocation } from '@tanstack/react-router';
 import { Home, PanelLeft, Search } from 'lucide-react';
 import { useCallback, useState } from 'react';
-import { FieldDeskMark } from '@/components/field-desk-mark.js';
+import { FieldDeskBanner } from '@/components/field-desk-mark.js';
 import { UserMenu } from '@/components/user-menu.js';
 import { t } from '@/lib/helpers/translate.helper.js';
 import { notificationCountQuery } from '@/query/notification.js';
@@ -96,10 +96,7 @@ export function WorkspaceNavigation() {
                 aria-label="Field Desk"
                 className="min-w-0 flex-1 outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-[collapsible=icon]:hidden"
               >
-                <FieldDeskMark
-                  variant="banner"
-                  className="h-auto w-full rounded-md [mask-image:linear-gradient(to_right,black_75%,transparent)]"
-                />
+                <FieldDeskBanner className="h-auto w-full rounded-md [mask-image:linear-gradient(to_right,black_75%,transparent)]" />
               </Link>
               {/* Collapsed, the trigger shows its shortcut instead of the panel icon. */}
               <SidebarTrigger label={t('toggle_sidebar')}>

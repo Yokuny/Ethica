@@ -5,7 +5,7 @@ descricao: Troca o nome provisório Ethica por Field Desk em telas, e-mails, dom
 data: 2026-12-09
 status: concluido
 areas: [apps/web, apps/api, apps/worker, packages/contracts, packages/db, packages/ui, packages/mail, infra, harness, docs]
-decisoes: [AD-361, AD-362, AD-363, AD-364, AD-365, AD-366, AD-367, AD-368, AD-369, AD-308]
+decisoes: [AD-361, AD-362, AD-363, AD-364, AD-365, AD-366, AD-367, AD-368, AD-369, AD-370, AD-308]
 spec: [.specs/features/nome-field-desk]
 ---
 
@@ -95,12 +95,13 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
   - marca das páginas públicas (`apps/web/src/routes/_public/@components/brand.tsx`);
   - tela de acesso, com o símbolo completo acima do título.
 - **Fora do app (AD-368):** as cores fixas são as do tema Linho. A aba do navegador e o ícone do app instalado usam um desenho próprio, `brand/logo/field-desk-tab.svg`: placa marinho com as linhas internas do mapa e a rota em âmbar até o check. O cache do service worker está em `fielddesk-v3`, para os ícones novos chegarem a quem já instalou o app.
-- **Menu lateral (AD-369):** o topo mostra a faixa do mapa (variante `banner`): o mapa sem moldura, mais largo, com a rota entrando por baixo e saindo pela direita. É um link para o início, sem o nome do escritório.
+- **Menu lateral (AD-369, AD-370):** o topo mostra a faixa do mapa (`FieldDeskBanner`). É uma cidade vista de cima, com rio, avenidas curvas e bairros de ruas irregulares, gerada por `brand/logo/banner-map.py`. A rota entra por baixo e sai pela direita. A faixa é um link para o início e não mostra o nome do escritório.
 - **E-mails:** seguem sem imagem.
 - **Rascunhos:** as rodadas de conceitos ficaram fora do repositório (`brand/logo-concepts/`, só local).
 
 ## Histórico
 
+- 2026-12-09 — Pedido do usuário: a faixa do menu tinha linhas retas repetidas demais e não parecia uma vista de cima real. O mapa foi refeito por script, com rio, avenidas curvas e bairros em ângulos diferentes, um deles em arcos (AD-370). Divergência da entrada anterior: a rota volta a sair pela direita, com quatro etapas. A prévia foi conferida em fundo claro e escuro, na largura do menu e com o degradê. O menu lateral real não foi conferido na tela, porque a entrada pede a passkey do aparelho.
 - 2026-12-09 — Pedido do usuário: a faixa detalhada ficou complexa demais. Agora mostra o mapa de perto, com quatro avenidas, quatro ruas e uma diagonal, sem o bairro girado nem a via expressa. A rota anda sobre as avenidas, e as ruas continuam além de cada curva.
 - 2026-12-09 — Pedido do usuário, com mapas de referência: a faixa do menu ganha mais detalhe. Agora tem vias em três pesos (via expressa curva, avenidas e ruas finas), quadras e um bairro em grade girada. A rota e a orla não mudaram.
 - 2026-12-09 — Pedido do usuário: a rota da faixa do menu volta a sair pela direita. O ponto inicial sai: na primeira curva, a rota desce reta e sai por baixo. São três etapas.
