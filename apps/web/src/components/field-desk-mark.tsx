@@ -40,12 +40,12 @@ const BANNER = {
   avenues:
     'M-4.8 41.5 13.6 40.0 34.7 40.7 58.4 44.5 101.9 56.9 107.6 59.6 112.3 63.1 117.3 68.6 122.2 76.6 123.0 78.3 124.0 79.6 128.0 82.7 129.9 85.3 131.9 90.4 133.9 102.4 134.6 111.0 135.6 115.6 141.2 125.3 149.4 135.2 157.2 141.8 158.7 143.5 160.9 144.6 203.7 149.5M262.0 150.0 256.7 116.3 252.9 104.1 228.7 52.5 227.0 46.8 225.9 38.3 232.0 -12.0M40.0 104.0 107.5 82.3 158.6 74.9 215.1 74.7 294.2 82.0 476.2 58.2 560.0 64.0 620.0 56.0M96.0 150.0 134.7 105.8 165.3 80.8 207.1 56.1 240.9 42.1 427.9 4.1 470.0 -10.0M470.0 150.0 456.1 123.8 452.9 115.7 451.1 105.9 450.8 96.0 451.9 88.1 454.3 80.1 460.3 68.0 471.2 52.9 484.5 39.3 498.5 29.1 535.4 11.8 590.0 -6.0',
   route: 'M262.0 150.0 256.7 116.3 252.9 104.1 240.4 77.4 294.2 82.0 476.2 58.2 560.0 64.0 608.8 57.9',
-  // The first two steps are done, the third is open and the last is the delivery, still open.
+  // The first two steps are done (filled, white check); the other two are open (a ring with the check, not filled).
   stops: [
     { x: 249.6, y: 96.3, step: 'done' },
     { x: 298.1, y: 82.0, step: 'done' },
     { x: 374.1, y: 72.4, step: 'open' },
-    { x: 444.7, y: 61.5, step: 'delivery' },
+    { x: 444.7, y: 61.5, step: 'open' },
   ],
 };
 
@@ -67,12 +67,10 @@ export function FieldDeskBanner({ className }: { className?: string }) {
         <g key={x} strokeWidth={2.8}>
           <circle cx={x} cy={y} r={10} className={step === 'done' ? 'fill-highlight' : 'fill-white'} />
           {step !== 'done' && <circle cx={x} cy={y} r={8.6} className="stroke-highlight" />}
-          {step !== 'open' && (
-            <path
-              d={`M${x - 4.6} ${y + 0.3}l3.2 3.2 6.2-6.6`}
-              className={step === 'done' ? 'stroke-white' : 'stroke-highlight'}
-            />
-          )}
+          <path
+            d={`M${x - 4.6} ${y + 0.3}l3.2 3.2 6.2-6.6`}
+            className={step === 'done' ? 'stroke-white' : 'stroke-highlight'}
+          />
         </g>
       ))}
     </svg>

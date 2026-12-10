@@ -215,7 +215,7 @@ def along(poly, frac):
 
 
 # Stops on a white background (the route does not run through them). The first two are done (filled, a white
-# check), the third is open (a ring) and the last is the delivery still open (a ring with the check, not filled).
+# check); the other two are open (a ring with the check, not filled).
 stop_points = [tuple(round(c, 1) for c in along(route, f)) for f in (0.12, 0.3, 0.47, 0.63)]
 STOP_R, STOP_W = 10, 2.8
 CHECK = ((-4.6, 0.3), (-1.4, 3.5), (4.8, -3.1))
@@ -238,15 +238,15 @@ with open('banner.json', 'w') as f:
 
 
 def accent_layer(accent):
-    done, last = stop_points[:2], stop_points[3]
+    done, open_ = stop_points[:2], stop_points[2:]
     white = ''.join(f'<circle cx="{x}" cy="{y}" r="{STOP_R}"/>' for x, y in stop_points)
-    rings = ''.join(f'<circle cx="{x}" cy="{y}" r="{STOP_R - STOP_W / 2}"/>' for x, y in stop_points[2:])
+    rings = ''.join(f'<circle cx="{x}" cy="{y}" r="{STOP_R - STOP_W / 2}"/>' for x, y in open_)
     return f'''<path fill="none" stroke="{accent}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" d="{banner['route']}"/>
 <g fill="#FFFFFF">{white}</g>
 <g fill="{accent}">{''.join(f'<circle cx="{x}" cy="{y}" r="{STOP_R}"/>' for x, y in done)}</g>
 <g fill="none" stroke-width="{STOP_W}" stroke-linecap="round" stroke-linejoin="round">
 <g stroke="#FFFFFF">{''.join(f'<path d="{check(p)}"/>' for p in done)}</g>
-<g stroke="{accent}">{rings}<path d="{check(last)}"/></g>
+<g stroke="{accent}">{rings}{''.join(f'<path d="{check(p)}"/>' for p in open_)}</g>
 </g>'''
 
 
