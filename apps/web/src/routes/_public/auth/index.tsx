@@ -24,7 +24,6 @@ export function AuthPage() {
       <CardContent className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
         <div className="flex flex-col items-center gap-10 text-center lg:items-start lg:text-left">
           <div className="flex flex-col items-center gap-4 lg:items-start">
-            <FieldDeskBanner className="h-auto w-full max-w-md rounded-md" />
             <ItemTitle
               // biome-ignore lint/a11y/useHeadingContent: the title arrives as the ItemTitle children
               render={<h1 />}
@@ -32,6 +31,7 @@ export function AuthPage() {
             >
               {t('auth_headline')}
             </ItemTitle>
+            <FieldDeskBanner className="h-auto w-full max-w-md rounded-md" />
             <ItemDescription className="line-clamp-none leading-tight text-lg">{t('auth_subheadline')}</ItemDescription>
           </div>
           <div className="w-full max-w-sm">
