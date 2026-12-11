@@ -48,6 +48,7 @@ A entrada pelo e-mail (AD-155) passa a valer só no aparelho em que a pessoa cri
 
 ## Histórico
 
+- 2026-12-11 — Entrada pela sugestão do campo de e-mail: escolher uma passkey que o servidor já trocou por uma mais nova (APA-05) não fazia nada; agora mostra o motivo. Sugestão cancelada (pelo botão do aparelho ou por um pedido novo) não leva mais à página inicial como se tivesse entrado (`apps/web/src/query/passkey.ts`, `use-access.ts`).
 - 2026-12-01 — Desativar um membro apaga as passkeys dele; ao ser reativado, a pessoa cadastra o aparelho de novo pela chave de acesso do e-mail (`gestao-membros`, AD-333).
 - 2026-11-22 — A moldura da vitrine da tela de acesso (`auth-showcase.tsx`) passa a `<div>`: era um `Item` (`<li>`) com os `Item`s das peças dentro, e o React avisava `<li>` dentro de `<li>`.
 - 2026-11-12 — Feature planejada: passkey obrigatória após o e-mail, um computador + um celular, passkey sincronizada aceita, cadastro de teste com senha sai, tela nova com vitrine do produto (AD-220).

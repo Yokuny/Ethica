@@ -146,6 +146,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
 
+- [ ] Avisar o navegador das passkeys apagadas no servidor (sinal `unknownCredential`/`allAcceptedCredentials` do WebAuthn), para o gerenciador de senhas parar de sugerir as antigas; pede a API distinguir passkey inexistente de outra falha — `acesso-aparelho`
 - [ ] Publicação do DJEN cancelada depois de guardada continua em Movimentações (a leitura só pede do último dia em diante); entra na spec das intimações (INT-04) — `movimentacoes-djen`, `intimacoes-djen`
 
 - [ ] No Histórico de auditoria, a linha "Criou" de um registro já excluído continua link e abre "não encontrado" — `gestao-escritorio`
@@ -170,6 +171,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ## Resolvidos
 
+- [x] 2026-12-11 — Passkey antiga escolhida na sugestão do e-mail falhava em silêncio; agora mostra o motivo, e a sugestão cancelada não entra mais na página inicial — `acesso-aparelho`
 - [x] 2026-12-10 — Nome, logo e descrição do Field Desk aplicados no GitHub, Railway, Resend, Zoho Mail, Asaas e Atlas — `nome-field-desk`
 - [x] 2026-12-10 — Relato conferido: o usuário recebeu em produção o e-mail com a imagem anexada; no navegador (local, com sessão), cabeçalho no celular com os três pontinhos na linha do título, aviso de servidor sem resposta com "Enviar erro" e tela de erro com "Enviar este erro", os dois abrindo a janela com os dados da falha — `feedback-usuario`
 - [x] 2026-12-10 — `ADMIN_EMAIL` criada na Railway, no serviço da API (produção), com novo deploy ativo; `MAIL_PROVIDER` lá é `resend` (AD-356) — `feedback-usuario`

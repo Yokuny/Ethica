@@ -40,7 +40,8 @@ export async function createPasskey(passkeyToken: string): Promise<string | unde
 }
 
 // APA-02: sign-in without e-mail. With `autofill`, the request waits for the person to pick the
-// passkey in the e-mail field suggestions; a cancelled autofill returns nothing to show.
+// passkey in the e-mail field suggestions; a cancelled autofill (the device button or a new request
+// aborts it) returns '' — no session and nothing to show.
 export async function signinWithPasskey(autofill = false): Promise<string | undefined> {
   const options = await post<Options<PublicKeyCredentialRequestOptionsJSON>>('/auth/passkey/options');
   if (!options.success || !options.data) return options.message || t('action_error');
@@ -49,7 +50,7 @@ export async function signinWithPasskey(autofill = false): Promise<string | unde
   try {
     response = await startAuthentication({ optionsJSON: options.data.options, useBrowserAutofill: autofill });
   } catch (error) {
-    return autofill ? undefined : ceremonyError(error);
+    return autofill ? '' : ceremonyError(error);
   }
   const res = await post('/auth/passkey', { challengeToken: options.data.challengeToken, response });
   return res.success ? undefined : res.message || t('action_error');

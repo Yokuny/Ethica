@@ -65,11 +65,15 @@ export function useAccess(token?: string) {
     void verify({ token }).then(setStep);
   }, [token, verify]);
 
-  // APA-02: the browser offers this device's passkey among the e-mail field suggestions.
+  // APA-02: the browser offers this device's passkey among the e-mail field suggestions. A picked
+  // passkey the server no longer has (replaced by a newer one, APA-05) shows the reason.
   useEffect(() => {
     if (token) return;
     void browserSupportsWebAuthnAutofill().then(async (supported) => {
-      if (supported && !(await signinWithPasskey(true))) navigate({ to: '/' });
+      if (!supported) return;
+      const error = await signinWithPasskey(true);
+      if (error === undefined) navigate({ to: '/' });
+      else if (error) setErrorMessage(error);
     });
   }, [token, navigate]);
 
