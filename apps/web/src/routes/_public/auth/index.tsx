@@ -1,7 +1,7 @@
 import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { createFileRoute, useSearch } from '@tanstack/react-router';
 import { DefaultLoading } from '@/components/default-loading.js';
-import { FieldDeskMark } from '@/components/field-desk-mark.js';
+import { FieldDeskBanner } from '@/components/field-desk-mark.js';
 import { Card, CardContent } from '@/components/page-card.js';
 import { PasskeySetup } from '@/components/passkey-setup.js';
 import { t } from '@/lib/helpers/translate.helper.js';
@@ -24,7 +24,7 @@ export function AuthPage() {
       <CardContent className="mx-auto grid w-full max-w-6xl flex-1 grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
         <div className="flex flex-col items-center gap-10 text-center lg:items-start lg:text-left">
           <div className="flex flex-col items-center gap-4 lg:items-start">
-            <FieldDeskMark variant="full" className="h-16 w-auto" />
+            <FieldDeskBanner className="h-auto w-full max-w-md rounded-md" />
             <ItemTitle
               // biome-ignore lint/a11y/useHeadingContent: the title arrives as the ItemTitle children
               render={<h1 />}

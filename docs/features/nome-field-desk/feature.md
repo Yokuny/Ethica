@@ -102,6 +102,7 @@ git grep -n -i ethica -- ':!.specs' ':!pnpm-lock.yaml'
 
 ## Histórico
 
+- 2026-12-11 — Pedido do usuário: a tela de acesso (`apps/web/src/routes/_public/auth/index.tsx`) troca o símbolo `full` pela faixa grande do mapa (`FieldDeskBanner`, a mesma do topo do menu), até `max-w-md`. Conferida na tela local.
 - 2026-12-10 — Nome, logo e descrição aplicados nas plataformas pelo agente do navegador e pelo usuário: GitHub (descrição, site `https://app.fielddesk.com.br` no lugar do endereço antigo da Vercel, tópicos), Railway (workspace, descrição do projeto e ícone do serviço da API), Resend e Zoho Mail (nome e logo), Asaas e Atlas (logo, pelo usuário). A Vercel não tem time a renomear. O avatar da Railway é um link para `brand/logo/png/field-desk-tab-1024.png` no repositório público.
 - 2026-12-10 — Rodapé com a continuação do mapa (AD-371), por enquanto só na página de Automação. A primeira versão repetia a malha simples da faixa do menu e ficou pobre no tamanho do rodapé. O usuário mandou dois mapas reais de referência, e o mapa foi refeito com ruas geradas por crescimento, quatro espessuras de via, rio, lagos, parques e trem. O anel de estádio foi removido a pedido do usuário. A prévia foi conferida em fundo claro e escuro e em tamanho real; o usuário aprovou na tela local.
 - 2026-12-09 — Pedido do usuário: a terceira etapa da rota também ganha o check. As duas etapas abertas ficam iguais (anel com check, sem preenchimento).
