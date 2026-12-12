@@ -1,7 +1,6 @@
 import { FINANCE_DUE_SOON_DAYS, type FinanceDueBucket } from '@fielddesk/contracts';
-import { dateInDisplayTz, listAutomationEnding, listFinanceDueUntil } from '@fielddesk/db';
+import { dateInDisplayTz, enqueueWorkerJob, listAutomationEnding, listFinanceDueUntil } from '@fielddesk/db';
 import { insertAutomationEndingNotice, insertFinanceDueNotice } from '../queue/notification-writes.js';
-import { enqueue } from '../queue/queue.js';
 import { addDays } from './format.js';
 
 // Hourly sweep (CNT-03): each open transaction due in 7 days, today or overdue becomes one `finance_due`
@@ -41,7 +40,11 @@ export const sweepReminders = async (now: Date = new Date()): Promise<{ created:
     const id = await insertAutomationEndingNotice(ending, now);
     if (!id) continue;
     created += 1;
-    await enqueue('email_immediate', { notificationId: id }, { dedupeKey: `email_immediate:${id}`, priority: 5 });
+    await enqueueWorkerJob(
+      'email_immediate',
+      { notificationId: id },
+      { dedupeKey: `email_immediate:${id}`, priority: 5 },
+    );
   }
   return { created };
 };

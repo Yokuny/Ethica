@@ -18,6 +18,7 @@ import {
   CourtProcess,
   CourtSyncDay,
   dateInDisplayTz,
+  enqueueWorkerJob,
   hasPendingSuggestion,
   incomeOfCases,
   listTrackedCases,
@@ -25,7 +26,6 @@ import {
   WorkerJob,
 } from '@fielddesk/db';
 import { insertCaseNotice, insertCourtMovementNotice, insertSuggestion } from '../queue/notification-writes.js';
-import { enqueue } from '../queue/queue.js';
 
 // Tracking in court (ADT-02, AD-277): once a day the cases of offices with the Automação Datajud are grouped
 // by court and queried in batches. Every successful query is recorded (a case not found keeps only the date,
@@ -61,7 +61,7 @@ export const enqueueCourtRefresh = async (
   for (const [court, items] of byCourt) {
     for (let start = 0; start < items.length; start += BATCH_SIZE) {
       const cases = items.slice(start, start + BATCH_SIZE);
-      await enqueue(
+      await enqueueWorkerJob(
         'court_refresh_batch',
         { court, day, cases },
         {
@@ -311,7 +311,11 @@ export const refreshCourtBatch = async (
       });
       if (id) {
         suggestions += 1;
-        await enqueue('email_immediate', { notificationId: id }, { dedupeKey: `email_immediate:${id}`, priority: 5 });
+        await enqueueWorkerJob(
+          'email_immediate',
+          { notificationId: id },
+          { dedupeKey: `email_immediate:${id}`, priority: 5 },
+        );
       }
     }
     await reviewFees();

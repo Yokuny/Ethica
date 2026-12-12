@@ -98,6 +98,10 @@ export const API_MESSAGE_KEYS = [
   'no_recipients',
   'geocoding_unavailable',
   'notice_sent',
+  // Google Calendar link (GAG-01)
+  'calendar_link_not_configured',
+  'calendar_link_state_invalid',
+  'calendar_link_failed',
   // Financeiro (AD-111)
   'parcel_exceeds_balance',
   'fee_cannot_be_removed',

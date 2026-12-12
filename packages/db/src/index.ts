@@ -12,6 +12,8 @@ export type { AppointmentDocument, AppointmentOrigin } from './models/appointmen
 export { Appointment } from './models/appointment.model.js';
 export type { CalendarEntryDocument } from './models/calendar-entry.model.js';
 export { backfillCalendarEntries, CalendarEntry } from './models/calendar-entry.model.js';
+export type { CalendarLinkDocument, CalendarLinkSentEvent } from './models/calendar-link.model.js';
+export { CalendarLink } from './models/calendar-link.model.js';
 export type { CaseDocument, CaseMovementDocument, CasePartyDocument } from './models/case.model.js';
 export { Case, migrateCases } from './models/case.model.js';
 export type { CaseCourtSyncDocument } from './models/case-court-sync.model.js';
@@ -100,6 +102,7 @@ export {
   withSearch,
 } from './textSearch.js';
 export { dateInDisplayTz, shiftMonth, timeInDisplayTz, wallClockToUtc } from './time.js';
+export { enqueueWorkerJob } from './workerQueue.js';
 export type {
   CaseIncome,
   DeliveryRecipient,
@@ -126,6 +129,7 @@ export {
 import { AccessKey } from './models/access-key.model.js';
 import { Appointment } from './models/appointment.model.js';
 import { CalendarEntry } from './models/calendar-entry.model.js';
+import { CalendarLink } from './models/calendar-link.model.js';
 import { Case } from './models/case.model.js';
 import { CaseCourtSync } from './models/case-court-sync.model.js';
 import { CourtDivision } from './models/court-division.model.js';
@@ -181,6 +185,7 @@ export const syncIndexes = async (): Promise<void> => {
     Notification.createIndexes(),
     Appointment.createIndexes(),
     CalendarEntry.createIndexes(),
+    CalendarLink.createIndexes(),
     Transaction.createIndexes(),
     Report.createIndexes(),
     Template.createIndexes(),

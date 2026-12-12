@@ -1,7 +1,15 @@
-import { connect, disconnect, NotificationDelivery, newObjectId, syncWorkerIndexes, WorkerJob } from '@fielddesk/db';
+import {
+  connect,
+  disconnect,
+  enqueueWorkerJob,
+  NotificationDelivery,
+  newObjectId,
+  syncWorkerIndexes,
+  WorkerJob,
+} from '@fielddesk/db';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { DELIVERY_LEASE_MS, deliverOnce } from './delivery-lock.js';
-import { claim, enqueue, jobScope, runOne } from './queue.js';
+import { claim, jobScope, runOne } from './queue.js';
 
 describe('fila e trava de entrega do worker (AD-267)', () => {
   beforeAll(async () => {
@@ -15,15 +23,9 @@ describe('fila e trava de entrega do worker (AD-267)', () => {
     await disconnect();
   });
 
-  it('a mesma janela do agendador não entra duas vezes (dedupeKey)', async () => {
-    expect(await enqueue('email_digest', {}, { dedupeKey: 'email_digest:2026-11-22T07' })).toBe(true);
-    expect(await enqueue('email_digest', {}, { dedupeKey: 'email_digest:2026-11-22T07' })).toBe(false);
-    expect(await WorkerJob.countDocuments({})).toBe(1);
-  });
-
   it('prioridade menor sai primeiro; um job com lease vencido é retomado por outro worker', async () => {
-    await enqueue('b', {}, { priority: 20 });
-    await enqueue('a', {}, { priority: 10 });
+    await enqueueWorkerJob('b', {}, { priority: 20 });
+    await enqueueWorkerJob('a', {}, { priority: 10 });
     const first = await claim('w1', 60_000);
     expect(first?.kind).toBe('a');
     expect(await claim('w2', 60_000, new Date())).toMatchObject({ kind: 'b' });
@@ -36,9 +38,9 @@ describe('fila e trava de entrega do worker (AD-267)', () => {
   });
 
   it('WORKER_DJEN separa a leitura do DJEN do resto da fila (AD-328)', async () => {
-    await enqueue('djen_read_court', { court: 'TJSC', day: '2026-11-29' }, { priority: 50 });
-    await enqueue('djen_read_cases', {}, { priority: 45 });
-    await enqueue('email_digest', {}, { priority: 20 });
+    await enqueueWorkerJob('djen_read_court', { court: 'TJSC', day: '2026-11-29' }, { priority: 50 });
+    await enqueueWorkerJob('djen_read_cases', {}, { priority: 45 });
+    await enqueueWorkerJob('email_digest', {}, { priority: 20 });
     expect(await claim('railway', 60_000, new Date(), jobScope('skip'))).toMatchObject({ kind: 'email_digest' });
     expect(await claim('railway', 60_000, new Date(), jobScope('skip'))).toBeNull();
     expect(await claim('mac', 60_000, new Date(), jobScope('only'))).toMatchObject({ kind: 'djen_read_cases' });
@@ -47,7 +49,7 @@ describe('fila e trava de entrega do worker (AD-267)', () => {
   });
 
   it('job longo renova o lease enquanto roda: outro worker não o retoma', async () => {
-    await enqueue('long');
+    await enqueueWorkerJob('long');
     let takenMidway: unknown = 'not checked';
     const handlers = {
       long: async () => {
@@ -62,8 +64,8 @@ describe('fila e trava de entrega do worker (AD-267)', () => {
   });
 
   it('job com erro volta para a fila com espera; job desconhecido falha de vez', async () => {
-    await enqueue('boom');
-    await enqueue('unknown');
+    await enqueueWorkerJob('boom');
+    await enqueueWorkerJob('unknown');
     const handlers = { boom: async () => Promise.reject(new Error('falhou')) };
     await runOne(handlers, 'w1', 60_000);
     await runOne(handlers, 'w1', 60_000);
@@ -76,7 +78,7 @@ describe('fila e trava de entrega do worker (AD-267)', () => {
   });
 
   it('job com mais tentativas segue na fila depois da quinta falha (429 do TRT16 em 2026-11-23)', async () => {
-    await enqueue('court', {}, { maxAttempts: 7 });
+    await enqueueWorkerJob('court', {}, { maxAttempts: 7 });
     const handlers = { court: async () => Promise.reject(new Error('TRT16 respondeu 429')) };
     // Each attempt runs after the previous backoff.
     for (let attempt = 1; attempt <= 6; attempt += 1) {

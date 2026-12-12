@@ -51,6 +51,11 @@ export const envSchema = z.object({
   ADMIN_EMAIL: optionalSecret,
   // Push (AVS-03): the public VAPID key goes to the browser; the private one is the worker's. Empty = no push.
   VAPID_PUBLIC_KEY: optionalSecret,
+  // Google Calendar link (GAG-01): OAuth client and the key that encrypts the credential (32 bytes in base64, the same
+  // in the worker). Without the three, the link answers `available: false`.
+  GOOGLE_CLIENT_ID: optionalSecret,
+  GOOGLE_CLIENT_SECRET: optionalSecret,
+  SECRET_ENC_KEY: optionalSecret,
 });
 
 export type Env = z.infer<typeof envSchema>;

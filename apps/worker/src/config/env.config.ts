@@ -36,6 +36,10 @@ export const envSchema = z.object({
   VAPID_PRIVATE_KEY: optionalSecret,
   // `mailto:` or `https:` contact of the sender; without it, the APP_URL.
   VAPID_SUBJECT: optionalSecret,
+  // Google Calendar link (GAG-01): the same OAuth client and key of the api; without the three the jobs end doing nothing.
+  GOOGLE_CLIENT_ID: optionalSecret,
+  GOOGLE_CLIENT_SECRET: optionalSecret,
+  SECRET_ENC_KEY: optionalSecret,
   // `/health` and `/metrics`. PORT (Railway) wins.
   WORKER_PORT: z.string().default('18090'),
   // Jobs at the same time; one leaves the sweep and the digest in order.

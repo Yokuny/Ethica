@@ -1,6 +1,5 @@
-import { dateInDisplayTz, timeInDisplayTz } from '@fielddesk/db';
+import { dateInDisplayTz, enqueueWorkerJob, timeInDisplayTz } from '@fielddesk/db';
 import { isoWeek } from './jobs/format.js';
-import { enqueue } from './queue/queue.js';
 
 // The scheduler only enqueues (worker plan, section 5): one job per kind and hour, by `dedupeKey`, so a
 // restart or two replicas never run the same hour twice. Hours in America/Sao_Paulo (AD-036).
@@ -22,34 +21,34 @@ export const scheduleTick = async (now: Date = new Date()): Promise<string[]> =>
   const enqueued: string[] = [];
   // The sweep comes first (lower priority number); the digest from 07:00 on, every hour, sends only to
   // whoever has not received the day's one yet (AD-147).
-  if (await enqueue('reminders_sweep', {}, { dedupeKey: `reminders_sweep:${window}`, priority: 10 })) {
+  if (await enqueueWorkerJob('reminders_sweep', {}, { dedupeKey: `reminders_sweep:${window}`, priority: 10 })) {
     enqueued.push('reminders_sweep');
   }
   if (
     hour >= DIGEST_FROM_HOUR &&
-    (await enqueue('email_digest', {}, { dedupeKey: `email_digest:${window}`, priority: 20 }))
+    (await enqueueWorkerJob('email_digest', {}, { dedupeKey: `email_digest:${window}`, priority: 20 }))
   ) {
     enqueued.push('email_digest');
   }
   if (
     hour >= COURT_REFRESH_FROM_HOUR &&
-    (await enqueue('court_refresh', {}, { dedupeKey: `court_refresh:${day}`, priority: 30 }))
+    (await enqueueWorkerJob('court_refresh', {}, { dedupeKey: `court_refresh:${day}`, priority: 30 }))
   ) {
     enqueued.push('court_refresh');
   }
-  if (await enqueue('suggestions_expire', {}, { dedupeKey: `suggestions_expire:${day}`, priority: 30 })) {
+  if (await enqueueWorkerJob('suggestions_expire', {}, { dedupeKey: `suggestions_expire:${day}`, priority: 30 })) {
     enqueued.push('suggestions_expire');
   }
   if (
     hour >= DJEN_READ_FROM_HOUR &&
-    (await enqueue('djen_read', {}, { dedupeKey: `djen_read:${day}`, priority: 40 }))
+    (await enqueueWorkerJob('djen_read', {}, { dedupeKey: `djen_read:${day}`, priority: 40 }))
   ) {
     enqueued.push('djen_read');
   }
   // The publications of the tracked cases (AD-360), one quick job a day, before the courts of the prospecting.
   if (
     hour >= DJEN_READ_FROM_HOUR &&
-    (await enqueue('djen_read_cases', {}, { dedupeKey: `djen_read_cases:${day}`, priority: 45 }))
+    (await enqueueWorkerJob('djen_read_cases', {}, { dedupeKey: `djen_read_cases:${day}`, priority: 45 }))
   ) {
     enqueued.push('djen_read_cases');
   }
@@ -57,7 +56,7 @@ export const scheduleTick = async (now: Date = new Date()): Promise<string[]> =>
   if (
     monday &&
     hour >= DJEN_TERMS_FROM_HOUR &&
-    (await enqueue('djen_terms', {}, { dedupeKey: `djen_terms:${isoWeek(day)}`, priority: 50 }))
+    (await enqueueWorkerJob('djen_terms', {}, { dedupeKey: `djen_terms:${isoWeek(day)}`, priority: 50 }))
   ) {
     enqueued.push('djen_terms');
   }

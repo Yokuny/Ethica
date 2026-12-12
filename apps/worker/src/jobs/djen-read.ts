@@ -9,6 +9,7 @@ import {
   DjenReadDay,
   type DjenReadDayDocument,
   dateInDisplayTz,
+  enqueueWorkerJob,
   findMunicipality,
   Lead,
   ProspectArea,
@@ -35,7 +36,6 @@ import {
   lawyerSides,
   oabKey,
 } from '@fielddesk/djen';
-import { enqueue } from '../queue/queue.js';
 import { addDays } from './format.js';
 
 // Daily DJEN reading (prospecção, stage 3, AD-323): one reading for every office. At 04:00 the plan enqueues one job
@@ -395,7 +395,7 @@ export const planDjenRead = async (
       const key = `${court}:${day}`;
       if (done.has(key) || active.has(key)) continue;
       // The plan day in the key: a day that failed or was blocked is planned again the next day.
-      const queued = await enqueue(
+      const queued = await enqueueWorkerJob(
         'djen_read_court',
         { court, day },
         { dedupeKey: `djen_read_court:${key}:${planDay}`, priority: COURT_JOB_PRIORITY, maxAttempts: 1 },

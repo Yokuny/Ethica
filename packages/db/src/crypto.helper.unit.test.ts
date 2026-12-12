@@ -18,17 +18,17 @@ describe('crypto.helper', () => {
       expect(() => decrypt(tampered, KEY)).toThrow();
     });
 
-    it('throws an error naming CHANNEL_ENC_KEY when the key is not 32 bytes', () => {
+    it('throws an error naming SECRET_ENC_KEY when the key is not 32 bytes', () => {
       const secret = encrypt('my-token-secreto', KEY);
       const shortKey = Buffer.alloc(16, 1).toString('base64');
 
-      expect(() => decrypt(secret, shortKey)).toThrow('CHANNEL_ENC_KEY deve ter 32 bytes (base64)');
+      expect(() => decrypt(secret, shortKey)).toThrow('SECRET_ENC_KEY deve ter 32 bytes (base64)');
     });
 
-    it('throws an error naming CHANNEL_ENC_KEY when the key is empty', () => {
+    it('throws an error naming SECRET_ENC_KEY when the key is empty', () => {
       const secret = encrypt('my-token-secreto', KEY);
 
-      expect(() => decrypt(secret, '')).toThrow('CHANNEL_ENC_KEY não configurada');
+      expect(() => decrypt(secret, '')).toThrow('SECRET_ENC_KEY não configurada');
     });
   });
 

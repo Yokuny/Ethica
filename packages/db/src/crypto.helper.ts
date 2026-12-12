@@ -1,10 +1,7 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
 
-// Ported from DentalEase-BackEnd/src/helpers/crypto.helper.ts (same
-// algorithm/format — design.md Tech Decisions). Secret encrypted at rest
-// (AES-256-GCM). The three fields are base64. `authTag` ensures
-// integrity/authenticity — decrypting fails if tampered with. Used by the
-// Channel token (`CHANNEL_ENC_KEY` key, AIG-01).
+// Secret encrypted at rest (AES-256-GCM). The three fields are base64. `authTag` ensures integrity/authenticity —
+// decrypting fails if tampered with. Used by the Google Calendar credential (`SECRET_ENC_KEY` key, GAG-01).
 export interface EncryptedSecret {
   ciphertext: string;
   iv: string;
@@ -16,9 +13,9 @@ const IV_LENGTH = 12; // 96 bits — recommended for GCM
 const KEY_LENGTH = 32; // 256 bits
 
 const resolveKey = (base64Key: string): Buffer => {
-  if (!base64Key) throw new Error('CHANNEL_ENC_KEY não configurada');
+  if (!base64Key) throw new Error('SECRET_ENC_KEY não configurada');
   const key = Buffer.from(base64Key, 'base64');
-  if (key.length !== KEY_LENGTH) throw new Error('CHANNEL_ENC_KEY deve ter 32 bytes (base64)');
+  if (key.length !== KEY_LENGTH) throw new Error('SECRET_ENC_KEY deve ter 32 bytes (base64)');
   return key;
 };
 

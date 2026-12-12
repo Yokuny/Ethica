@@ -14,6 +14,11 @@ import { listActivityLogQuerySchema } from './schemas/activityLog.schema.js';
 import { createAppointmentSchema, updateAppointmentSchema } from './schemas/appointment.schema.js';
 import { billingPaymentQuerySchema, billingPaySchema } from './schemas/billing.schema.js';
 import {
+  calendarLinkCodeSchema,
+  calendarLinkStateSchema,
+  calendarLinkStatusSchema,
+} from './schemas/calendar-link.schema.js';
+import {
   caseContractorSchema,
   caseInspectionSchema,
   casePaymentSchema,
@@ -178,6 +183,9 @@ export const schemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }> = 
   { name: 'pushUnsubscribeSchema', schema: pushUnsubscribeSchema },
   { name: 'createAppointmentSchema', schema: createAppointmentSchema },
   { name: 'updateAppointmentSchema', schema: updateAppointmentSchema },
+  { name: 'calendarLinkStatusSchema', schema: calendarLinkStatusSchema },
+  { name: 'calendarLinkStateSchema', schema: calendarLinkStateSchema },
+  { name: 'calendarLinkCodeSchema', schema: calendarLinkCodeSchema },
   { name: 'createTransactionSchema', schema: createTransactionSchema },
   { name: 'updateTransactionSchema', schema: updateTransactionSchema },
   { name: 'createInstallmentSchema', schema: createInstallmentSchema },

@@ -1,3 +1,6 @@
+import type { AppointmentStatus, AppointmentType } from './appointment.schema.js';
+import { calendarEventId } from './calendar-link.schema.js';
+import { caseLabel } from './case.schema.js';
 import type { NotificationStatus } from './notification.schema.js';
 import type { TransactionKind, TransactionStatus } from './transaction.schema.js';
 
@@ -69,5 +72,99 @@ export const transactionAgendaEntries = (transaction: {
     date: installment.date,
     status: 'done' as const,
     amountCents: installment.amountCents,
+  })),
+];
+
+// Items of the external calendars (iCal link and Google Calendar, GAG-02): the same title, description and location
+// in both. Pure: receives the appointments (already without the canceled ones), the pending deadlines and the summary
+// of their cases.
+const TYPE_LABEL: Record<AppointmentType, string> = {
+  inspection: 'Vistoria',
+  technical_inspection: 'Inspeção',
+  appraisal: 'Avaliação',
+  expert_examination: 'Perícia',
+  hearing: 'Audiência',
+  meeting: 'Reunião',
+  other: 'Outro',
+};
+
+type ExternalCaseSummary = { processNumber?: string; subject: string; plaintiff?: string; defendant?: string };
+
+export type ExternalCalendarInput = {
+  appointments: {
+    id: string;
+    type: AppointmentType;
+    title: string;
+    start: Date;
+    end: Date;
+    location?: string;
+    notes?: string;
+    caseId?: string;
+    status: AppointmentStatus;
+  }[];
+  deadlines: { id: string; title: string; dueDate: string; notes?: string; caseId?: string }[];
+  summaries: Map<string, ExternalCaseSummary>;
+};
+
+// `key` is the id of the event in Google (`calendarEventId`). An appointment has a time; a deadline is a day (AD-103).
+export type ExternalCalendarItem = {
+  key: string;
+  id: string;
+  title: string;
+  description: string;
+  location?: string;
+  done: boolean;
+} & ({ kind: 'appointment'; start: Date; end: Date } | { kind: 'deadline'; day: string });
+
+const description = (type: string, title: string, summary?: ExternalCaseSummary, notes?: string): string => {
+  const parties =
+    summary && (summary.plaintiff || summary.defendant)
+      ? [summary.plaintiff, summary.defendant].filter(Boolean).join(' × ')
+      : '';
+  return [
+    `Tipo: ${type}`,
+    `Título: ${title}`,
+    summary ? `Processo: ${caseLabel(summary)}` : '',
+    parties ? `Partes: ${parties}` : '',
+    notes ? `Observações: ${notes}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+};
+
+export const externalCalendarItems = ({
+  appointments,
+  deadlines,
+  summaries,
+}: ExternalCalendarInput): ExternalCalendarItem[] => [
+  ...appointments.map((item) => ({
+    kind: 'appointment' as const,
+    key: calendarEventId('appointment', item.id),
+    id: item.id,
+    title: item.title,
+    description: description(
+      TYPE_LABEL[item.type],
+      item.title,
+      item.caseId ? summaries.get(item.caseId) : undefined,
+      item.notes,
+    ),
+    ...(item.location ? { location: item.location } : {}),
+    start: item.start,
+    end: item.end,
+    done: item.status === 'done',
+  })),
+  ...deadlines.map((deadline) => ({
+    kind: 'deadline' as const,
+    key: calendarEventId('deadline', deadline.id),
+    id: deadline.id,
+    title: `Prazo: ${deadline.title}`,
+    description: description(
+      'Prazo',
+      deadline.title,
+      deadline.caseId ? summaries.get(deadline.caseId) : undefined,
+      deadline.notes,
+    ),
+    day: deadline.dueDate,
+    done: false,
   })),
 ];

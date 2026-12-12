@@ -1,34 +1,10 @@
 import { WorkerJob, type WorkerJobDocument } from '@fielddesk/db';
 
 // Queue in the database (AD-267, worker plan D4): claim with `findOneAndUpdate` and a lease, priority,
-// retry with backoff and jitter, and a `dedupeKey` that keeps one window of the scheduler from running twice.
+// retry with backoff and jitter. Enqueuing is `enqueueWorkerJob` of `@fielddesk/db`, whose `dedupeKey` keeps one window
+// of the scheduler from running twice.
 
 export type JobHandler = (payload: Record<string, unknown>, now: Date) => Promise<void>;
-
-const isDuplicateKey = (e: unknown): boolean =>
-  typeof e === 'object' && e !== null && 'code' in e && (e as { code: unknown }).code === 11000;
-
-// Enqueues once per `dedupeKey`; a key already used returns false.
-export const enqueue = async (
-  kind: string,
-  payload: Record<string, unknown> = {},
-  options: { dedupeKey?: string; priority?: number; runAt?: Date; maxAttempts?: number } = {},
-): Promise<boolean> => {
-  try {
-    await WorkerJob.create({
-      kind,
-      payload,
-      priority: options.priority ?? 10,
-      runAt: options.runAt,
-      dedupeKey: options.dedupeKey,
-      maxAttempts: options.maxAttempts,
-    });
-    return true;
-  } catch (e) {
-    if (isDuplicateKey(e)) return false;
-    throw e;
-  }
-};
 
 // Which jobs a worker claims (AD-328): the jobs that ask the DJEN (a court and day of the prospecting, the
 // publications of the tracked cases) run only where it answers (`only`, a machine with a Brazilian IP), the rest only

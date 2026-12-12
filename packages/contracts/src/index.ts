@@ -9,6 +9,7 @@ export * from './schemas/appointment.schema.js';
 export * from './schemas/automation-rules.js';
 export * from './schemas/billing.schema.js';
 export * from './schemas/calendar-entry.schema.js';
+export * from './schemas/calendar-link.schema.js';
 export * from './schemas/case.schema.js';
 export * from './schemas/contactMessage.schema.js';
 export * from './schemas/court-division.schema.js';

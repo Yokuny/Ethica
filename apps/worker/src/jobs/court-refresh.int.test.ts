@@ -6,6 +6,7 @@ import {
   CourtSyncDay,
   connect,
   disconnect,
+  enqueueWorkerJob,
   Notification,
   syncWorkerIndexes,
   Tenant,
@@ -13,7 +14,6 @@ import {
   WorkerJob,
 } from '@fielddesk/db';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
-import { enqueue } from '../queue/queue.js';
 import { BATCH_MAX_ATTEMPTS, enqueueCourtRefresh, refreshCourtBatch, runCourtBatch } from './court-refresh.js';
 import { expireSuggestions } from './suggestions-expire.js';
 
@@ -389,7 +389,7 @@ describe('acompanhamento no tribunal (ADT-02)', () => {
     // 09:00 UTC of the 22nd is the 22nd in Brasília.
     const today = { court: 'TRT24', day: '2026-11-22', cases: [] };
     const sibling = (court: string, batch: number) =>
-      enqueue('court_refresh_batch', { court, day: today.day, cases: [] }, { dedupeKey: `${court}:${batch}` });
+      enqueueWorkerJob('court_refresh_batch', { court, day: today.day, cases: [] }, { dedupeKey: `${court}:${batch}` });
     const runAtOf = async (dedupeKey: string) => (await WorkerJob.findOne({ dedupeKey }).lean())?.runAt.getTime() ?? 0;
     const client = (answer: Error | CourtProcessData[]) => ({
       fetchProcesses:
