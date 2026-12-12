@@ -30,7 +30,7 @@ ações secundárias num `ButtonGroup`, como o do prazo.
 
 ## Como
 
-Sem código ainda. O design começa depois das respostas da tabela "Assumptions & Open Questions" da spec.
+Sem código ainda. As perguntas da spec estão respondidas (padrões aceitos em 2026-12-11); o próximo passo é o `design.md`. O projeto no Google Cloud é montado pelos prompts de `.specs/features/google-agenda/google-cloud-prompts.md`.
 
 ## Como testar
 
@@ -38,13 +38,14 @@ A definir no design.
 
 ## Pendências
 
-- [ ] Usuário: responder as perguntas 1 a 12 da spec (o que vai, calendário próprio, desvincular, botão do rodapé, link iCal).
-- [ ] Usuário: criar o projeto no Google Cloud, a tela de consentimento e as credenciais; conferir a classificação da permissão e decidir a verificação do app (em teste o vínculo vence em 7 dias e há teto de 100 contas).
+- [x] 2026-12-11 — Usuário aceitou os padrões das perguntas 1 a 12 da spec.
+- [ ] Usuário: rodar os prompts 1 a 5 de `.specs/features/google-agenda/google-cloud-prompts.md` na conta do Field Desk no Google (projeto, tela de consentimento, cliente OAuth, domínio) e trazer a classificação da permissão; o prompt 6 (publicar e verificar) só com o código em produção.
 - [ ] Citar o Google Agenda na política de privacidade antes da verificação.
-- [ ] `design.md` e `tasks.md` depois das respostas; registrar o Google Agenda em `docs/partners.md` e o termo do vínculo em `docs/glossary.md` quando o código chegar.
+- [ ] `design.md` e `tasks.md` (liberados: perguntas respondidas); registrar o Google Agenda em `docs/partners.md` e o termo do vínculo em `docs/glossary.md` quando o código chegar.
 
 ## Histórico
 
+- 2026-12-11 — Usuário aceitou os padrões das perguntas 1 a 12 (a spec congelada segue com "No" na coluna; vale este registro). Prompts para o agente que opera o Google Cloud em `.specs/features/google-agenda/google-cloud-prompts.md`.
 - 2026-12-11 — Spec escrita. Respostas do usuário no dia: direção só Field Desk → Google; "página de fallback" é o
   retorno do Google em `/agenda/google`; os botões no `ButtonGroup` são os do rodapé do compromisso.
 
