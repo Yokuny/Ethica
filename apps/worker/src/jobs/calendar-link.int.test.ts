@@ -38,6 +38,8 @@ const fakeGoogle = () => {
     refresh?: Error;
     upsert?: (event: GoogleCalendarEvent) => Error | undefined;
     revoke?: Error;
+    create?: Error;
+    deleteCalendar?: Error;
   } = {};
   let calendars = 0;
   const client: GoogleCalendarClient = {
@@ -56,6 +58,7 @@ const fakeGoogle = () => {
     },
     createCalendar: async (_token, { summary, timeZone }) => {
       calls.push(`createCalendar:${summary}:${timeZone}`);
+      if (fail.create) throw fail.create;
       // Gives the other sending the chance to run in the middle (two at the same time).
       await new Promise((resolve) => setTimeout(resolve, 20));
       calendars += 1;
@@ -63,6 +66,7 @@ const fakeGoogle = () => {
     },
     deleteCalendar: async (_token, calendarId) => {
       calls.push(`deleteCalendar:${calendarId}`);
+      if (fail.deleteCalendar) throw fail.deleteCalendar;
     },
     upsertEvent: async (_token, _calendarId, event, known) => {
       const error = fail.upsert?.(event);
@@ -345,6 +349,66 @@ describe('Google Agenda pelo worker (GAG-02 a GAG-04, AD-373)', () => {
     expect(await findLink(link.id)).toBeNull();
   });
 
+  it('pessoa desativada com o vínculo desconectado também cai na limpeza', async () => {
+    const link = await seedLink({ status: 'disconnected', calendarId: 'calendar1' });
+    await User.updateOne({ _id: user._id }, { $set: { active: false } });
+
+    expect(await sync(link.id)).toBe('unlinked');
+    expect(await findLink(link.id)).toBeNull();
+  });
+
+  it('pessoa que perdeu a agenda na matriz de permissões cai na limpeza (AD-376)', async () => {
+    const link = await seedLink({ calendarId: 'calendar1' });
+    await User.updateOne({ _id: user._id }, { $set: { role: ['operator'], permissions: { finance: ['view'] } } });
+
+    expect(await sync(link.id)).toBe('unlinked');
+    expect(await findLink(link.id)).toBeNull();
+  });
+
+  it('desvincular com a chave trocada ou erro definitivo do Google ainda apaga o documento', async () => {
+    const wrongKey = await seedLink({
+      status: 'unlinking',
+      refreshToken: encrypt('refresh-token', randomBytes(32).toString('base64')),
+    });
+    expect(await sync(wrongKey.id)).toBe('unlinked');
+    expect(google.calls).toEqual([]);
+    expect(await findLink(wrongKey.id)).toBeNull();
+
+    google.fail.deleteCalendar = new GoogleError('Google deleteCalendar: 403');
+    const refused = await seedLink({ status: 'unlinking', calendarId: 'calendar1' });
+    expect(await sync(refused.id)).toBe('unlinked');
+    expect(await findLink(refused.id)).toBeNull();
+  });
+
+  it('desvincular com falha temporária do Google repete e guarda o documento', async () => {
+    google.fail.deleteCalendar = new GoogleRetryableError('Google deleteCalendar: 503');
+    const link = await seedLink({ status: 'unlinking', calendarId: 'calendar1' });
+    await expect(sync(link.id)).rejects.toThrow(GoogleRetryableError);
+    expect(await findLink(link.id)).not.toBeNull();
+  });
+
+  it('calendário recusado pelo Google (escopo desmarcado) desconecta em vez de repetir', async () => {
+    await seedAppointment();
+    google.fail.create = new GoogleError('Google createCalendar: 403 insufficientPermissions');
+    const link = await seedLink();
+
+    expect(await sync(link.id)).toBe('disconnected');
+    expect(await findLink(link.id)).toMatchObject({ status: 'disconnected' });
+  });
+
+  it('evento recusado pelo Google em definitivo é pulado e os outros seguem', async () => {
+    const refused = await seedAppointment({ title: 'Recusado' });
+    await seedDeadline();
+    google.fail.upsert = (event) =>
+      event.id === `appointment${refused.id}` ? new GoogleError('Google upsertEvent: 400') : undefined;
+    const link = await seedLink();
+
+    expect(await sync(link.id)).toBe('synced');
+    const saved = await findLink(link.id);
+    expect(Object.keys(saved?.sent ?? {})).toHaveLength(1);
+    expect(saved?.sent).not.toHaveProperty(`appointment${refused.id}`);
+  });
+
   it('escritório fechado não envia e o envio fica pendente', async () => {
     await seedAppointment();
     const link = await seedLink();
@@ -363,7 +427,7 @@ describe('Google Agenda pelo worker (GAG-02 a GAG-04, AD-373)', () => {
     expect(await findLink(link.id)).toMatchObject({ pendingSince: now });
   });
 
-  it('varredura enfileira um envio por vínculo ativo ou a desvincular', async () => {
+  it('varredura enfileira um envio por vínculo, desconectado incluído (pessoa desativada cai na limpeza)', async () => {
     const active = await seedLink();
     const other = await User.create({
       name: 'Assistente',
@@ -372,11 +436,11 @@ describe('Google Agenda pelo worker (GAG-02 a GAG-04, AD-373)', () => {
       role: ['operator'],
       practice: 'court_expert',
     });
-    await seedLink({ User: other._id, status: 'disconnected' });
+    const disconnected = await seedLink({ User: other._id, status: 'disconnected' });
     const unlinking = await seedLink({ User: other._id, status: 'unlinking', googleSub: 'sub-2' });
 
-    expect(await sweepCalendarLinks(deps())).toEqual({ enqueued: 2 });
+    expect(await sweepCalendarLinks(deps())).toEqual({ enqueued: 3 });
     const jobs = await WorkerJob.find({ kind: 'calendar_link_sync' }).lean();
-    expect(jobs.map((job) => job.payload?.linkId).sort()).toEqual([active.id, unlinking.id].sort());
+    expect(jobs.map((job) => job.payload?.linkId).sort()).toEqual([active.id, disconnected.id, unlinking.id].sort());
   });
 });

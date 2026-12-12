@@ -1,4 +1,11 @@
-import { type CalendarLinkStatus, type ExternalCalendarItem, externalCalendarItems } from '@fielddesk/contracts';
+import {
+  type CalendarLinkStatus,
+  type ExternalCalendarItem,
+  effectivePermissions,
+  externalCalendarItems,
+  hasPermission,
+  type Role,
+} from '@fielddesk/contracts';
 import {
   CalendarLink,
   type CalendarLinkDocument,
@@ -18,6 +25,7 @@ import {
   type GoogleCalendarEvent,
   GoogleError,
   GoogleNotFoundError,
+  GoogleRetryableError,
 } from '@fielddesk/google-calendar';
 
 // The "Field Desk" calendar in the Google of each linked person (GAG-02, AD-373): the job compares what should be
@@ -65,34 +73,41 @@ const toEvent = (item: ExternalCalendarItem, appUrl: string): GoogleCalendarEven
 
 // Another sending of the link, in the bucket of 10 s of now (the same key the api uses).
 const enqueueSync = (linkId: string, at = new Date()) => {
-  const bucketEnd = Math.floor(at.getTime() / 10_000) * 10_000 + 10_000;
+  const bucket = Math.floor(at.getTime() / 10_000);
   return enqueueWorkerJob(
     'calendar_link_sync',
     { linkId },
-    { dedupeKey: `calendar_link_sync:${linkId}:${bucketEnd}`, runAt: new Date(bucketEnd), priority: 1 },
+    { dedupeKey: `calendar_link_sync:${linkId}:${bucket}`, runAt: new Date((bucket + 1) * 10_000), priority: 1 },
   );
+};
+
+// In the cleanup only a temporary failure of Google is retried; anything else (credential already invalid, calendar
+// gone, key changed) still deletes the document, so no credential stays in the database.
+const unlessRetryable = (e: unknown): undefined => {
+  if (e instanceof GoogleRetryableError) throw e;
+  return undefined;
 };
 
 // Unlink: deletes the calendar, revokes the credential and the document goes. A credential already invalid only
 // deletes the document. No revoking while another live link has the same Google account: revoking drops the whole
 // authorization of that account for the Field Desk.
 const cleanup = async (google: GoogleCalendarClient, secretKey: string, link: Link): Promise<string> => {
-  const refreshToken = decrypt(link.refreshToken, secretKey);
-  const accessToken = await google.refreshAccessToken(refreshToken).catch((e: unknown) => {
-    if (e instanceof GoogleAuthError) return undefined;
-    throw e;
-  });
-  if (accessToken) {
-    if (link.calendarId) await google.deleteCalendar(accessToken, link.calendarId);
+  let refreshToken: string | undefined;
+  try {
+    refreshToken = decrypt(link.refreshToken, secretKey);
+  } catch {
+    refreshToken = undefined;
+  }
+  const accessToken = refreshToken && (await google.refreshAccessToken(refreshToken).catch(unlessRetryable));
+  if (refreshToken && accessToken) {
+    if (link.calendarId) await google.deleteCalendar(accessToken, link.calendarId).catch(unlessRetryable);
     const shared = await CalendarLink.exists({
       _id: { $ne: link._id },
       googleSub: link.googleSub,
       status: { $in: LIVE },
     });
     if (!shared) {
-      await google.revoke(refreshToken).catch((e: unknown) => {
-        if (!(e instanceof GoogleError)) throw e;
-      });
+      await google.revoke(refreshToken).catch(unlessRetryable);
     }
   }
   await CalendarLink.deleteOne({ _id: link._id });
@@ -127,9 +142,13 @@ const finish = async (link: Link, now: Date): Promise<void> => {
 
 const syncLink = async (deps: Required<CalendarLinkDeps>, link: Link, now: Date): Promise<string> => {
   if (link.status === 'unlinking') return cleanup(deps.google, deps.secretKey, link);
-  if (link.status === 'disconnected') return 'disconnected';
-  const user = await User.findById(link.User).select('active role').lean();
+  // A person deleted, deactivated or who lost the agenda (AD-376) goes to cleanup, a disconnected link included.
+  const user = await User.findById(link.User).select('active role permissions').lean();
   if (!user?.active || user.role.length === 0) return cleanup(deps.google, deps.secretKey, link);
+  if (!hasPermission(effectivePermissions(user.role as Role[], user.permissions), 'agenda', 'view')) {
+    return cleanup(deps.google, deps.secretKey, link);
+  }
+  if (link.status === 'disconnected') return 'disconnected';
   const tenant = await Tenant.findById(link.Tenant).select('status accessUntil').lean();
   if (!tenant || !isTenantOpen(tenant, now)) return 'closed';
 
@@ -154,14 +173,30 @@ const syncLink = async (deps: Required<CalendarLinkDeps>, link: Link, now: Date)
     let calendarId = link.calendarId;
     let known = sent;
     if (!calendarId) {
-      calendarId = await google.createCalendar(accessToken, { summary: CALENDAR_NAME, timeZone: TIME_ZONE });
+      // Refused for good (the person unchecked the calendar on the consent screen): disconnected, not retried.
+      calendarId = await google
+        .createCalendar(accessToken, { summary: CALENDAR_NAME, timeZone: TIME_ZONE })
+        .catch((e: unknown) => {
+          throw e instanceof GoogleError ? new GoogleAuthError(e.message) : e;
+        });
       await CalendarLink.updateOne({ _id: link._id }, { $set: { calendarId, sent: {} } });
       known = {};
     }
     // Each item is recorded as soon as Google answers: a retry after a failure does not send it again (GAG-02 AC-03).
+    // One event Google refuses for good is logged and skipped, so it does not hold the others back.
     for (const { event, hash } of changed(known)) {
-      const { htmlLink } = await google.upsertEvent(accessToken, calendarId, event, event.id in known);
-      await CalendarLink.updateOne({ _id: link._id }, { $set: { [`sent.${event.id}`]: { hash, htmlLink } } });
+      const sentEvent = await google
+        .upsertEvent(accessToken, calendarId, event, event.id in known)
+        .catch((e: unknown) => {
+          if (!(e instanceof GoogleError)) throw e;
+          console.error(JSON.stringify({ event: 'calendar_link.event_refused', linkId: link._id, message: e.message }));
+          return undefined;
+        });
+      if (!sentEvent) continue;
+      await CalendarLink.updateOne(
+        { _id: link._id },
+        { $set: { [`sent.${event.id}`]: { hash, htmlLink: sentEvent.htmlLink } } },
+      );
     }
     for (const id of link.calendarId ? removed : []) {
       await google.deleteEvent(accessToken, calendarId, id);
@@ -196,13 +231,11 @@ export const syncCalendarLink = async (deps: CalendarLinkDeps, linkId: string, n
   }
 };
 
-// `calendar_link_sweep`, every hour: one sending for each link active or to unlink. Covers a sending out of attempts,
-// the window of dates that moved, text changed outside the agenda, a person deactivated and a cleanup that failed.
+// `calendar_link_sweep`, every hour: one sending for each link. Covers a sending out of attempts, the window of dates
+// that moved, text changed outside the agenda, a person deactivated (a disconnected link too) and a cleanup that failed.
 export const sweepCalendarLinks = async (deps: CalendarLinkDeps): Promise<{ enqueued: number }> => {
   if (!deps.google || !deps.secretKey) return { enqueued: 0 };
-  const links = await CalendarLink.find({ status: { $in: ['active', 'unlinking'] } })
-    .select('_id')
-    .lean();
+  const links = await CalendarLink.find().select('_id').lean();
   let enqueued = 0;
   for (const link of links) if (await enqueueSync(link._id.toString())) enqueued += 1;
   return { enqueued };

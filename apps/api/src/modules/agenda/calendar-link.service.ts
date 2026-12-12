@@ -111,21 +111,13 @@ export const link = async (
   return getState(provider, ctx.tenantId, ctx.userId);
 };
 
-// The worker removes the calendar and revokes the credential; the screen already shows no link.
+// The worker removes the calendar and revokes the credential; the screen already shows no link. Works without the
+// Google client configured: unlinking never waits for it.
 export const unlinkUser = async (tenantId: string, userId: string): Promise<void> => {
   const current = await calendarLinkRepository.findLive(tenantId, userId);
   if (!current) return;
   await calendarLinkRepository.markUnlinking(tenantId, current.id);
   await enqueueSync(current.id, new Date());
-};
-
-export const unlink = async (
-  provider: CalendarLinkProvider | undefined,
-  tenantId: string,
-  userId: string,
-): Promise<void> => {
-  configured(provider);
-  await unlinkUser(tenantId, userId);
 };
 
 export const eventUrl = async (

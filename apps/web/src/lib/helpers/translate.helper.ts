@@ -185,7 +185,7 @@ const translations: Record<string, string> = {
   privacy_dpo: 'Encarregado de dados',
   privacy_changes: 'Alterações desta política',
   privacy_google_calendar_text:
-    'Quem vincula o Google Agenda autoriza o Field Desk a criar na sua conta do Google um calendário próprio, "Field Desk", e a manter nele os seus compromissos e prazos: título, data, local, o serviço e as partes. O Field Desk não lê nenhum outro calendário nem evento da conta. Para desvincular, use "Desvincular Google Agenda" em Minha conta ou na agenda: o calendário é apagado do Google e a autorização é revogada.',
+    'Quem vincula o Google Agenda autoriza o Field Desk a criar na sua conta do Google um calendário próprio, "Field Desk", e a manter nele os seus compromissos e prazos: título, data, local, o serviço e as partes. O Field Desk não lê nenhum outro calendário nem evento da conta. Para desvincular, use "Desvincular Google Agenda" em Minha conta ou na agenda: o calendário é apagado do Google e a autorização dada ao Field Desk é revogada (ela continua só se outro vínculo ativo usar a mesma conta do Google).',
   support_description: 'Respostas para as dúvidas mais comuns e o caminho para falar com a gente.',
   support_use_title: 'Usando o Field Desk',
   support_billing_title: 'Planos e pagamento',
@@ -862,7 +862,7 @@ const translations: Record<string, string> = {
   // Google Agenda (GAG-01): "Google Agenda" is the name of the destination, not a credit.
   google_calendar: 'Google Agenda',
   google_calendar_description:
-    'Vistorias, audiências e prazos no calendário "Field Desk" do seu Google Agenda, atualizados sozinhos.',
+    'Compromissos e prazos dos serviços no calendário "Field Desk" do seu Google Agenda, atualizados sozinhos.',
   google_calendar_disconnected:
     'O Google Agenda parou de receber a agenda: a permissão foi retirada ou o calendário "Field Desk" foi apagado no Google.',
   google_calendar_linked: 'Google Agenda vinculado. A agenda aparece no calendário "Field Desk" em instantes.',

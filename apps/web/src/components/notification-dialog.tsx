@@ -136,7 +136,7 @@ export function NotificationDialog({ deadline, onClose, onEdit, children }: Noti
         {/* The outline actions in one group, as in the field list; the alert's "Concluir" is the primary one, apart. */}
         <div className="flex flex-wrap gap-2">
           <ButtonGroup className="flex-wrap">
-            {!isAlert && <OpenInGoogleCalendar kind="deadline" id={deadline.id} />}
+            <OpenInGoogleCalendar kind="deadline" id={deadline.id} />
             {canPostpone && !isPostponing && (
               <Button variant="outline" disabled={isPending} onClick={() => setIsPostponing(true)}>
                 {t('postpone')}

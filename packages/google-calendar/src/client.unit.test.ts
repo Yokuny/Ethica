@@ -68,6 +68,8 @@ describe('authorizationUrl', () => {
   });
 });
 
+const CALENDAR_SCOPE = 'https://www.googleapis.com/auth/calendar.app.created';
+
 describe('exchangeCode', () => {
   it('troca o código e lê sub e email do id_token', async () => {
     const { calls, fetch } = fakeFetch(
@@ -75,6 +77,7 @@ describe('exchangeCode', () => {
         access_token: ACCESS,
         refresh_token: REFRESH,
         id_token: idToken({ sub: '123', email: 'a@b.c' }),
+        scope: 'openid https://www.googleapis.com/auth/calendar.app.created email',
       }),
     );
     await expect(client(fetch).exchangeCode({ code: CODE, redirectUri: 'https://app/agenda/google' })).resolves.toEqual(
@@ -98,8 +101,26 @@ describe('exchangeCode', () => {
   });
 
   it('id_token sem email é erro', async () => {
-    const { fetch } = fakeFetch(Response.json({ refresh_token: REFRESH, id_token: idToken({ sub: '1' }) }));
+    const { fetch } = fakeFetch(
+      Response.json({ refresh_token: REFRESH, id_token: idToken({ sub: '1' }), scope: CALENDAR_SCOPE }),
+    );
     await expect(client(fetch).exchangeCode({ code: CODE, redirectUri: 'r' })).rejects.toThrow(GoogleError);
+  });
+
+  it('sem o escopo do calendário (desmarcado na tela do Google) é erro', async () => {
+    const { fetch } = fakeFetch(
+      Response.json({ refresh_token: REFRESH, id_token: idToken({ sub: '1', email: 'a@b.c' }), scope: 'openid email' }),
+    );
+    await expect(client(fetch).exchangeCode({ code: CODE, redirectUri: 'r' })).rejects.toThrow(GoogleError);
+  });
+
+  it('resposta ilegível é GoogleRetryableError, sem o corpo na mensagem', async () => {
+    const { fetch } = fakeFetch(new Response(`{"refresh_token":"${REFRESH}"`, { status: 200 }));
+    const error = await client(fetch)
+      .exchangeCode({ code: CODE, redirectUri: 'r' })
+      .catch((e: Error) => e);
+    expect(error).toBeInstanceOf(GoogleRetryableError);
+    expect((error as Error).message).not.toContain(REFRESH);
   });
 
   it('código recusado (invalid_grant) é GoogleAuthError, sem o código nem o segredo na mensagem', async () => {

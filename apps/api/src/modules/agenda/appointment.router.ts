@@ -45,12 +45,7 @@ export const createAgendaRouter = (deps: AgendaRouterDeps): Router => {
     validBody(calendarLinkCodeSchema),
     calendarLinkController.linkCalendar(deps.calendarLink),
   );
-  router.delete(
-    '/calendar-link',
-    ...guard,
-    can('agenda', 'view'),
-    calendarLinkController.unlinkCalendar(deps.calendarLink),
-  );
+  router.delete('/calendar-link', ...guard, can('agenda', 'view'), calendarLinkController.unlinkCalendar);
   router.get(
     '/calendar-link/event-url',
     ...guard,

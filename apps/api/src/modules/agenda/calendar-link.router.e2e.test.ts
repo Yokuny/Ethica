@@ -97,7 +97,7 @@ describe('vínculo com o Google Agenda (GAG-01, GAG-04, GAG-05)', () => {
     await disconnect();
   });
 
-  it('sem o client do Google: GET devolve available false e as outras rotas calendar_link_not_configured', async () => {
+  it('sem o client do Google: GET devolve available false, desvincular funciona e as outras rotas calendar_link_not_configured', async () => {
     const tenant = await seedTenant();
     const { as } = await seedSession(tenant._id, ['admin']);
 
@@ -107,7 +107,8 @@ describe('vínculo com o Google Agenda (GAG-01, GAG-04, GAG-05)', () => {
     const auth = await as(request(appWithoutGoogle).post('/agenda/calendar-link/authorization')).expect(503);
     expect(auth.body.message).toBe('calendar_link_not_configured');
     await as(request(appWithoutGoogle).post('/agenda/calendar-link')).send({ code: 'code-a', state: 'x' }).expect(503);
-    await as(request(appWithoutGoogle).delete('/agenda/calendar-link')).expect(503);
+    // Unlinking never waits for the Google client: the worker cleans up when it has it.
+    await as(request(appWithoutGoogle).delete('/agenda/calendar-link')).expect(204);
     await as(
       request(appWithoutGoogle).get(`/agenda/calendar-link/event-url?kind=appointment&id=${'a'.repeat(24)}`),
     ).expect(503);

@@ -10,7 +10,8 @@ const AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 const TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const REVOKE_URL = 'https://oauth2.googleapis.com/revoke';
 const CALENDAR_URL = 'https://www.googleapis.com/calendar/v3';
-const SCOPES = 'https://www.googleapis.com/auth/calendar.app.created openid email';
+const CALENDAR_SCOPE = 'https://www.googleapis.com/auth/calendar.app.created';
+const SCOPES = `${CALENDAR_SCOPE} openid email`;
 
 export const GOOGLE_TIMEOUT_MS = 15_000;
 
@@ -48,7 +49,7 @@ export type GoogleCalendarClient = {
   deleteEvent: (accessToken: string, calendarId: string, eventId: string) => Promise<void>;
 };
 
-type TokenAnswer = { access_token?: string; refresh_token?: string; id_token?: string };
+type TokenAnswer = { access_token?: string; refresh_token?: string; id_token?: string; scope?: string };
 type ErrorBody = { error?: string | { errors?: { reason?: string }[] } };
 
 const RATE_LIMIT_REASONS = ['rateLimitExceeded', 'userRateLimitExceeded'];
@@ -67,6 +68,15 @@ const failure = async (operation: string, response: Response): Promise<Error> =>
     return new GoogleRetryableError(message);
   }
   return new GoogleError(message);
+};
+
+// A body Google sent garbled: retried, and the parse error (which quotes the body, tokens included) never leaves.
+const read = async <T>(operation: string, response: Response): Promise<T> => {
+  try {
+    return (await response.json()) as T;
+  } catch {
+    throw new GoogleRetryableError(`Google ${operation}: resposta ilegível`);
+  }
 };
 
 // The `id_token` came straight from the token endpoint over TLS: decoding is enough, no signature check.
@@ -108,7 +118,7 @@ export const createGoogleCalendarClient = (options: {
       client_secret: options.clientSecret,
     });
     if (!response.ok) throw await failure(operation, response);
-    return (await response.json()) as TokenAnswer;
+    return read<TokenAnswer>(operation, response);
   };
 
   const calendar = (operation: string, accessToken: string, path: string, method: string, body?: object) =>
@@ -142,6 +152,9 @@ export const createGoogleCalendarClient = (options: {
         redirect_uri: redirectUri,
       });
       if (!answer.refresh_token) throw new GoogleError('Google exchange: sem refresh_token');
+      // The person may uncheck the calendar on the consent screen: no link without it.
+      if (!answer.scope?.split(' ').includes(CALENDAR_SCOPE))
+        throw new GoogleError('Google exchange: sem o calendário');
       const { sub, email } = idTokenClaims(answer.id_token ?? '');
       if (!sub || !email) throw new GoogleError('Google exchange: id_token sem sub ou email');
       return { refreshToken: answer.refresh_token, sub, email };
@@ -161,7 +174,7 @@ export const createGoogleCalendarClient = (options: {
     createCalendar: async (accessToken, { summary, timeZone }) => {
       const response = await calendar('createCalendar', accessToken, '/calendars', 'POST', { summary, timeZone });
       if (!response.ok) throw await failure('createCalendar', response);
-      return ((await response.json()) as { id: string }).id;
+      return (await read<{ id: string }>('createCalendar', response)).id;
     },
 
     // A calendar already gone counts as deleted (design, section 6: cleanup).
@@ -189,7 +202,7 @@ export const createGoogleCalendarClient = (options: {
       else if (!known && response.status === 409) response = await put();
       if (response.status === 404) throw new GoogleNotFoundError('Google upsertEvent: calendário inexistente');
       if (!response.ok) throw await failure('upsertEvent', response);
-      return { htmlLink: ((await response.json()) as { htmlLink: string }).htmlLink };
+      return { htmlLink: (await read<{ htmlLink: string }>('upsertEvent', response)).htmlLink };
     },
 
     // 404 and 410 (already deleted) count as done.

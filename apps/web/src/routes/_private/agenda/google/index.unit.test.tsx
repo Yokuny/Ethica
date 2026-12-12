@@ -11,12 +11,14 @@ const postMock = vi.fn();
 vi.mock('@/lib/api/client.api.js', () => ({ get: getMock, post: postMock, del: vi.fn() }));
 
 const searchMock = vi.fn();
+const navigateMock = vi.fn();
 // Without <RouterProvider> the real hooks of the page frame throw; minimal mocks so the render does not break.
 vi.mock('@tanstack/react-router', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@tanstack/react-router')>();
   return {
     ...actual,
     useSearch: () => searchMock(),
+    useNavigate: () => navigateMock,
     useLocation: () => ({ pathname: '/agenda/google' }),
     useMatches: () => [],
     useRouter: () => ({ history: { back: vi.fn() } }),
@@ -46,6 +48,7 @@ describe('AgendaGooglePage (GAG-01 AC-03)', () => {
     getMock.mockReset();
     postMock.mockReset();
     searchMock.mockReset();
+    navigateMock.mockReset();
     vi.unstubAllGlobals();
   });
 
@@ -63,6 +66,8 @@ describe('AgendaGooglePage (GAG-01 AC-03)', () => {
     expect(screen.getByRole('button', { name: 'Abrir agenda' })).toHaveAttribute('href', '/agenda');
     expect(postMock).toHaveBeenCalledTimes(1);
     expect(postMock).toHaveBeenCalledWith('/agenda/calendar-link', { code: 'google-code', state: 'signed-state' });
+    // The used code leaves the URL: a reload does not send it again.
+    expect(navigateMock).toHaveBeenCalledWith({ to: '/agenda/google', search: {}, replace: true });
   });
 
   it('permissão recusada: não chama a API e oferece tentar de novo, que pede um novo vínculo', async () => {

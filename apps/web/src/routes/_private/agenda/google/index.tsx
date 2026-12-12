@@ -1,7 +1,7 @@
 import { Button } from '@fielddesk/ui/components/button';
 import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { createFileRoute, Link, useSearch } from '@tanstack/react-router';
+import { createFileRoute, Link, useNavigate, useSearch } from '@tanstack/react-router';
 import { useEffect, useRef } from 'react';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
@@ -15,12 +15,14 @@ type GoogleReturnSearch = { code?: string; state?: string; error?: string };
 const text = (value: unknown) => (typeof value === 'string' && value ? value : undefined);
 
 // GAG-01 AC-03: return of the Google consent screen. The code is exchanged only once, so the ref keeps the strict
-// mode double effect from sending it twice. Ends linked, permission refused or error.
+// mode double effect from sending it twice, and a success takes the used code out of the URL (and the history), so a
+// reload does not send it again. Ends linked, permission refused or error.
 export function AgendaGooglePage() {
   const { code, state, error } = useSearch({ strict: false }) as GoogleReturnSearch;
   const queryClient = useQueryClient();
   const { mutate: complete, ...completion } = useMutation(completeCalendarLinkMutation(queryClient));
   const request = useMutation(requestCalendarLinkMutation);
+  const navigate = useNavigate();
   const started = useRef(false);
   const missing = !error && (!code || !state);
 
@@ -34,8 +36,8 @@ export function AgendaGooglePage() {
   useEffect(() => {
     if (started.current || error || !code || !state) return;
     started.current = true;
-    complete({ code, state });
-  }, [code, state, error, complete]);
+    complete({ code, state }, { onSuccess: () => navigate({ to: '/agenda/google', search: {}, replace: true }) });
+  }, [code, state, error, complete, navigate]);
 
   const retry = (
     <Button disabled={request.isPending} onClick={handleRetry}>
@@ -47,16 +49,7 @@ export function AgendaGooglePage() {
     <Card asPage>
       <CardHeader title={t('google_calendar')} />
       <CardContent>
-        {error === 'access_denied' ? (
-          <DefaultEmptyData title={t('permission_denied')} action={retry} />
-        ) : error || missing || completion.isError ? (
-          <div role="alert">
-            <DefaultEmptyData
-              title={completion.error?.message ?? t(error ? 'calendar_link_failed' : 'calendar_link_state_invalid')}
-              action={retry}
-            />
-          </div>
-        ) : completion.isSuccess ? (
+        {completion.isSuccess ? (
           <DefaultEmptyData
             title={t('google_calendar_linked')}
             description={completion.data.link?.googleEmail}
@@ -66,6 +59,15 @@ export function AgendaGooglePage() {
               </Button>
             }
           />
+        ) : error === 'access_denied' ? (
+          <DefaultEmptyData title={t('permission_denied')} action={retry} />
+        ) : error || missing || completion.isError ? (
+          <div role="alert">
+            <DefaultEmptyData
+              title={completion.error?.message ?? t(error ? 'calendar_link_failed' : 'calendar_link_state_invalid')}
+              action={retry}
+            />
+          </div>
         ) : (
           <div role="status" className="grid gap-3">
             <DefaultLoading />

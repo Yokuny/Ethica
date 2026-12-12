@@ -27,12 +27,10 @@ export const linkCalendar =
     res.json(respObj({ data: await calendarLinkService.link(provider, ctx, req.body) }));
   };
 
-export const unlinkCalendar =
-  (provider: CalendarLinkProvider | undefined) =>
-  async (req: Request, res: Response): Promise<void> => {
-    await calendarLinkService.unlink(provider, tenantOf(req), req.tenantUser.user);
-    res.status(204).end();
-  };
+export const unlinkCalendar = async (req: Request, res: Response): Promise<void> => {
+  await calendarLinkService.unlinkUser(tenantOf(req), req.tenantUser.user);
+  res.status(204).end();
+};
 
 export const calendarEventUrl =
   (provider: CalendarLinkProvider | undefined) =>
