@@ -47,7 +47,7 @@ const DB_OWNERSHIP: Record<string, readonly string[]> = {
     'ServiceOrderSequence',
     'RetiredServiceOrder',
   ],
-  agenda: ['Appointment', 'Inspection', 'CalendarEntry'],
+  agenda: ['Appointment', 'Inspection', 'CalendarEntry', 'CalendarLink'],
   finance: ['Transaction'],
   documents: ['Report', 'Template', 'Signatory'],
   notifications: ['Notification'],

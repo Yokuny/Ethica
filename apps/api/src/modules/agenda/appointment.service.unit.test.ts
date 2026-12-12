@@ -5,6 +5,7 @@ import { createAppointment, listAppointments } from './appointment.service.js';
 
 vi.mock('./appointment.repository.js', () => ({ createAppointment: vi.fn(), listInRange: vi.fn() }));
 vi.mock('../case/case.service.js', () => ({ getCase: vi.fn(), findSummariesByIds: vi.fn() }));
+vi.mock('./calendar-link.service.js', () => ({ requestSync: vi.fn() }));
 
 describe('appointment.service', () => {
   it('createCompromisso converte data/hora de parede + duração no intervalo UTC', async () => {

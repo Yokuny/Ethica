@@ -18,6 +18,7 @@ import type { RequestHandler } from 'express';
 import { z } from 'zod';
 import type { FileStorage } from '../../providers/file-storage.js';
 import type { Geocoder } from '../../providers/geocoder.js';
+import type { CalendarLinkProvider } from './calendar-link.schema.js';
 
 export type { CreateAppointment, UpdateAppointment };
 export { createAppointmentSchema, updateAppointmentSchema };
@@ -60,6 +61,8 @@ export type AgendaRouterDeps = {
   storage?: FileStorage;
   mail: MailProvider;
   geocoder: Geocoder;
+  // Without the Google client or the cipher key: the link answers `available: false`.
+  calendarLink?: CalendarLinkProvider;
 };
 
 export type AppointmentRecord = {

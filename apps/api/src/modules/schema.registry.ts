@@ -6,6 +6,7 @@ import {
   upcomingAppointmentsQuerySchema,
 } from './agenda/appointment.schema.js';
 import { listCalendarEntriesQuerySchema } from './agenda/calendar-entry.schema.js';
+import { calendarEventUrlQuerySchema } from './agenda/calendar-link.schema.js';
 import { feedTokenParamSchema } from './agenda/feed.schema.js';
 import {
   inspectionCaseParamSchema,
@@ -99,6 +100,7 @@ export const apiSchemaRegistry: ReadonlyArray<{ name: string; schema: ZodType }>
   { name: 'listCasesQuerySchema', schema: listCasesQuerySchema },
   { name: 'csvImportQuerySchema', schema: csvImportQuerySchema },
   { name: 'listCalendarEntriesQuerySchema', schema: listCalendarEntriesQuerySchema },
+  { name: 'calendarEventUrlQuerySchema', schema: calendarEventUrlQuerySchema },
   { name: 'movementIdParamSchema', schema: movementIdParamSchema },
   { name: 'attachmentIdParamSchema', schema: attachmentIdParamSchema },
   { name: 'attachmentConfirmSchema', schema: attachmentConfirmSchema },

@@ -15,6 +15,7 @@ import type {
   UpcomingAppointmentsQuery,
   UpdateAppointment,
 } from './appointment.schema.js';
+import * as calendarLinkService from './calendar-link.service.js';
 
 // Wall-clock date/time + duration -> UTC range (AD-036, AD-103).
 const toInterval = (date: string, time: string, durationMinutes: number) => {
@@ -34,7 +35,13 @@ const withCaseNumber = async (tenantId: string, items: AppointmentRecord[]): Pro
 export const createAppointment = async (tenantId: string, data: CreateAppointment): Promise<AppointmentRecord> => {
   const { date, time, durationMinutes, ...rest } = data;
   if (rest.caseId) await caseService.getCase(tenantId, rest.caseId);
-  return appointmentRepository.createAppointment(tenantId, { ...rest, ...toInterval(date, time, durationMinutes) });
+  const created = await appointmentRepository.createAppointment(tenantId, {
+    ...rest,
+    ...toInterval(date, time, durationMinutes),
+  });
+  // Google Calendar copies (AD-373): not awaited, never throws.
+  void calendarLinkService.requestSync(tenantId);
+  return created;
 };
 
 // Perícia date of a case (AD-160, AEV-04): one one-hour appointment per case, moved when the date changes.
@@ -54,6 +61,7 @@ export const saveCaseInspection = async (
       caseId,
       origin: 'automatic',
     });
+  void calendarLinkService.requestSync(tenantId);
 };
 
 // Rescheduling requires date, time and duration together: the whole range is recalculated.
@@ -73,6 +81,7 @@ export const updateAppointment = async (
     reason: reasonWrite,
   });
   if (!updated) throw new CustomError('not_found', 404);
+  void calendarLinkService.requestSync(tenantId);
   const [enriched] = await withCaseNumber(tenantId, [updated]);
   return enriched as AppointmentRecord;
 };
@@ -80,6 +89,7 @@ export const updateAppointment = async (
 export const deleteAppointment = async (tenantId: string, id: string) => {
   const removed = await appointmentRepository.deleteAppointment(tenantId, id);
   if (!removed) throw new CustomError('not_found', 404);
+  void calendarLinkService.requestSync(tenantId);
   return removed;
 };
 
@@ -193,5 +203,8 @@ export const sendNotice = async (
 
 export const listByCase = (tenantId: string, caseId: string) => appointmentRepository.listAll(tenantId, { caseId });
 
-export const unlinkCase = (tenantId: string, caseId: string) => appointmentRepository.unlinkCase(tenantId, caseId);
+export const unlinkCase = async (tenantId: string, caseId: string): Promise<void> => {
+  await appointmentRepository.unlinkCase(tenantId, caseId);
+  void calendarLinkService.requestSync(tenantId);
+};
 export const listForExport = (tenantId: string) => appointmentRepository.listAll(tenantId);

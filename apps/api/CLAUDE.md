@@ -21,12 +21,13 @@ apps/api/src/
 ├── providers/file-storage.ts        # arquivos do tenant em bucket S3 (AD-120), injetado em buildApp
 ├── providers/geocoder.ts           # endereço → coordenadas pelo Nominatim (AD-131), injetado em buildApp
 ├── providers/asaas-client.ts        # cliente HTTP do Asaas (assinatura), injetado em buildApp
+│                                   # client do Google Agenda (`@fielddesk/google-calendar`) e a chave `SECRET_ENC_KEY` também entram em buildApp (`googleCalendar`, `secretEncKey`); sem os dois, o vínculo responde `available: false`
 ├── providers/pdf-text.ts           # texto de PDF com texto selecionável (AD-114, AD-152), função direta usada por case e documents
 └── modules/
     ├── schema.registry.ts          # apiSchemaRegistry — schemas Zod locais do app
     ├── identity/                   # auth + platform + invite + conta (User/Session/Tenant/Invite) + matriz de permissões (AD-137) + diário de bordo (Activity, AD-134)
     ├── case/                       # Case (perícia) + Party (AD-117) + CourtDivision (vara, AD-151) + importação PDF/CSV (AD-114, AD-118) — núcleo, só usa a cota de arquivos de `identity`
-    ├── agenda/                     # Appointment — vistoria, audiência, reunião; feed iCal, registro de vistoria (Inspection) e mídias (AD-130), aviso às partes e geocodificação (AD-131)
+    ├── agenda/                     # Appointment — vistoria, audiência, reunião; feed iCal e vínculo com o Google Agenda (`calendar-link.*`, AD-373), registro de vistoria (Inspection) e mídias (AD-130), aviso às partes e geocodificação (AD-131)
     ├── automation/                 # Automação Datajud (premium): processos acompanhados e linha do tempo no tribunal; lê CourtProcess e CaseCourtSync, que o worker grava (AD-277), e busca o processo pelo número na hora (`@fielddesk/datajud`, AD-304)
     ├── prospecting/                # Prospecção: áreas da pessoa, cidade do órgão das publicações do DJEN (o worker lê, AD-323) e as listas; liga o órgão à vara pelo `case`
     ├── notifications/              # Notification — prazo, alerta, sugestão e aviso (AD-263); Central e prazo do laudo por `case:created` (AD-264)
@@ -87,7 +88,7 @@ Grafo atual: `agenda`, `finance`, `notifications`, `automation` e `prospecting` 
 | ------ | ------------------------------- |
 | `identity` | `Tenant User Session Passkey Invite AccessKey Activity PushSubscription PendingUpload transitionTenantStatus` (inclui a passkey do aparelho, AD-220, identidade dos documentos, cota de arquivos, AD-120, com o envio direto pendente, AD-334, e o diário de bordo, AD-134) |
 | `case` | `Case Party CourtDivision CourtDivisionNote CourtDivisionSuggestion COURT_DIVISION_COLLATION` (vara compartilhada, a nota de cada escritório e as sugestões com votos, AD-321) `ServiceOrderSequence` (OS, AD-161) `RetiredServiceOrder` (OS de serviço excluído, AD-187) |
-| `agenda` | `Appointment Inspection` (AD-130) `CalendarEntry` (itens de dia inteiro vindos de outros módulos, AD-169) |
+| `agenda` | `Appointment Inspection` (AD-130) `CalendarEntry` (itens de dia inteiro vindos de outros módulos, AD-169) `CalendarLink` (vínculo da pessoa com o Google Agenda; o `apps/worker` envia, AD-373) |
 | `finance` | `Transaction` |
 | `documents` | `Report Template` (AD-126) `Signatory` (responsável técnico, AD-162) |
 | `automation` | `CourtProcess CourtPublication CaseCourtSync CourtSyncDay` (o `apps/worker` grava, AD-277, e as publicações do DJEN por processo, AD-360, e o dia do acompanhamento, `painel-automacao`; a busca pelo número grava só a cópia do `CourtProcess`, AD-304) |
@@ -151,7 +152,7 @@ domainEventBus.on('case:fixed_fees', async (payload) => {
 });
 ```
 
-Eventos atuais: `case:fixed_fees` → financeiro lança a receita a receber (`fixed_fees` ou, na perícia de assistente técnico, `contracted_fees`, AD-135) ou atualiza o valor do honorário já lançado (AD-106, AD-111); `case:created` → `notifications` cria o prazo "Entrega do laudo" informado no cadastro (AD-264); `case:deleted` → documentos exclui os laudos da perícia (AD-126) e a agenda as vistorias dos compromissos dela (que ficam sem o serviço), cada um devolvendo a cota dos próprios arquivos, que já saíram com a pasta do serviço (AD-340), `notifications` apaga as notificações dela e a agenda apaga os itens dela; `user:deleted` → `prospecting` apaga as oportunidades e as áreas da pessoa excluída do escritório (AD-333); `agenda:entries_synced` → a agenda troca os itens de dia inteiro da origem (prazo, lançamento) e guarda a data da perícia do serviço como compromisso (AD-169). A lista viva é o `DomainEventMap` de `events/event-types.ts`.
+Eventos atuais: `case:fixed_fees` → financeiro lança a receita a receber (`fixed_fees` ou, na perícia de assistente técnico, `contracted_fees`, AD-135) ou atualiza o valor do honorário já lançado (AD-106, AD-111); `case:created` → `notifications` cria o prazo "Entrega do laudo" informado no cadastro (AD-264); `case:deleted` → documentos exclui os laudos da perícia (AD-126) e a agenda as vistorias dos compromissos dela (que ficam sem o serviço), cada um devolvendo a cota dos próprios arquivos, que já saíram com a pasta do serviço (AD-340), `notifications` apaga as notificações dela e a agenda apaga os itens dela; `user:deleted` → `prospecting` apaga as oportunidades e as áreas da pessoa excluída do escritório (AD-333) e a agenda manda o vínculo dela com o Google Agenda para a limpeza (GAG-04); `agenda:entries_synced` → a agenda troca os itens de dia inteiro da origem (prazo, lançamento) e guarda a data da perícia do serviço como compromisso (AD-169). Pedir envio ao Google Agenda (`calendarLinkService.requestSync`) é chamada direta dentro da `agenda`, sem evento (AD-373): não aguardada, nunca propaga erro. A lista viva é o `DomainEventMap` de `events/event-types.ts`.
 
 - Um handler que rejeita **nunca propaga** pro emissor — é capturado e logado em JSON: `{"event":"domain_event.handler_failed","name":"case:fixed_fees","message":"…"}`.
 - `off(event, handler)` remove de fato (o bus guarda o wrapper por `(event, handler)` internamente).

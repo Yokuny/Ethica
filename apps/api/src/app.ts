@@ -1,5 +1,6 @@
 import { respObj } from '@fielddesk/contracts';
 import { createDatajudClient, type DatajudClient } from '@fielddesk/datajud';
+import { createGoogleCalendarClient, type GoogleCalendarClient } from '@fielddesk/google-calendar';
 import { createMailProvider, type MailProvider } from '@fielddesk/mail';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -53,6 +54,8 @@ export const buildApp = (
     geocoder?: Geocoder;
     asaas?: AsaasClient | null;
     datajud?: DatajudClient | null;
+    googleCalendar?: GoogleCalendarClient | null;
+    secretEncKey?: string;
     contactInbox?: string;
   } = {},
 ): Express => {
@@ -133,6 +136,18 @@ export const buildApp = (
             })
           : undefined));
 
+  // Google Calendar link (GAG-01): needs the OAuth client and the key that encrypts the credential. `null` turns the
+  // client off in tests.
+  const googleCalendar =
+    options.googleCalendar === null
+      ? undefined
+      : (options.googleCalendar ??
+        (env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
+          ? createGoogleCalendarClient({ clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET })
+          : undefined));
+  const secretEncKey = options.secretEncKey ?? env.SECRET_ENC_KEY;
+  const calendarLink = googleCalendar && secretEncKey ? { client: googleCalendar, encKey: secretEncKey } : undefined;
+
   app.get('/health', (_req, res) => {
     res.json(respObj({ data: { service: 'api' } }));
   });
@@ -173,7 +188,7 @@ export const buildApp = (
   app.use('/parties', createPartyRouter({ validToken }));
   app.use('/court-divisions', createCourtDivisionRouter({ validToken }));
   app.use('/prospecting', createProspectingRouter({ validToken }));
-  app.use('/agenda', createAgendaRouter({ validToken, storage, mail: mailProvider, geocoder }));
+  app.use('/agenda', createAgendaRouter({ validToken, storage, mail: mailProvider, geocoder, calendarLink }));
   app.use('/inspections', createInspectionRouter({ validToken, storage }));
   app.use('/finance', createFinanceRouter({ validToken }));
   app.use('/documents', createDocumentsRouter({ validToken, pdf, storage }));

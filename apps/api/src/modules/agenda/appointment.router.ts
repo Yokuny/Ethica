@@ -14,6 +14,8 @@ import {
   updateAppointmentSchema,
 } from './appointment.schema.js';
 import { listCalendarEntriesQuerySchema } from './calendar-entry.schema.js';
+import * as calendarLinkController from './calendar-link.controller.js';
+import { calendarEventUrlQuerySchema, calendarLinkCodeSchema } from './calendar-link.schema.js';
 import * as feedController from './feed.controller.js';
 import { feedTokenParamSchema } from './feed.schema.js';
 
@@ -23,6 +25,39 @@ export const createAgendaRouter = (deps: AgendaRouterDeps): Router => {
 
   // iCal feed (PRZ-03): no session — the secret link token is the credential.
   router.get('/feed/:token.ics', calendarFeedRateLimit, validParams(feedTokenParamSchema), feedController.calendarFeed);
+  // Google Calendar link of the person (GAG-01, AD-373): before `/:id`. Seeing the agenda is enough.
+  router.get(
+    '/calendar-link',
+    ...guard,
+    can('agenda', 'view'),
+    calendarLinkController.getCalendarLink(deps.calendarLink),
+  );
+  router.post(
+    '/calendar-link/authorization',
+    ...guard,
+    can('agenda', 'view'),
+    calendarLinkController.calendarLinkAuthorization(deps.calendarLink),
+  );
+  router.post(
+    '/calendar-link',
+    ...guard,
+    can('agenda', 'view'),
+    validBody(calendarLinkCodeSchema),
+    calendarLinkController.linkCalendar(deps.calendarLink),
+  );
+  router.delete(
+    '/calendar-link',
+    ...guard,
+    can('agenda', 'view'),
+    calendarLinkController.unlinkCalendar(deps.calendarLink),
+  );
+  router.get(
+    '/calendar-link/event-url',
+    ...guard,
+    can('agenda', 'view'),
+    validParsedQuery(calendarEventUrlQuerySchema),
+    calendarLinkController.calendarEventUrl(deps.calendarLink),
+  );
   router.post(
     '/',
     ...guard,

@@ -38,7 +38,16 @@ const ACTION_BY_SUFFIX: Record<string, ActivityLogAction> = {
   close: 'update',
 };
 // Technical effect or a read through POST: not an action of whoever uses the system.
-const IGNORED = ['/me/preferences', '/me/push', '/auth/signin', '/auth/signout', '/invites/', '/platform/'];
+const IGNORED = [
+  '/me/preferences',
+  '/me/push',
+  '/auth/signin',
+  '/auth/signout',
+  '/invites/',
+  '/platform/',
+  // Only asks for the URL of the Google consent screen (GAG-01).
+  '/agenda/calendar-link/authorization',
+];
 const LABELS = ['processNumber', 'title', 'name', 'description', 'email'] as const;
 
 const moduleOf = (literals: string[]): ActivityLogModule | undefined => {

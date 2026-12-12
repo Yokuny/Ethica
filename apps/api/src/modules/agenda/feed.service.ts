@@ -1,26 +1,14 @@
-import { caseLabel } from '@fielddesk/contracts';
+import { externalCalendarItems } from '@fielddesk/contracts';
 import { CustomError } from '../../middlewares/error-handler.middleware.js';
-import type { CaseSummary } from '../case/case.schema.js';
 import * as caseService from '../case/case.service.js';
 import * as accountService from '../identity/account.service.js';
 import * as notificationService from '../notifications/notification.service.js';
 import * as appointmentRepository from './appointment.repository.js';
-import type { AppointmentRecord } from './appointment.schema.js';
 import type { FeedEntry } from './feed.schema.js';
 
 // Feed window: the external calendar keeps the recent past and the year ahead.
 const PAST_DAYS = 60;
 const FUTURE_DAYS = 365;
-
-const TYPE_LABEL: Record<AppointmentRecord['type'], string> = {
-  inspection: 'Vistoria',
-  technical_inspection: 'Inspeção',
-  appraisal: 'Avaliação',
-  expert_examination: 'Perícia',
-  hearing: 'Audiência',
-  meeting: 'Reunião',
-  other: 'Outro',
-};
 
 // RFC 5545 §3.3.11: text escapes `\`, `;`, `,` and line breaks.
 const escapeText = (value: string): string =>
@@ -59,55 +47,25 @@ const nextDay = (day: string): string => {
   return date.toISOString().slice(0, 10);
 };
 
-const description = (type: string, title: string, summary?: CaseSummary, notes?: string): string => {
-  const parties =
-    summary && (summary.plaintiff || summary.defendant)
-      ? [summary.plaintiff, summary.defendant].filter(Boolean).join(' × ')
-      : '';
-  return [
-    `Tipo: ${type}`,
-    `Título: ${title}`,
-    summary ? `Processo: ${caseLabel(summary)}` : '',
-    parties ? `Partes: ${parties}` : '',
-    notes ? `Observações: ${notes}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
-};
-
 // Builds the calendar (pure function, tested on its own). Each event carries date, description
 // (type, title, process, parties, notes) and location — defined by the user on 2026-10-31.
 export const buildIcs = ({ appointments, deadlines, summaries, now }: FeedEntry): string => {
   const stamp = utcStamp(now);
-  const events = [
-    ...appointments.map((item) => {
-      const summary = item.caseId ? summaries.get(item.caseId) : undefined;
-      return [
-        'BEGIN:VEVENT',
-        `UID:compromisso-${item.id}@fielddesk`,
-        `DTSTAMP:${stamp}`,
-        `DTSTART:${utcStamp(item.start)}`,
-        `DTEND:${utcStamp(item.end)}`,
-        `SUMMARY:${escapeText(item.title)}`,
-        `DESCRIPTION:${escapeText(description(TYPE_LABEL[item.type], item.title, summary, item.notes))}`,
-        ...(item.location ? [`LOCATION:${escapeText(item.location)}`] : []),
-        `STATUS:${item.status === 'done' ? 'CONFIRMED' : 'TENTATIVE'}`,
-        'END:VEVENT',
-      ];
-    }),
-    // A deadline is a day (AD-103): all-day event, DTEND exclusive on the next day, no location.
-    ...deadlines.map((deadline) => [
-      'BEGIN:VEVENT',
-      `UID:prazo-${deadline.id}@fielddesk`,
-      `DTSTAMP:${stamp}`,
-      `DTSTART;VALUE=DATE:${dateValue(deadline.dueDate)}`,
-      `DTEND;VALUE=DATE:${dateValue(nextDay(deadline.dueDate))}`,
-      `SUMMARY:${escapeText(`Prazo: ${deadline.title}`)}`,
-      `DESCRIPTION:${escapeText(description('Prazo', deadline.title, summaries.get(deadline.caseId), deadline.notes))}`,
-      'TRANSP:TRANSPARENT',
-      'END:VEVENT',
-    ]),
-  ];
+  // Same title, description and location as the Google Calendar (GAG-02). A deadline is a day (AD-103): all-day
+  // event, DTEND exclusive on the next day, no location.
+  const events = externalCalendarItems({ appointments, deadlines, summaries }).map((item) => [
+    'BEGIN:VEVENT',
+    `UID:${item.kind === 'appointment' ? 'compromisso' : 'prazo'}-${item.id}@fielddesk`,
+    `DTSTAMP:${stamp}`,
+    ...(item.kind === 'appointment'
+      ? [`DTSTART:${utcStamp(item.start)}`, `DTEND:${utcStamp(item.end)}`]
+      : [`DTSTART;VALUE=DATE:${dateValue(item.day)}`, `DTEND;VALUE=DATE:${dateValue(nextDay(item.day))}`]),
+    `SUMMARY:${escapeText(item.title)}`,
+    `DESCRIPTION:${escapeText(item.description)}`,
+    ...(item.location ? [`LOCATION:${escapeText(item.location)}`] : []),
+    item.kind === 'appointment' ? `STATUS:${item.done ? 'CONFIRMED' : 'TENTATIVE'}` : 'TRANSP:TRANSPARENT',
+    'END:VEVENT',
+  ]);
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
