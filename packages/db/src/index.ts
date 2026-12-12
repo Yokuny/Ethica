@@ -119,6 +119,7 @@ export {
   incomeOfCases,
   listAutomationEnding,
   listDeliveryRecipients,
+  listExternalCalendarInput,
   listFinanceDueUntil,
   listPendingDueOn,
   listPendingSuggestions,

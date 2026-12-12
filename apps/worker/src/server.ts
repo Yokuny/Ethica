@@ -3,6 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { createDatajudClient, lookupEgressIp } from '@fielddesk/datajud';
 import { connect, disconnect, syncWorkerIndexes, WorkerHeartbeat } from '@fielddesk/db';
 import { createDjenClient } from '@fielddesk/djen';
+import { createGoogleCalendarClient } from '@fielddesk/google-calendar';
 import { createMailProvider } from '@fielddesk/mail';
 import { parseEnv } from './config/env.config.js';
 import { startHealthServer } from './health.js';
@@ -42,6 +43,12 @@ export const start = async (): Promise<void> => {
       : undefined;
   // The DJEN needs no key; one search at a time, a second apart (its rate limit is undocumented).
   const djen = createDjenClient({ minIntervalMs: 1000 });
+  // Google Calendar link (GAG-01): the client and the key only with the three variables; the credential is decrypted
+  // only inside the job.
+  const google =
+    env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET && env.SECRET_ENC_KEY
+      ? createGoogleCalendarClient({ clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET })
+      : undefined;
   const handlers = buildHandlers({
     mail: createMailProvider(env),
     appUrl: env.APP_URL,
@@ -49,6 +56,8 @@ export const start = async (): Promise<void> => {
     datajud,
     djen,
     push,
+    google,
+    secretKey: google ? env.SECRET_ENC_KEY : undefined,
   });
   const beat = () =>
     WorkerHeartbeat.updateOne(

@@ -24,6 +24,10 @@ export const scheduleTick = async (now: Date = new Date()): Promise<string[]> =>
   if (await enqueueWorkerJob('reminders_sweep', {}, { dedupeKey: `reminders_sweep:${window}`, priority: 10 })) {
     enqueued.push('reminders_sweep');
   }
+  // The Google Calendar links (AD-373): every hour, catches what the sendings after each change missed.
+  if (await enqueueWorkerJob('calendar_link_sweep', {}, { dedupeKey: `calendar_link_sweep:${window}`, priority: 10 })) {
+    enqueued.push('calendar_link_sweep');
+  }
   if (
     hour >= DIGEST_FROM_HOUR &&
     (await enqueueWorkerJob('email_digest', {}, { dedupeKey: `email_digest:${window}`, priority: 20 }))

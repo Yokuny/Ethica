@@ -1,9 +1,11 @@
-import type mongoose from 'mongoose';
+import mongoose from 'mongoose';
 import { describe, expect, it } from 'vitest';
 import { useTestDb } from '../tests/helpers/db.helper.js';
+import { Appointment } from './models/appointment.model.js';
 import { Case } from './models/case.model.js';
+import { Notification } from './models/notification.model.js';
 import { Tenant } from './models/tenant.model.js';
-import { listTrackedCases } from './workerReads.js';
+import { listExternalCalendarInput, listTrackedCases } from './workerReads.js';
 
 const now = new Date('2026-11-24T09:00:00.000Z');
 
@@ -55,5 +57,76 @@ describe('listTrackedCases (PAC-03)', () => {
     ]);
     expect(all.filter((item) => item.tenantId === office.id)).toEqual(mine);
     expect(await listTrackedCases(now, withoutModule.id)).toEqual([]);
+  });
+});
+
+describe('listExternalCalendarInput (GAG-02)', () => {
+  useTestDb();
+
+  it('o mesmo conjunto do link iCal: compromissos da janela não cancelados, prazos pendentes e o resumo do serviço', async () => {
+    const office = await Tenant.create({ name: 'Escritório', document: '11222333000181', status: 'active' });
+    const other = await Tenant.create({ name: 'Outro', document: '11444777000161', status: 'active' });
+    const party = (name: string, side: 'plaintiff' | 'defendant', type: 'party' | 'lawyer' = 'party') => ({
+      Party: new mongoose.Types.ObjectId(),
+      name,
+      side,
+      type,
+    });
+    const legalCase = await Case.create({
+      Tenant: office._id,
+      processNumber: '0017068-93.2025.5.16.0008',
+      courtType: 'labor',
+      serviceType: 'expert_examination',
+      phase: 'awaiting_scheduling',
+      subject: 'Insalubridade',
+      parties: [party('Ana', 'plaintiff'), party('Dr. Lima', 'plaintiff', 'lawyer'), party('Acme', 'defendant')],
+    });
+    const appointment = (title: string, start: string, extra: object = {}) =>
+      Appointment.create({
+        Tenant: office._id,
+        type: 'inspection',
+        title,
+        start: new Date(start),
+        end: new Date(new Date(start).getTime() + 3_600_000),
+        ...extra,
+      });
+    const inWindow = await appointment('Vistoria', '2026-12-01T13:00:00.000Z', { Case: legalCase._id });
+    await appointment('Cancelada', '2026-12-02T13:00:00.000Z', { status: 'canceled' });
+    // 60 days back is the limit of the window.
+    await appointment('Antiga', '2026-09-01T13:00:00.000Z');
+    const deadline = (
+      title: string,
+      status: 'pending' | 'filed',
+      kind: 'deadline' | 'alert' = 'deadline',
+      tenant = office._id,
+    ) =>
+      Notification.create({
+        Tenant: tenant,
+        kind,
+        module: 'expert_cases',
+        source: 'user',
+        title,
+        dueDate: '2026-12-10',
+        status,
+        ...(status === 'filed' ? { filedDate: '2026-11-20' } : {}),
+        Case: legalCase._id,
+      });
+    const pending = await deadline('Entrega do laudo', 'pending');
+    const alert = await deadline('Quesitos', 'pending', 'alert');
+    await deadline('Protocolado', 'filed');
+    await deadline('De outro escritório', 'pending', 'deadline', other._id);
+
+    const input = await listExternalCalendarInput(office.id, now);
+
+    expect(input.appointments).toEqual([
+      expect.objectContaining({ id: inWindow.id, title: 'Vistoria', caseId: legalCase.id, status: 'scheduled' }),
+    ]);
+    expect(input.deadlines.map((item) => item.id).sort()).toEqual([pending.id, alert.id].sort());
+    expect(input.summaries.get(legalCase.id)).toEqual({
+      processNumber: '0017068-93.2025.5.16.0008',
+      subject: 'Insalubridade',
+      plaintiff: 'Ana',
+      defendant: 'Acme',
+    });
   });
 });

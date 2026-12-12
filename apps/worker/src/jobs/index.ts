@@ -1,9 +1,11 @@
 import { type DatajudClient, lookupEgressIp } from '@fielddesk/datajud';
 import type { TrackedCase } from '@fielddesk/db';
 import type { DjenClient } from '@fielddesk/djen';
+import type { GoogleCalendarClient } from '@fielddesk/google-calendar';
 import type { MailProvider } from '@fielddesk/mail';
 import type { PushSender } from '../push.js';
 import type { JobHandler } from '../queue/queue.js';
+import { sweepCalendarLinks, syncCalendarLink } from './calendar-link.js';
 import { enqueueCourtRefresh, runCourtBatch } from './court-refresh.js';
 import { readCasePublications } from './djen-cases.js';
 import { planDjenRead, readDjenCourt } from './djen-read.js';
@@ -21,6 +23,8 @@ export const buildHandlers = (deps: {
   datajud?: DatajudClient;
   djen: DjenClient;
   push?: PushSender;
+  google?: GoogleCalendarClient;
+  secretKey?: string;
 }): Record<string, JobHandler> => ({
   reminders_sweep: async (_payload, now) => {
     console.log(JSON.stringify({ event: 'worker.reminders_sweep', ...(await sweepReminders(now)) }));
@@ -61,5 +65,13 @@ export const buildHandlers = (deps: {
     const target = payload as { court: string; day: string };
     const result = await readDjenCourt({ djen: deps.djen }, target, now);
     console.log(JSON.stringify({ event: 'worker.djen_read_court', day: target.day, ...result }));
+  },
+  // Google Calendar link (AD-373): without the client or the key the jobs end without doing anything.
+  calendar_link_sync: async (payload, now) => {
+    const result = await syncCalendarLink(deps, String(payload.linkId), now);
+    console.log(JSON.stringify({ event: 'worker.calendar_link_sync', linkId: payload.linkId, result }));
+  },
+  calendar_link_sweep: async () => {
+    console.log(JSON.stringify({ event: 'worker.calendar_link_sweep', ...(await sweepCalendarLinks(deps)) }));
   },
 });

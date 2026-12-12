@@ -5,12 +5,14 @@ import {
   type CaseStatus,
   caseLabel,
   courtUnitFromNumber,
+  type ExternalCalendarInput,
   effectivePermissions,
   type NotificationPreferences,
   type Permissions,
   type Role,
   type ServiceType,
 } from '@fielddesk/contracts';
+import { Appointment } from './models/appointment.model.js';
 import { Case } from './models/case.model.js';
 import { Notification } from './models/notification.model.js';
 import { PushSubscription } from './models/push-subscription.model.js';
@@ -295,4 +297,71 @@ export const listPushSubscriptions = async (
     map.set(user, [...(map.get(user) ?? []), { endpoint: doc.endpoint, keys: doc.keys }]);
   }
   return map;
+};
+
+// The window of the external calendars (the same of the iCal feed): the recent past and the year ahead.
+const CALENDAR_PAST_DAYS = 60;
+const CALENDAR_FUTURE_DAYS = 365;
+
+// What should be in the Google Calendar of an office (GAG-02), the same set of the iCal feed (`generateFeed` of the
+// api): the appointments of the window not canceled, the pending deadlines and alerts and the summary of their cases.
+export const listExternalCalendarInput = async (tenantId: string, now = new Date()): Promise<ExternalCalendarInput> => {
+  const tenant = toObjectId(tenantId);
+  const [appointments, deadlines] = await Promise.all([
+    Appointment.find({
+      Tenant: tenant,
+      start: { $lt: new Date(now.getTime() + CALENDAR_FUTURE_DAYS * 86_400_000) },
+      end: { $gt: new Date(now.getTime() - CALENDAR_PAST_DAYS * 86_400_000) },
+    })
+      .sort({ start: 1 })
+      .limit(500)
+      .lean(),
+    Notification.find({ Tenant: tenant, kind: { $in: ['deadline', 'alert'] }, status: 'pending' })
+      .sort({ dueDate: 1, _id: 1 })
+      .limit(500)
+      .lean(),
+  ]);
+  const active = appointments.filter((doc) => doc.status !== 'canceled');
+  const caseIds = [...new Set([...active, ...deadlines].flatMap((doc) => (doc.Case ? [doc.Case.toString()] : [])))];
+  const cases = caseIds.length
+    ? await Case.find({ Tenant: tenant, _id: { $in: caseIds.map(toObjectId) } })
+        .select('processNumber subject parties')
+        .lean()
+    : [];
+  const names = (parties: (typeof cases)[number]['parties'], side: string) =>
+    (parties ?? [])
+      .filter((party) => party.side === side && party.type === 'party')
+      .map((party) => party.name)
+      .join(', ') || undefined;
+  return {
+    appointments: active.map((doc) => ({
+      id: doc._id.toString(),
+      type: doc.type,
+      title: doc.title,
+      start: doc.start,
+      end: doc.end,
+      location: doc.location,
+      notes: doc.notes,
+      caseId: doc.Case?.toString(),
+      status: doc.status,
+    })),
+    deadlines: deadlines.map((doc) => ({
+      id: doc._id.toString(),
+      title: doc.title ?? '',
+      dueDate: doc.dueDate ?? '',
+      notes: doc.notes,
+      caseId: doc.Case?.toString(),
+    })),
+    summaries: new Map(
+      cases.map((doc) => [
+        doc._id.toString(),
+        {
+          processNumber: doc.processNumber,
+          subject: doc.subject,
+          plaintiff: names(doc.parties, 'plaintiff'),
+          defendant: names(doc.parties, 'defendant'),
+        },
+      ]),
+    ),
+  };
 };
