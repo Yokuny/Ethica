@@ -65,8 +65,11 @@ de `apps/web/src/routes/_private/agenda/google/` e `account-calendar-feed`. Evid
 - [x] 2026-12-11 — `design.md` e `tasks.md`.
 - [x] 2026-12-12 — Usuário confirmou as duas divergências do design (AD-374 e AD-375).
 - [x] 2026-12-12 — Agente: T1 a T7 do `tasks.md` (inclui `docs/partners.md` e o `packages/google-calendar` no mapa do `AGENTS.md`).
-- [ ] Usuário: variáveis `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` no `.env` local e na API e no worker da Railway; conferir que o Atlas de produção é MongoDB 6 ou mais novo.
-- [ ] Usuário: validação com a conta real (T8), incluindo se regravar um evento apagado o restaura (AD-373; se não restaurar, a saída do design é um sufixo de versão no id).
+- [ ] Usuário: variáveis `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` no `.env` local e na API e no worker da Railway.
+- [x] 2026-12-12 — Atlas de produção é MongoDB 8.0 (o índice parcial do `CalendarLink` pede 6 ou mais novo).
+- [ ] Usuário: validação com a conta real (T8), incluindo se regravar um evento apagado o restaura (AD-373; se não restaurar, a saída do design é um sufixo de versão no id), se a página de retorno segue em "vinculado" depois de tirar o código da URL (o teste simula a navegação) e se vincular com o calendário desmarcado falha com a mensagem certa (depende de o Google devolver `scope` na troca).
+- [ ] Usuário: confirmar a AD-376 (quem perde a agenda na matriz de permissões tem o calendário do Google apagado e a autorização revogada), decidida pelo agente na revisão.
+- [ ] Agente: pular só o evento com 400 e desconectar no 401/403 (hoje qualquer erro definitivo pula o evento).
 - [ ] Usuário: conferir na tela o rodapé do compromisso e do prazo em 360 px e no tema claro (no navegador do agente a emulação de celular derruba a sessão e a passkey não abre).
 
 ## Histórico

@@ -70,7 +70,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 ### Ir ao ar — você
 
 - [ ] Google Cloud: rodar os prompts 1 a 5 de `.specs/features/google-agenda/google-cloud-prompts.md` (projeto, tela de consentimento, cliente OAuth, domínio) e trazer a classificação da permissão; o prompt 6 (publicar e verificar) só com o código em produção — `google-agenda`
-- [ ] Google Agenda: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` (`openssl rand -base64 32`, a mesma nos dois) no `.env` local e na API e no worker da Railway; conferir que o Atlas de produção é MongoDB 6 ou mais novo antes do deploy (a API cria o índice parcial do `CalendarLink` ao subir) — `google-agenda`
+- [ ] Google Agenda: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` (`openssl rand -base64 32`, a mesma nos dois) no `.env` local e na API e no worker da Railway (o Atlas de produção já é MongoDB 8, conferido em 2026-12-12) — `google-agenda`
 - [ ] DMARC: depois de algumas semanas de relatórios em `admin@`, subir de `p=none` para `p=quarantine` se Zoho e Resend passarem alinhados (AD-365) — `nome-field-desk`
 - [ ] Asaas: confirmar que a troca do site da conta para `https://app.fielddesk.com.br` está valendo (enviada em 2026-12-08, dependia de código por SMS). `ASAAS_RETURN_URL` já existe na Railway com `https://app.fielddesk.com.br/billing`: enquanto o site novo não valer, o Asaas recusa as cobranças; testar uma cobrança pelo sistema — `nome-field-desk`
 - [ ] INPI: repetir a busca por radical ("field", "desk") nas classes de software e decidir o pedido de registro da marca Field Desk — `nome-field-desk`
@@ -97,7 +97,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Validar e confirmar — você (e a perita)
 
-- [ ] Google Agenda: validar com a conta real (T8 de `.specs/features/google-agenda/tasks.md`), incluindo se regravar um evento apagado o restaura — `google-agenda`
+- [ ] Google Agenda: validar com a conta real (T8 de `.specs/features/google-agenda/tasks.md`), incluindo se regravar um evento apagado o restaura, se a página de retorno segue em "vinculado" depois de tirar o código da URL e se vincular com o calendário desmarcado na tela do Google falha com a mensagem certa (depende de o Google devolver `scope` na troca) — `google-agenda`
 - [ ] Google Agenda: conferir o rodapé do compromisso e do prazo em 360 px e no tema claro (o navegador do agente não abre a sessão local) — `google-agenda`
 - [ ] Perita: responder as questões 1 a 14 da spec das intimações (como reconhece que a publicação é para ela, tipos de intimação, prazo de cada um, dias úteis ou corridos, a partir de quando) — `intimacoes-djen`
 - [ ] Usuário: responder as questões 15 (plano que libera as sugestões de intimação) e 16 (quantos dias a leitura volta para ver publicação cancelada) da spec — `intimacoes-djen`
@@ -146,6 +146,7 @@ Lista do usuário (2026-12-06) do que conferir ou fazer antes de lançar o app. 
 
 ### Código que ficou para trás — agente
 
+- [ ] Google Agenda: o envio pula o evento em qualquer erro definitivo do Google; um 401 ou 403 em todos os eventos termina como enviado sem nada no Google. Pular só no 400 e desconectar no 401/403 (o client passa a dizer o status) — `google-agenda`
 - [ ] Logo nos e-mails do sistema (hoje sem imagem): imagem hospedada nas cores do Linho, já que e-mail não lê os tokens (AD-368) — `nome-field-desk`
 - [ ] Conferir na tela o topo do menu lateral com a faixa do mapa, nos temas claro e escuro (o local pede passkey, AD-369) — `nome-field-desk`
 - [ ] `PRODUCT.md` ainda descreve o produto só como gestão de perícias; alinhar à AD-308 — `nome-field-desk`
