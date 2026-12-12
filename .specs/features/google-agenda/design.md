@@ -31,11 +31,16 @@ com o tempo. Não há evento de domínio novo nem job por tipo de operação (AD
 | Apagar evento já apagado responde 410 | 404 e 410 ao apagar contam como feito |
 | `calendar.app.created` autoriza `calendars.insert`, `calendars.delete`, `events.insert/update/delete/get` | Um escopo de calendário só |
 | `rateLimitExceeded` vem como 403 ou 429; pede espera crescente | O job falha e a fila repete com a espera que já tem |
-| Com só o escopo de calendário o Google não diz de quem é a conta | Para mostrar o e-mail (GAG-01 AC-03 e AC-05) entram `openid` e `email` (AD-374) |
 
-Ainda **não conferido com chamada real** (depende do cliente OAuth do usuário): a classificação do escopo no Console
-(prompt 2) e o `update` que restaura um evento cancelado. A task final de validação cobre os dois; se o `update` não
-restaurar, a saída é guardar no `sent` um sufixo de versão do id (ex.: `appointment<id>v2`).
+**A conferir** (não saiu de consulta à documentação nesta sessão; o subagente B confere na documentação do OAuth do
+Google e a validação com a conta real confirma):
+
+- Com só o escopo de calendário a resposta da troca não identifica a conta; com `openid` e `email` vem um `id_token`
+  com `sub` e `email` (base da AD-374, confirmada pelo usuário em 2026-12-12).
+- Revogar a credencial de renovação derruba toda a autorização daquela conta do Google para o Field Desk.
+- A classificação de cada escopo no Console (prompt 2).
+- O `update` com `status: confirmed` restaura um evento apagado. Se não restaurar, a saída é guardar no `sent` um
+  sufixo de versão do id (ex.: `appointment<id>v2`).
 
 ## 3. Data Model
 
@@ -54,9 +59,11 @@ Termo novo no glossário: Vínculo de calendário, `CalendarLink`.
 | `sent` | mapa `eventId → { hash, htmlLink }` | O que já está no Google; `hash` é o SHA-256 do corpo enviado |
 | `pendingSince` | Date, opcional | Há mudança ainda não enviada (GAG-03 AC-04) |
 | `lastSyncAt` | Date, opcional | Último envio que terminou (GAG-01 AC-05) |
+| `lockedUntil` | Date, opcional | Um envio por vínculo de cada vez (seção 6) |
 
-Índices: `{ Tenant: 1, status: 1 }`; único e parcial em `{ User: 1 }` para `status` em `active`/`disconnected` (um
-vínculo vivo por pessoa; os `unlinking` são restos à espera da limpeza).
+Índices: `{ Tenant: 1, status: 1 }`; `{ googleSub: 1 }`; único e parcial em `{ User: 1 }` para `status` em
+`active`/`disconnected` (um vínculo vivo por pessoa; os `unlinking` são restos à espera da limpeza). O filtro parcial
+usa `$in`, aceito a partir do MongoDB 6 (o local é o 8; conferir a versão do Atlas de produção antes do deploy).
 
 O `sent` fica dentro do documento: a janela (60 dias atrás, 365 à frente) limita o tamanho a poucas centenas de itens
 por escritório, e cada item gravado é um `$set` de uma chave.
@@ -145,7 +152,7 @@ Depois, `pendingSince = agora` e um job `calendar_link_sync`.
 ### Quando pedir envio
 
 `calendarLinkService.requestSync(tenantId)`: lista os vínculos `active` do escritório (consulta indexada; sem
-vínculo, termina), marca `pendingSince` onde não há e enfileira um job por vínculo. Nunca propaga erro: falha vira log
+vínculo, termina), grava `pendingSince = agora` em todos e enfileira um job por vínculo. Nunca propaga erro: falha vira log
 (GAG-03 AC-04). Chamado, depois da gravação, em:
 
 | Onde | Cobre |
@@ -175,6 +182,9 @@ estão cancelados, prazos pendentes e o resumo dos serviços (rótulo e partes).
 
 ### `calendar_link_sync` `{ linkId }`
 
+0. Toma a vez do vínculo: `findOneAndUpdate` que só passa com `lockedUntil` ausente ou vencido e grava 10 minutos à
+   frente. Não passou: outro envio do mesmo vínculo está rodando; termina (o que está rodando cuida do resto no passo
+   8). No fim, com sucesso ou erro, solta a vez.
 1. Vínculo não existe: fim. `unlinking`: **limpeza**. `disconnected`: fim.
 2. Pessoa excluída, desativada ou sem papel: **limpeza**. Escritório fechado (`isTenantOpen`): fim, fica pendente.
 3. Guarda o `pendingSince` lido. Monta o desejado e o hash de cada corpo; compara com `sent`.
@@ -184,7 +194,8 @@ estão cancelados, prazos pendentes e o resumo dos serviços (rótulo e partes).
 7. Para cada item novo ou mudado, `upsertEvent` e grava `sent.<id>`; para cada id do `sent` fora do desejado,
    `deleteEvent` e tira do `sent`. `GoogleNotFoundError`: `status = disconnected`, fim (GAG-03 AC-05).
    `GoogleRetryableError`: propaga, a fila repete; o que já foi gravado no `sent` não é reenviado (GAG-02 AC-03).
-8. Grava `lastSyncAt` e limpa `pendingSince` só se ainda for o valor lido no passo 3.
+8. Grava `lastSyncAt` e limpa `pendingSince` só se ainda for o valor lido no passo 3. Se mudou (houve gravação
+   durante o envio), enfileira outro `calendar_link_sync`.
 
 Corpo do evento: compromisso com `start`/`end` em `dateTime`; prazo de dia inteiro (`date`, fim no dia seguinte,
 `transparency: 'transparent'`). `summary`, `location` e `description` vêm de `externalCalendarItems`; a descrição do
@@ -194,9 +205,11 @@ existir na rota). `reminders: { useDefault: true }` (pergunta 12).
 ### Limpeza (desvincular)
 
 Renova o token, apaga o calendário (404 conta como feito), revoga a credencial e apaga o documento do vínculo.
-Credencial já inválida: só apaga o documento. Falha temporária do Google: a fila repete; enquanto isso a tela já
-mostra a pessoa como sem vínculo. A revogação vale para toda a autorização daquela conta do Google no Field Desk: por
-isso a troca para a **mesma** conta atualiza o vínculo em vez de limpar (seção 5).
+Credencial já inválida: só apaga o documento. **Não revoga** se existir outro vínculo vivo com o mesmo `googleSub`
+(a pessoa desvinculou e vinculou a mesma conta antes de a limpeza rodar, ou duas pessoas usam a mesma conta): a
+revogação derrubaria a autorização do vínculo vivo. Falha temporária do Google: a fila repete; enquanto isso a tela já
+mostra a pessoa como sem vínculo. A troca para a **mesma** conta com o vínculo ainda vivo atualiza o documento em vez
+de limpar (seção 5).
 
 ### `calendar_link_sweep` (agendador, de hora em hora, `dedupeKey` com a janela)
 
@@ -208,7 +221,9 @@ diferença não chama o Google (passo 4).
 
 Balde de 10 s + leitura da fila (`WORKER_POLL_MS`, 1 s) + o envio. O que pode atrasar é um job longo na frente: na
 Railway o worker roda com `WORKER_DJEN=skip` (AD-328), então a leitura de horas do DJEN não está nele; sobra o lote do
-Datajud da madrugada. Garantia: prioridade 1 e `WORKER_CONCURRENCY=2` na Railway (ação do usuário, no roadmap).
+Datajud da madrugada, que pode segurar um envio feito naquela hora até o lote terminar (trade-off aceito: o worker
+segue com `WORKER_CONCURRENCY=1`, que mantém a varredura de lembretes e o e-mail diário em ordem). Garantia no resto do
+dia: prioridade 1, a mais alta da fila.
 
 ## 7. Web (`apps/web`)
 
@@ -247,7 +262,7 @@ Datajud da madrugada. Garantia: prioridade 1 e `WORKER_CONCURRENCY=2` na Railway
 | Spec | Design | Motivo |
 | --- | --- | --- |
 | A tela de permissão pede só o calendário do app | Pede também `openid` e `email` (AD-374) | Sem eles não há como mostrar o e-mail da conta (AC-03, AC-05) nem saber se o novo vínculo é da mesma conta |
-| Desconectado gera aviso na Central (GAG-03 AC-05) | Faixa em `/agenda` e em `/account` (AD-375) | Aviso da Central é do escritório inteiro (`readBy`, AD-263); aviso de uma pessoa só pediria destinatário na Central, no e-mail diário e no push |
+| Desconectado gera aviso na Central (GAG-03 AC-05) | Faixa em `/agenda` e em `/account` (AD-375, confirmada pelo usuário em 2026-12-12) | Aviso da Central é do escritório inteiro (`readBy`, AD-263); aviso de uma pessoa só pediria destinatário na Central, no e-mail diário e no push |
 | "Um assinante de eventos enfileira" | Chamada direta dentro do módulo `agenda` (AD-373) | Quem muda e quem envia estão no mesmo módulo |
 
 ## 10. Testing
@@ -258,6 +273,10 @@ Datajud da madrugada. Garantia: prioridade 1 e `WORKER_CONCURRENCY=2` na Railway
 | `packages/contracts` | `externalCalendarItems`, `calendarEventId` (alfabeto e tamanho) | — |
 | `packages/db` | `calendar-link.model.int.test.ts` (índice único parcial), `workerQueue` | — |
 | `apps/api` | `calendar-link.service.unit.test.ts` (`state`, mesma conta × outra conta, `requestSync` não propaga erro); `calendar-link.router.e2e.test.ts` (rotas, permissão, `available: false`); `feed.service.unit.test.ts` sem mudança de saída | client falso injetado |
-| `apps/worker` | `calendar-link.int.test.ts`: primeira carga, repetição sem duplicar, mudança, exclusão, cancelado sai, desconectado, limpeza, pessoa desativada, escritório fechado | client falso |
+| `apps/worker` | `calendar-link.int.test.ts`: dois envios do mesmo vínculo ao mesmo tempo (um só cria calendário), limpeza com outro vínculo vivo da mesma conta (não revoga), primeira carga, repetição sem duplicar, mudança, exclusão, cancelado sai, desconectado, limpeza, pessoa desativada, escritório fechado | client falso |
 | `apps/web` | página de retorno (três estados, uma chamada só), rodapé do compromisso, seção de `/account` | API simulada |
 | Manual, com o cliente OAuth real | vincular, primeira carga, criar/editar/cancelar/reativar/excluir, desvincular, tirar a permissão no Google | real (task final, depende do usuário) |
+
+Banco de teste: `integration` e `e2e` usam um banco só (`RUN_BOOK.md`, "Banco de dados"), limpo a cada rodada. Dois
+subagentes não rodam esses projetos ao mesmo tempo: na onda paralela cada um roda `unit` e `structural`, e o
+orquestrador roda `integration` e `e2e` em série no fim.

@@ -7,13 +7,14 @@ AD-373 a AD-375. Escrito em 2026-12-11.
 
 1. `git checkout main && git pull --ff-only`. Leia `AGENTS.md`, o `design.md` e o `tasks.md` inteiros, e
    `docs/features/google-agenda/feature.md`. As perguntas da spec já estão respondidas: não pergunte de novo.
-2. **Onda 1**: dispare os subagentes A (T1) e B (T2) na mesma mensagem. Quando os dois terminarem: leia o diff,
+2. **Onda 1**: dispare os subagentes A (T1) e B (T2) na mesma mensagem (só o A usa o banco de teste). Quando os dois terminarem: leia o diff,
    rode `pnpm run check`, corrija o que faltar e commite T1 e T2 em separado (`git add` por arquivo).
-3. **Onda 2**: dispare C (T3), D (T4) e E (T5 e T6) na mesma mensagem. Ao fim: diff, `pnpm run check`,
-   `(cd apps/web && pnpm run build)`, commits T3, T4, T5 e T6 em separado.
-4. **Onda 3**: T7 (um subagente revisor lê `git diff <commit antes da T1>..HEAD` contra o `design.md` e as regras;
-   você confere a tela no navegador) e T8 (registro, skill `fielddesk-docs`). `git push origin main`.
-5. Pare na T9: ela depende do usuário. Diga o que ele precisa fazer (lista "Depende do usuário" do `tasks.md`).
+3. **Onda 2**: dispare C (T3), D (T4) e E (T5) na mesma mensagem. Ao fim: diff, `pnpm run check` (é aqui que
+   `integration` e `e2e` rodam pela primeira vez; falhou, devolva ao subagente dono com `SendMessage` ou corrija),
+   `(cd apps/web && pnpm run build)`, commits T3, T4 e T5 em separado.
+4. **Onda 3**: T6 (um subagente revisor lê `git diff <commit antes da T1>..HEAD` contra o `design.md` e as regras;
+   você confere a tela no navegador) e T7 (registro, skill `fielddesk-docs`). `git push origin main`.
+5. Pare na T8: ela depende do usuário. Diga o que ele precisa fazer (lista "Depende do usuário" do `tasks.md`).
 
 Regras da sessão:
 
@@ -65,7 +66,7 @@ Pontos de atenção:
   feed.service.ts monta hoje (TYPE_LABEL e description), como lista neutra. Não altere o feed.service.ts: outro
   subagente troca depois. Receba os dados já carregados; a função é pura.
 - CalendarLink: campos e índices da seção 3 do design. O índice único em User é parcial (status active ou
-  disconnected). Teste de integração: segundo vínculo vivo da mesma pessoa falha; um unlinking ao lado de um active
+  disconnected, com $in: MongoDB 6 ou mais novo). Teste de integração: segundo vínculo vivo da mesma pessoa falha; um unlinking ao lado de um active
   passa.
 - enqueueWorkerJob: mesma assinatura e mesmo comportamento do enqueue atual (duplicate key devolve false). Mova,
   não copie; troque todos os imports do worker; confira os testes do worker.
@@ -97,6 +98,8 @@ Pontos de atenção:
   status confirmed. deleteEvent: 404 e 410 são sucesso.
 - Classes de erro: invalid_grant → GoogleAuthError; 404 de calendário → GoogleNotFoundError; tempo esgotado, 429,
   5xx e 403 com reason rateLimitExceeded ou userRateLimitExceeded → GoogleRetryableError.
+- Confira na documentação do OAuth do Google os três itens "A conferir" da seção 2 do design (id_token com sub
+  e email, alcance da revogação) e diga no relatório o que achou.
 - Tempo limite por chamada (AbortSignal.timeout). Nenhuma mensagem de erro carrega token, código ou segredo.
 
 Gate: pnpm vitest run packages/google-calendar
@@ -119,7 +122,8 @@ Pontos de atenção:
 - state: JWT com SESSION_JWT_SECRET, purpose calendar_link, id da sessão, 10 minutos. Veja em
   middlewares/authentication.middleware.ts o que identifica a sessão no request.
 - Gravar o vínculo: os três casos da seção 5 (sem vínculo, mesma conta, outra conta).
-- requestSync nunca propaga erro e não atrasa a resposta: falha vira log JSON, como os handlers do event bus.
+- requestSync grava pendingSince = agora em todos os vínculos active, nunca propaga erro e não atrasa a
+  resposta: falha vira log JSON, como os handlers do event bus.
   dedupeKey e runAt do job: seção 3 do design. Chamadas: tabela "Quando pedir envio".
 - feed.service.ts passa a usar externalCalendarItems; apague TYPE_LABEL e description dali. O esperado de
   feed.service.unit.test.ts não muda.
@@ -127,7 +131,9 @@ Pontos de atenção:
 - Testes: service (state inválido, vencido, de outra sessão; mesma conta × outra conta; requestSync com erro não
   quebra createAppointment) e e2e das rotas com client falso injetado.
 
-Gate: pnpm vitest run apps/api tests/structural
+Gate: pnpm vitest run --project unit --project structural apps/api tests/structural
+Escreva os testes int e e2e, mas não rode: o banco de teste é um só e outro subagente trabalha ao mesmo tempo. O
+orquestrador roda e devolve a falha.
 ```
 
 ## Subagente D — T4, worker
@@ -139,7 +145,8 @@ Sua task: T4. A T1 e a T2 já estão commitadas. Arquivos seus: apps/worker/** (
 queue/queue.ts, já prontos) e packages/db/src/workerReads.ts (com o teste dele).
 
 Pontos de atenção:
-- Os passos do job calendar_link_sync, da limpeza e da varredura estão na seção 6 do design; siga a ordem.
+- Os passos do job calendar_link_sync, da limpeza e da varredura estão na seção 6 do design; siga a ordem,
+  inclusive a vez do vínculo (lockedUntil) e a regra de não revogar com outro vínculo vivo do mesmo googleSub.
 - Conjunto desejado: espelhe apps/api/src/modules/agenda/feed.service.ts (generateFeed): compromissos da janela não
   cancelados e os mesmos prazos pendentes que notificationService.listPending devolve; resumo do serviço com rótulo
   e partes. Texto por externalCalendarItems (@fielddesk/contracts); id por calendarEventId.
@@ -154,15 +161,17 @@ Pontos de atenção:
   com o documento; pessoa desativada cai na limpeza; escritório fechado não envia; falha temporária no meio preserva
   o sent.
 
-Gate: pnpm vitest run apps/worker packages/db
+Gate: pnpm vitest run --project unit apps/worker packages/db
+Escreva o teste int, mas não rode: o banco de teste é um só e outro subagente trabalha ao mesmo tempo. O
+orquestrador roda e devolve a falha.
 ```
 
-## Subagente E — T5 e T6, web
+## Subagente E — T5, web
 
 ```text
 [texto comum]
 
-Suas tasks: T5 e depois T6. A T1 e a T2 já estão commitadas; a API (T3) está sendo escrita em paralelo: use as rotas
+Sua task: T5 (vínculo, depois rodapé e privacidade). A T1 e a T2 já estão commitadas; a API (T3) está sendo escrita em paralelo: use as rotas
 e a forma da resposta do design (seção 5) e de packages/contracts/src/schemas/calendar-link.schema.ts. Arquivos
 seus: apps/web/**. Antes de escrever, carregue as skills fielddesk-web-standards e fielddesk-item-typography e leia
 apps/web/CLAUDE.md.
@@ -175,16 +184,16 @@ Pontos de atenção:
 - Desvincular com ConfirmDialog dizendo que o calendário "Field Desk" some do Google.
 - available false: nada do Google aparece.
 - Chaves de tradução: procure antes no dicionário; chave nova é genérica. "Google Agenda" é nome do destino.
-- T6: rodapé do appointment-detail.tsx igual ao do apps/web/src/components/notification-dialog.tsx; "Abrir no
+- Rodapé do appointment-detail.tsx igual ao do apps/web/src/components/notification-dialog.tsx; "Abrir no
   Google Agenda" é link em aba nova, só com vínculo active e URL devolvida pela API; vale nos dois diálogos.
 - Política de privacidade: um parágrafo curto, no tom dos vizinhos (o que é enviado, que nada é lido do Google,
   como desvincular).
 - Testes: página de retorno (três estados, uma chamada), rodapé do compromisso, seção de /account.
 
-Gate: pnpm vitest run apps/web && (cd apps/web && pnpm run build)
+Gate: pnpm vitest run --project unit apps/web && (cd apps/web && pnpm run build)
 ```
 
-## Subagente revisor — T7
+## Subagente revisor — T6
 
 ```text
 Revise o diff da feature google-agenda do Field Desk: git diff <commit antes da T1>..HEAD. Só leitura.

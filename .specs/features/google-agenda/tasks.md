@@ -7,7 +7,7 @@ A execução é em **ondas de subagentes** com arquivos que não se cruzam; o ro
 subagente estão em `plans/2026-12-11-execucao-subagentes.md`. Subagente não commita: o orquestrador roda o gate no fim
 da onda e commita task por task.
 
-Tudo até a T8 roda com o Google simulado (client falso). Só a T9 precisa do cliente OAuth do usuário.
+Tudo até a T7 roda com o Google simulado (client falso). Só a T8 precisa do cliente OAuth do usuário.
 
 ## Onda 1 — fundação (2 subagentes em paralelo)
 
@@ -38,6 +38,9 @@ Tudo até a T8 roda com o Google simulado (client falso). Só a T9 precisa do cl
 
 ## Onda 2 — três trilhas em paralelo
 
+Na onda paralela ninguém roda `integration` nem `e2e` (banco de teste único, limpo a cada rodada): o orquestrador
+roda os dois em série no fim da onda e devolve a falha ao subagente dono.
+
 **T3 — API** (subagente C) · `feat(google-agenda): rotas do vínculo e pedido de envio`
 
 - `apps/api/src/modules/agenda/calendar-link.{controller,service,repository,schema}.ts` e as cinco rotas em
@@ -49,7 +52,8 @@ Tudo até a T8 roda com o Google simulado (client falso). Só a T9 precisa do cl
   `CalendarLink`, grafo, rotas).
 - Testes: `calendar-link.service.unit.test.ts`, `calendar-link.router.e2e.test.ts`; `feed.service.unit.test.ts` verde
   sem mudar o esperado.
-- Gate do subagente: `pnpm vitest run apps/api tests/structural`.
+- Gate do subagente: `pnpm vitest run --project unit --project structural apps/api tests/structural` (os testes
+  `int` e `e2e` ele escreve, mas quem roda é o orquestrador, em série: banco de teste único).
 
 **T4 — Worker** (subagente D) · `feat(google-agenda): envio e limpeza pelo worker`
 
@@ -57,9 +61,9 @@ Tudo até a T8 roda com o Google simulado (client falso). Só a T9 precisa do cl
 - `apps/worker/src/jobs/calendar-link.ts`: envio, limpeza e varredura (design, seção 6);
   `apps/worker/src/jobs/index.ts`, `apps/worker/src/server.ts` (client e chave) e `apps/worker/src/scheduler.ts`.
 - Teste `apps/worker/src/jobs/calendar-link.int.test.ts` com client falso (casos da seção 10 do design).
-- Gate do subagente: `pnpm vitest run apps/worker packages/db`.
+- Gate do subagente: `pnpm vitest run --project unit apps/worker packages/db` (o `int` quem roda é o orquestrador).
 
-**T5 — Web: vínculo** (subagente E) · `feat(google-agenda): vincular o Google na agenda e na conta`
+**T5 — Web** (subagente E) · `feat(google-agenda): vincular o Google na agenda e na conta`
 
 - `apps/web/src/query/calendar-link.ts`; `apps/web/src/components/calendar-link-actions.tsx`.
 - `apps/web/src/routes/_private/agenda/google/index.tsx` (página de retorno) com teste.
@@ -67,37 +71,38 @@ Tudo até a T8 roda com o Google simulado (client falso). Só a T9 precisa do cl
   `apps/web/src/routes/_private/agenda/index.tsx`.
 - Chaves de tela no dicionário (consultar antes; genéricas: `link_account`, `unlink`, `last_sync`…).
 
-**T6 — Web: rodapé e privacidade** (mesmo subagente E, depois da T5) ·
-`feat(google-agenda): rodapé do compromisso em grupo e política de privacidade`
+Rodapé e privacidade (mesma task, mesmo commit: os dois trechos mexem no dicionário):
 
 - `appointment-detail.tsx` no padrão do `notification-dialog.tsx`; "Abrir no Google Agenda" nos dois diálogos.
 - Parágrafo do Google Agenda em `apps/web/src/routes/_public/privacy/index.tsx`.
-- Gate do subagente (T5 e T6): `pnpm vitest run apps/web` e `(cd apps/web && pnpm run build)`.
+- Gate do subagente: `pnpm vitest run --project unit apps/web` e `(cd apps/web && pnpm run build)`.
 
 ## Onda 3 — orquestrador
 
-**T7 — Gate, revisão e conferência na tela**
+**T6 — Gate, revisão e conferência na tela**
 
 - `pnpm run check` e o build do web; revisão do diff contra `AGENTS.md`, `apps/api/CLAUDE.md`, `apps/web/CLAUDE.md` e
   as skills (`fielddesk-web-standards`, `fielddesk-item-typography`, `fielddesk-permissions`). Um subagente revisor
   lê o diff inteiro contra o `design.md`.
 - Navegador local sem as variáveis do Google: nada do Google aparece e `/account` segue como hoje. Com variáveis de
-  teste (client falso não serve aqui): ver T9.
+  teste (client falso não serve aqui): ver T8.
 - Rodapé do compromisso e do prazo em desktop e 360 px, tema claro e escuro.
 
-**T8 — Registro** · `docs(google-agenda): registra a implementação do vínculo`
+**T7 — Registro** · `docs(google-agenda): registra a implementação do vínculo`
 
-- `docs/features/google-agenda/feature.md` (status `parcial` até a T9; `packages/google-calendar` entra em `areas` agora que o workspace existe), `docs/features/agenda-eventos/feature.md` e
+- `docs/features/google-agenda/feature.md` (status `parcial` até a T8; `packages/google-calendar` entra em `areas` agora que o workspace existe), `docs/features/agenda-eventos/feature.md` e
   `docs/features/prazos-recebimentos/feature.md` (linha no "Histórico"), `docs/architecture.md` se listar pacotes e
   jobs, mapa do monorepo no `AGENTS.md` (`packages/google-calendar`), `docs/roadmap.md`, `validation.md` desta pasta,
-  plano arquivado, `pnpm docs:sync`. Push.
+  `pnpm docs:sync`. Push.
 
 ## Depende do usuário
 
-**T9 — Validação com o Google real** (depois dos prompts 1 a 5 de `google-cloud-prompts.md` e das variáveis locais)
+**T8 — Validação com o Google real** (depois dos prompts 1 a 5 de `google-cloud-prompts.md` e das variáveis locais)
 
 - Vincular, primeira carga, criar, editar, cancelar, voltar a agendado (confirma a restauração do evento apagado da
-  AD-373), excluir, desvincular, tirar a permissão no Google e ver a faixa de desconectado.
+  AD-373), excluir, desvincular (o Field Desk some dos apps com acesso à conta), vincular de novo a mesma conta logo
+  em seguida, tirar a permissão no Google e ver a faixa de desconectado.
 - Trazer a classificação do escopo (prompt 2) para o `feature.md`.
-- Railway: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` na API e no worker; `WORKER_CONCURRENCY=2`.
+- Railway: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` na API e no worker; conferir que o Atlas de
+  produção é MongoDB 6 ou mais novo (índice parcial do `CalendarLink`).
 - Prompt 6 (publicar e verificar) só depois de validado em produção.
