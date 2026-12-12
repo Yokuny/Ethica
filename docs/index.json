@@ -2,6 +2,39 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "google-agenda",
+      "feature": "Google Agenda na agenda",
+      "descricao": "A pessoa vincula a conta do Google e os compromissos e prazos do escritório chegam ao Google Agenda dela na hora",
+      "data": "2026-12-12",
+      "status": "parcial",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "apps/worker",
+        "packages/contracts",
+        "packages/db",
+        "packages/google-calendar"
+      ],
+      "decisoes": [
+        "AD-010",
+        "AD-039",
+        "AD-137",
+        "AD-169",
+        "AD-267",
+        "AD-373",
+        "AD-374",
+        "AD-375",
+        "AD-376"
+      ],
+      "spec": [
+        ".specs/features/google-agenda"
+      ],
+      "planos": [
+        ".specs/features/google-agenda/plans/2026-12-11-execucao-subagentes.md"
+      ],
+      "doc": "features/google-agenda/feature.md"
+    },
+    {
       "slug": "agenda-eventos",
       "feature": "Agenda por eventos",
       "descricao": "Perícia, prazos, vencimentos e recebimentos do financeiro chegam à agenda por evento, com tipo, estado e filtro",
@@ -28,36 +61,6 @@
         ".specs/features/agenda-eventos/plans/2026-11-15-agenda-visual-calendario.md"
       ],
       "doc": "features/agenda-eventos/feature.md"
-    },
-    {
-      "slug": "google-agenda",
-      "feature": "Google Agenda na agenda",
-      "descricao": "A pessoa vincula a conta do Google e os compromissos e prazos do escritório chegam ao Google Agenda dela na hora",
-      "data": "2026-12-11",
-      "status": "planejado",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "apps/worker",
-        "packages/contracts",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-010",
-        "AD-039",
-        "AD-169",
-        "AD-267",
-        "AD-373",
-        "AD-374",
-        "AD-375"
-      ],
-      "spec": [
-        ".specs/features/google-agenda"
-      ],
-      "planos": [
-        ".specs/features/google-agenda/plans/2026-12-11-execucao-subagentes.md"
-      ],
-      "doc": "features/google-agenda/feature.md"
     },
     {
       "slug": "intimacoes-djen",
@@ -3464,6 +3467,12 @@
       "id": "AD-375",
       "decisao": "Vínculo do Google desconectado (permissão tirada no Google ou calendário apagado lá) aparece como faixa de aviso em `/agenda` e na seção do",
       "data": "2026-12-11",
+      "status": "active"
+    },
+    {
+      "id": "AD-376",
+      "decisao": "O vínculo com o Google Agenda segue as permissões da pessoa: o worker manda para a limpeza (apaga o calendário, revoga e some com o document",
+      "data": "2026-12-12",
       "status": "active"
     }
   ]

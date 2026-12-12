@@ -28,6 +28,7 @@ Vale para **toda** tarefa, em qualquer área. Não é uma tarefa de "simplificar
 | `packages/contracts` | Schemas Zod compartilhados entre API e web | — |
 | `packages/datajud` | Client da API Pública do Datajud (CNJ), usado pela API (busca na hora) e pelo worker (acompanhamento diário, AD-309) | — |
 | `packages/db` | Models Mongoose — único lugar que importa `mongoose` | — |
+| `packages/google-calendar` | Client da Calendar API e do OAuth do Google, usado pela API (troca do código) e pelo worker (envio do calendário "Field Desk", AD-373) | — |
 | `packages/mail` | Provedores de e-mail (Resend, Nodemailer, log) usados pela API e pelo worker | — |
 | `packages/ui` | Componentes de UI compartilhados (primitivos shadcn/Base UI + `chart`) | `packages/ui/README.md` |
 

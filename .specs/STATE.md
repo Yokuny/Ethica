@@ -2556,9 +2556,17 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-11
 - **Status**: active
 
+### AD-376
+- **Decision**: O vínculo com o Google Agenda segue as permissões da pessoa: o worker manda para a limpeza (apaga o calendário, revoga e some com o documento) quem foi excluído, desativado, ficou sem papel **ou perdeu `agenda` `view` na matriz de permissões** (AD-137), e confere isso antes de olhar o status, então um vínculo desconectado também sai. A varredura de hora em hora passa por todos os vínculos.
+- **Reason**: as rotas do vínculo já exigem `agenda` `view`; sem isso, quem perde o acesso à agenda continuaria recebendo os compromissos e prazos do escritório no Google, e a credencial de quem foi desativado com o vínculo desconectado ficaria no banco para sempre (achado da revisão da T6, 2026-12-12).
+- **Trade-off**: devolver a permissão não religa o vínculo: a pessoa vincula de novo. A varredura lê a pessoa de cada vínculo desconectado a cada hora (uma consulta por vínculo, sem chamar o Google).
+- **Scope**: `apps/worker/src/jobs/calendar-link.ts`.
+- **Date**: 2026-12-12
+- **Status**: active
+
 ## Handoff
 
-- **Feature**: `google-agenda` — planejada: spec, `design.md` e `tasks.md` prontos (AD-373 a AD-375), sem código. A próxima sessão executa `.specs/features/google-agenda/plans/2026-12-11-execucao-subagentes.md`. Com o usuário: os prompts do Google Cloud e as variáveis na Railway.
+- **Feature**: `google-agenda` — parcial: T1 a T7 implementadas (AD-373 a AD-376), testadas com o Google simulado. Com o usuário (T8): os prompts 1 a 5 do Google Cloud, as variáveis locais e na Railway, o Atlas em MongoDB 6 ou mais novo e a validação com a conta real.
 
 - **Feature**: `nome-field-desk` — parcial: nome Field Desk (AD-361) trocado em tudo que o repositório nomeia sozinho (AD-362). Falta a operação nos provedores pelo usuário (`docs/features/nome-field-desk/infra.md`) e, depois dela, o segundo envio com os endereços e nomes novos de produção.
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, conferência do push num aparelho real.

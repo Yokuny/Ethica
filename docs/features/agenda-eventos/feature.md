@@ -63,6 +63,7 @@ pnpm vitest run apps/api/src/modules/agenda packages/db/src/models/calendar-entr
 
 ## Histórico
 
+- 2026-12-12 — Vínculo com o Google Agenda implementado (`google-agenda`): toda gravação de compromisso pede o envio (`calendarLinkService.requestSync`); rodapé do compromisso em `ButtonGroup` no padrão do prazo, com "Abrir no Google Agenda"; itens do Google no menu "…" e faixa de desconectado em `/agenda`; página de retorno `/agenda/google`. O texto do feed iCal passou a vir de `externalCalendarItems` (`packages/contracts`), sem mudar a saída.
 - 2026-12-11 — Envio da agenda para o Google Agenda por vínculo de conta e rodapé do compromisso em `ButtonGroup` ficam na spec nova `google-agenda` (`.specs/features/google-agenda/spec.md`), ainda sem código.
 - 2026-12-10 — Filtro de tipo da agenda com vários tipos ao mesmo tempo (`?type=[...]`); nenhum marcado = todos. A agenda busca o período inteiro e filtra na tela, então `GET /agenda/entries` perde o parâmetro `type`, que ficou sem uso (o `type` de `GET /agenda` continua, usado pelas vistorias).
 - 2026-12-10 — Link da agenda com `view`, `date` ou `type` inválido (antigo ou digitado à mão, ex.: `?type=["meeting","appraisal"]`) abre o calendário no padrão em vez de quebrar a página com o erro cru do Zod.

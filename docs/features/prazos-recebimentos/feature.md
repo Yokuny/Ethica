@@ -83,6 +83,7 @@ pnpm run check && (cd apps/web && pnpm run build)
 
 ## Histórico
 
+- 2026-12-12 — Prazos e alertas pendentes vão também para o Google Agenda de quem vinculou a conta (`google-agenda`); toda troca de prazo pede o envio pelo `agenda.subscriber.ts`. Em `/account` o Google vem primeiro e o link iCal fica como o caminho para Outlook e Apple; o diálogo do prazo e do alerta ganha "Abrir no Google Agenda".
 - 2026-12-05 — Zerar o honorário fixado com valor já recebido também é recusado (o `0` pulava a checagem da AD-345). Achado na validação `.specs/features/gestao-escritorio/plans/2026-12-05-validacao-entregas.md`.
 - 2026-12-05 — Honorário abaixo do recebido recusado na edição do serviço, antes de gravar e de emitir `case:fixed_fees`; antes o serviço gravava e a recusa do Financeiro ficava só no log, com os valores diferentes (AD-345).
 - 2026-11-26 — Pedido da perita: o recebimento lançado como receita nova somava ao honorário em vez de abater. "Registrar recebimento" passa a aparecer no Financeiro do serviço, ao lado de "Lançar despesa" (honorário fixado ou contratado em aberto, quem tem `finance` update), e no diálogo do lançamento, na seção Recebimentos (troca o diálogo pelo do recebimento); antes só existia no menu da linha da tabela. O formulário sai de `finance/@components/` para `apps/web/src/components/receipt-form.tsx` (hook junto, sai `use-receipt-form.ts`). Honorários prévios seguem lançamento à parte (pergunta à perita no roadmap).
