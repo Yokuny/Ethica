@@ -11,6 +11,7 @@
     "@fielddesk/datajud": "workspace:*",
     "@fielddesk/db": "workspace:*",
     "@fielddesk/djen": "workspace:*",
+    "@fielddesk/google-calendar": "workspace:*",
     "@fielddesk/mail": "workspace:*",
     "prom-client": "15.1.3",
     "web-push": "3.6.7",

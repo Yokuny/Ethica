@@ -19,6 +19,7 @@
     "@fielddesk/datajud": "workspace:*",
     "@fielddesk/db": "workspace:*",
     "@fielddesk/djen": "workspace:*",
+    "@fielddesk/google-calendar": "workspace:*",
     "@fielddesk/mail": "workspace:*",
     "@simplewebauthn/server": "14.0.3",
     "cookie": "2.0.1",

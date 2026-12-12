@@ -56,6 +56,9 @@ importers:
       '@fielddesk/djen':
         specifier: workspace:*
         version: link:../../packages/djen
+      '@fielddesk/google-calendar':
+        specifier: workspace:*
+        version: link:../../packages/google-calendar
       '@fielddesk/mail':
         specifier: workspace:*
         version: link:../../packages/mail
@@ -313,6 +316,9 @@ importers:
       '@fielddesk/djen':
         specifier: workspace:*
         version: link:../../packages/djen
+      '@fielddesk/google-calendar':
+        specifier: workspace:*
+        version: link:../../packages/google-calendar
       '@fielddesk/mail':
         specifier: workspace:*
         version: link:../../packages/mail
@@ -370,6 +376,12 @@ importers:
       '@fielddesk/contracts':
         specifier: workspace:*
         version: link:../contracts
+    devDependencies:
+      '@types/node':
+        specifier: 26.4.1
+        version: 26.4.1
+
+  packages/google-calendar:
     devDependencies:
       '@types/node':
         specifier: 26.4.1
