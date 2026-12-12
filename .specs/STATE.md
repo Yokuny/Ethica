@@ -2532,7 +2532,33 @@ equivalente daqui. Decisões novas do Ethica começam em AD-102.
 - **Date**: 2026-12-10
 - **Status**: active
 
+### AD-373
+- **Decision**: O envio da agenda para o Google Agenda é por **reconciliação**, não por operação. O vínculo de cada pessoa é o `CalendarLink` (dono: módulo `agenda`), que guarda o que já foi enviado (`sent`: id do evento → hash do corpo e link). Toda gravação de compromisso ou de prazo chama `calendarLinkService.requestSync(tenantId)` (chamada direta dentro do módulo `agenda`, sem evento de domínio novo), que marca os vínculos do escritório e enfileira um job `calendar_link_sync` por vínculo; o `apps/worker` monta o conjunto desejado (o mesmo do link iCal), compara com o `sent` e grava só a diferença. O id do evento no Google é derivado do item (`appointment<id>`, `deadline<id>`), sem mapa. Uma varredura de hora em hora repete o envio de todos os vínculos. A API passa a enfileirar: `enqueue` sai do worker para `packages/db/src/workerQueue.ts`.
+- **Reason**: uma regra só cobre primeira carga, mudança, exclusão, repetição depois de falha e a janela de datas que anda; job por operação pediria ordem entre jobs e um caminho próprio para cada origem. Conferido na referência da Calendar API em 2026-12-11: o id pode ser escolhido pelo cliente (`a`–`v`, `0`–`9`, 5 a 1024 caracteres) e evento apagado segue como `cancelled` com `status` gravável.
+- **Trade-off**: mudança que altera só o texto do evento (número do processo, partes) chega no próximo envio ou em até uma hora; o `sent` cresce com a janela (60 dias atrás, 365 à frente); a restauração de evento apagado por `update` ainda precisa da conferência com o Google real (task de validação).
+- **Scope**: `packages/db/src/models/calendar-link.model.ts`, `packages/db/src/workerQueue.ts`, `packages/google-calendar`, `apps/api/src/modules/agenda/calendar-link.*`, `apps/worker/src/jobs/calendar-link.ts`. Design: `.specs/features/google-agenda/design.md`.
+- **Date**: 2026-12-11
+- **Status**: active
+
+### AD-374
+- **Decision**: O vínculo com o Google pede três escopos: `https://www.googleapis.com/auth/calendar.app.created`, `openid` e `email`. O pedido leva um `state` que é um JWT assinado com `SESSION_JWT_SECRET`, preso à sessão e com 10 minutos de validade, sem coleção nova. A credencial de renovação fica cifrada (`packages/db/src/crypto.helper.ts`) com a chave nova `SECRET_ENC_KEY`, a mesma na API e no worker. Desvincular apaga o calendário, revoga a autorização e apaga o documento; como a revogação vale para toda a autorização daquela conta do Google, vincular de novo a **mesma** conta atualiza o vínculo em vez de limpar.
+- **Reason**: com só o escopo do calendário o Google não informa de quem é a conta, e a spec pede o e-mail na tela (GAG-01 AC-03 e AC-05); o `sub` também é o que diz se o vínculo novo é da mesma conta. `openid` e `email` não são sensíveis e não mudam o trabalho de verificação.
+- **Trade-off**: a tela de permissão do Google mostra, além do calendário, que o Field Desk vê o e-mail da conta (diverge do critério de sucesso da spec, que falava só do calendário); duas pessoas do Field Desk com a mesma conta do Google se desconectam uma à outra ao desvincular.
+- **Scope**: `packages/google-calendar`, `apps/api/src/modules/agenda/calendar-link.service.ts`, `apps/api/src/config/env.config.ts`, `apps/worker/src/config/env.config.ts`, `.specs/features/google-agenda/google-cloud-prompts.md` (prompts 2 e 5).
+- **Date**: 2026-12-11
+- **Status**: active
+
+### AD-375
+- **Decision**: Vínculo do Google desconectado (permissão tirada no Google ou calendário apagado lá) aparece como **faixa de aviso em `/agenda` e na seção do calendário de `/account`**, com "Vincular de novo". Não vira notificação da Central.
+- **Reason**: o aviso da Central é do escritório inteiro (`readBy`, sem destinatário, AD-263); um aviso de uma pessoa só pediria destinatário na Central, no e-mail diário e no push, só para este caso. A agenda é onde a pessoa sente a falta do envio.
+- **Trade-off**: diverge do GAG-03 AC-05 da spec; quem não abre a agenda nem a conta não fica sabendo. Se a Central ganhar destinatário por outra razão, o aviso pode ir para lá.
+- **Scope**: `apps/web/src/routes/_private/agenda/index.tsx`, `apps/web/src/components/calendar-link-actions.tsx`.
+- **Date**: 2026-12-11
+- **Status**: active
+
 ## Handoff
+
+- **Feature**: `google-agenda` — planejada: spec, `design.md` e `tasks.md` prontos (AD-373 a AD-375), sem código. A próxima sessão executa `.specs/features/google-agenda/plans/2026-12-11-execucao-subagentes.md`. Com o usuário: os prompts do Google Cloud e as variáveis na Railway.
 
 - **Feature**: `nome-field-desk` — parcial: nome Field Desk (AD-361) trocado em tudo que o repositório nomeia sozinho (AD-362). Falta a operação nos provedores pelo usuário (`docs/features/nome-field-desk/infra.md`) e, depois dela, o segundo envio com os endereços e nomes novos de produção.
 - **Feature**: `central-notificacoes` e `automacao-datajud` — Fases 0 a 6 do plano na `main` (AD-263 a AD-280); página Automação Datajud no lugar da Prospecção, removida inteira (AD-281). Dados da Prospecção já apagados em produção e página conferida no navegador local. Fica com o usuário: serviço do worker na Railway (com `DATAJUD_API_KEY` e as chaves VAPID), usuário próprio no Atlas, apagar a collection antiga `deadlines`, testar o plano com Automação com dinheiro de verdade. Fica para depois: perícias cíveis (TJ) no acompanhamento, criar a receita junto com o recebimento, conferência do push num aparelho real.

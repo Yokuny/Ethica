@@ -2,7 +2,8 @@
 
 Prompts prontos para colar num agente LLM com navegador, na conta `fielddesk@gmail.com`. Cada bloco é uma sessão: rode
 na ordem e só passe ao seguinte quando o relatório do anterior estiver sem pendência. Escritos em 2026-12-11, junto da
-spec (`.specs/features/google-agenda/spec.md`); os nomes dos menus do Console mudam com frequência, então cada prompt
+spec (`.specs/features/google-agenda/spec.md`); escopos ajustados no mesmo dia pelo design (AD-374: entram `openid` e o
+e-mail da conta); os nomes dos menus do Console mudam com frequência, então cada prompt
 descreve o objetivo e manda o agente achar o caminho atual.
 
 Antes de começar, você (não o agente):
@@ -21,7 +22,7 @@ Valores usados em todos os prompts:
 | Página inicial | `https://fielddesk.com.br` |
 | Política de privacidade | `https://app.fielddesk.com.br/privacy` |
 | Termos de uso | `https://app.fielddesk.com.br/terms` |
-| Permissão (escopo) | `https://www.googleapis.com/auth/calendar.app.created` |
+| Permissões (escopos) | `https://www.googleapis.com/auth/calendar.app.created`, `openid` e `.../auth/userinfo.email` (AD-374) |
 | Origens JavaScript | `https://app.fielddesk.com.br` e `http://localhost:15173` |
 | Endereços de retorno | `https://app.fielddesk.com.br/agenda/google` e `http://localhost:15173/agenda/google` |
 
@@ -71,7 +72,7 @@ Relatório: nome, id e número do projeto; lista de APIs ativadas; qualquer avis
 [regras comuns]
 
 Objetivo: configurar a tela de consentimento OAuth do projeto "Field Desk" (id fielddesk-app) em modo de teste, com
-uma única permissão, e descobrir como o Google classifica essa permissão.
+os três escopos do item 4, e descobrir como o Google classifica cada um.
 
 1. Selecione o projeto Field Desk e abra a área de OAuth (hoje "Google Auth Platform"; antes "Tela de permissão
    OAuth").
@@ -86,11 +87,13 @@ uma única permissão, e descobrir como o Google classifica essa permissão.
    - Logo: não envie agora (enviar logo pode exigir verificação de marca); me avise que ficou sem.
 3. Público (Audience): tipo "Externo", status "Em teste". Adicione fielddesk@gmail.com como usuário de teste. Não
    clique em "Publicar app".
-4. Acesso a dados (Data Access / Escopos): adicione somente
+4. Acesso a dados (Data Access / Escopos): adicione somente estes três
    https://www.googleapis.com/auth/calendar.app.created
-   Se ele não aparecer na lista, adicione pelo campo de escopo manual. Não adicione nenhum outro escopo, nem os de
-   e-mail e perfil, a menos que o Console obrigue (se obrigar, me diga quais).
-5. Depois de salvar, me diga em qual grupo o Console colocou esse escopo: não sensível, sensível ou restrito. Copie o
+   openid
+   https://www.googleapis.com/auth/userinfo.email
+   Se o primeiro não aparecer na lista, adicione pelo campo de escopo manual. Não adicione nenhum outro escopo (nem o
+   de perfil), a menos que o Console obrigue (se obrigar, me diga quais).
+5. Depois de salvar, me diga em qual grupo o Console colocou cada escopo: não sensível, sensível ou restrito. Copie o
    texto exato que o Console mostra sobre ele e sobre exigência de verificação.
 6. Abra a página de status de verificação (Verification Center, se existir) e copie o que ela diz que falta.
 
@@ -161,7 +164,8 @@ No projeto Field Desk (id fielddesk-app), verifique e relate item por item, com 
    https://fielddesk.com.br; privacidade https://app.fielddesk.com.br/privacy; termos
    https://app.fielddesk.com.br/terms; domínio autorizado fielddesk.com.br.
 4. Público: Externo; status atual (Em teste ou Em produção); lista de usuários de teste.
-5. Escopos: somente https://www.googleapis.com/auth/calendar.app.created, e a classificação dele.
+5. Escopos: somente https://www.googleapis.com/auth/calendar.app.created, openid e
+   https://www.googleapis.com/auth/userinfo.email, e a classificação de cada um.
 6. Cliente "Field Desk Web": origens https://app.fielddesk.com.br e http://localhost:15173; redirecionamentos
    https://app.fielddesk.com.br/agenda/google e http://localhost:15173/agenda/google.
 7. Status de verificação do app e o que o Google diz que falta.

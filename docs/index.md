@@ -35,7 +35,7 @@ _Nenhum._
 | Feature | O que faz | Status | Atualizado | Áreas | Spec | Planos |
 | --- | --- | --- | --- | --- | --- | --- |
 | [Agenda por eventos](features/agenda-eventos/feature.md) | Perícia, prazos, vencimentos e recebimentos do financeiro chegam à agenda por evento, com tipo, estado e filtro | concluido | 2026-12-11 | `apps/api` `apps/web` `packages/contracts` `packages/db` | [spec](../.specs/features/agenda-eventos) | 1 |
-| [Google Agenda na agenda](features/google-agenda/feature.md) | A pessoa vincula a conta do Google e os compromissos e prazos do escritório chegam ao Google Agenda dela na hora | planejado | 2026-12-11 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/google-agenda) | — |
+| [Google Agenda na agenda](features/google-agenda/feature.md) | A pessoa vincula a conta do Google e os compromissos e prazos do escritório chegam ao Google Agenda dela na hora | planejado | 2026-12-11 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` | [spec](../.specs/features/google-agenda) | 1 |
 | [Intimações do DJEN nos serviços cadastrados](features/intimacoes-djen/feature.md) | A intimação do DJEN que pede algo do escritório vira sugestão de prazo no serviço, com a aprovação da pessoa | planejado | 2026-12-10 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/djen` | [spec](../.specs/features/intimacoes-djen) | — |
 | [Movimentações com as publicações do DJEN](features/movimentacoes-djen/feature.md) | A seção Movimentações do serviço junta o lançado à mão, as publicações do DJEN com o texto e os movimentos do Datajud | parcial | 2026-12-10 | `apps/api` `apps/web` `apps/worker` `packages/contracts` `packages/db` `packages/djen` | [spec](../.specs/features/movimentacoes-djen) | — |
 | [Rotas de vistoria com ponto de partida](features/rotas-vistoria/feature.md) | Planejamento de rota saindo da localização ou de um endereço digitado; rota calculada por serviço de rota próprio (pendente) | parcial | 2026-12-10 | `apps/api` `apps/web` | [spec](../.specs/features/rotas-vistoria) | — |
@@ -112,6 +112,9 @@ _Nenhum._
 
 Últimas 10 de [`.specs/STATE.md`](../.specs/STATE.md#decisions) (ADRs longos em [`docs/adr/`](adr/README.md)).
 
+- **AD-375** (2026-12-11, active) — Vínculo do Google desconectado (permissão tirada no Google ou calendário apagado lá) aparece como faixa de aviso em `/agenda` e na seção do
+- **AD-374** (2026-12-11, active) — O vínculo com o Google pede três escopos: `https://www.googleapis.com/auth/calendar.app.created`, `openid` e `email`. O pedido leva um `stat
+- **AD-373** (2026-12-11, active) — O envio da agenda para o Google Agenda é por reconciliação, não por operação. O vínculo de cada pessoa é o `CalendarLink` (dono: módulo `age
 - **AD-372** (2026-12-10, active) — O Planejamento de rota (`/field/route`) ganha o ponto de partida digitado (endereço ou `lat, long`), ao lado de "Partir da minha localização
 - **AD-371** (2026-12-10, active) — As páginas ganham um rodapé com a continuação do mapa da faixa do menu (`FieldDeskFooter`, `apps/web/src/components/field-desk-footer.tsx`,
 - **AD-370** (2026-12-09, active) — A faixa do topo do menu lateral é um mapa de cidade vista de cima, gerado por script (`brand/logo/banner-map.py`), e não mais um recorte do
@@ -119,9 +122,6 @@ _Nenhum._
 - **AD-368** (2026-12-09, active) — São três mudanças.
 - **AD-367** (2026-12-09, active) — Dentro do app, o logo (AD-366) segue o tema escolhido (AD-358) em vez de ter cor fixa. O desenho fica num componente só, `apps/web/src/compo
 - **AD-366** (2026-12-09, active) — O logo do Field Desk é o símbolo "Orla · concluído". Um mapa de cidade visto de cima fica dentro de um quadro retangular: água e avenida da
-- **AD-365** (2026-12-09, active) — As caixas do domínio (`contato@fielddesk.com.br`, com `admin@` como alias) ficam no Zoho Mail, numa organização `FieldDesk` só do produto, n
-- **AD-364** (2026-12-07, active) — O banco de produção muda de cluster, não só de nome: nasce no Atlas um projeto `FieldDesk` com o cluster `fielddesk-cluster` em São Paulo, d
-- **AD-363** (2026-12-07, active) — O Field Desk tem três endereços: a raiz `fielddesk.com.br` é o site de divulgação e apresentação do produto, `app.fielddesk.com.br` é o sist
 
 ## Outros documentos
 

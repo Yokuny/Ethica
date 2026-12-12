@@ -48,6 +48,7 @@ Termos de domínio usados no código, na interface e nos documentos. A coluna **
 | Honorários fixados | `fixedFeesCents` | Valor fixado pelo juízo; vira receita a receber no financeiro. |
 | Compromisso | `Appointment` (`agenda`) | Item da agenda com horário: vistoria, inspeção, avaliação, perícia, audiência, reunião ou outro (`APPOINTMENT_TYPES`, AD-302). A data da perícia do serviço vira o compromisso de perícia automático (AD-169). |
 | Item da agenda | `CalendarEntry` (`agenda`) | Item de dia inteiro enviado por outro módulo (AD-169): prazo, honorário a receber, despesa ou recebimento, aberto, feito (protocolado/pago), perdido ou cancelado. |
+| Vínculo de calendário | `CalendarLink` (`agenda`) | Ligação da conta do Google de uma pessoa com a agenda do escritório: o Field Desk mantém um calendário próprio na conta dela com os compromissos e prazos (AD-373). Ativo, desconectado ou em limpeza (`CALENDAR_LINK_STATUS`). |
 | Inspeção | `type: 'technical_inspection'` no `Appointment` | Compromisso de inspeção técnica, classificado à parte da vistoria (AD-302). |
 | Avaliação | `type: 'appraisal'` no `Appointment` | Compromisso de avaliação (ex.: de imóvel ou bem), classificado à parte (AD-302). |
 | Perícia (compromisso) | `type: 'expert_examination'` no `Appointment` | Compromisso que a perita marca como perícia; o compromisso automático da data da perícia do serviço segue como vistoria (AD-169, AD-302). |

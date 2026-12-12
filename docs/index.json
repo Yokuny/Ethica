@@ -46,12 +46,17 @@
         "AD-010",
         "AD-039",
         "AD-169",
-        "AD-267"
+        "AD-267",
+        "AD-373",
+        "AD-374",
+        "AD-375"
       ],
       "spec": [
         ".specs/features/google-agenda"
       ],
-      "planos": [],
+      "planos": [
+        ".specs/features/google-agenda/plans/2026-12-11-execucao-subagentes.md"
+      ],
       "doc": "features/google-agenda/feature.md"
     },
     {
@@ -3441,6 +3446,24 @@
       "id": "AD-372",
       "decisao": "O Planejamento de rota (`/field/route`) ganha o ponto de partida digitado (endereço ou `lat, long`), ao lado de \"Partir da minha localização",
       "data": "2026-12-10",
+      "status": "active"
+    },
+    {
+      "id": "AD-373",
+      "decisao": "O envio da agenda para o Google Agenda é por reconciliação, não por operação. O vínculo de cada pessoa é o `CalendarLink` (dono: módulo `age",
+      "data": "2026-12-11",
+      "status": "active"
+    },
+    {
+      "id": "AD-374",
+      "decisao": "O vínculo com o Google pede três escopos: `https://www.googleapis.com/auth/calendar.app.created`, `openid` e `email`. O pedido leva um `stat",
+      "data": "2026-12-11",
+      "status": "active"
+    },
+    {
+      "id": "AD-375",
+      "decisao": "Vínculo do Google desconectado (permissão tirada no Google ou calendário apagado lá) aparece como faixa de aviso em `/agenda` e na seção do",
+      "data": "2026-12-11",
       "status": "active"
     }
   ]

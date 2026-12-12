@@ -5,7 +5,7 @@ descricao: A pessoa vincula a conta do Google e os compromissos e prazos do escr
 data: 2026-12-11
 status: planejado
 areas: [apps/api, apps/web, apps/worker, packages/contracts, packages/db]
-decisoes: [AD-010, AD-039, AD-169, AD-267]
+decisoes: [AD-010, AD-039, AD-169, AD-267, AD-373, AD-374, AD-375]
 spec: [.specs/features/google-agenda]
 ---
 
@@ -18,7 +18,7 @@ spec: [.specs/features/google-agenda]
 
 ## O que foi feito
 
-- Spec escrita, sem código: problema, histórias GAG-01 a GAG-06 e as perguntas para o usuário.
+- Spec, design e tasks escritos, sem código: histórias GAG-01 a GAG-06, desenho do envio por reconciliação e o roteiro de execução por subagentes.
 
 ## Por que
 
@@ -30,21 +30,33 @@ ações secundárias num `ButtonGroup`, como o do prazo.
 
 ## Como
 
-Sem código ainda. As perguntas da spec estão respondidas (padrões aceitos em 2026-12-11); o próximo passo é o `design.md`. O projeto no Google Cloud é montado pelos prompts de `.specs/features/google-agenda/google-cloud-prompts.md`.
+Sem código ainda. O desenho está em `.specs/features/google-agenda/design.md`: o vínculo de cada pessoa é o
+`CalendarLink`; toda gravação de compromisso ou prazo pede o envio; o `apps/worker` compara o que deveria estar no
+Google (o mesmo do link iCal) com o que já enviou e grava só a diferença (AD-373). A próxima sessão executa
+`.specs/features/google-agenda/plans/2026-12-11-execucao-subagentes.md` (tasks T1 a T8). O projeto no Google Cloud é
+montado pelos prompts de `.specs/features/google-agenda/google-cloud-prompts.md`.
+
+Não desfazer sem ler: o design diverge da spec em dois pontos. A tela de permissão do Google pede também `openid` e o
+e-mail da conta, para mostrar de quem é o vínculo (AD-374); e o vínculo desconectado aparece como faixa na agenda e na
+conta, não como aviso da Central, que é do escritório inteiro (AD-375).
 
 ## Como testar
 
-A definir no design.
+Seção "Testing" do `design.md`; a validação com a conta real é a T9 do `tasks.md`.
 
 ## Pendências
 
 - [x] 2026-12-11 — Usuário aceitou os padrões das perguntas 1 a 12 da spec.
-- [ ] Usuário: rodar os prompts 1 a 5 de `.specs/features/google-agenda/google-cloud-prompts.md` na conta do Field Desk no Google (projeto, tela de consentimento, cliente OAuth, domínio) e trazer a classificação da permissão; o prompt 6 (publicar e verificar) só com o código em produção.
+- [ ] Usuário: rodar os prompts 1 a 5 de `.specs/features/google-agenda/google-cloud-prompts.md` na conta do Field Desk no Google (projeto, tela de consentimento, cliente OAuth, domínio) e trazer a classificação de cada permissão (três escopos, AD-374); o prompt 6 (publicar e verificar) só com o código em produção.
 - [ ] Citar o Google Agenda na política de privacidade antes da verificação.
-- [ ] `design.md` e `tasks.md` (liberados: perguntas respondidas); registrar o Google Agenda em `docs/partners.md` e o termo do vínculo em `docs/glossary.md` quando o código chegar.
+- [x] 2026-12-11 — `design.md` e `tasks.md`.
+- [ ] Usuário: confirmar as duas divergências do design (AD-374 e AD-375).
+- [ ] Agente: implementar T1 a T8 do `tasks.md` (inclui `docs/partners.md` e o `packages/google-calendar` no mapa do `AGENTS.md`).
+- [ ] Usuário, depois do código: variáveis `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` e `SECRET_ENC_KEY` na API e no worker, `WORKER_CONCURRENCY=2` no worker, e a validação com a conta real (T9).
 
 ## Histórico
 
+- 2026-12-11 — Design e tasks escritos (AD-373 a AD-375), com o roteiro de subagentes em `.specs/features/google-agenda/plans/2026-12-11-execucao-subagentes.md`. Divergências da spec: escopos `openid` e e-mail além do calendário (os prompts 2 e 5 do Google Cloud foram ajustados) e desconectado como faixa na agenda e na conta em vez de aviso da Central. Termo `CalendarLink` no glossário.
 - 2026-12-11 — Usuário aceitou os padrões das perguntas 1 a 12 (a spec congelada segue com "No" na coluna; vale este registro). Prompts para o agente que opera o Google Cloud em `.specs/features/google-agenda/google-cloud-prompts.md`.
 - 2026-12-11 — Spec escrita. Respostas do usuário no dia: direção só Field Desk → Google; "página de fallback" é o
   retorno do Google em `/agenda/google`; os botões no `ButtonGroup` são os do rodapé do compromisso.
