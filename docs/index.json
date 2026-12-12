@@ -2,6 +2,59 @@
   "gerado_por": "scripts/docs/sync-docs.mjs",
   "features": [
     {
+      "slug": "agenda-eventos",
+      "feature": "Agenda por eventos",
+      "descricao": "Perícia, prazos, vencimentos e recebimentos do financeiro chegam à agenda por evento, com tipo, estado e filtro",
+      "data": "2026-12-11",
+      "status": "concluido",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-169",
+        "AD-192",
+        "AD-193",
+        "AD-194",
+        "AD-229",
+        "AD-302"
+      ],
+      "spec": [
+        ".specs/features/agenda-eventos"
+      ],
+      "planos": [
+        ".specs/features/agenda-eventos/plans/2026-11-15-agenda-visual-calendario.md"
+      ],
+      "doc": "features/agenda-eventos/feature.md"
+    },
+    {
+      "slug": "google-agenda",
+      "feature": "Google Agenda na agenda",
+      "descricao": "A pessoa vincula a conta do Google e os compromissos e prazos do escritório chegam ao Google Agenda dela na hora",
+      "data": "2026-12-11",
+      "status": "planejado",
+      "areas": [
+        "apps/api",
+        "apps/web",
+        "apps/worker",
+        "packages/contracts",
+        "packages/db"
+      ],
+      "decisoes": [
+        "AD-010",
+        "AD-039",
+        "AD-169",
+        "AD-267"
+      ],
+      "spec": [
+        ".specs/features/google-agenda"
+      ],
+      "planos": [],
+      "doc": "features/google-agenda/feature.md"
+    },
+    {
       "slug": "intimacoes-djen",
       "feature": "Intimações do DJEN nos serviços cadastrados",
       "descricao": "A intimação do DJEN que pede algo do escritório vira sugestão de prazo no serviço, com a aprovação da pessoa",
@@ -1216,34 +1269,6 @@
       ],
       "planos": [],
       "doc": "features/preencher-pdfs/feature.md"
-    },
-    {
-      "slug": "agenda-eventos",
-      "feature": "Agenda por eventos",
-      "descricao": "Perícia, prazos, vencimentos e recebimentos do financeiro chegam à agenda por evento, com tipo, estado e filtro",
-      "data": "2026-11-03",
-      "status": "concluido",
-      "areas": [
-        "apps/api",
-        "apps/web",
-        "packages/contracts",
-        "packages/db"
-      ],
-      "decisoes": [
-        "AD-169",
-        "AD-192",
-        "AD-193",
-        "AD-194",
-        "AD-229",
-        "AD-302"
-      ],
-      "spec": [
-        ".specs/features/agenda-eventos"
-      ],
-      "planos": [
-        ".specs/features/agenda-eventos/plans/2026-11-15-agenda-visual-calendario.md"
-      ],
-      "doc": "features/agenda-eventos/feature.md"
     },
     {
       "slug": "esfera-servico",

@@ -2,7 +2,7 @@
 feature: Agenda por eventos
 slug: agenda-eventos
 descricao: Perícia, prazos, vencimentos e recebimentos do financeiro chegam à agenda por evento, com tipo, estado e filtro
-data: 2026-11-03
+data: 2026-12-11
 status: concluido
 areas: [apps/api, apps/web, packages/contracts, packages/db]
 decisoes: [AD-169, AD-192, AD-193, AD-194, AD-229, AD-302]
@@ -12,7 +12,7 @@ branches: [main]
 
 # Agenda por eventos
 
-**Status**: concluido · **Atualizado**: 2026-11-25 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
+**Status**: concluido · **Atualizado**: 2026-12-11 · **Áreas**: `apps/api`, `apps/web`, `packages/contracts`, `packages/db`
 
 > Documento vivo. Onde divergir de `spec.md` (congelado), **o código é a fonte da verdade**.
 > Correlação com o git: `git log --oneline -i --grep='agenda-eventos'`.
@@ -63,6 +63,7 @@ pnpm vitest run apps/api/src/modules/agenda packages/db/src/models/calendar-entr
 
 ## Histórico
 
+- 2026-12-11 — Envio da agenda para o Google Agenda por vínculo de conta e rodapé do compromisso em `ButtonGroup` ficam na spec nova `google-agenda` (`.specs/features/google-agenda/spec.md`), ainda sem código.
 - 2026-12-10 — Filtro de tipo da agenda com vários tipos ao mesmo tempo (`?type=[...]`); nenhum marcado = todos. A agenda busca o período inteiro e filtra na tela, então `GET /agenda/entries` perde o parâmetro `type`, que ficou sem uso (o `type` de `GET /agenda` continua, usado pelas vistorias).
 - 2026-12-10 — Link da agenda com `view`, `date` ou `type` inválido (antigo ou digitado à mão, ex.: `?type=["meeting","appraisal"]`) abre o calendário no padrão em vez de quebrar a página com o erro cru do Zod.
 - 2026-12-10 — Cabeçalho da agenda: o filtro de tipo vai para o menu "…" (opções marcáveis, com a bolinha de cor de cada tipo, no padrão do período do Painel); o seletor dia/semana/mês desce para a linha do dia, antes da navegação do calendário. No topo fica só Novo compromisso.
