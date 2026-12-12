@@ -4,8 +4,14 @@ import { ItemDescription, ItemTitle } from '@fielddesk/ui/components/item';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@fielddesk/ui/components/select';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
+import { useState } from 'react';
 import { APPOINTMENT_TYPE_ITEMS } from '@/components/appointment-labels.js';
 import { calendarEntryTypeItems } from '@/components/calendar-entry-labels.js';
+import {
+  CalendarLinkActions,
+  CalendarLinkDisconnected,
+  CalendarUnlinkDialog,
+} from '@/components/calendar-link-actions.js';
 import { DefaultEmptyData } from '@/components/default-empty-data.js';
 import { DefaultLoading } from '@/components/default-loading.js';
 import { Card, CardAction, CardContent, CardHeader } from '@/components/page-card.js';
@@ -52,6 +58,7 @@ export function AgendaIndexPage() {
     clearFilters,
   } = useAgendaPage();
   const session = useQuery(sessionQuery).data;
+  const [isUnlinkingCalendar, setIsUnlinkingCalendar] = useState(false);
   // Appointment types and the all-day entry types; finance only for whoever sees finance (AD-137).
   const typeItems = [...APPOINTMENT_TYPE_ITEMS, ...calendarEntryTypeItems(Boolean(session && can(session, 'finance')))];
   const day = new Date(`${date}T12:00:00Z`);
@@ -68,23 +75,26 @@ export function AgendaIndexPage() {
         title={t('agenda')}
         description={t('inspections_hearings_and_deadlines_in_one_calendar')}
         menu={
-          // The type filter, several at once; its dots are the color legend.
-          <DropdownMenuGroup>
-            <DropdownMenuLabel>{t('type')}</DropdownMenuLabel>
-            <DropdownMenuCheckboxItem checked={!search.type} onCheckedChange={clearFilters}>
-              {t('all_types')}
-            </DropdownMenuCheckboxItem>
-            {typeItems.map((item) => (
-              <DropdownMenuCheckboxItem
-                key={item.value}
-                checked={Boolean(search.type?.includes(item.value))}
-                onCheckedChange={(checked) => handleTypeToggle(item.value, checked)}
-              >
-                <span className={cn('size-2 rounded-full', TYPE_COLORS[item.value].dot)} />
-                {item.label}
+          // The type filter, several at once; its dots are the color legend. Below it, the Google Calendar (GAG-01).
+          <>
+            <DropdownMenuGroup>
+              <DropdownMenuLabel>{t('type')}</DropdownMenuLabel>
+              <DropdownMenuCheckboxItem checked={!search.type} onCheckedChange={clearFilters}>
+                {t('all_types')}
               </DropdownMenuCheckboxItem>
-            ))}
-          </DropdownMenuGroup>
+              {typeItems.map((item) => (
+                <DropdownMenuCheckboxItem
+                  key={item.value}
+                  checked={Boolean(search.type?.includes(item.value))}
+                  onCheckedChange={(checked) => handleTypeToggle(item.value, checked)}
+                >
+                  <span className={cn('size-2 rounded-full', TYPE_COLORS[item.value].dot)} />
+                  {item.label}
+                </DropdownMenuCheckboxItem>
+              ))}
+            </DropdownMenuGroup>
+            <CalendarLinkActions variant="menu" onUnlink={() => setIsUnlinkingCalendar(true)} />
+          </>
         }
       >
         {/* The new commitment, the page's primary action. */}
@@ -95,6 +105,7 @@ export function AgendaIndexPage() {
         </CardAction>
       </CardHeader>
       <CardContent>
+        <CalendarLinkDisconnected />
         {/* The day shown, big, and on its right the view (day/week/month) and the period navigation. */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-baseline gap-2">
@@ -156,6 +167,7 @@ export function AgendaIndexPage() {
         />
       )}
       {panel?.kind === 'deadline' && <NotificationEntryDialog entry={panel.entry} onClose={closePanel} />}
+      {isUnlinkingCalendar && <CalendarUnlinkDialog onClose={() => setIsUnlinkingCalendar(false)} />}
     </Card>
   );
 }

@@ -5,6 +5,7 @@ import { ItemDescription } from '@fielddesk/ui/components/item';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { type ReactNode, useState } from 'react';
 import { AppLink } from '@/components/app-link.js';
+import { OpenInGoogleCalendar } from '@/components/calendar-link-actions.js';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { DatePicker } from '@/components/date-picker.js';
 import { FormDialog } from '@/components/form-dialog.js';
@@ -134,7 +135,8 @@ export function NotificationDialog({ deadline, onClose, onEdit, children }: Noti
         </Button>
         {/* The outline actions in one group, as in the field list; the alert's "Concluir" is the primary one, apart. */}
         <div className="flex flex-wrap gap-2">
-          <ButtonGroup>
+          <ButtonGroup className="flex-wrap">
+            {!isAlert && <OpenInGoogleCalendar kind="deadline" id={deadline.id} />}
             {canPostpone && !isPostponing && (
               <Button variant="outline" disabled={isPending} onClick={() => setIsPostponing(true)}>
                 {t('postpone')}

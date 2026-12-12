@@ -14,6 +14,8 @@ export function PrivacyPage() {
         { title: t('privacy_collected_data') },
         { title: t('privacy_purposes') },
         { title: t('privacy_sharing') },
+        // Required by the Google verification (GAG-01): what goes to Google, nothing read from it, how to unlink.
+        { title: t('google_calendar'), text: t('privacy_google_calendar_text') },
         { title: t('privacy_cookies') },
         { title: t('privacy_retention') },
         { title: t('privacy_rights') },

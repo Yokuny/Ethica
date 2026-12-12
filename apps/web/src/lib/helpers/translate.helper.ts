@@ -184,6 +184,8 @@ const translations: Record<string, string> = {
   privacy_security: 'Como protegemos os dados',
   privacy_dpo: 'Encarregado de dados',
   privacy_changes: 'Alterações desta política',
+  privacy_google_calendar_text:
+    'Quem vincula o Google Agenda autoriza o Field Desk a criar na sua conta do Google um calendário próprio, "Field Desk", e a manter nele os seus compromissos e prazos: título, data, local, o serviço e as partes. O Field Desk não lê nenhum outro calendário nem evento da conta. Para desvincular, use "Desvincular Google Agenda" em Minha conta ou na agenda: o calendário é apagado do Google e a autorização é revogada.',
   support_description: 'Respostas para as dúvidas mais comuns e o caminho para falar com a gente.',
   support_use_title: 'Usando o Field Desk',
   support_billing_title: 'Planos e pagamento',
@@ -857,6 +859,25 @@ const translations: Record<string, string> = {
   generate_new_link: 'Gerar novo link',
   link_copied: 'Link copiado.',
   revoke_link: 'Revogar link',
+  // Google Agenda (GAG-01): "Google Agenda" is the name of the destination, not a credit.
+  google_calendar: 'Google Agenda',
+  google_calendar_description:
+    'Vistorias, audiências e prazos no calendário "Field Desk" do seu Google Agenda, atualizados sozinhos.',
+  google_calendar_disconnected:
+    'O Google Agenda parou de receber a agenda: a permissão foi retirada ou o calendário "Field Desk" foi apagado no Google.',
+  google_calendar_linked: 'Google Agenda vinculado. A agenda aparece no calendário "Field Desk" em instantes.',
+  link_google_calendar: 'Vincular Google Agenda',
+  unlink_google_calendar: 'Desvincular Google Agenda',
+  unlink_google_calendar_question: 'Desvincular o Google Agenda?',
+  unlink_google_calendar_description:
+    'O calendário "Field Desk" some do seu Google Agenda. A agenda continua aqui e você pode vincular de novo quando quiser.',
+  open_in_google_calendar: 'Abrir no Google Agenda',
+  link_again: 'Vincular de novo',
+  linking: 'Vinculando…',
+  last_sync: 'Último envio',
+  sync_pending: 'Envio pendente',
+  permission_denied: 'A permissão não foi concedida.',
+  outlook_and_apple_calendar: 'Outlook e Apple Calendar',
   all_day: 'Dia inteiro',
   add_deadline: 'Adicionar prazo',
   alert: 'Alerta',

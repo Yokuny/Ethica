@@ -39,4 +39,5 @@ export const ACTIVITY_LOG_RESOURCE_KEY: Record<string, string> = {
   logo: 'logo',
   csv: 'spreadsheet',
   pdf: 'pdf_file',
+  'calendar-link': 'google_calendar',
 };

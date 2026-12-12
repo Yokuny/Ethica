@@ -53,6 +53,7 @@ import { Route as PrivateExpertCasesDetailsIndexRouteImport } from './routes/_pr
 import { Route as PrivateExpertCasesAddIndexRouteImport } from './routes/_private/expert-cases/add/index';
 import { Route as PrivateCourtDivisionsDetailsIndexRouteImport } from './routes/_private/court-divisions/details/index';
 import { Route as PrivateAutomationRulesIndexRouteImport } from './routes/_private/automation/rules/index';
+import { Route as PrivateAgendaGoogleIndexRouteImport } from './routes/_private/agenda/google/index';
 import { Route as PrivateAdminUsersIndexRouteImport } from './routes/_private/_admin/users/index';
 import { Route as PrivateAdminOfficeIndexRouteImport } from './routes/_private/_admin/office/index';
 import { Route as PrivateAdminActivityLogIndexRouteImport } from './routes/_private/_admin/activity-log/index';
@@ -295,6 +296,12 @@ const PrivateAutomationRulesIndexRoute =
     path: '/automation/rules/',
     getParentRoute: () => PrivateRouteRoute,
   } as any);
+const PrivateAgendaGoogleIndexRoute =
+  PrivateAgendaGoogleIndexRouteImport.update({
+    id: '/agenda/google/',
+    path: '/agenda/google/',
+    getParentRoute: () => PrivateRouteRoute,
+  } as any);
 const PrivateAdminUsersIndexRoute = PrivateAdminUsersIndexRouteImport.update({
   id: '/users/',
   path: '/users/',
@@ -365,6 +372,7 @@ export interface FileRoutesByFullPath {
   '/activity-log/': typeof PrivateAdminActivityLogIndexRoute;
   '/office/': typeof PrivateAdminOfficeIndexRoute;
   '/users/': typeof PrivateAdminUsersIndexRoute;
+  '/agenda/google/': typeof PrivateAgendaGoogleIndexRoute;
   '/automation/rules/': typeof PrivateAutomationRulesIndexRoute;
   '/court-divisions/details/': typeof PrivateCourtDivisionsDetailsIndexRoute;
   '/expert-cases/add/': typeof PrivateExpertCasesAddIndexRoute;
@@ -414,6 +422,7 @@ export interface FileRoutesByTo {
   '/activity-log': typeof PrivateAdminActivityLogIndexRoute;
   '/office': typeof PrivateAdminOfficeIndexRoute;
   '/users': typeof PrivateAdminUsersIndexRoute;
+  '/agenda/google': typeof PrivateAgendaGoogleIndexRoute;
   '/automation/rules': typeof PrivateAutomationRulesIndexRoute;
   '/court-divisions/details': typeof PrivateCourtDivisionsDetailsIndexRoute;
   '/expert-cases/add': typeof PrivateExpertCasesAddIndexRoute;
@@ -468,6 +477,7 @@ export interface FileRoutesById {
   '/_private/_admin/activity-log/': typeof PrivateAdminActivityLogIndexRoute;
   '/_private/_admin/office/': typeof PrivateAdminOfficeIndexRoute;
   '/_private/_admin/users/': typeof PrivateAdminUsersIndexRoute;
+  '/_private/agenda/google/': typeof PrivateAgendaGoogleIndexRoute;
   '/_private/automation/rules/': typeof PrivateAutomationRulesIndexRoute;
   '/_private/court-divisions/details/': typeof PrivateCourtDivisionsDetailsIndexRoute;
   '/_private/expert-cases/add/': typeof PrivateExpertCasesAddIndexRoute;
@@ -520,6 +530,7 @@ export interface FileRouteTypes {
     | '/activity-log/'
     | '/office/'
     | '/users/'
+    | '/agenda/google/'
     | '/automation/rules/'
     | '/court-divisions/details/'
     | '/expert-cases/add/'
@@ -569,6 +580,7 @@ export interface FileRouteTypes {
     | '/activity-log'
     | '/office'
     | '/users'
+    | '/agenda/google'
     | '/automation/rules'
     | '/court-divisions/details'
     | '/expert-cases/add'
@@ -622,6 +634,7 @@ export interface FileRouteTypes {
     | '/_private/_admin/activity-log/'
     | '/_private/_admin/office/'
     | '/_private/_admin/users/'
+    | '/_private/agenda/google/'
     | '/_private/automation/rules/'
     | '/_private/court-divisions/details/'
     | '/_private/expert-cases/add/'
@@ -959,6 +972,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateAutomationRulesIndexRouteImport;
       parentRoute: typeof PrivateRouteRoute;
     };
+    '/_private/agenda/google/': {
+      id: '/_private/agenda/google/';
+      path: '/agenda/google';
+      fullPath: '/agenda/google/';
+      preLoaderRoute: typeof PrivateAgendaGoogleIndexRouteImport;
+      parentRoute: typeof PrivateRouteRoute;
+    };
     '/_private/_admin/users/': {
       id: '/_private/_admin/users/';
       path: '/users';
@@ -1062,6 +1082,7 @@ interface PrivateRouteRouteChildren {
   PrivateNotificationsIndexRoute: typeof PrivateNotificationsIndexRoute;
   PrivatePartiesIndexRoute: typeof PrivatePartiesIndexRoute;
   PrivateReportsIndexRoute: typeof PrivateReportsIndexRoute;
+  PrivateAgendaGoogleIndexRoute: typeof PrivateAgendaGoogleIndexRoute;
   PrivateAutomationRulesIndexRoute: typeof PrivateAutomationRulesIndexRoute;
   PrivateCourtDivisionsDetailsIndexRoute: typeof PrivateCourtDivisionsDetailsIndexRoute;
   PrivateExpertCasesAddIndexRoute: typeof PrivateExpertCasesAddIndexRoute;
@@ -1096,6 +1117,7 @@ const PrivateRouteRouteChildren: PrivateRouteRouteChildren = {
   PrivateNotificationsIndexRoute: PrivateNotificationsIndexRoute,
   PrivatePartiesIndexRoute: PrivatePartiesIndexRoute,
   PrivateReportsIndexRoute: PrivateReportsIndexRoute,
+  PrivateAgendaGoogleIndexRoute: PrivateAgendaGoogleIndexRoute,
   PrivateAutomationRulesIndexRoute: PrivateAutomationRulesIndexRoute,
   PrivateCourtDivisionsDetailsIndexRoute:
     PrivateCourtDivisionsDetailsIndexRoute,

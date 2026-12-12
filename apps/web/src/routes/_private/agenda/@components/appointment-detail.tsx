@@ -1,10 +1,12 @@
 import { Badge } from '@fielddesk/ui/components/badge';
 import { Button } from '@fielddesk/ui/components/button';
+import { ButtonGroup } from '@fielddesk/ui/components/button-group';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { ClipboardList, Mail } from 'lucide-react';
 import { AppLink } from '@/components/app-link.js';
 import { APPOINTMENT_TYPE_VARIANT } from '@/components/appointment-labels.js';
+import { OpenInGoogleCalendar } from '@/components/calendar-link-actions.js';
 import { CaseReceipts } from '@/components/case-receipts.js';
 import { ConfirmDialog } from '@/components/confirm-dialog.js';
 import { FormDialog } from '@/components/form-dialog.js';
@@ -95,15 +97,19 @@ export function AppointmentDetail({ appointment, onEdit, onClose }: AppointmentD
         <Button variant="destructive" disabled={isPending} onClick={askDelete}>
           {t('remove')}
         </Button>
+        {/* As in the deadline dialog (GAG-05): the outline actions in one group, the primary one apart. */}
         <div className="flex flex-wrap gap-2">
-          {scheduled && (
-            <Button variant="outline" disabled={isPending} onClick={() => setStatus('canceled')}>
-              {t('cancel_commitment')}
+          <ButtonGroup className="flex-wrap">
+            <OpenInGoogleCalendar kind="appointment" id={appointment.id} />
+            {scheduled && (
+              <Button variant="outline" disabled={isPending} onClick={() => setStatus('canceled')}>
+                {t('cancel_commitment')}
+              </Button>
+            )}
+            <Button variant="outline" disabled={isPending} onClick={onEdit}>
+              {t('edit')}
             </Button>
-          )}
-          <Button variant="outline" disabled={isPending} onClick={onEdit}>
-            {t('edit')}
-          </Button>
+          </ButtonGroup>
           {scheduled && (
             <Button disabled={isPending} onClick={() => setStatus('done')}>
               {t('mark_as_done')}
